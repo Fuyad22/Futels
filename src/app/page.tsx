@@ -4,7 +4,7 @@ import { StatusPill } from "@/components/status-pill";
 import { PlusIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { ACCOUNT, getApprovalRequests } from "@/lib/data";
-import { formatDate, formatUsd } from "@/lib/format";
+import { formatDate, formatTime, formatUsd } from "@/lib/format";
 
 export default async function DashboardPage() {
   const requests = await getApprovalRequests();
@@ -70,8 +70,13 @@ export default async function DashboardPage() {
                   <div className="font-mono text-[14px] tabular-nums">
                     {formatUsd(request.depositCents)}
                   </div>
-                  <div className="text-[13.5px] text-muted">
-                    {formatDate(request.createdAt)}
+                  <div>
+                    <div className="text-[13.5px] text-muted">
+                      {formatDate(request.createdAt)}
+                    </div>
+                    <div className="mt-0.5 text-[11.5px] text-muted/70">
+                      {formatTime(request.createdAt)}
+                    </div>
                   </div>
                 </Link>
               ))}

@@ -4,7 +4,7 @@ import { FileIcon, LockIcon } from "@/components/icons";
 import { Textarea } from "@/components/ui/textarea";
 import { ACCOUNT, getApprovalRequestByToken } from "@/lib/data";
 import { approveRequestAction, requestChangesAction } from "@/lib/actions";
-import { formatDate, formatUsd } from "@/lib/format";
+import { formatDate, formatTime, formatUsd } from "@/lib/format";
 import type { ApprovalRequest } from "@/lib/types";
 
 export default async function ClientApprovalPage({
@@ -30,7 +30,7 @@ export default async function ClientApprovalPage({
           {request.projectTitle}
         </h1>
         <div className="mt-1.5 text-[13px] text-black/40">
-          Sent {formatDate(request.createdAt)}
+          Sent {formatDate(request.createdAt)} at {formatTime(request.createdAt)}
         </div>
 
         <div className="mt-6 overflow-hidden rounded-2xl border border-black/10">

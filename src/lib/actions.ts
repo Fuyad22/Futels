@@ -31,7 +31,7 @@ export async function createApprovalRequestAction(formData: FormData) {
     depositCents: Math.round(depositDollars * 100),
   });
 
-  revalidatePath("/");
+  revalidatePath("/approvals");
   redirect(`/r/${request.token}`);
 }
 
@@ -47,7 +47,7 @@ export async function approveRequestAction(formData: FormData) {
   if (!updated) throw new Error("Request not found.");
 
   revalidatePath(`/r/${token}`);
-  revalidatePath("/");
+  revalidatePath("/approvals");
 }
 
 export async function requestChangesAction(formData: FormData) {
@@ -62,5 +62,5 @@ export async function requestChangesAction(formData: FormData) {
   if (!updated) throw new Error("Request not found.");
 
   revalidatePath(`/r/${token}`);
-  revalidatePath("/");
+  revalidatePath("/approvals");
 }

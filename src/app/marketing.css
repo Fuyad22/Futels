@@ -1,0 +1,311 @@
+.futels-marketing {
+  --mkt-paper: #ffffff;
+  --mkt-paper-alt: #f5f4f1;
+  --mkt-ink: #0a0a0a;
+  --mkt-sage: #5c7c6e;
+
+  min-height: 100vh;
+  background: var(--mkt-paper);
+  color: #111111;
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.futels-marketing ::selection {
+  background: #e2a253;
+  color: #0a0a0a;
+}
+
+.futels-marketing a:focus-visible,
+.futels-marketing button:focus-visible,
+.futels-marketing input:focus-visible {
+  outline: 2px solid #c97a22;
+  outline-offset: 3px;
+}
+
+.futels-marketing h1,
+.futels-marketing h2,
+.futels-marketing h3 {
+  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.futels-marketing .mono {
+  font-family: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+}
+
+.futels-marketing .eyebrow {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+/* ===== bands ===== */
+.futels-marketing .band { background: var(--bg); color: var(--fg); }
+.futels-marketing .band-light { --bg: var(--mkt-paper); --fg: #111111; --muted: #68666b; --accent: #a8651a; }
+.futels-marketing .band-alt { --bg: var(--mkt-paper-alt); --fg: #111111; --muted: #68666b; --accent: #a8651a; }
+.futels-marketing .band-dark { --bg: var(--mkt-ink); --fg: #f5f5f5; --muted: #9c9a9e; --accent: #e2a253; }
+
+.futels-marketing .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.futels-marketing .wrap-narrow { max-width: 720px; margin: 0 auto; padding: 0 32px; }
+
+.futels-marketing .pad { padding: 128px 0; }
+@media (max-width: 720px) { .futels-marketing .pad { padding: 80px 0; } }
+
+/* ===== nav ===== */
+.futels-marketing header.site {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.futels-marketing header.site .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.futels-marketing .brand { display: flex; align-items: center; text-decoration: none; color: #f5f5f5; }
+.futels-marketing .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.futels-marketing .nav-links a {
+  font-size: 14px; color: #c7c6c9; text-decoration: none;
+  transition: color 0.2s ease;
+}
+.futels-marketing .nav-links a:hover { color: #f5f5f5; }
+.futels-marketing .nav-links .nav-dashboard {
+  color: #f5f5f5; font-weight: 600;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.futels-marketing .nav-links .nav-dashboard:hover { background: rgba(255, 255, 255, 0.16); }
+@media (max-width: 640px) {
+  .futels-marketing .nav-links a:not(.nav-dashboard) { display: none; }
+}
+
+/* ===== hero ===== */
+.futels-marketing .hero-grid {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+  padding: 96px 0 120px;
+}
+@media (max-width: 860px) {
+  .futels-marketing .hero-grid { grid-template-columns: 1fr; padding: 64px 0 48px; }
+}
+.futels-marketing .hero h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+.futels-marketing .hero p.lead {
+  margin: 24px 0 0;
+  max-width: 46ch;
+  color: #46454a;
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+.futels-marketing .thread-snippet {
+  margin-top: 24px;
+  padding: 6px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  max-width: 44ch;
+}
+.futels-marketing .thread-line { font-size: 13.5px; color: #46454a; padding: 10px 0; }
+.futels-marketing .thread-line + .thread-line { border-top: 1px dashed rgba(0, 0, 0, 0.09); }
+.futels-marketing .thread-line .thread-who { font-weight: 700; color: #111; margin-right: 6px; }
+
+.futels-marketing .pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 32px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.05);
+  font-size: 13.5px;
+  color: #46454a;
+}
+.futels-marketing .pill .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--mkt-sage);
+  box-shadow: 0 0 0 3px rgba(92, 124, 110, 0.18);
+  flex: none;
+}
+.futels-marketing .pill b { color: #111; font-weight: 600; }
+
+/* hero art: floating brand blocks */
+.futels-marketing .hero-art {
+  position: relative; height: 380px; width: 100%;
+  max-width: 380px; justify-self: center;
+}
+.futels-marketing .blk {
+  position: absolute; border-radius: 26px;
+  box-shadow: 0 24px 48px -12px rgba(10, 10, 10, 0.22), 0 4px 12px rgba(10, 10, 10, 0.06);
+  animation: futels-float 8s ease-in-out infinite;
+}
+.futels-marketing .blk.a { width: 168px; height: 168px; left: 18px; top: 26px; background: #c97a22; transform: rotate(-7deg); animation-duration: 9s; }
+.futels-marketing .blk.b { width: 128px; height: 196px; right: 30px; top: 8px; background: #0a0a0a; transform: rotate(6deg); animation-duration: 7.5s; animation-delay: -2s; }
+.futels-marketing .blk.c { width: 104px; height: 104px; right: 54px; bottom: 34px; background: var(--mkt-sage); transform: rotate(11deg); animation-duration: 6.5s; animation-delay: -1s; }
+.futels-marketing .blk.d { width: 210px; height: 46px; left: 6px; bottom: 64px; background: #efe3d3; transform: rotate(-4deg); animation-duration: 10s; animation-delay: -4s; box-shadow: 0 12px 28px -8px rgba(10, 10, 10, 0.12); }
+@keyframes futels-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -16px; }
+}
+@media (max-width: 860px) { .futels-marketing .hero-art { margin-top: 8px; height: 280px; } }
+
+/* ===== how it works ===== */
+.futels-marketing .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+@media (max-width: 860px) { .futels-marketing .how-grid { grid-template-columns: 1fr; gap: 48px; } }
+.futels-marketing .how-step .step-num { font-family: var(--font-plex-mono), monospace; font-size: 13px; color: var(--accent); margin-bottom: 14px; }
+.futels-marketing .how-step h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+.futels-marketing .how-step p { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; max-width: 34ch; }
+
+.futels-marketing .preview-frame { border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.08); background: #ffffff; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(10, 10, 10, 0.18); }
+.futels-marketing .preview-frame .pf-bar { display: flex; gap: 5px; padding: 9px 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+.futels-marketing .preview-frame .pf-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0, 0, 0, 0.12); }
+
+.futels-marketing .mini-dash { padding: 14px; }
+.futels-marketing .mini-dash .mini-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.futels-marketing .mini-btn { background: #c97a22; color: #16140f; font-size: 9.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
+.futels-marketing .mini-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(0, 0, 0, 0.06); gap: 8px; }
+.futels-marketing .mini-row:first-of-type { border-top: none; }
+.futels-marketing .mini-row .mini-client { font-size: 11.5px; font-weight: 600; }
+.futels-marketing .mini-row .mini-project { font-size: 10px; color: var(--muted); margin-top: 1px; }
+.futels-marketing .mini-pill { font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.futels-marketing .mini-pill.await { background: rgba(0, 0, 0, 0.06); color: #55545a; }
+.futels-marketing .mini-pill.ok { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
+.futels-marketing .mini-amt { font-family: var(--font-plex-mono), monospace; font-size: 10.5px; }
+
+.futels-marketing .mini-form { padding: 16px; }
+.futels-marketing .mini-form .mini-title { font-weight: 700; font-size: 13px; margin-bottom: 12px; }
+.futels-marketing .mini-field { margin-bottom: 10px; }
+.futels-marketing .mini-field label { display: block; font-size: 9.5px; font-weight: 600; color: #46454a; margin-bottom: 4px; }
+.futels-marketing .mini-field .stub { height: 22px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 5px; }
+.futels-marketing .mini-submit { margin-top: 4px; display: inline-block; background: #c97a22; color: #16140f; font-size: 10.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+
+.futels-marketing .mini-phone-wrap { display: flex; justify-content: center; }
+.futels-marketing .mini-phone { width: 190px; padding: 16px 14px; }
+.futels-marketing .mini-phone .mini-from { font-size: 9.5px; color: var(--muted); margin-bottom: 8px; }
+.futels-marketing .mini-phone .mini-from b { color: #111; }
+.futels-marketing .mini-phone .mini-proj { font-weight: 700; font-size: 13px; line-height: 1.2; margin-bottom: 10px; }
+.futels-marketing .mini-phone .mini-file { height: 46px; background: #f6f5f2; border-radius: 8px; margin-bottom: 8px; }
+.futels-marketing .mini-phone .mini-notes { height: 26px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 6px; margin-bottom: 10px; }
+.futels-marketing .mini-phone .mini-approve { display: block; text-align: center; background: #c97a22; color: #16140f; font-size: 10px; font-weight: 600; padding: 8px; border-radius: 999px; }
+
+/* ===== statement ===== */
+.futels-marketing .statement {
+  text-align: center;
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.futels-marketing .statement-wrap { text-align: center; }
+.futels-marketing .statement-wrap .eyebrow { color: var(--muted); text-align: center; }
+
+/* ===== section heads ===== */
+.futels-marketing .section-head { margin-bottom: 56px; }
+.futels-marketing .section-head h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.futels-marketing .section-head .eyebrow { color: var(--accent); }
+
+/* ===== build log ===== */
+.futels-marketing .log { position: relative; padding-left: 32px; max-width: 640px; }
+.futels-marketing .log::before {
+  content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px;
+  width: 1.5px; background: rgba(0, 0, 0, 0.1);
+}
+.futels-marketing .log-entry { position: relative; padding-bottom: 44px; }
+.futels-marketing .log-entry:last-child { padding-bottom: 0; }
+.futels-marketing .log-entry::before {
+  content: ""; position: absolute; left: -32px; top: 6px;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--bg); border: 2.5px solid var(--mkt-sage);
+}
+.futels-marketing .log-entry.upcoming::before { border-color: rgba(0, 0, 0, 0.18); }
+.futels-marketing .log-date {
+  font-size: 13px; color: var(--muted); letter-spacing: 0.04em;
+  margin-bottom: 8px; text-transform: uppercase;
+}
+.futels-marketing .log-title { font-weight: 600; font-size: 21px; margin-bottom: 8px; letter-spacing: -0.01em; }
+.futels-marketing .log-entry.upcoming .log-title { color: var(--muted); }
+.futels-marketing .log-body { color: var(--muted); font-size: 16px; max-width: 52ch; }
+
+/* ===== principles ===== */
+.futels-marketing .principles {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px;
+}
+@media (max-width: 780px) { .futels-marketing .principles { grid-template-columns: 1fr; gap: 40px; } }
+.futels-marketing .principle-word {
+  font-family: var(--font-sora), sans-serif; font-size: 1.9rem; font-weight: 700;
+  letter-spacing: -0.015em; margin-bottom: 12px;
+}
+.futels-marketing .principle-copy { color: var(--muted); max-width: 40ch; font-size: 16px; }
+
+/* ===== faq ===== */
+.futels-marketing .faq-list { max-width: 720px; display: flex; flex-direction: column; }
+.futels-marketing .faq-item { border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .faq-item:last-child { border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .faq-item summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 2px; font-weight: 600; font-size: 16.5px;
+}
+.futels-marketing .faq-item summary::-webkit-details-marker { display: none; }
+.futels-marketing .faq-item summary .faq-chevron { flex: none; transition: transform 0.2s ease; color: var(--muted); }
+.futels-marketing .faq-item[open] summary .faq-chevron { transform: rotate(180deg); }
+.futels-marketing .faq-item .faq-answer { margin: 0; padding: 0 26px 22px 2px; color: var(--muted); font-size: 15px; max-width: 62ch; }
+
+/* ===== cta ===== */
+.futels-marketing .cta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #e2a253; color: #12100c;
+  border: none; cursor: pointer;
+  text-decoration: none; font-weight: 600; font-size: 16px;
+  padding: 15px 26px; border-radius: 999px; margin-top: 36px;
+  transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s ease;
+}
+.futels-marketing .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(226, 162, 83, 0.45); }
+.futels-marketing .cta-btn svg { width: 16px; height: 16px; }
+.futels-marketing .cta-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.futels-marketing .signup-row { display: flex; gap: 10px; margin-top: 36px; flex-wrap: wrap; justify-content: center; }
+.futels-marketing .signup-row .cta-btn { margin-top: 0; }
+.futels-marketing .signup-input {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px; padding: 15px 20px; font-size: 15px; color: #f5f5f5;
+  min-width: 260px;
+}
+.futels-marketing .signup-input::placeholder { color: rgba(245, 245, 245, 0.4); }
+.futels-marketing .signup-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.futels-marketing .signup-note a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ===== footer ===== */
+.futels-marketing footer.site {
+  padding: 40px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.futels-marketing footer.site .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.futels-marketing .foot-brand { display: flex; align-items: center; font-size: 14.5px; color: #0a0a0a; }
+.futels-marketing .foot-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.futels-marketing .foot-links a { font-size: 13.5px; color: #68666b; text-decoration: none; }
+.futels-marketing .foot-links a:hover { color: #111; }
+.futels-marketing .foot-meta { font-size: 12.5px; color: #9a989c; letter-spacing: 0.03em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .blk { animation: none; }
+  .futels-marketing .cta-btn { transition: none; }
+}

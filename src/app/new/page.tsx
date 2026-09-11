@@ -11,12 +11,14 @@ export default function NewRequestPage() {
   return (
     <div className="min-h-screen">
       <header className="flex items-center border-b border-line bg-surface px-6 py-4 sm:px-10">
-        <Wordmark size={19} />
+        <Link href="/" className="flex items-center">
+          <Wordmark size={19} />
+        </Link>
       </header>
 
       <div className="mx-auto max-w-[620px] px-6 py-12">
         <Link
-          href="/"
+          href="/approvals"
           className="mb-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-muted hover:text-ink"
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -104,7 +106,7 @@ export default function NewRequestPage() {
 
           <div className="mt-2 flex items-center gap-3">
             <Button type="submit">Send for approval</Button>
-            <Link href="/" className={buttonVariants({ variant: "secondary" })}>
+            <Link href="/approvals" className={buttonVariants({ variant: "secondary" })}>
               Cancel
             </Link>
           </div>

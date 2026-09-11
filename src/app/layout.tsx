@@ -27,9 +27,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Futels — Approvals",
+  title: "Futels — One sharp tool at a time",
   description:
-    "Send work for client approval, collect one round of notes, and get paid — without the email thread.",
+    "Futels is a software studio building small, focused tools for running a business — starting with client approvals, one round of notes, and getting paid, without the email thread.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

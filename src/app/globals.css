@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f5f2;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #6b6a6e;
+  --line: rgba(10, 10, 10, 0.08);
+  --brass: #c97a22;
+  --brass-ink: #16140f;
+  --sage: #5c7c6e;
+  --sage-bg: rgba(92, 124, 110, 0.16);
+  --sage-text: #3f5d50;
+  --gold-bg: rgba(184, 134, 46, 0.14);
+  --gold-text: #8a611e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brass: var(--brass);
+  --color-brass-ink: var(--brass-ink);
+  --color-sage: var(--sage);
+  --color-sage-bg: var(--sage-bg);
+  --color-sage-text: var(--sage-text);
+  --color-gold-bg: var(--gold-bg);
+  --color-gold-text: var(--gold-text);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-plex-sans);
+  --font-display: var(--font-sora);
+  --font-mono: var(--font-plex-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
 }

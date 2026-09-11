@@ -1,69 +1,84 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Wordmark } from "@/components/logo";
+import { StatusPill } from "@/components/status-pill";
+import { PlusIcon } from "@/components/icons";
+import { buttonVariants } from "@/components/ui/button";
+import { ACCOUNT, getApprovalRequests } from "@/lib/data";
+import { formatDate, formatUsd } from "@/lib/format";
 
-export default function Home() {
+export default async function DashboardPage() {
+  const requests = await getApprovalRequests();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen">
+      <header className="flex items-center justify-between border-b border-line bg-surface px-6 py-4 sm:px-10">
+        <Link href="/" className="flex items-center">
+          <Wordmark size={19} />
+        </Link>
+        <div className="flex items-center gap-5">
+          <Link href="/new" className={buttonVariants({ variant: "primary" })}>
+            <PlusIcon className="h-[15px] w-[15px]" />
+            New request
+          </Link>
+          <div className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full bg-[#EFE3D3] font-display text-[13px] font-bold text-[#8a5416]">
+            {ACCOUNT.initial}
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-[1120px] px-6 pt-11 sm:px-10">
+        <h1 className="font-display text-[2rem] font-bold tracking-tight">
+          Approvals
+        </h1>
+      </div>
+
+      <div className="mx-auto max-w-[1120px] px-6 pb-16 pt-6 sm:px-10">
+        {requests.length === 0 ? (
+          <p className="rounded-xl border border-line bg-surface px-6 py-10 text-center text-muted">
+            No requests yet.{" "}
+            <Link href="/new" className="font-semibold text-brass">
+              Send your first one
+            </Link>
+            .
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        ) : (
+          <div className="flex flex-col">
+            <div className="grid grid-cols-[2.3fr_1fr_0.8fr_0.9fr] gap-4 px-5 pb-3 text-[12.5px] tracking-wide text-black/40 uppercase">
+              <div>Client &amp; project</div>
+              <div>Status</div>
+              <div>Deposit</div>
+              <div>Sent</div>
+            </div>
+            <div className="flex flex-col gap-2.5">
+              {requests.map((request) => (
+                <Link
+                  key={request.id}
+                  href={`/r/${request.token}`}
+                  className="grid grid-cols-[2.3fr_1fr_0.8fr_0.9fr] items-center gap-4 rounded-xl border border-black/[0.07] bg-surface px-5 py-4.5 transition-colors hover:border-black/15"
+                >
+                  <div>
+                    <div className="text-[15px] font-semibold">
+                      {request.clientName}
+                    </div>
+                    <div className="mt-0.5 text-[13.5px] text-muted">
+                      {request.projectTitle}
+                    </div>
+                  </div>
+                  <div>
+                    <StatusPill status={request.status} />
+                  </div>
+                  <div className="font-mono text-[14px] tabular-nums">
+                    {formatUsd(request.depositCents)}
+                  </div>
+                  <div className="text-[13.5px] text-muted">
+                    {formatDate(request.createdAt)}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

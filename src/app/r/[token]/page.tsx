@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { Wordmark } from "@/components/logo";
-import { FileIcon, LockIcon } from "@/components/icons";
+import { CheckIcon, FileIcon, LockIcon } from "@/components/icons";
 import { Textarea } from "@/components/ui/textarea";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { ACCOUNT, getApprovalRequestByToken } from "@/lib/data";
 import { approveRequestAction, requestChangesAction } from "@/lib/actions";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
@@ -18,7 +19,7 @@ export default async function ClientApprovalPage({
     <div className="min-h-screen bg-surface">
       <div className="mx-auto max-w-[430px] px-5 pt-8">
         <div className="mb-5 flex items-center gap-2.5">
-          <div className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[#EFE3D3] font-display text-[12px] font-bold text-[#8a5416]">
+          <div className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[#EFE3D3] font-display text-[12px] font-bold text-[#8a5416] shadow-sm ring-1 ring-black/5">
             {ACCOUNT.initial}
           </div>
           <span className="text-[13.5px] text-muted">
@@ -33,11 +34,11 @@ export default async function ClientApprovalPage({
           Sent {formatDate(request.createdAt)} at {formatTime(request.createdAt)}
         </div>
 
-        <div className="mt-6 overflow-hidden rounded-2xl border border-black/10">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-black/10 shadow-sm">
           <div className="flex h-[168px] items-center justify-center bg-paper">
             <FileIcon className="h-[34px] w-[34px] text-black/25" />
           </div>
-          <div className="flex items-center justify-between bg-surface px-3.5 py-3">
+          <div className="flex items-center justify-between border-t border-black/[0.06] bg-surface px-3.5 py-3">
             <span className="text-[13.5px] text-[#46454A]">
               {request.deliverableLabel}
             </span>
@@ -66,18 +67,21 @@ export default async function ClientApprovalPage({
             </div>
 
             <div className="mt-5 flex flex-col gap-3.5">
-              <button
+              <SubmitButton
                 formAction={approveRequestAction}
-                className="w-full cursor-pointer rounded-full bg-brass py-3.5 text-[15px] font-semibold text-brass-ink transition-opacity hover:opacity-90"
+                pendingLabel="Processing…"
+                className="w-full !py-3.5 !text-[15px]"
               >
                 Approve &amp; pay deposit &mdash; {formatUsd(request.depositCents)}
-              </button>
-              <button
+              </SubmitButton>
+              <SubmitButton
                 formAction={requestChangesAction}
-                className="cursor-pointer py-1.5 text-[14px] font-semibold text-muted hover:text-ink"
+                variant="ghost"
+                pendingLabel="Sending…"
+                className="!text-[14px]"
               >
                 Request changes instead
-              </button>
+              </SubmitButton>
             </div>
           </form>
         ) : (
@@ -103,20 +107,33 @@ function ResolvedNotice({ request }: { request: ApprovalRequest }) {
     changes_requested: {
       title: "Changes requested",
       body: `${ACCOUNT.name} has been notified and will follow up once the changes are ready.`,
+      showCheck: false,
+      border: "border-gold-bg",
+      bg: "bg-gold-bg/40",
+      text: "text-gold-text",
     },
     approved: {
       title: "Approved",
       body: `Thanks — ${ACCOUNT.name} has been notified. Deposit payment is handled separately for now.`,
+      showCheck: true,
+      border: "border-sage-bg",
+      bg: "bg-sage-bg/40",
+      text: "text-sage-text",
     },
     deposit_paid: {
       title: "Approved & deposit paid",
       body: "You're all set. Work continues on this project.",
+      showCheck: true,
+      border: "border-sage-bg",
+      bg: "bg-sage-bg/40",
+      text: "text-sage-text",
     },
   }[request.status as "changes_requested" | "approved" | "deposit_paid"];
 
   return (
-    <div className="mt-6 rounded-2xl border border-sage-bg bg-sage-bg/40 px-5 py-5">
-      <div className="text-[15px] font-semibold text-sage-text">
+    <div className={`mt-6 rounded-2xl border ${copy.border} ${copy.bg} px-5 py-5 shadow-sm`}>
+      <div className={`flex items-center gap-2 text-[15px] font-semibold ${copy.text}`}>
+        {copy.showCheck && <CheckIcon className="h-3.5 w-3.5" />}
         {copy.title}
       </div>
       <p className="mt-1.5 text-[14px] text-[#46454A]">{copy.body}</p>

@@ -50,6 +50,8 @@ export default function HomePage() {
         </section>
 
         <section className="band band-dark pad">
+          <div className="grain" aria-hidden="true" />
+          <div className="glow glow-warm glow-center" aria-hidden="true" />
           <div className="wrap-narrow statement-wrap">
             <p className="eyebrow">Our take</p>
             <p className="statement">Great software is mostly what you leave out.</p>
@@ -212,6 +214,8 @@ export default function HomePage() {
         </section>
 
         <section id="contact" className="band band-dark pad">
+          <div className="grain" aria-hidden="true" />
+          <div className="glow glow-cool glow-center" aria-hidden="true" />
           <div className="wrap-narrow statement-wrap">
             <p className="eyebrow">Get in touch</p>
             <h2 style={{ fontSize: "clamp(1.9rem, 4vw, 3rem)", letterSpacing: "-0.02em" }}>Let&rsquo;s build something narrow.</h2>

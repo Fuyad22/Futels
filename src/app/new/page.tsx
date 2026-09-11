@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/logo";
 import { ArrowLeftIcon } from "@/components/icons";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -10,8 +11,8 @@ import { createApprovalRequestAction } from "@/lib/actions";
 export default function NewRequestPage() {
   return (
     <div className="min-h-screen">
-      <header className="flex items-center border-b border-line bg-surface px-6 py-4 sm:px-10">
-        <Link href="/" className="flex items-center">
+      <header className="sticky top-0 z-10 flex items-center border-b border-line bg-surface/90 px-6 py-4 backdrop-blur-md sm:px-10">
+        <Link href="/" className="flex items-center transition-opacity hover:opacity-80">
           <Wordmark size={19} />
         </Link>
       </header>
@@ -19,7 +20,7 @@ export default function NewRequestPage() {
       <div className="mx-auto max-w-[620px] px-6 py-12">
         <Link
           href="/approvals"
-          className="mb-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-muted hover:text-ink"
+          className="mb-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-muted transition-colors hover:text-ink"
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
           Approvals
@@ -30,7 +31,7 @@ export default function NewRequestPage() {
 
         <form
           action={createApprovalRequestAction}
-          className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-9"
+          className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-9 shadow-sm"
         >
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="clientName">Client name</Label>
@@ -89,7 +90,7 @@ export default function NewRequestPage() {
 
           <div className="flex flex-col gap-1.5" style={{ maxWidth: 200 }}>
             <Label htmlFor="depositAmount">Deposit amount</Label>
-            <div className="flex items-center rounded-lg border border-black/15 px-3.5 py-2.5 focus-within:border-brass focus-within:ring-2 focus-within:ring-brass/40">
+            <div className="flex items-center rounded-lg border border-black/15 px-3.5 py-2.5 transition-colors duration-150 focus-within:border-brass focus-within:ring-2 focus-within:ring-brass/40 hover:border-black/25">
               <span className="mr-1 text-muted">$</span>
               <input
                 id="depositAmount"
@@ -105,7 +106,7 @@ export default function NewRequestPage() {
           </div>
 
           <div className="mt-2 flex items-center gap-3">
-            <Button type="submit">Send for approval</Button>
+            <SubmitButton pendingLabel="Sending…">Send for approval</SubmitButton>
             <Link href="/approvals" className={buttonVariants({ variant: "secondary" })}>
               Cancel
             </Link>

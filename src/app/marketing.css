@@ -3,6 +3,10 @@
   --mkt-paper-alt: #f5f4f1;
   --mkt-ink: #0a0a0a;
   --mkt-sage: #5c7c6e;
+  --mkt-brass: #c97a22;
+
+  --mkt-shadow-soft: 0 24px 48px -24px rgba(10, 10, 10, 0.35);
+  --mkt-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   min-height: 100vh;
   background: var(--mkt-paper);
@@ -12,6 +16,48 @@
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+
+/* ===== atmosphere: film grain + soft glow (dimensional depth on emphasis bands) ===== */
+.futels-marketing .grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: var(--mkt-grain);
+  mix-blend-mode: overlay;
+  transition: opacity 0.4s ease;
+}
+.futels-marketing .glow {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: brightness(1);
+  transition: filter 0.4s ease, opacity 0.4s ease;
+}
+.futels-marketing .glow-warm {
+  background: radial-gradient(circle, rgba(201, 122, 34, 0.35) 0%, rgba(201, 122, 34, 0.12) 45%, rgba(201, 122, 34, 0) 72%);
+}
+.futels-marketing .glow-cool {
+  background: radial-gradient(circle, rgba(92, 124, 110, 0.3) 0%, rgba(92, 124, 110, 0.11) 45%, rgba(92, 124, 110, 0) 72%);
+}
+.futels-marketing .glow-center {
+  width: 720px; height: 720px; top: 50%; left: 50%;
+  animation: futels-glow-drift-center 18s ease-in-out infinite;
+}
+
+@keyframes futels-glow-drift-center {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-53%, -47%) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .glow-center { animation: none; transform: translate(-50%, -50%); }
+}
+
+/* dark bands feel reactive: the glow brightens and grain deepens on hover */
+.futels-marketing .band-dark:hover .glow { filter: brightness(1.35); }
+.futels-marketing .band-dark:hover .grain { opacity: 0.075; }
 
 .futels-marketing ::selection {
   background: #e2a253;
@@ -47,16 +93,15 @@
 }
 
 /* ===== bands ===== */
-.futels-marketing .band { background: var(--bg); color: var(--fg); }
+.futels-marketing .band { position: relative; overflow: hidden; background: var(--bg); color: var(--fg); }
 .futels-marketing .band-light { --bg: var(--mkt-paper); --fg: #111111; --muted: #68666b; --accent: #a8651a; }
 .futels-marketing .band-alt { --bg: var(--mkt-paper-alt); --fg: #111111; --muted: #68666b; --accent: #a8651a; }
 .futels-marketing .band-dark { --bg: var(--mkt-ink); --fg: #f5f5f5; --muted: #9c9a9e; --accent: #e2a253; }
 
-.futels-marketing .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
-.futels-marketing .wrap-narrow { max-width: 720px; margin: 0 auto; padding: 0 32px; }
+.futels-marketing .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.futels-marketing .wrap-narrow { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 0 32px; }
 
-.futels-marketing .pad { padding: 128px 0; }
-@media (max-width: 720px) { .futels-marketing .pad { padding: 80px 0; } }
+.futels-marketing .pad { padding: clamp(80px, 8vw, 128px) 0; }
 
 /* ===== nav ===== */
 .futels-marketing header.site {
@@ -112,9 +157,10 @@
 .futels-marketing .thread-snippet {
   margin-top: 24px;
   padding: 6px 16px;
-  border-radius: 10px;
+  border-radius: 14px;
   border: 1px solid rgba(0, 0, 0, 0.08);
   background: #ffffff;
+  box-shadow: var(--mkt-shadow-soft);
   max-width: 44ch;
 }
 .futels-marketing .thread-line { font-size: 13.5px; color: #46454a; padding: 10px 0; }
@@ -167,7 +213,8 @@
 .futels-marketing .how-step h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
 .futels-marketing .how-step p { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; max-width: 34ch; }
 
-.futels-marketing .preview-frame { border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.08); background: #ffffff; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(10, 10, 10, 0.18); }
+.futels-marketing .preview-frame { border-radius: 16px; border: 1px solid rgba(0, 0, 0, 0.08); background: #ffffff; overflow: hidden; box-shadow: var(--mkt-shadow-soft); transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease; }
+.futels-marketing .how-step:hover .preview-frame { transform: translateY(-4px); box-shadow: 0 32px 56px -20px rgba(10, 10, 10, 0.28); }
 .futels-marketing .preview-frame .pf-bar { display: flex; gap: 5px; padding: 9px 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
 .futels-marketing .preview-frame .pf-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0, 0, 0, 0.12); }
 
@@ -275,7 +322,7 @@
   padding: 15px 26px; border-radius: 999px; margin-top: 36px;
   transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s ease;
 }
-.futels-marketing .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(226, 162, 83, 0.45); }
+.futels-marketing .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -12px rgba(226, 162, 83, 0.5); }
 .futels-marketing .cta-btn svg { width: 16px; height: 16px; }
 .futels-marketing .cta-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 

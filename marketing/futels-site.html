@@ -1,0 +1,554 @@
+<title>Futels</title>
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --paper-alt: #F5F4F1;
+    --ink: #0A0A0A;
+    --sage: #5C7C6E;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: #111111;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: #E2A253; color: #0A0A0A; }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid #C97A22;
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3 {
+    font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .mono { font-family: "IBM Plex Mono", ui-monospace, "SF Mono", monospace; }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin: 0 0 18px;
+  }
+
+  /* ===== bands ===== */
+  .band { background: var(--bg); color: var(--fg); }
+  .band-light  { --bg: var(--paper);     --fg: #111111; --muted: #68666B; --accent: #A8651A; }
+  .band-alt    { --bg: var(--paper-alt); --fg: #111111; --muted: #68666B; --accent: #A8651A; }
+  .band-dark   { --bg: var(--ink);       --fg: #F5F5F5; --muted: #9C9A9E; --accent: #E2A253; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .wrap-narrow { max-width: 720px; margin: 0 auto; padding: 0 32px; }
+
+  .pad { padding: 128px 0; }
+  @media (max-width: 720px) { .pad { padding: 80px 0; } }
+
+  /* ===== nav ===== */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,10,0.72);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .brand { display: flex; align-items: center; text-decoration: none; color: #F5F5F5; font-size: 19px; }
+
+  .wordmark { display: inline-flex; align-items: flex-end; gap: 0.06em; font-family: "Archivo Black", sans-serif; letter-spacing: -0.01em; line-height: 1; }
+  .wordmark .dot { width: 0.19em; height: 0.19em; margin-bottom: 0.02em; background: #E1512B; flex: none; }
+  .nav-links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    font-size: 14px; color: #C7C6C9; text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: #F5F5F5; }
+  @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* ===== hero ===== */
+  .hero-grid {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+    padding: 96px 0 120px;
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; padding: 64px 0 48px; }
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+  .hero p.lead {
+    margin: 24px 0 0;
+    max-width: 46ch;
+    color: #46454A;
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+  .thread-snippet {
+    margin-top: 24px;
+    padding: 6px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: #FFFFFF;
+    max-width: 44ch;
+  }
+  .thread-line { font-size: 13.5px; color: #46454A; padding: 10px 0; }
+  .thread-line + .thread-line { border-top: 1px dashed rgba(0,0,0,0.09); }
+  .thread-line .thread-who { font-weight: 700; color: #111; margin-right: 6px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 32px;
+    padding: 9px 16px 9px 12px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 20px rgba(0,0,0,0.05);
+    font-size: 13.5px;
+    color: #46454A;
+  }
+  .pill .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--sage);
+    box-shadow: 0 0 0 3px rgba(92,124,110,0.18);
+    flex: none;
+  }
+  .pill b { color: #111; font-weight: 600; }
+
+  /* hero art: floating brand blocks */
+  .hero-art {
+    position: relative; height: 380px; width: 100%;
+    max-width: 380px; justify-self: center;
+  }
+  .blk {
+    position: absolute; border-radius: 26px;
+    box-shadow: 0 24px 48px -12px rgba(10,10,10,0.22), 0 4px 12px rgba(10,10,10,0.06);
+    animation: float 8s ease-in-out infinite;
+  }
+  .blk.a { width: 168px; height: 168px; left: 18px; top: 26px; background: #C97A22; transform: rotate(-7deg); animation-duration: 9s; }
+  .blk.b { width: 128px; height: 196px; right: 30px; top: 8px; background: #0A0A0A; transform: rotate(6deg); animation-duration: 7.5s; animation-delay: -2s; }
+  .blk.c { width: 104px; height: 104px; right: 54px; bottom: 34px; background: var(--sage); transform: rotate(11deg); animation-duration: 6.5s; animation-delay: -1s; }
+  .blk.d { width: 210px; height: 46px; left: 6px; bottom: 64px; background: #EFE3D3; transform: rotate(-4deg); animation-duration: 10s; animation-delay: -4s; box-shadow: 0 12px 28px -8px rgba(10,10,10,0.12); }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -16px; }
+  }
+  @media (max-width: 860px) { .hero-art { margin-top: 8px; height: 280px; } }
+
+  /* ===== how it works ===== */
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  @media (max-width: 860px) { .how-grid { grid-template-columns: 1fr; gap: 48px; } }
+  .how-step .step-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent); margin-bottom: 14px; }
+  .how-step h3 { font-family: "Sora", sans-serif; font-size: 1.15rem; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .how-step p { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; max-width: 34ch; }
+
+  .preview-frame { border-radius: 12px; border: 1px solid rgba(0,0,0,0.08); background: #FFFFFF; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(10,10,10,0.18); }
+  .preview-frame .pf-bar { display: flex; gap: 5px; padding: 9px 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .preview-frame .pf-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,0.12); }
+
+  .mini-dash { padding: 14px; }
+  .mini-dash .mini-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .mini-wordmark { font-family: "Archivo Black", sans-serif; font-size: 11px; display: inline-flex; align-items: flex-end; gap: 0.05em; color: #111; }
+  .mini-wordmark .dot { width: 0.18em; height: 0.18em; background: #E1512B; margin-bottom: 0.02em; }
+  .mini-btn { background: #C97A22; color: #16140F; font-size: 9.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
+  .mini-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(0,0,0,0.06); gap: 8px; }
+  .mini-row:first-of-type { border-top: none; }
+  .mini-row .mini-client { font-size: 11.5px; font-weight: 600; }
+  .mini-row .mini-project { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .mini-pill { font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .mini-pill.await { background: rgba(0,0,0,0.06); color: #55545A; }
+  .mini-pill.ok { background: rgba(92,124,110,0.16); color: #3F5D50; }
+  .mini-amt { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; }
+
+  .mini-form { padding: 16px; }
+  .mini-form .mini-title { font-family: "Sora", sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 12px; }
+  .mini-field { margin-bottom: 10px; }
+  .mini-field label { display: block; font-size: 9.5px; font-weight: 600; color: #46454A; margin-bottom: 4px; }
+  .mini-field .stub { height: 22px; border: 1px solid rgba(0,0,0,0.12); border-radius: 5px; }
+  .mini-submit { margin-top: 4px; display: inline-block; background: #C97A22; color: #16140F; font-size: 10.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+
+  .mini-phone-wrap { display: flex; justify-content: center; }
+  .mini-phone { width: 190px; padding: 16px 14px; }
+  .mini-phone .mini-from { font-size: 9.5px; color: var(--muted); margin-bottom: 8px; }
+  .mini-phone .mini-from b { color: #111; }
+  .mini-phone .mini-proj { font-family: "Sora", sans-serif; font-weight: 700; font-size: 13px; line-height: 1.2; margin-bottom: 10px; }
+  .mini-phone .mini-file { height: 46px; background: #F6F5F2; border-radius: 8px; margin-bottom: 8px; }
+  .mini-phone .mini-notes { height: 26px; border: 1px solid rgba(0,0,0,0.12); border-radius: 6px; margin-bottom: 10px; }
+  .mini-phone .mini-approve { display: block; text-align: center; background: #C97A22; color: #16140F; font-size: 10px; font-weight: 600; padding: 8px; border-radius: 999px; }
+
+  /* ===== statement ===== */
+  .statement {
+    text-align: center;
+    font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .statement-wrap { text-align: center; }
+  .statement-wrap .eyebrow { color: var(--muted); text-align: center; }
+
+  /* ===== section heads ===== */
+  .section-head { margin-bottom: 56px; }
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .section-head .eyebrow { color: var(--accent); }
+
+  /* ===== build log ===== */
+  .log { position: relative; padding-left: 32px; max-width: 640px; }
+  .log::before {
+    content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px;
+    width: 1.5px; background: rgba(0,0,0,0.1);
+  }
+  .log-entry { position: relative; padding-bottom: 44px; }
+  .log-entry:last-child { padding-bottom: 0; }
+  .log-entry::before {
+    content: ""; position: absolute; left: -32px; top: 6px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--bg); border: 2.5px solid var(--sage);
+  }
+  .log-entry.upcoming::before { border-color: rgba(0,0,0,0.18); }
+  .log-date {
+    font-size: 13px; color: var(--muted); letter-spacing: 0.04em;
+    margin-bottom: 8px; text-transform: uppercase;
+  }
+  .log-title { font-family: "Sora", sans-serif; font-weight: 600; font-size: 21px; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .log-entry.upcoming .log-title { color: var(--muted); }
+  .log-body { color: var(--muted); font-size: 16px; max-width: 52ch; }
+
+  /* ===== principles ===== */
+  .principles {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px;
+  }
+  @media (max-width: 780px) { .principles { grid-template-columns: 1fr; gap: 40px; } }
+  .principle-word {
+    font-family: "Sora", sans-serif; font-size: 1.9rem; font-weight: 700;
+    letter-spacing: -0.015em; margin-bottom: 12px;
+  }
+  .principle-copy { color: var(--muted); max-width: 40ch; font-size: 16px; }
+
+  /* ===== faq ===== */
+  .faq-list { max-width: 720px; display: flex; flex-direction: column; }
+  .faq-item { border-top: 1px solid rgba(0,0,0,0.08); }
+  .faq-item:last-child { border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .faq-item summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px 2px; font-family: "Sora", sans-serif; font-weight: 600; font-size: 16.5px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .faq-chevron { flex: none; transition: transform 0.2s ease; color: var(--muted); }
+  .faq-item[open] summary .faq-chevron { transform: rotate(180deg); }
+  .faq-item .faq-answer { margin: 0; padding: 0 26px 22px 2px; color: var(--muted); font-size: 15px; max-width: 62ch; }
+  @media (prefers-reduced-motion: reduce) { .faq-item summary .faq-chevron { transition: none; } }
+
+  /* ===== cta ===== */
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #E2A253; color: #12100C;
+    border: none; cursor: pointer; font-family: "IBM Plex Sans", sans-serif;
+    text-decoration: none; font-weight: 600; font-size: 16px;
+    padding: 15px 26px; border-radius: 999px; margin-top: 36px;
+    transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s ease;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(226,162,83,0.45); }
+  .cta-btn svg { width: 16px; height: 16px; }
+  .cta-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .signup-row { display: flex; gap: 10px; margin-top: 36px; flex-wrap: wrap; justify-content: center; }
+  .signup-row .cta-btn { margin-top: 0; }
+  .signup-input {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px; padding: 15px 20px; font-size: 15px; color: #F5F5F5;
+    min-width: 260px; font-family: "IBM Plex Sans", sans-serif;
+  }
+  .signup-input::placeholder { color: rgba(245,245,245,0.4); }
+  .signup-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .signup-note a { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ===== footer ===== */
+  footer.site {
+    padding: 40px 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+  footer.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .foot-brand { display: flex; align-items: center; font-size: 14.5px; }
+  .foot-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  .foot-links a { font-size: 13.5px; color: #68666B; text-decoration: none; }
+  .foot-links a:hover { color: #111; }
+  .foot-meta { font-size: 12.5px; color: #9A989C; letter-spacing: 0.03em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .blk { animation: none; }
+    .cta-btn { transition: none; }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="wordmark">Futels<span class="dot"></span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#log">Build log</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="band band-light">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" style="color: var(--accent)">Software studio</p>
+        <h1>One sharp<br>tool at a time.</h1>
+        <p class="lead">Futels builds small, focused software for the parts of running a business that still live in email threads and spreadsheets &mdash; client approvals, contract renewals, the follow&#8209;up nobody has time for.</p>
+        <div class="thread-snippet">
+          <div class="thread-line"><span class="thread-who">You</span>&mdash; did the last round of edits go through ok?</div>
+          <div class="thread-line"><span class="thread-who">Client</span>&mdash; which version, Tuesday's or the new one?</div>
+          <div class="thread-line"><span class="thread-who">You</span>&mdash; also just checking, did the deposit come through?</div>
+        </div>
+        <div class="pill"><span class="dot"></span>Currently building: <b>a client&#8209;approval tool</b></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blk d"></div>
+        <div class="blk a"></div>
+        <div class="blk b"></div>
+        <div class="blk c"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark pad">
+    <div class="wrap-narrow statement-wrap">
+      <p class="eyebrow">Our take</p>
+      <p class="statement">Great software is mostly what you leave out.</p>
+    </div>
+  </section>
+
+  <section id="how" class="band band-alt pad">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The product</p>
+        <h2>How it works</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="step-num mono">01</div>
+          <h3>Send it</h3>
+          <p>Attach the file, set the deposit, send a link. No account required on their end.</p>
+          <div class="preview-frame">
+            <div class="pf-bar"><span></span><span></span><span></span></div>
+            <div class="mini-form">
+              <div class="mini-title">New request</div>
+              <div class="mini-field"><label>Client name</label><div class="stub"></div></div>
+              <div class="mini-field"><label>Project title</label><div class="stub"></div></div>
+              <div class="mini-field" style="max-width: 90px;"><label>Deposit</label><div class="stub"></div></div>
+              <span class="mini-submit">Send for approval</span>
+            </div>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num mono">02</div>
+          <h3>They approve</h3>
+          <p>One round of notes, then approve and pay the deposit &mdash; all from the link.</p>
+          <div class="mini-phone-wrap">
+            <div class="preview-frame mini-phone">
+              <div class="pf-bar" style="margin: 0 -14px 12px; padding-left: 14px;"><span></span><span></span><span></span></div>
+              <div class="mini-from">From <b>Hollis Studio</b></div>
+              <div class="mini-proj">Brand identity, round 2</div>
+              <div class="mini-file"></div>
+              <div class="mini-notes"></div>
+              <span class="mini-approve">Approve &amp; pay deposit &mdash; $450</span>
+            </div>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num mono">03</div>
+          <h3>Stay on top of it</h3>
+          <p>Every request and its status, in one place.</p>
+          <div class="preview-frame">
+            <div class="pf-bar"><span></span><span></span><span></span></div>
+            <div class="mini-dash">
+              <div class="mini-head">
+                <span class="mini-wordmark">Futels<span class="dot"></span></span>
+                <span class="mini-btn">+ New request</span>
+              </div>
+              <div class="mini-row">
+                <div><div class="mini-client">Marlowe &amp; Finch</div><div class="mini-project">Brand identity, round 2</div></div>
+                <span class="mini-pill await">Awaiting client</span>
+                <span class="mini-amt">$450</span>
+              </div>
+              <div class="mini-row">
+                <div><div class="mini-client">Petra Voss</div><div class="mini-project">Logo concepts</div></div>
+                <span class="mini-pill ok">Approved</span>
+                <span class="mini-amt">$300</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="log" class="band band-light pad">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Progress</p>
+        <h2>Build log</h2>
+      </div>
+      <div class="log">
+        <div class="log-entry">
+          <div class="log-date mono">2026&#8211;09</div>
+          <div class="log-title">Studio founded</div>
+          <div class="log-body">Started Futels. Spending the first weeks scoping the first tool &mdash; something to replace the email thread where clients approve work.</div>
+        </div>
+        <div class="log-entry upcoming">
+          <div class="log-date mono">Next</div>
+          <div class="log-title">Closed beta</div>
+          <div class="log-body">A small group of freelancers and agencies try the first version before anyone else.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" class="band band-alt pad">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Approach</p>
+        <h2>How we build</h2>
+      </div>
+      <div class="principles">
+        <div>
+          <div class="principle-word">Narrow.</div>
+          <p class="principle-copy">One problem per product. If the pitch needs a slide to explain what it does, it isn&rsquo;t narrow enough yet.</p>
+        </div>
+        <div>
+          <div class="principle-word">Ship.</div>
+          <p class="principle-copy">Small releases, real usage. The roadmap is whatever people actually ask for after using it &mdash; not what we guessed upfront.</p>
+        </div>
+        <div>
+          <div class="principle-word">Prune.</div>
+          <p class="principle-copy">Unused features come back out. Software should get simpler as it matures, not heavier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band band-light pad">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Before you ask</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How is this different from DocuSign or HelloSign?
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq-answer">Those are built for signing any document. Futels is built for one specific loop: send the work, get one round of notes, get approved, get the deposit &mdash; the exact back-and-forth freelancers run on every project, not a general e&#8209;sign tool.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do my clients need to create an account?
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq-answer">No. They open a link, leave their notes, and approve. Nothing to sign up for on their end &mdash; that friction is exactly what this replaces.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the deposit payment handled safely?
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq-answer">Payments run through Stripe directly &mdash; Futels never sees or stores card details.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does it cost?
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq-answer">Not set yet. Early access users get a say in that and a preferential rate once it is.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When does it launch?
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq-answer">No fixed date &mdash; see the build log above. A small closed beta comes first; early access signups hear about it before anyone else.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band band-dark pad">
+    <div class="wrap-narrow statement-wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h2 style="font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -0.02em;">Let&rsquo;s build something narrow.</h2>
+      <p style="color: var(--muted); font-size: 1.05rem; max-width: 46ch; margin: 20px auto 0;">Working in the same space, or want early access when the first tool ships? Leave your email &mdash; a real person reads every one.</p>
+      <form class="signup-row" onsubmit="return futelsSignup(event)">
+        <input type="email" name="email" class="signup-input" placeholder="you@studio.com" required>
+        <button type="submit" class="cta-btn">
+          Get early access
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="signup-note">We'll never share your email &mdash; no spam, just a note when the first tool ships. Or reach us directly at <a href="mailto:hello@futels.com">hello@futels.com</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site band band-light">
+  <div class="wrap">
+    <div class="foot-brand">
+      <span class="wordmark">Futels<span class="dot"></span></span>
+    </div>
+    <ul class="foot-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#log">Build log</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span class="foot-meta mono">&copy; 2026 Futels &middot; v0.1</span>
+  </div>
+</footer>
+
+<script>
+  function futelsSignup(e) {
+    e.preventDefault();
+    var email = e.target.elements.email.value;
+    var subject = encodeURIComponent("Early access");
+    var body = encodeURIComponent("Sign me up for early access to Futels.\n\nMy email: " + email);
+    window.location.href = "mailto:hello@futels.com?subject=" + subject + "&body=" + body;
+    return false;
+  }
+</script>

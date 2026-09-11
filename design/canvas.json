@@ -1,0 +1,13 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1440, "h": 720 },
+    { "file": "NewRequest.dc.html", "x": 1540, "y": 0, "w": 1440, "h": 1000 },
+    { "file": "ClientView.dc.html", "x": 3080, "y": 0, "w": 390, "h": 800 }
+  ],
+  "annotations": [
+    { "id": "flow-1", "x": 0, "y": -90, "w": 340, "text": "1. Freelancer's dashboard — every request and its status" },
+    { "id": "flow-2", "x": 1540, "y": -90, "w": 340, "text": "2. Create & send a request — attach the file, set the deposit" },
+    { "id": "flow-3", "x": 3080, "y": -90, "w": 340, "text": "3. What the client opens — review, leave notes, approve, pay deposit" }
+  ],
+  "launch": { "view": "canvas" }
+}

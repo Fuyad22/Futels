@@ -5,6 +5,7 @@ import { PlusIcon, FileIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { ACCOUNT, getApprovalRequests } from "@/lib/data";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
+import { logoutAction } from "@/lib/auth-actions";
 
 export const metadata = {
   title: "Approvals — Futels",
@@ -27,6 +28,11 @@ export default async function DashboardPage() {
           <div className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full bg-[#EFE3D3] font-display text-[13px] font-bold text-[#8a5416] shadow-sm ring-1 ring-black/5">
             {ACCOUNT.initial}
           </div>
+          <form action={logoutAction}>
+            <button type="submit" className={buttonVariants({ variant: "ghost" })}>
+              Log out
+            </button>
+          </form>
         </div>
       </header>
 

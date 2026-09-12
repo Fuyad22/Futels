@@ -26,10 +26,24 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+const title = "Futels — One sharp tool at a time";
+const description =
+  "Futels is a software studio building small, focused tools for running a business — starting with client approvals, one round of notes, and getting paid, without the email thread.";
+
 export const metadata: Metadata = {
-  title: "Futels — One sharp tool at a time",
-  description:
-    "Futels is a software studio building small, focused tools for running a business — starting with client approvals, one round of notes, and getting paid, without the email thread.",
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: "Futels",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

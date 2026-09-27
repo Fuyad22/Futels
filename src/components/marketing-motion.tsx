@@ -90,6 +90,69 @@ export function MarketingMotion() {
       });
     }
 
+    const magneticEls = Array.from(root.querySelectorAll<HTMLElement>("[data-magnetic]"));
+    if (magneticEls.length > 0 && finePointer && !reduceMotion) {
+      const reach = 70;
+      const strength = 0.32;
+      let magX = 0;
+      let magY = 0;
+      let magFrame = 0;
+      const applyMagnetic = () => {
+        magFrame = 0;
+        for (const el of magneticEls) {
+          const rect = el.getBoundingClientRect();
+          const dx = magX - (rect.left + rect.width / 2);
+          const dy = magY - (rect.top + rect.height / 2);
+          const range = Math.max(rect.width, rect.height) / 2 + reach;
+          const dist = Math.hypot(dx, dy);
+          const tracking = dist < range;
+          el.classList.toggle("is-tracking", tracking);
+          const pull = tracking ? 1 - dist / range : 0;
+          el.style.setProperty("--mag-x", `${(dx * strength * pull).toFixed(1)}px`);
+          el.style.setProperty("--mag-y", `${(dy * strength * pull).toFixed(1)}px`);
+        }
+      };
+      const onMagneticMove = (event: PointerEvent) => {
+        magX = event.clientX;
+        magY = event.clientY;
+        if (!magFrame) magFrame = requestAnimationFrame(applyMagnetic);
+      };
+      window.addEventListener("pointermove", onMagneticMove, { passive: true });
+      cleanups.push(() => {
+        window.removeEventListener("pointermove", onMagneticMove);
+        cancelAnimationFrame(magFrame);
+      });
+    }
+
+    // Product preview cards tilt toward the pointer while it hovers them.
+    const tiltCards = Array.from(root.querySelectorAll<HTMLElement>(".row-card .preview-frame"));
+    if (tiltCards.length > 0 && finePointer && !reduceMotion) {
+      const maxTilt = 7;
+      for (const card of tiltCards) {
+        const onTiltMove = (event: PointerEvent) => {
+          const rect = card.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / rect.width - 0.5;
+          const py = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty("--tilt-x", `${(-py * maxTilt).toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${(px * maxTilt).toFixed(2)}deg`);
+        };
+        const onTiltEnter = () => card.classList.add("is-tilting");
+        const onTiltLeave = () => {
+          card.classList.remove("is-tilting");
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
+        };
+        card.addEventListener("pointerenter", onTiltEnter);
+        card.addEventListener("pointermove", onTiltMove);
+        card.addEventListener("pointerleave", onTiltLeave);
+        cleanups.push(() => {
+          card.removeEventListener("pointerenter", onTiltEnter);
+          card.removeEventListener("pointermove", onTiltMove);
+          card.removeEventListener("pointerleave", onTiltLeave);
+        });
+      }
+    }
+
     return () => cleanups.forEach((cleanup) => cleanup());
   }, []);
 

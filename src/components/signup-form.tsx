@@ -15,7 +15,7 @@ export function SignupForm() {
   return (
     <form className="signup-row" onSubmit={handleSubmit}>
       <input type="email" name="email" className="signup-input" placeholder="you@studio.com" required />
-      <button type="submit" className="cta-btn">
+      <button type="submit" className="cta-btn" data-magnetic>
         Get early access
         <ArrowRightIcon />
       </button>

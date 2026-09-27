@@ -34,11 +34,11 @@ export default function HomePage() {
               <span className="line"><span>tool at a time.</span></span>
             </h1>
             <div className="hero-ctas">
-              <a className="pill pill-dark pill-lg" href="#contact">
+              <a className="pill pill-dark pill-lg" href="#contact" data-magnetic>
                 Get early access
                 <ArrowRightIcon />
               </a>
-              <a className="pill pill-soft pill-lg" href="#how">See how it works</a>
+              <a className="pill pill-soft pill-lg" href="#how" data-magnetic>See how it works</a>
             </div>
           </div>
         </section>

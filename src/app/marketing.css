@@ -103,7 +103,7 @@
   margin: 0 0 18px;
 }
 
-.futels-marketing section[id] { scroll-margin-top: 64px; }
+.futels-marketing section[id] { scroll-margin-top: 88px; }
 
 /* ===== bands ===== */
 /* clip, not hidden: `overflow: hidden` makes each band a scroll container, which
@@ -177,14 +177,27 @@
   backdrop-filter: blur(16px) saturate(170%);
   -webkit-backdrop-filter: blur(16px) saturate(170%);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: inset 0.5s var(--ease-out), border-radius 0.5s var(--ease-out), background-color 0.3s ease, box-shadow 0.3s ease;
 }
 .futels-marketing .site-nav[data-raised]::before { background: rgba(255, 255, 255, 0.94); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.07); }
+/* once scrolled, the bar lifts into a floating rounded card (layout never moves:
+   the card and the bar's contents shift visually, the header keeps its 64px) */
+.futels-marketing .site-nav[data-floating]::before {
+  inset: 8px max(12px, calc(50% - 592px)) -8px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 12px 32px -14px rgba(10, 10, 10, 0.25);
+}
 .futels-marketing .nav-bar {
   position: relative;
   max-width: 1184px; height: 64px;
   margin: 0 auto; padding: 0 32px;
   display: flex; align-items: center; gap: 28px;
+  transition: translate 0.5s var(--ease-out), padding 0.5s var(--ease-out);
+}
+.futels-marketing .site-nav[data-floating] .nav-bar { translate: 0 8px; }
+@media (min-width: 1209px) {
+  .futels-marketing .site-nav[data-floating] .nav-bar { padding-inline: 24px; }
 }
 .futels-marketing .brand { display: flex; align-items: center; color: #0a0a0a; text-decoration: none; }
 .futels-marketing .nav-main { display: flex; align-items: center; gap: 2px; }
@@ -315,6 +328,7 @@
 @media (max-width: 480px) {
   .futels-marketing .nav-bar { padding: 0 16px; gap: 12px; }
   .futels-marketing .nav-cta.pill { padding: 0 14px; font-size: 13.5px; }
+  .futels-marketing .site-nav[data-floating] .nav-bar { padding-inline: 22px; }
 }
 
 /* ===== hero: centered, white, drifting particles ===== */
@@ -473,12 +487,114 @@
 .futels-marketing .section-head h2 {
   max-width: 20ch;
   font-size: clamp(2.1rem, 4.4vw, 3.5rem);
-  letter-spacing: -0.04em;
-  line-height: 1.04;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 .futels-marketing .section-head .eyebrow { color: var(--accent); }
 .futels-marketing .section-head .accent { color: var(--accent); }
 .futels-marketing .section-sub { margin: 18px 0 0; max-width: 52ch; color: var(--muted); font-size: 18px; }
+
+/* ===== tools: store-style product cards ===== */
+.futels-marketing .tools-sec { padding-block: 0 clamp(60px, 7vw, 100px); }
+.futels-marketing .tools-grid {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+@media (max-width: 860px) {
+  .futels-marketing .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+.futels-marketing .tool-media {
+  position: relative; overflow: hidden;
+  display: grid; place-items: center;
+  height: clamp(280px, 28vw, 380px);
+  padding-top: 36px;
+  border-radius: 28px;
+  background: var(--soft);
+  transition: background-color 0.4s ease;
+}
+.futels-marketing .tool-card:hover .tool-media { background: var(--soft-2); }
+.futels-marketing .tool-chip {
+  position: absolute; top: 18px; left: 18px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em;
+}
+.futels-marketing .chip-dev { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
+.futels-marketing .chip-planned { background: rgba(0, 0, 0, 0.06); color: #56555a; }
+.futels-marketing .tool-body { padding: 22px 6px 0; }
+.futels-marketing .tool-name { margin-bottom: 6px; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
+.futels-marketing .tool-desc { margin: 0; max-width: 46ch; color: var(--muted); font-size: 16px; }
+.futels-marketing .tool-meta { margin: 10px 0 0; color: #8a888d; font-size: 14px; }
+.futels-marketing .tool-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; }
+.futels-marketing .tool-link {
+  display: inline-flex; align-items: center; gap: 2px;
+  color: var(--accent); font-size: 16px; font-weight: 600;
+  text-decoration: none; text-underline-offset: 4px;
+}
+.futels-marketing .tool-link:hover { text-decoration: underline; }
+.futels-marketing .tool-link svg { transition: transform 0.25s var(--ease-out); }
+.futels-marketing .tool-link:hover svg { transform: translateX(3px); }
+
+/* the "product shot": a tilted approval link that squares up and approves on hover */
+.futels-marketing .tool-shot {
+  width: min(300px, 78%);
+  padding: 16px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 24px 48px -24px rgba(10, 10, 10, 0.3);
+  rotate: -3deg;
+  transition: rotate 0.7s var(--spring), scale 0.7s var(--spring), box-shadow 0.4s ease;
+}
+.futels-marketing .tool-card:hover .tool-shot {
+  rotate: 0deg; scale: 1.04;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 36px 60px -28px rgba(10, 10, 10, 0.38);
+}
+.futels-marketing .ts-from { color: #6b6a6e; font-size: 11px; }
+.futels-marketing .ts-from b { color: #121212; font-weight: 600; }
+.futels-marketing .ts-title {
+  margin: 3px 0 12px;
+  font-family: var(--font-sora), sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+}
+.futels-marketing .ts-file {
+  position: relative;
+  height: 96px; margin-bottom: 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e2a253 0%, #c97a22 50%, #5c7c6e 100%);
+}
+.futels-marketing .ts-file::after {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 3px solid rgba(255, 255, 255, 0.9); border-radius: 50%;
+}
+.futels-marketing .ts-btn {
+  display: grid; overflow: hidden;
+  height: 34px; border-radius: 999px;
+  color: #ffffff; font-size: 12px; font-weight: 600;
+}
+.futels-marketing .ts-btn > span {
+  grid-area: 1 / 1;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: translate 0.45s var(--ease-out), opacity 0.3s ease;
+}
+.futels-marketing .ts-btn-a { background: #121212; }
+.futels-marketing .ts-btn-b { background: var(--mkt-sage); translate: 0 100%; }
+.futels-marketing .ts-btn svg { width: 13px; height: 13px; }
+.futels-marketing .tool-card:hover .ts-btn-a { translate: 0 -100%; opacity: 0; }
+.futels-marketing .tool-card:hover .ts-btn-b { translate: none; }
+
+.futels-marketing .next-plus {
+  display: grid; place-items: center;
+  width: 88px; height: 88px;
+  border: 1.5px dashed rgba(0, 0, 0, 0.2); border-radius: 24px;
+  color: #56555a;
+  transition: rotate 0.7s var(--spring), border-color 0.3s ease;
+}
+.futels-marketing .next-plus svg { width: 28px; height: 28px; }
+.futels-marketing .tool-card:hover .next-plus { rotate: 90deg; border-color: rgba(0, 0, 0, 0.35); }
+@media (max-width: 860px) {
+  .futels-marketing .tool-media { height: 340px; padding-top: 44px; }
+  .futels-marketing .tool-shot { width: min(270px, 76%); }
+}
 
 /* ===== how it works: product rows ===== */
 .futels-marketing .how-sec { padding-block: clamp(40px, 5vw, 70px) clamp(90px, 10vw, 140px); }

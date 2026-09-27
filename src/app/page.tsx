@@ -4,7 +4,7 @@ import { SignupForm } from "@/components/signup-form";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteNav } from "@/components/site-nav";
 import { Particles } from "@/components/particles";
-import { ArrowRightIcon, CheckIcon } from "@/components/icons";
+import { ArrowRightIcon, CheckIcon, PlusIcon } from "@/components/icons";
 import "./marketing.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
@@ -77,12 +77,61 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* tools: the product lineup, store-style cards */}
+        <section id="tools" className="band band-light tools-sec">
+          <div className="wrap">
+            <div className="section-head" data-reveal>
+              <p className="eyebrow">Tools</p>
+              <h2>Tools from Futels.</h2>
+              <p className="section-sub">One product at a time, each built to do a single job well.</p>
+            </div>
+            <div className="tools-grid">
+              <article className="tool-card" data-reveal style={order(0)}>
+                <div className="tool-media" aria-hidden="true">
+                  <span className="tool-chip chip-dev">In development</span>
+                  <div className="tool-shot">
+                    <div className="ts-from">From <b>Hollis Studio</b></div>
+                    <div className="ts-title">Brand identity, round 2</div>
+                    <div className="ts-file" />
+                    <div className="ts-btn">
+                      <span className="ts-btn-a">Approve &amp; pay deposit</span>
+                      <span className="ts-btn-b"><CheckIcon /> Approved</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="tool-body">
+                  <h3 className="tool-name">Client approvals</h3>
+                  <p className="tool-desc">Send work, collect one round of notes, get approved and paid &mdash; all from a single link.</p>
+                  <p className="tool-meta">Pricing set at launch &middot; early access gets a preferential rate</p>
+                  <div className="tool-links">
+                    <a className="tool-link" href="#contact">Get early access <ChevronRightIcon /></a>
+                    <a className="tool-link" href="#how">How it works <ChevronRightIcon /></a>
+                  </div>
+                </div>
+              </article>
+              <article className="tool-card" data-reveal style={order(1)}>
+                <div className="tool-media" aria-hidden="true">
+                  <span className="tool-chip chip-planned">Planned</span>
+                  <span className="next-plus"><PlusIcon /></span>
+                </div>
+                <div className="tool-body">
+                  <h3 className="tool-name">What&rsquo;s next</h3>
+                  <p className="tool-desc">The next tool is picked from what beta users ask for most. It shows up on the build log first.</p>
+                  <div className="tool-links">
+                    <a className="tool-link" href="#log">See the build log <ChevronRightIcon /></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
         {/* how it works: product rows */}
         <section id="how" className="band band-light how-sec">
           <div className="wrap">
             <div className="section-head" data-reveal>
               <p className="eyebrow">The product</p>
-              <h2>How it works</h2>
+              <h2>How it works.</h2>
               <p className="section-sub">One link replaces the whole email thread. Here&rsquo;s the loop, live.</p>
             </div>
 
@@ -202,7 +251,7 @@ export default function HomePage() {
           <div className="wrap">
             <div className="section-head" data-reveal>
               <p className="eyebrow">Progress</p>
-              <h2>Build log</h2>
+              <h2>Build log.</h2>
             </div>
             <div className="log">
               <div className="log-entry current" data-reveal style={order(0)}>
@@ -224,7 +273,7 @@ export default function HomePage() {
           <div className="wrap faq-grid">
             <div className="section-head" data-reveal>
               <p className="eyebrow">Questions</p>
-              <h2>Before you ask</h2>
+              <h2>Before you ask.</h2>
             </div>
             <div className="faq-list">
               {FAQ.map((item, i) => (
@@ -267,6 +316,7 @@ export default function HomePage() {
             <div>
               <p className="foot-label">Product</p>
               <ul>
+                <li><a href="#tools">Tools</a></li>
                 <li><a href="#how">How it works</a></li>
                 <li><a href="#log">Build log</a></li>
                 <li><a href="#contact">Early access</a></li>
@@ -328,6 +378,14 @@ function ChevronIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
       <path d="M5 7.5l5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ChevronRightIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+      <path d="M7.5 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

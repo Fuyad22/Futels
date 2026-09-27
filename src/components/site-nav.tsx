@@ -60,7 +60,8 @@ export function SiteNav() {
     <header
       ref={headerRef}
       className="site-nav"
-      data-raised={scrolled || productOpen || mobileOpen ? "" : undefined}
+      data-raised={productOpen || mobileOpen ? "" : undefined}
+      data-floating={scrolled && !productOpen && !mobileOpen ? "" : undefined}
     >
       <div className="nav-bar">
         <a className="brand" href="#top" aria-label="Futels home" onClick={close}>
@@ -112,7 +113,7 @@ export function SiteNav() {
         <div className="panel-inner">
           <div className="panel-intro">
             <p className="panel-title">Small, sharp tools for running a business.</p>
-            <a className="pill pill-soft" href="#how" onClick={close}>See how it works</a>
+            <a className="pill pill-soft" href="#tools" onClick={close}>All tools</a>
           </div>
           <div className="panel-list">
             <p className="panel-label">Tools</p>

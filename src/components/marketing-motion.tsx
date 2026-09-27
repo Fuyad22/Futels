@@ -53,9 +53,9 @@ export function MarketingMotion() {
             const link = navLinks.find((a) => a.hash === `#${entry.target.id}`);
             if (!link) continue;
             if (entry.isIntersecting) {
-              navLinks.forEach((a) => a.classList.toggle("is-active", a === link));
-            } else if (link.classList.contains("is-active")) {
-              link.classList.remove("is-active");
+              navLinks.forEach((a) => a.toggleAttribute("data-active", a === link));
+            } else {
+              link.removeAttribute("data-active");
             }
           }
         },
@@ -65,9 +65,9 @@ export function MarketingMotion() {
       cleanups.push(() => navObserver.disconnect());
     }
 
-    const heroArt = root.querySelector<HTMLElement>(".hero-art");
+    const parallaxLayers = Array.from(root.querySelectorAll<HTMLElement>("[data-parallax]"));
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (heroArt && finePointer && !reduceMotion) {
+    if (parallaxLayers.length > 0 && finePointer && !reduceMotion) {
       let frame = 0;
       let x = 0;
       let y = 0;
@@ -77,8 +77,10 @@ export function MarketingMotion() {
         if (frame) return;
         frame = requestAnimationFrame(() => {
           frame = 0;
-          heroArt.style.setProperty("--mx", x.toFixed(3));
-          heroArt.style.setProperty("--my", y.toFixed(3));
+          for (const layer of parallaxLayers) {
+            layer.style.setProperty("--mx", x.toFixed(3));
+            layer.style.setProperty("--my", y.toFixed(3));
+          }
         });
       };
       window.addEventListener("pointermove", onPointerMove, { passive: true });

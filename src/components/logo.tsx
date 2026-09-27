@@ -1,6 +1,6 @@
 const ACCENT = "#E1512B";
 
-export function Wordmark({ size = 19 }: { size?: number }) {
+export function Wordmark({ size = 19 }: { size?: number | string }) {
   return (
     <span
       className="inline-flex items-end gap-[0.06em]"

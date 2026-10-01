@@ -104,6 +104,7 @@
 }
 
 .futels-marketing section[id] { scroll-margin-top: 88px; }
+.futels-marketing .tool-card[id] { scroll-margin-top: 104px; }
 
 /* ===== bands ===== */
 /* clip, not hidden: `overflow: hidden` makes each band a scroll container, which
@@ -270,11 +271,12 @@
   line-height: 1.2; letter-spacing: -0.02em;
 }
 .futels-marketing .panel-list {
-  max-width: 560px; padding-left: 32px;
+  padding-left: 32px;
   border-left: 1px solid rgba(0, 0, 0, 0.08);
   display: flex; flex-direction: column; gap: 4px;
 }
 .futels-marketing .panel-label { margin: 0 0 8px 12px; font-size: 13.5px; color: #6b6a6e; }
+.futels-marketing .panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
 .futels-marketing .panel-item {
   display: flex; align-items: flex-start; gap: 14px;
   padding: 12px; border-radius: 16px;
@@ -298,6 +300,8 @@
   background: rgba(92, 124, 110, 0.14); color: #3f5d50;
   font-family: var(--font-plex-sans), sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
 }
+.futels-marketing .panel-tag.tag-planned { background: rgba(0, 0, 0, 0.06); color: #56555a; }
+.futels-marketing .panel-tag.tag-taking-projects { background: rgba(201, 122, 34, 0.15); color: #8a5314; }
 .futels-marketing .nav-scrim {
   position: fixed; inset: 64px 0 0 0; z-index: 1;
   background: rgba(10, 10, 10, 0.18);
@@ -496,12 +500,22 @@
 
 /* ===== tools: store-style product cards ===== */
 .futels-marketing .tools-sec { padding-block: 0 clamp(60px, 7vw, 100px); }
-.futels-marketing .tools-grid {
-  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 24px;
+.futels-marketing .tool-featured {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px); align-items: center;
 }
-@media (max-width: 860px) {
-  .futels-marketing .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.futels-marketing .tool-featured .tool-body { padding: 0; }
+.futels-marketing .tool-featured .tool-name { font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -0.03em; }
+.futels-marketing .tool-featured .tool-desc { font-size: 17px; }
+.futels-marketing .tool-kicker { margin: 0 0 12px; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.futels-marketing .tools-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px; margin-top: clamp(56px, 7vw, 88px);
+}
+@media (max-width: 960px) {
+  .futels-marketing .tool-featured { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .futels-marketing .tool-featured .tool-body { padding: 22px 6px 0; }
+  .futels-marketing .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 56px; }
 }
 .futels-marketing .tool-media {
   position: relative; overflow: hidden;
@@ -518,8 +532,9 @@
   padding: 4px 10px; border-radius: 999px;
   font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em;
 }
-.futels-marketing .chip-dev { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
+.futels-marketing .chip-in-development { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
 .futels-marketing .chip-planned { background: rgba(0, 0, 0, 0.06); color: #56555a; }
+.futels-marketing .chip-taking-projects { background: rgba(201, 122, 34, 0.15); color: #8a5314; }
 .futels-marketing .tool-body { padding: 22px 6px 0; }
 .futels-marketing .tool-name { margin-bottom: 6px; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
 .futels-marketing .tool-desc { margin: 0; max-width: 46ch; color: var(--muted); font-size: 16px; }
@@ -595,6 +610,96 @@
   .futels-marketing .tool-media { height: 340px; padding-top: 44px; }
   .futels-marketing .tool-shot { width: min(270px, 76%); }
 }
+
+/* product-line art: each one "does its thing" when its card is hovered */
+.futels-marketing .art { position: relative; font-size: 12px; }
+
+/* AI: a messy thread becomes a tidy checklist */
+.futels-marketing .art-ai { display: flex; align-items: center; gap: 14px; }
+.futels-marketing .art-thread { display: flex; flex-direction: column; gap: 7px; }
+.futels-marketing .art-thread span {
+  display: block; height: 14px; border-radius: 8px;
+  background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: opacity 0.4s ease, translate 0.5s var(--ease-out);
+}
+.futels-marketing .art-thread span:nth-child(1) { width: 78px; }
+.futels-marketing .art-thread span:nth-child(2) { width: 58px; margin-left: 14px; }
+.futels-marketing .art-thread span:nth-child(3) { width: 70px; }
+.futels-marketing .art-spark {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #121212; color: #e2a253;
+  transition: rotate 0.8s var(--spring), scale 0.5s var(--spring);
+}
+.futels-marketing .art-spark svg { width: 18px; height: 18px; }
+.futels-marketing .art-list {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 12px; border-radius: 14px;
+  background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 18px 36px -20px rgba(10, 10, 10, 0.3);
+}
+.futels-marketing .art-item { display: flex; align-items: center; gap: 6px; white-space: nowrap; color: #2c2b2f; font-weight: 500; }
+.futels-marketing .art-item svg { flex: none; width: 13px; height: 13px; color: var(--mkt-sage); }
+.futels-marketing .tool-card:hover .art-thread span { opacity: 0.45; translate: -4px 0; }
+.futels-marketing .tool-card:hover .art-spark { rotate: 180deg; scale: 1.12; }
+.futels-marketing .tool-card:hover .art-item { animation: futels-fade-up 0.5s var(--ease-out) both; }
+.futels-marketing .tool-card:hover .art-item:nth-child(2) { animation-delay: 0.08s; }
+.futels-marketing .tool-card:hover .art-item:nth-child(3) { animation-delay: 0.16s; }
+
+/* Education: three offerings fanned like cards, spreading out on hover */
+.futels-marketing .art-edu { width: 290px; height: 150px; }
+.futels-marketing .edu-card {
+  position: absolute; left: 50%; top: 50%;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  width: 100px; height: 128px; margin: -64px 0 0 -50px; padding: 13px;
+  border-radius: 16px;
+  background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 18px 36px -20px rgba(10, 10, 10, 0.3);
+  font-weight: 600; line-height: 1.25; color: #2c2b2f;
+  transition: translate 0.7s var(--spring), rotate 0.7s var(--spring);
+}
+.futels-marketing .edu-card svg { width: 22px; height: 22px; color: var(--mkt-brass); }
+.futels-marketing .edu-card:nth-child(1) { translate: -90px 8px; rotate: -8deg; }
+.futels-marketing .edu-card:nth-child(2) { z-index: 1; }
+.futels-marketing .edu-card:nth-child(2) svg { color: var(--mkt-sage); }
+.futels-marketing .edu-card:nth-child(3) { translate: 90px 8px; rotate: 8deg; }
+.futels-marketing .edu-card:nth-child(3) svg { color: #e1512b; }
+.futels-marketing .edu-card:nth-child(3) { align-items: flex-end; text-align: right; }
+.futels-marketing .tool-card:hover .edu-card:nth-child(1) { translate: -104px 2px; rotate: -12deg; }
+.futels-marketing .tool-card:hover .edu-card:nth-child(2) { translate: 0 -8px; }
+.futels-marketing .tool-card:hover .edu-card:nth-child(3) { translate: 104px 2px; rotate: 12deg; }
+
+/* Developer: a tiny editor that "deploys" on hover */
+.futels-marketing .art-dev {
+  width: min(250px, 86%); padding: 12px 14px 16px;
+  border-radius: 14px;
+  background: #121212; color: #e9e7e2;
+  box-shadow: 0 24px 44px -24px rgba(10, 10, 10, 0.5);
+}
+.futels-marketing .art-dev .pf-bar { display: flex; gap: 5px; margin-bottom: 12px; }
+.futels-marketing .art-dev .pf-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+.futels-marketing .dev-code {
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: var(--font-plex-mono), ui-monospace, monospace; font-size: 11.5px; white-space: nowrap;
+}
+.futels-marketing .dev-code i { font-style: normal; }
+.futels-marketing .c-key { color: #e2a253; }
+.futels-marketing .c-fn { color: #9cc2b1; }
+.futels-marketing .dev-caret {
+  display: inline-block; width: 6px; height: 13px; margin-left: 2px; vertical-align: -2px;
+  background: #e2a253;
+  animation: futels-caret 1.1s steps(1) infinite;
+}
+@keyframes futels-caret { 50% { opacity: 0; } }
+.futels-marketing .dev-ok {
+  position: absolute; right: -14px; bottom: -14px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px;
+  background: var(--mkt-sage); color: #ffffff; font-weight: 600; font-size: 11.5px;
+  box-shadow: 0 10px 22px -10px rgba(10, 10, 10, 0.45);
+  opacity: 0; scale: 0.8;
+  transition: opacity 0.3s ease, scale 0.5s var(--spring);
+}
+.futels-marketing .dev-ok svg { width: 13px; height: 13px; }
+.futels-marketing .tool-card:hover .dev-ok { opacity: 1; scale: 1; }
 
 /* ===== how it works: product rows ===== */
 .futels-marketing .how-sec { padding-block: clamp(40px, 5vw, 70px) clamp(90px, 10vw, 140px); }

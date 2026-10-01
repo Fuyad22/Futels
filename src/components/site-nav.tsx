@@ -2,7 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/logo";
-import { CheckIcon, PlusIcon } from "@/components/icons";
+import { CapIcon, CheckIcon, CodeIcon, SparkleIcon } from "@/components/icons";
+import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
+
+const PRODUCTS = [FIRST_TOOL, ...PRODUCT_LINES];
+const PRODUCT_ICONS: Record<Product["key"], typeof CheckIcon> = {
+  approvals: CheckIcon,
+  ai: SparkleIcon,
+  education: CapIcon,
+  developer: CodeIcon,
+};
 
 const LINKS = [
   { href: "#how", label: "How it works" },
@@ -112,27 +121,27 @@ export function SiteNav() {
       <div id="nav-product" className="nav-panel" hidden={!productOpen}>
         <div className="panel-inner">
           <div className="panel-intro">
-            <p className="panel-title">Small, sharp tools for running a business.</p>
-            <a className="pill pill-soft" href="#tools" onClick={close}>All tools</a>
+            <p className="panel-title">Small, sharp software, one product at a time.</p>
+            <a className="pill pill-soft" href="#tools" onClick={close}>All products</a>
           </div>
           <div className="panel-list">
-            <p className="panel-label">Tools</p>
-            <a className="panel-item" href="#how" onClick={close}>
-              <span className="panel-icon"><CheckIcon /></span>
-              <span>
-                <span className="panel-item-title">
-                  Client approvals <span className="panel-tag">In development</span>
-                </span>
-                <span className="panel-item-desc">Send work, collect one round of notes, get approved and paid.</span>
-              </span>
-            </a>
-            <a className="panel-item is-muted" href="#log" onClick={close}>
-              <span className="panel-icon"><PlusIcon /></span>
-              <span>
-                <span className="panel-item-title">What&rsquo;s next</span>
-                <span className="panel-item-desc">New tools show up on the build log first.</span>
-              </span>
-            </a>
+            <p className="panel-label">Products</p>
+            <div className="panel-grid">
+              {PRODUCTS.map((product) => {
+                const Icon = PRODUCT_ICONS[product.key];
+                return (
+                  <a key={product.key} className="panel-item" href={product.href} onClick={close}>
+                    <span className="panel-icon"><Icon /></span>
+                    <span>
+                      <span className="panel-item-title">
+                        {product.name} <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
+                      </span>
+                      <span className="panel-item-desc">{product.summary}</span>
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -140,7 +149,13 @@ export function SiteNav() {
 
       <div id="nav-mobile" className="nav-sheet" hidden={!mobileOpen}>
         <ul>
-          <li><a href="#how" onClick={close}>Client approvals <span className="panel-tag">In development</span></a></li>
+          {PRODUCTS.map((product) => (
+            <li key={product.key}>
+              <a href={product.href} onClick={close}>
+                {product.name} <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
+              </a>
+            </li>
+          ))}
           {LINKS.map((link) => (
             <li key={link.href}><a href={link.href} onClick={close}>{link.label}</a></li>
           ))}

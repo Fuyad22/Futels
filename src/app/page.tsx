@@ -4,7 +4,8 @@ import { SignupForm } from "@/components/signup-form";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteNav } from "@/components/site-nav";
 import { Particles } from "@/components/particles";
-import { ArrowRightIcon, CheckIcon, PlusIcon } from "@/components/icons";
+import { ArrowRightIcon, CapIcon, CheckIcon, CodeIcon, SparkleIcon } from "@/components/icons";
+import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
 import "./marketing.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
@@ -77,51 +78,56 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* tools: the product lineup, store-style cards */}
+        {/* products: the first tool, then the product lines, store-style cards */}
         <section id="tools" className="band band-light tools-sec">
           <div className="wrap">
             <div className="section-head" data-reveal>
-              <p className="eyebrow">Tools</p>
-              <h2>Tools from Futels.</h2>
-              <p className="section-sub">One product at a time, each built to do a single job well.</p>
+              <p className="eyebrow">Products</p>
+              <h2>What Futels makes.</h2>
+              <p className="section-sub">Client approvals ships first. The rest follow one at a time &mdash; each only when it&rsquo;s ready.</p>
             </div>
+
+            <article className="tool-card tool-featured" data-reveal>
+              <div className="tool-media" aria-hidden="true">
+                <span className={`tool-chip chip-${FIRST_TOOL.status}`}>{STATUS_LABEL[FIRST_TOOL.status]}</span>
+                <div className="tool-shot">
+                  <div className="ts-from">From <b>Hollis Studio</b></div>
+                  <div className="ts-title">Brand identity, round 2</div>
+                  <div className="ts-file" />
+                  <div className="ts-btn">
+                    <span className="ts-btn-a">Approve &amp; pay deposit</span>
+                    <span className="ts-btn-b"><CheckIcon /> Approved</span>
+                  </div>
+                </div>
+              </div>
+              <div className="tool-body">
+                <p className="tool-kicker mono">First tool</p>
+                <h3 className="tool-name">{FIRST_TOOL.name}</h3>
+                <p className="tool-desc">{FIRST_TOOL.description}</p>
+                <p className="tool-meta">Pricing set at launch &middot; early access gets a preferential rate</p>
+                <div className="tool-links">
+                  <a className="tool-link" href={FIRST_TOOL.cta.href}>{FIRST_TOOL.cta.label} <ChevronRightIcon /></a>
+                  <a className="tool-link" href="#how">How it works <ChevronRightIcon /></a>
+                </div>
+              </div>
+            </article>
+
             <div className="tools-grid">
-              <article className="tool-card" data-reveal style={order(0)}>
-                <div className="tool-media" aria-hidden="true">
-                  <span className="tool-chip chip-dev">In development</span>
-                  <div className="tool-shot">
-                    <div className="ts-from">From <b>Hollis Studio</b></div>
-                    <div className="ts-title">Brand identity, round 2</div>
-                    <div className="ts-file" />
-                    <div className="ts-btn">
-                      <span className="ts-btn-a">Approve &amp; pay deposit</span>
-                      <span className="ts-btn-b"><CheckIcon /> Approved</span>
+              {PRODUCT_LINES.map((product, i) => (
+                <article key={product.key} id={product.href.slice(1)} className="tool-card" data-reveal style={order(i)}>
+                  <div className="tool-media" aria-hidden="true">
+                    <span className={`tool-chip chip-${product.status}`}>{STATUS_LABEL[product.status]}</span>
+                    <ProductArt kind={product.key} />
+                  </div>
+                  <div className="tool-body">
+                    <h3 className="tool-name">{product.name}</h3>
+                    <p className="tool-desc">{product.description}</p>
+                    <div className="tool-links">
+                      <a className="tool-link" href={product.cta.href}>{product.cta.label} <ChevronRightIcon /></a>
                     </div>
                   </div>
-                </div>
-                <div className="tool-body">
-                  <h3 className="tool-name">Client approvals</h3>
-                  <p className="tool-desc">Send work, collect one round of notes, get approved and paid &mdash; all from a single link.</p>
-                  <p className="tool-meta">Pricing set at launch &middot; early access gets a preferential rate</p>
-                  <div className="tool-links">
-                    <a className="tool-link" href="#contact">Get early access <ChevronRightIcon /></a>
-                    <a className="tool-link" href="#how">How it works <ChevronRightIcon /></a>
-                  </div>
-                </div>
-              </article>
-              <article className="tool-card" data-reveal style={order(1)}>
-                <div className="tool-media" aria-hidden="true">
-                  <span className="tool-chip chip-planned">Planned</span>
-                  <span className="next-plus"><PlusIcon /></span>
-                </div>
-                <div className="tool-body">
-                  <h3 className="tool-name">What&rsquo;s next</h3>
-                  <p className="tool-desc">The next tool is picked from what beta users ask for most. It shows up on the build log first.</p>
-                  <div className="tool-links">
-                    <a className="tool-link" href="#log">See the build log <ChevronRightIcon /></a>
-                  </div>
-                </div>
-              </article>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -254,12 +260,17 @@ export default function HomePage() {
               <h2>Build log.</h2>
             </div>
             <div className="log">
-              <div className="log-entry current" data-reveal style={order(0)}>
+              <div className="log-entry" data-reveal style={order(0)}>
                 <div className="log-date mono">2026&#8211;09</div>
                 <div className="log-title">Studio founded</div>
                 <div className="log-body">Started Futels. Spending the first weeks scoping the first tool &mdash; something to replace the email thread where clients approve work.</div>
               </div>
-              <div className="log-entry upcoming" data-reveal style={order(1)}>
+              <div className="log-entry current" data-reveal style={order(1)}>
+                <div className="log-date mono">2026&#8211;10</div>
+                <div className="log-title">Product lineup set</div>
+                <div className="log-body">Futels AI, Futels Education and Futels Developer join the roadmap. Futels Developer takes client projects from today; client approvals still ships first.</div>
+              </div>
+              <div className="log-entry upcoming" data-reveal style={order(2)}>
                 <div className="log-date mono">Next</div>
                 <div className="log-title">Closed beta</div>
                 <div className="log-body">A small group of freelancers and agencies try the first version before anyone else.</div>
@@ -314,18 +325,18 @@ export default function HomePage() {
           <p className="foot-statement">One sharp tool at a time.</p>
           <div className="foot-cols">
             <div>
-              <p className="foot-label">Product</p>
+              <p className="foot-label">Products</p>
               <ul>
-                <li><a href="#tools">Tools</a></li>
-                <li><a href="#how">How it works</a></li>
-                <li><a href="#log">Build log</a></li>
-                <li><a href="#contact">Early access</a></li>
+                {[FIRST_TOOL, ...PRODUCT_LINES].map((product) => (
+                  <li key={product.key}><a href={product.href}>{product.name}</a></li>
+                ))}
               </ul>
             </div>
             <div>
               <p className="foot-label">Studio</p>
               <ul>
                 <li><a href="#approach">Approach</a></li>
+                <li><a href="#log">Build log</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><a href="mailto:hello@futels.com">Contact</a></li>
               </ul>
@@ -369,6 +380,10 @@ const FAQ = [
     a: "Not set yet. Early access users get a say in that and a preferential rate once it is.",
   },
   {
+    q: "Can Futels build something custom for me?",
+    a: "Yes. Through Futels Developer we take on a small number of website, web app and mobile app projects. Email hello@futels.com with what you need and a rough timeline.",
+  },
+  {
     q: "When does it launch?",
     a: "No fixed date — see the build log above. A small closed beta comes first; early access signups hear about it before anyone else.",
   },
@@ -387,5 +402,44 @@ function ChevronRightIcon() {
     <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
       <path d="M7.5 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+// Small illustrations for the product-line cards (decorative; the card text carries the meaning).
+function ProductArt({ kind }: { kind: Product["key"] }) {
+  if (kind === "ai") {
+    return (
+      <div className="art art-ai">
+        <div className="art-thread">
+          <span /><span /><span />
+        </div>
+        <span className="art-spark"><SparkleIcon /></span>
+        <div className="art-list">
+          <span className="art-item"><CheckIcon /> Bigger logo</span>
+          <span className="art-item"><CheckIcon /> Navy, not blue</span>
+          <span className="art-item"><CheckIcon /> Send Friday</span>
+        </div>
+      </div>
+    );
+  }
+  if (kind === "education") {
+    return (
+      <div className="art art-edu">
+        <span className="edu-card"><CapIcon /> Online degrees</span>
+        <span className="edu-card"><SparkleIcon /> Courses</span>
+        <span className="edu-card"><CheckIcon /> Schools</span>
+      </div>
+    );
+  }
+  return (
+    <div className="art art-dev">
+      <div className="pf-bar"><span /><span /><span /></div>
+      <code className="dev-code">
+        <span><i className="c-key">const</i> app = <i className="c-fn">build</i>(idea)</span>
+        <span><i className="c-fn">test</i>(app)</span>
+        <span><i className="c-fn">ship</i>(app)<b className="dev-caret" /></span>
+      </code>
+      <span className="dev-ok"><CodeIcon /> Deployed</span>
+    </div>
   );
 }

@@ -28,7 +28,7 @@ const plexMono = IBM_Plex_Mono({
 
 const title = "Futels — One sharp tool at a time";
 const description =
-  "Futels is a software studio building small, focused tools for running a business — starting with client approvals, one round of notes, and getting paid, without the email thread.";
+  "Futels is a software studio making small, sharp software one product at a time: client approvals first, then Futels AI, Futels Education and Futels Developer, which takes custom website and app projects today.";
 
 export const metadata: Metadata = {
   title,

@@ -1,20 +1,24 @@
 import "server-only";
+import { connection } from "next/server";
+import type { Collection } from "mongodb";
+import { getDb, isDatabaseConfigured } from "./mongodb";
 import type {
   ApprovalRequest,
   ApprovalStatus,
   NewApprovalRequestInput,
 } from "./types";
 
-// In-memory store for the frontend milestone. Replaced by real
-// persistence (Postgres) in the backend milestone — the function
-// signatures below are already async so that swap won't touch callers.
+// Approval requests live in MongoDB (the `approval_requests` collection)
+// when MONGODB_URI is set. Without it the app runs on the in-memory demo
+// data below, which resets on every restart, so local previews keep working
+// with no database.
 
 export const ACCOUNT = {
   name: "Hollis Studio",
   initial: "H",
 };
 
-const store: ApprovalRequest[] = [
+const demoStore: ApprovalRequest[] = [
   {
     id: "1",
     token: "mf-brand-round-2",
@@ -74,40 +78,88 @@ const store: ApprovalRequest[] = [
   },
 ];
 
+// Stored with real Date fields so they sort and query natively; the app
+// works with ISO strings.
+type RequestDoc = Omit<ApprovalRequest, "createdAt" | "updatedAt"> & {
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+const WITHOUT_ID = { projection: { _id: 0 } } as const;
+
+let indexesReady: Promise<unknown> | null = null;
+
+async function requestsCollection(): Promise<Collection<RequestDoc>> {
+  const collection = (await getDb()).collection<RequestDoc>("approval_requests");
+  indexesReady ??= Promise.all([
+    collection.createIndex({ token: 1 }, { unique: true }),
+    collection.createIndex({ createdAt: -1 }),
+  ]).catch((error) => {
+    indexesReady = null;
+    throw error;
+  });
+  await indexesReady;
+  return collection;
+}
+
+function fromDoc(doc: RequestDoc): ApprovalRequest {
+  return {
+    ...doc,
+    createdAt: doc.createdAt.toISOString(),
+    updatedAt: doc.updatedAt.toISOString(),
+  };
+}
+
+// The token is the only thing guarding a client's review link, so it gets
+// 48 bits from the CSPRNG rather than Math.random.
 function generateToken(clientName: string): string {
   const slug = clientName
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")
     .slice(0, 20);
-  const suffix = Math.random().toString(36).slice(2, 8);
+  const suffix = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
   return `${slug || "request"}-${suffix}`;
 }
 
+// Waits for a real request (connection()) so the dashboard is never
+// prerendered with build-time data.
 export async function getApprovalRequests(): Promise<ApprovalRequest[]> {
-  return [...store].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  await connection();
+  if (!isDatabaseConfigured()) {
+    return [...demoStore].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+  const collection = await requestsCollection();
+  const docs = await collection.find({}, WITHOUT_ID).sort({ createdAt: -1 }).limit(500).toArray();
+  return docs.map(fromDoc);
 }
 
 export async function getApprovalRequestByToken(
   token: string
 ): Promise<ApprovalRequest | null> {
-  return store.find((r) => r.token === token) ?? null;
+  if (!isDatabaseConfigured()) return demoStore.find((r) => r.token === token) ?? null;
+  const doc = await (await requestsCollection()).findOne({ token }, WITHOUT_ID);
+  return doc ? fromDoc(doc) : null;
 }
 
 export async function insertApprovalRequest(
   input: NewApprovalRequestInput
 ): Promise<ApprovalRequest> {
-  const now = new Date().toISOString();
+  const now = new Date();
   const request: ApprovalRequest = {
     id: crypto.randomUUID(),
     token: generateToken(input.clientName),
     status: "awaiting_client",
     clientNote: null,
-    createdAt: now,
-    updatedAt: now,
+    createdAt: now.toISOString(),
+    updatedAt: now.toISOString(),
     ...input,
   };
-  store.unshift(request);
+  if (!isDatabaseConfigured()) {
+    demoStore.unshift(request);
+    return request;
+  }
+  await (await requestsCollection()).insertOne({ ...request, createdAt: now, updatedAt: now });
   return request;
 }
 
@@ -116,10 +168,20 @@ export async function updateApprovalStatus(
   status: ApprovalStatus,
   clientNote?: string
 ): Promise<ApprovalRequest | null> {
-  const request = store.find((r) => r.token === token);
-  if (!request) return null;
-  request.status = status;
-  if (clientNote !== undefined) request.clientNote = clientNote;
-  request.updatedAt = new Date().toISOString();
-  return request;
+  if (!isDatabaseConfigured()) {
+    const request = demoStore.find((r) => r.token === token);
+    if (!request) return null;
+    request.status = status;
+    if (clientNote !== undefined) request.clientNote = clientNote;
+    request.updatedAt = new Date().toISOString();
+    return request;
+  }
+  const changes: Partial<RequestDoc> = { status, updatedAt: new Date() };
+  if (clientNote !== undefined) changes.clientNote = clientNote;
+  const doc = await (await requestsCollection()).findOneAndUpdate(
+    { token },
+    { $set: changes },
+    { ...WITHOUT_ID, returnDocument: "after" }
+  );
+  return doc ? fromDoc(doc) : null;
 }

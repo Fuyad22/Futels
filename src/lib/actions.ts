@@ -13,6 +13,8 @@ import { getStripe, isStripeConfigured } from "./stripe";
 import { escapeHtml, sendNotificationEmail } from "./email";
 import { getClientIp } from "./request-ip";
 import { isRateLimited } from "./rate-limit";
+import { isDatabaseConfigured } from "./mongodb";
+import { addToWaitlist } from "./waitlist";
 
 const ACTION_LIMIT = 20;
 const ACTION_WINDOW_MS = 60_000;
@@ -161,4 +163,53 @@ export async function requestChangesAction(formData: FormData) {
 
   revalidatePath(`/r/${token}`);
   revalidatePath("/approvals");
+}
+
+export type WaitlistState =
+  | { status: "idle" }
+  | { status: "joined" }
+  | { status: "error"; message: string }
+  | { status: "fallback"; email: string };
+
+const waitlistEmailSchema = z.string().trim().toLowerCase().min(1).max(200).email();
+
+export async function joinWaitlistAction(
+  _previous: WaitlistState,
+  formData: FormData
+): Promise<WaitlistState> {
+  const ip = await getClientIp();
+  if (isRateLimited(`waitlist:${ip}`, 5, ACTION_WINDOW_MS)) {
+    return { status: "error", message: "Too many tries. Please wait a minute and try again." };
+  }
+
+  // Hidden honeypot field: people never see it, form-filling bots do.
+  if (formData.get("company")) return { status: "joined" };
+
+  const parsed = waitlistEmailSchema.safeParse(formData.get("email"));
+  if (!parsed.success) {
+    return { status: "error", message: "That email doesn't look right. Mind checking it?" };
+  }
+  const email = parsed.data;
+
+  // No database yet (e.g. a local preview): the form falls back to email.
+  if (!isDatabaseConfigured()) return { status: "fallback", email };
+
+  try {
+    const result = await addToWaitlist(email, "homepage");
+    if (result === "added") {
+      await sendNotificationEmail(
+        "New early-access signup",
+        `<p><strong>${escapeHtml(email)}</strong> joined the Futels early-access list.</p>`
+      );
+    }
+  } catch (error) {
+    console.error("Waitlist signup failed", error);
+    return {
+      status: "error",
+      message: "Something went wrong on our side. Please try again, or email hello@futels.com.",
+    };
+  }
+  // Same answer for new and existing emails, so the form can't be used to
+  // check who's on the list.
+  return { status: "joined" };
 }

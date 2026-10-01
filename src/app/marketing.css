@@ -1050,6 +1050,17 @@
   background: rgba(255, 255, 255, 0.09);
   box-shadow: 0 0 0 4px rgba(226, 162, 83, 0.16);
 }
+.futels-marketing .signup-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.futels-marketing .signup-error { flex-basis: 100%; margin: 6px 0 0; font-size: 14px; color: #f2a58e; }
+.futels-marketing .signup-done {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 36px 0 0; padding: 14px 22px;
+  border-radius: 999px;
+  background: rgba(92, 124, 110, 0.22); color: #d3e6dc;
+  font-size: 16px; font-weight: 500;
+  animation: futels-fade-up 0.6s var(--ease-out) both;
+}
+.futels-marketing .signup-done svg { flex: none; width: 18px; height: 18px; }
 .futels-marketing .signup-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .futels-marketing .signup-note a { text-decoration: underline; text-underline-offset: 2px; }
 

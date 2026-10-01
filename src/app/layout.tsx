@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
-import { Sora, Archivo_Black, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Archivo_Black, Google_Sans, Google_Sans_Code, Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+// Google's own type family, as used across Google's sites: Google Sans Flex
+// for headings (with optical sizing, so large text gets display shapes),
+// Google Sans for body text, Google Sans Code for monospace. Archivo Black is
+// only the Futels wordmark.
+const googleSansFlex = Google_Sans_Flex({
+  variable: "--font-google-sans-flex",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  axes: ["opsz"],
+});
+
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
+  subsets: ["latin"],
+});
+
+const googleSansCode = Google_Sans_Code({
+  variable: "--font-google-sans-code",
+  subsets: ["latin"],
 });
 
 const archivoBlack = Archivo_Black({
   variable: "--font-archivo-black",
   subsets: ["latin"],
   weight: ["400"],
-});
-
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 const title = "Futels — One sharp tool at a time";
@@ -50,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${archivoBlack.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${googleSansFlex.variable} ${googleSans.variable} ${googleSansCode.variable} ${archivoBlack.variable}`}
     >
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         {children}

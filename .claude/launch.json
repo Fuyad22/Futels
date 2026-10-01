@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "portfolio-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "serve", "C:\\Users\\fuyad\\Projects\\fuyad-portfolio", "-l", "5500"],
+      "port": 5500
     }
   ],
   "autoVerify": false

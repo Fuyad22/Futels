@@ -10,7 +10,7 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
 };
 
 export type Product = {
-  key: "approvals" | "ai" | "education" | "developer";
+  key: "approvals" | "ai" | "education" | "developer" | "agriculture" | "security";
   name: string;
   status: ProductStatus;
   /** Homepage anchor the menus link to. */
@@ -65,5 +65,25 @@ export const PRODUCT_LINES: Product[] = [
     description:
       "Custom websites, web apps and mobile apps, built for clients today — with developer tools and APIs to follow.",
     cta: { label: "Start a project", href: PROJECT_INQUIRY_HREF },
+  },
+  {
+    key: "agriculture",
+    name: "Futels Agriculture",
+    status: "planned",
+    href: "#product-agriculture",
+    summary: "Apps for farmers: advice, weather, prices, disease checks.",
+    description:
+      "Mobile apps for farmers: crop advice, local weather and market prices, and AI that spots plant disease from a photo of a leaf.",
+    cta: { label: "Get notified", href: "#contact" },
+  },
+  {
+    key: "security",
+    name: "Futels Security",
+    status: "planned",
+    href: "#product-security",
+    summary: "Security audits, penetration testing and hardening.",
+    description:
+      "Security reviews for websites and apps: audits, penetration testing and hardening, so problems are found and fixed before attackers find them.",
+    cta: { label: "Get notified", href: "#contact" },
   },
 ];

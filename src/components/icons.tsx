@@ -155,3 +155,31 @@ export function CodeIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function LeafIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M4 16c0-7 4.5-11.5 12-12-.3 7.5-4.8 12-11.4 12H4zM4 16l6.5-6.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ShieldIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M10 2.8l5.8 2.3v4.4c0 3.6-2.4 6.4-5.8 7.7-3.4-1.3-5.8-4.1-5.8-7.7V5.1L10 2.8zM7.4 10l1.8 1.8 3.4-3.6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

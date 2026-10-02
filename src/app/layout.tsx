@@ -30,7 +30,7 @@ const archivoBlack = Archivo_Black({
 
 const title = "Futels — One sharp tool at a time";
 const description =
-  "Futels is a software studio making small, sharp software one product at a time: client approvals first, then Futels AI, Futels Education and Futels Developer, which takes custom website and app projects today.";
+  "Futels is a software studio making small, sharp software one product at a time: client approvals first, then Futels AI, Education, Agriculture and Security, plus Futels Developer, which takes custom website and app projects today.";
 
 export const metadata: Metadata = {
   title,

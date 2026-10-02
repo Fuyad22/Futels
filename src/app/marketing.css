@@ -512,7 +512,16 @@
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px; margin-top: clamp(56px, 7vw, 88px);
 }
+/* six-column track: three cards per row; a last row of two (or one) spreads to fill it */
+.futels-marketing .tools-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.futels-marketing .tools-grid > * { grid-column: span 2; }
+.futels-marketing .tools-grid > :nth-child(3n + 1):nth-last-child(2),
+.futels-marketing .tools-grid > :nth-child(3n + 1):nth-last-child(2) ~ * { grid-column: span 3; }
+.futels-marketing .tools-grid > :nth-child(3n + 1):last-child { grid-column: 1 / -1; }
 @media (max-width: 960px) {
+  .futels-marketing .tools-grid > *,
+  .futels-marketing .tools-grid > :nth-child(3n + 1):nth-last-child(2),
+  .futels-marketing .tools-grid > :nth-child(3n + 1):nth-last-child(2) ~ * { grid-column: auto; }
   .futels-marketing .tool-featured { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .futels-marketing .tool-featured .tool-body { padding: 22px 6px 0; }
   .futels-marketing .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 56px; }
@@ -666,6 +675,73 @@
 .futels-marketing .tool-card:hover .edu-card:nth-child(1) { translate: -104px 2px; rotate: -12deg; }
 .futels-marketing .tool-card:hover .edu-card:nth-child(2) { translate: 0 -8px; }
 .futels-marketing .tool-card:hover .edu-card:nth-child(3) { translate: 104px 2px; rotate: 12deg; }
+
+/* Agriculture: a leaf photo gets scanned, then a diagnosis appears */
+.futels-marketing .art-agri { display: flex; align-items: center; gap: 16px; }
+.futels-marketing .agri-photo {
+  position: relative; overflow: hidden;
+  display: grid; place-items: center;
+  width: 120px; height: 120px; border-radius: 18px;
+  background: linear-gradient(150deg, #a9c3a0 0%, #6f9468 55%, #4f7350 100%);
+  color: #f3f7ef;
+  box-shadow: 0 18px 36px -20px rgba(10, 10, 10, 0.35);
+}
+.futels-marketing .agri-photo > svg { width: 52px; height: 52px; transition: scale 0.6s var(--spring); }
+.futels-marketing .agri-corner { position: absolute; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, 0.85); }
+.futels-marketing .agri-corner.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; border-top-left-radius: 5px; }
+.futels-marketing .agri-corner.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; border-top-right-radius: 5px; }
+.futels-marketing .agri-corner.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; border-bottom-left-radius: 5px; }
+.futels-marketing .agri-corner.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; border-bottom-right-radius: 5px; }
+.futels-marketing .agri-scan {
+  position: absolute; left: 8px; right: 8px; top: 12px; height: 2px;
+  border-radius: 2px;
+  background: #e2a253; box-shadow: 0 0 10px rgba(226, 162, 83, 0.9);
+  opacity: 0;
+}
+.futels-marketing .agri-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.futels-marketing .agri-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 11px; border-radius: 999px;
+  background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 26px -16px rgba(10, 10, 10, 0.3);
+  color: #46454a; font-weight: 500; white-space: nowrap;
+}
+.futels-marketing .agri-ok { color: #2f4a3e; font-weight: 600; }
+.futels-marketing .agri-ok svg { width: 13px; height: 13px; color: var(--mkt-sage); }
+.futels-marketing .tool-card:hover .agri-scan { animation: futels-scan 1.4s var(--ease-out) 1 both; }
+.futels-marketing .tool-card:hover .agri-photo > svg { scale: 1.08; }
+.futels-marketing .tool-card:hover .agri-ok { animation: futels-fade-up 0.5s var(--ease-out) 0.9s both; }
+@keyframes futels-scan {
+  0% { opacity: 0; translate: 0 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; translate: 0 94px; }
+}
+
+/* Security: a shield checks off the basics, one by one */
+.futels-marketing .art-sec { display: flex; align-items: center; gap: 16px; }
+.futels-marketing .sec-shield {
+  position: relative;
+  display: grid; place-items: center;
+  width: 72px; height: 72px; border-radius: 22px;
+  background: #121212; color: #9cc2b1;
+  box-shadow: 0 18px 36px -18px rgba(10, 10, 10, 0.5);
+}
+.futels-marketing .sec-shield svg { width: 36px; height: 36px; }
+.futels-marketing .sec-shield::after {
+  content: "";
+  position: absolute; inset: -6px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(92, 124, 110, 0.5);
+  opacity: 0;
+}
+.futels-marketing .tool-card:hover .sec-shield::after { animation: futels-ring 1.2s var(--ease-out) 1 both; }
+@keyframes futels-ring {
+  0% { opacity: 0.9; scale: 0.9; }
+  100% { opacity: 0; scale: 1.35; }
+}
+.futels-marketing .tool-card:hover .sec-list .art-item { animation: futels-fade-up 0.5s var(--ease-out) both; }
+.futels-marketing .tool-card:hover .sec-list .art-item:nth-child(2) { animation-delay: 0.12s; }
+.futels-marketing .tool-card:hover .sec-list .art-item:nth-child(3) { animation-delay: 0.24s; }
 
 /* Developer: a tiny editor that "deploys" on hover */
 .futels-marketing .art-dev {

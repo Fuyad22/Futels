@@ -4,7 +4,7 @@ import { SignupForm } from "@/components/signup-form";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteNav } from "@/components/site-nav";
 import { Particles } from "@/components/particles";
-import { ArrowRightIcon, CapIcon, CheckIcon, CodeIcon, SparkleIcon } from "@/components/icons";
+import { ArrowRightIcon, CapIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
 import "./marketing.css";
 
@@ -268,7 +268,7 @@ export default function HomePage() {
               <div className="log-entry current" data-reveal style={order(1)}>
                 <div className="log-date mono">2026&#8211;10</div>
                 <div className="log-title">Product lineup set</div>
-                <div className="log-body">Futels AI, Futels Education and Futels Developer join the roadmap. Futels Developer takes client projects from today; client approvals still ships first.</div>
+                <div className="log-body">Futels AI, Education, Developer, Agriculture and Security join the roadmap. Futels Developer takes client projects from today; client approvals still ships first.</div>
               </div>
               <div className="log-entry upcoming" data-reveal style={order(2)}>
                 <div className="log-date mono">Next</div>
@@ -428,6 +428,34 @@ function ProductArt({ kind }: { kind: Product["key"] }) {
         <span className="edu-card"><CapIcon /> Online degrees</span>
         <span className="edu-card"><SparkleIcon /> Courses</span>
         <span className="edu-card"><CheckIcon /> Schools</span>
+      </div>
+    );
+  }
+  if (kind === "agriculture") {
+    return (
+      <div className="art art-agri">
+        <div className="agri-photo">
+          <LeafIcon />
+          <span className="agri-scan" />
+          <span className="agri-corner tl" /><span className="agri-corner tr" />
+          <span className="agri-corner bl" /><span className="agri-corner br" />
+        </div>
+        <div className="agri-chips">
+          <span className="agri-chip agri-ok"><CheckIcon /> Leaf looks healthy</span>
+          <span className="agri-chip">Weather &middot; Prices &middot; Advice</span>
+        </div>
+      </div>
+    );
+  }
+  if (kind === "security") {
+    return (
+      <div className="art art-sec">
+        <span className="sec-shield"><ShieldIcon /></span>
+        <div className="art-list sec-list">
+          <span className="art-item"><CheckIcon /> HTTPS everywhere</span>
+          <span className="art-item"><CheckIcon /> Logins locked down</span>
+          <span className="art-item"><CheckIcon /> Headers hardened</span>
+        </div>
       </div>
     );
   }

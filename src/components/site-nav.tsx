@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/logo";
-import { CapIcon, CheckIcon, CodeIcon, SparkleIcon } from "@/components/icons";
+import { CapIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
 
 const PRODUCTS = [FIRST_TOOL, ...PRODUCT_LINES];
@@ -11,6 +11,8 @@ const PRODUCT_ICONS: Record<Product["key"], typeof CheckIcon> = {
   ai: SparkleIcon,
   education: CapIcon,
   developer: CodeIcon,
+  agriculture: LeafIcon,
+  security: ShieldIcon,
 };
 
 const LINKS = [

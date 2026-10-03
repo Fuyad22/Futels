@@ -1245,7 +1245,7 @@
 .futels-marketing .signup-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .futels-marketing .signup-note a { text-decoration: underline; text-underline-offset: 2px; }
 
-/* ===== footer: link columns + giant wordmark whose letters float on hover ===== */
+/* ===== footer: link columns + giant logo; the blocks snap together, letters float on hover ===== */
 .futels-marketing .site-footer { padding-top: clamp(64px, 7vw, 100px); background: #ffffff; overflow: hidden; overflow: clip; }
 .futels-marketing .foot-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 48px; }
 .futels-marketing .foot-statement {
@@ -1272,22 +1272,27 @@
 .futels-marketing .giant {
   display: flex; align-items: baseline;
   margin-top: clamp(48px, 7vw, 96px);
-  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
-  font-size: clamp(84px, 22vw, 320px);
+  font-family: var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(76px, 20vw, 300px);
+  font-weight: 600;
   line-height: 0.86;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: #121212;
   user-select: none;
 }
+.futels-marketing .giant-mark { flex: none; height: 0.7em; width: auto; margin-right: 0.16em; overflow: visible; }
+.futels-marketing .giant-mark rect { transform-box: fill-box; transition: translate 0.7s var(--spring); }
+.futels-marketing .giant:hover .giant-mark rect:nth-child(2) { translate: 3px -3px; }
+.futels-marketing .giant:hover .giant-mark rect:nth-child(3) { translate: 5px 0; }
+.futels-marketing .giant.is-in .giant-mark rect { animation: futels-block-in 0.9s var(--spring) backwards; }
+.futels-marketing .giant.is-in .giant-mark rect:nth-child(2) { --from: 22px -18px; animation-delay: 0.1s; }
+.futels-marketing .giant.is-in .giant-mark rect:nth-child(3) { --from: 26px 6px; animation-delay: 0.2s; }
+@keyframes futels-block-in {
+  from { opacity: 0; translate: var(--from, 0 26px); }
+  to { opacity: 1; translate: none; }
+}
 .futels-marketing .giant-letter { display: inline-block; transition: transform 0.7s var(--spring); }
 .futels-marketing .giant-letter:hover { transform: translateY(-0.12em) rotate(-4deg); }
-.futels-marketing .giant-dot {
-  flex: none;
-  width: 0.19em; height: 0.19em; margin-left: 0.06em;
-  background: #e1512b;
-  transition: transform 0.7s var(--spring);
-}
-.futels-marketing .giant:hover .giant-dot { transform: translateY(-0.14em) rotate(12deg); }
 .futels-marketing .giant.is-in .giant-letter { animation: futels-letter-in 0.9s var(--ease-out) calc(var(--i) * 70ms) both; }
 @keyframes futels-letter-in {
   from { opacity: 0; translate: 0 45%; }

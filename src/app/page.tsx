@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Wordmark } from "@/components/logo";
+import { LogoMark, Wordmark } from "@/components/logo";
 import { SignupForm } from "@/components/signup-form";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteNav } from "@/components/site-nav";
@@ -345,10 +345,10 @@ export default function HomePage() {
         </div>
         <div className="wrap">
           <div className="giant" aria-hidden="true" data-reveal>
+            <LogoMark className="giant-mark" />
             {"Futels".split("").map((letter, i) => (
-              <span key={i} className="giant-letter" style={{ "--i": i } as CSSProperties}>{letter}</span>
+              <span key={i} className="giant-letter" style={{ "--i": i + 2 } as CSSProperties}>{letter}</span>
             ))}
-            <span className="giant-dot" />
           </div>
         </div>
         <div className="foot-bottom">

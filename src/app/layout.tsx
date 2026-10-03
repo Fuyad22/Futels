@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Google_Sans, Google_Sans_Code, Google_Sans_Flex } from "next/font/google";
+import { Google_Sans, Google_Sans_Code, Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
 
 // Google's own type family, as used across Google's sites: Google Sans Flex
 // for headings (with optical sizing, so large text gets display shapes),
-// Google Sans for body text, Google Sans Code for monospace. Archivo Black is
-// only the Futels wordmark.
+// Google Sans for body text, Google Sans Code for monospace.
 const googleSansFlex = Google_Sans_Flex({
   variable: "--font-google-sans-flex",
   subsets: ["latin"],
@@ -20,12 +19,6 @@ const googleSans = Google_Sans({
 const googleSansCode = Google_Sans_Code({
   variable: "--font-google-sans-code",
   subsets: ["latin"],
-});
-
-const archivoBlack = Archivo_Black({
-  variable: "--font-archivo-black",
-  subsets: ["latin"],
-  weight: ["400"],
 });
 
 const title = "Futels — One sharp tool at a time";
@@ -52,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${googleSansFlex.variable} ${googleSans.variable} ${googleSansCode.variable} ${archivoBlack.variable}`}
+      className={`${googleSansFlex.variable} ${googleSans.variable} ${googleSansCode.variable}`}
     >
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         {children}

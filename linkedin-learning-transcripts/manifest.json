@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Learning Transcript Saver",
+  "version": "1.0.0",
+  "description": "Automatically saves the transcript of every LinkedIn Learning video you watch, for personal offline notes and search.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": ["https://www.linkedin.com/learning/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Saved transcripts" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/learning/*"],
+      "js": ["injected.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.linkedin.com/learning/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

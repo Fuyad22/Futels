@@ -6,6 +6,10 @@ export type ApprovalStatus =
 
 export interface ApprovalRequest {
   id: string;
+  /** The Futels user who sent it. */
+  ownerId: string;
+  /** Name shown to the client ("From …"). */
+  senderName: string;
   token: string;
   clientName: string;
   clientEmail: string;
@@ -20,6 +24,8 @@ export interface ApprovalRequest {
 }
 
 export interface NewApprovalRequestInput {
+  ownerId: string;
+  senderName: string;
   clientName: string;
   clientEmail: string;
   projectTitle: string;

@@ -13,14 +13,11 @@ import type {
 // data below, which resets on every restart, so local previews keep working
 // with no database.
 
-export const ACCOUNT = {
-  name: "Hollis Studio",
-  initial: "H",
-};
-
 const demoStore: ApprovalRequest[] = [
   {
     id: "1",
+    ownerId: "demo",
+    senderName: "Hollis Studio",
     token: "mf-brand-round-2",
     clientName: "Marlowe & Finch",
     clientEmail: "hello@marlowefinch.co",
@@ -35,6 +32,8 @@ const demoStore: ApprovalRequest[] = [
   },
   {
     id: "2",
+    ownerId: "demo",
+    senderName: "Hollis Studio",
     token: "bc-homepage-redesign",
     clientName: "Bellamy & Cole",
     clientEmail: "studio@bellamycole.com",
@@ -50,6 +49,8 @@ const demoStore: ApprovalRequest[] = [
   },
   {
     id: "3",
+    ownerId: "demo",
+    senderName: "Hollis Studio",
     token: "pv-logo-final",
     clientName: "Petra Voss",
     clientEmail: "petra@voss-studio.com",
@@ -64,6 +65,8 @@ const demoStore: ApprovalRequest[] = [
   },
   {
     id: "4",
+    ownerId: "demo",
+    senderName: "Hollis Studio",
     token: "ucc-packaging-labels",
     clientName: "Union Coffee Co.",
     clientEmail: "orders@unioncoffeeco.com",
@@ -94,6 +97,7 @@ async function requestsCollection(): Promise<Collection<RequestDoc>> {
   indexesReady ??= Promise.all([
     collection.createIndex({ token: 1 }, { unique: true }),
     collection.createIndex({ createdAt: -1 }),
+    collection.createIndex({ ownerId: 1, createdAt: -1 }),
   ]).catch((error) => {
     indexesReady = null;
     throw error;
@@ -122,15 +126,17 @@ function generateToken(clientName: string): string {
   return `${slug || "request"}-${suffix}`;
 }
 
-// Waits for a real request (connection()) so the dashboard is never
-// prerendered with build-time data.
-export async function getApprovalRequests(): Promise<ApprovalRequest[]> {
+// One user's requests, newest first. Waits for a real request (connection())
+// so the dashboard is never prerendered with build-time data.
+export async function getApprovalRequests(ownerId: string): Promise<ApprovalRequest[]> {
   await connection();
   if (!isDatabaseConfigured()) {
-    return [...demoStore].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    return demoStore
+      .filter((r) => r.ownerId === ownerId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
   const collection = await requestsCollection();
-  const docs = await collection.find({}, WITHOUT_ID).sort({ createdAt: -1 }).limit(500).toArray();
+  const docs = await collection.find({ ownerId }, WITHOUT_ID).sort({ createdAt: -1 }).limit(500).toArray();
   return docs.map(fromDoc);
 }
 

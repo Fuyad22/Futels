@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/logo";
+import { AppHeader } from "@/components/app-header";
 import { ArrowLeftIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -7,15 +7,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { createApprovalRequestAction } from "@/lib/actions";
+import { requireUser } from "@/lib/auth/session";
 
-export default function NewRequestPage() {
+export const metadata = {
+  title: "New request — Futels",
+};
+
+export default async function NewRequestPage() {
+  const user = await requireUser();
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-10 flex items-center border-b border-line bg-surface/90 px-6 py-4 backdrop-blur-md sm:px-10">
-        <Link href="/" className="flex items-center transition-opacity hover:opacity-80">
-          <Wordmark size={19} />
-        </Link>
-      </header>
+      <AppHeader user={user} current="new" />
 
       <div className="mx-auto max-w-[620px] px-6 py-12">
         <Link

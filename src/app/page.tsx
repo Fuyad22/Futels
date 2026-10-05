@@ -339,6 +339,8 @@ export default function HomePage() {
                 <li><a href="#log">Build log</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><a href="mailto:hello@futels.com">Contact</a></li>
+                <li><a href="/login">Log in</a></li>
+                <li><a href="/signup">Create account</a></li>
               </ul>
             </div>
           </div>

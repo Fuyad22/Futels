@@ -3,7 +3,8 @@ import type { NextRequest } from "next/server";
 import type Stripe from "stripe";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
 import { updateApprovalStatus } from "@/lib/data";
-import { escapeHtml, sendNotificationEmail } from "@/lib/email";
+import { escapeHtml } from "@/lib/email";
+import { notifyOwner } from "@/lib/notify";
 
 export async function POST(request: NextRequest) {
   if (!isStripeConfigured()) {
@@ -32,7 +33,8 @@ export async function POST(request: NextRequest) {
     if (token) {
       const updated = await updateApprovalStatus(token, "deposit_paid");
       if (updated) {
-        await sendNotificationEmail(
+        await notifyOwner(
+          updated,
           `Deposit paid — ${updated.clientName}`,
           `<p><strong>${escapeHtml(updated.clientName)}</strong> paid the deposit for <strong>${escapeHtml(updated.projectTitle)}</strong>.</p>`
         );

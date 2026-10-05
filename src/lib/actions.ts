@@ -11,6 +11,8 @@ import {
 } from "./data";
 import { getStripe, isStripeConfigured } from "./stripe";
 import { escapeHtml, sendNotificationEmail } from "./email";
+import { notifyOwner } from "./notify";
+import { requireUser } from "./auth/session";
 import { getClientIp } from "./request-ip";
 import { isRateLimited } from "./rate-limit";
 import { isDatabaseConfigured } from "./mongodb";
@@ -41,6 +43,7 @@ const tokenActionSchema = z.object({
 });
 
 export async function createApprovalRequestAction(formData: FormData) {
+  const user = await requireUser();
   await assertNotRateLimited("create-request");
 
   const parsed = newRequestSchema.safeParse({
@@ -58,6 +61,8 @@ export async function createApprovalRequestAction(formData: FormData) {
     parsed.data;
 
   const request = await insertApprovalRequest({
+    ownerId: user.id,
+    senderName: user.name,
     clientName,
     clientEmail,
     projectTitle,
@@ -126,7 +131,8 @@ export async function approveRequestAction(formData: FormData) {
   );
   if (!updated) throw new Error("Request not found.");
 
-  await sendNotificationEmail(
+  await notifyOwner(
+    updated,
     `${updated.clientName} approved "${updated.projectTitle}"`,
     `<p><strong>${escapeHtml(updated.clientName)}</strong> approved <strong>${escapeHtml(updated.projectTitle)}</strong>.</p>` +
       (clientNote ? `<p>Note: ${escapeHtml(clientNote)}</p>` : "")
@@ -155,7 +161,8 @@ export async function requestChangesAction(formData: FormData) {
   );
   if (!updated) throw new Error("Request not found.");
 
-  await sendNotificationEmail(
+  await notifyOwner(
+    updated,
     `${updated.clientName} requested changes on "${updated.projectTitle}"`,
     `<p><strong>${escapeHtml(updated.clientName)}</strong> requested changes on <strong>${escapeHtml(updated.projectTitle)}</strong>.</p>` +
       `<p>Note: ${escapeHtml(clientNote)}</p>`

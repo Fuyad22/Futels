@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { SESSION_COOKIE, isValidSessionToken } from "@/lib/auth";
+
+// Optimistic check only: no session cookie, no entry. The cookie is validated
+// against the database in each page/action (src/lib/auth/session.ts).
+const SESSION_COOKIE = "futels_session";
 
 export const config = {
-  matcher: ["/approvals/:path*", "/new/:path*"],
+  matcher: ["/dashboard/:path*", "/approvals/:path*", "/new/:path*", "/verify-email"],
 };
 
-export async function proxy(request: NextRequest) {
-  const token = request.cookies.get(SESSION_COOKIE)?.value;
-  if (await isValidSessionToken(token)) {
-    return NextResponse.next();
-  }
+export function proxy(request: NextRequest) {
+  if (request.cookies.has(SESSION_COOKIE)) return NextResponse.next();
 
   const loginUrl = new URL("/login", request.url);
   loginUrl.searchParams.set("next", request.nextUrl.pathname);

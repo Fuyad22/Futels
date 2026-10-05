@@ -3,7 +3,7 @@ import { Wordmark } from "@/components/logo";
 import { CheckIcon, FileIcon, LockIcon } from "@/components/icons";
 import { Textarea } from "@/components/ui/textarea";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { ACCOUNT, getApprovalRequestByToken } from "@/lib/data";
+import { getApprovalRequestByToken } from "@/lib/data";
 import { approveRequestAction, requestChangesAction } from "@/lib/actions";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
 import type { ApprovalRequest } from "@/lib/types";
@@ -20,10 +20,10 @@ export default async function ClientApprovalPage({
       <div className="mx-auto max-w-[430px] px-5 pt-8">
         <div className="mb-5 flex items-center gap-2.5">
           <div className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[#EFE3D3] font-display text-[12px] font-bold text-[#8a5416] shadow-sm ring-1 ring-black/5">
-            {ACCOUNT.initial}
+            {request.senderName.charAt(0).toUpperCase()}
           </div>
           <span className="text-[13.5px] text-muted">
-            From <b className="font-semibold text-ink">{ACCOUNT.name}</b>
+            From <b className="font-semibold text-ink">{request.senderName}</b>
           </span>
         </div>
 
@@ -106,7 +106,7 @@ function ResolvedNotice({ request }: { request: ApprovalRequest }) {
   const copy = {
     changes_requested: {
       title: "Changes requested",
-      body: `${ACCOUNT.name} has been notified and will follow up once the changes are ready.`,
+      body: `${request.senderName} has been notified and will follow up once the changes are ready.`,
       showCheck: false,
       border: "border-gold-bg",
       bg: "bg-gold-bg/40",
@@ -114,7 +114,7 @@ function ResolvedNotice({ request }: { request: ApprovalRequest }) {
     },
     approved: {
       title: "Approved",
-      body: `Thanks — ${ACCOUNT.name} has been notified. Deposit payment is handled separately for now.`,
+      body: `Thanks — ${request.senderName} has been notified. Deposit payment is handled separately for now.`,
       showCheck: true,
       border: "border-sage-bg",
       bg: "bg-sage-bg/40",

@@ -1,40 +1,23 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/logo";
+import { AppHeader } from "@/components/app-header";
 import { StatusPill } from "@/components/status-pill";
 import { PlusIcon, FileIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
-import { ACCOUNT, getApprovalRequests } from "@/lib/data";
+import { requireUser } from "@/lib/auth/session";
+import { getApprovalRequests } from "@/lib/data";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
-import { logoutAction } from "@/lib/auth-actions";
 
 export const metadata = {
   title: "Approvals — Futels",
 };
 
-export default async function DashboardPage() {
-  const requests = await getApprovalRequests();
+export default async function ApprovalsPage() {
+  const user = await requireUser();
+  const requests = await getApprovalRequests(user.id);
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface/90 px-6 py-4 backdrop-blur-md sm:px-10">
-        <Link href="/" className="flex items-center transition-opacity hover:opacity-80">
-          <Wordmark size={19} />
-        </Link>
-        <div className="flex items-center gap-5">
-          <Link href="/new" className={buttonVariants({ variant: "primary" })}>
-            <PlusIcon className="h-[15px] w-[15px]" />
-            New request
-          </Link>
-          <div className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full bg-[#EFE3D3] font-display text-[13px] font-bold text-[#8a5416] shadow-sm ring-1 ring-black/5">
-            {ACCOUNT.initial}
-          </div>
-          <form action={logoutAction}>
-            <button type="submit" className={buttonVariants({ variant: "ghost" })}>
-              Log out
-            </button>
-          </form>
-        </div>
-      </header>
+      <AppHeader user={user} current="approvals" />
 
       <div className="mx-auto max-w-[1120px] px-6 pt-11 sm:px-10">
         <h1 className="font-display text-[2rem] font-bold tracking-tight">

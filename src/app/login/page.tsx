@@ -1,52 +1,36 @@
-import { Wordmark } from "@/components/logo";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { SubmitButton } from "@/components/ui/submit-button";
-import { loginAction } from "@/lib/auth-actions";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { AccountsUnavailable, AuthShell, Notice } from "@/components/auth/auth-shell";
+import { LoginForm } from "@/components/auth/forms";
+import { getCurrentUser, safeNext } from "@/lib/auth/session";
+import { accountsStatus } from "@/lib/auth/store";
 
 export const metadata = {
   title: "Log in — Futels",
 };
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ next?: string; error?: string }>;
-}) {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
-  const next = params.next && params.next.startsWith("/") ? params.next : "/approvals";
-  const hasError = params.error === "1";
+  const next = safeNext(params.next, "");
+  if (await getCurrentUser()) redirect(next || "/dashboard");
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-paper px-6">
-      <div className="w-full max-w-[380px]">
-        <div className="mb-8 flex justify-center">
-          <Wordmark size={22} />
-        </div>
-        <form
-          action={loginAction}
-          className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-8 shadow-sm"
-        >
-          <input type="hidden" name="next" value={next} />
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="••••••••"
-              required
-              autoFocus
-            />
-          </div>
-          {hasError && (
-            <p className="text-[13px] font-medium text-[#b8390c]">
-              That password isn&rsquo;t right. Try again.
-            </p>
-          )}
-          <SubmitButton pendingLabel="Signing in…">Sign in</SubmitButton>
-        </form>
+    <AuthShell
+      title="Log in"
+      subtitle="Welcome back to Futels."
+      footer={
+        <>
+          New to Futels?{" "}
+          <Link href="/signup" className="font-semibold text-ink underline underline-offset-4">
+            Create an account
+          </Link>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-4">
+        {params.verified === "1" && <Notice>Email confirmed. Log in to continue.</Notice>}
+        {accountsStatus().available ? <LoginForm next={next} /> : <AccountsUnavailable />}
       </div>
-    </div>
+    </AuthShell>
   );
 }

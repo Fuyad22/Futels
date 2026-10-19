@@ -419,6 +419,7 @@ const TEAM: TeamMember[] = [
     bio: "Founded Futels Technology to build small, sharp software for the way businesses actually work, starting with client approvals and payments. A full-stack and machine-learning developer who builds every Futels product from design to deployment.",
     photo: "/team/fuyad-hassan.jpg",
     links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/fuyad-hassan/" },
       { label: "GitHub", href: "https://github.com/Fuyad22" },
       { label: "Portfolio", href: "https://fuyad22.github.io/fuyad/" },
     ],
@@ -566,7 +567,12 @@ function organizationJsonLd() {
     url,
     logo: `${url}/icons/futels-512.png`,
     email: "hello@futels.com",
-    founder: { "@type": "Person", name: "Fuyad Hassan", jobTitle: "Founder & CEO" },
+    founder: {
+      "@type": "Person",
+      name: "Fuyad Hassan",
+      jobTitle: "Founder & CEO",
+      sameAs: ["https://www.linkedin.com/in/fuyad-hassan/", "https://github.com/Fuyad22"],
+    },
     description:
       "Futels is a software studio making small, sharp software one product at a time, from client approvals to payments, AI, education, agriculture and security.",
   };

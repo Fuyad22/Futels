@@ -3,9 +3,11 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { MfaLoginForm } from "@/components/auth/forms";
 import { readPendingMfa } from "@/lib/auth/session";
+import { PRIVATE_PAGE } from "@/lib/seo";
 
 export const metadata = {
   title: "Two-factor check",
+  robots: PRIVATE_PAGE,
 };
 
 export default async function MfaLoginPage() {

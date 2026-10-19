@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Google_Sans, Google_Sans_Code, Google_Sans_Flex } from "next/font/google";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -22,16 +23,13 @@ const googleSansCode = Google_Sans_Code({
   subsets: ["latin"],
 });
 
-const description =
-  "Futels is a software studio making small, sharp software one product at a time: client approvals first, then payments with Futels Finance, plus AI, education, agriculture and security tools, and custom websites and apps with Futels Developer.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Futels: Future Intelligence Tools",
+    default: DEFAULT_TITLE,
     template: "%s | Futels",
   },
-  description,
+  description: DEFAULT_DESCRIPTION,
   applicationName: "Futels",
   keywords: [
     "Futels",
@@ -41,18 +39,18 @@ export const metadata: Metadata = {
     "custom web development",
     "AI tools for business",
   ],
+  // Each public page sets its own canonical URL and og:url via pageMetadata().
   openGraph: {
     type: "website",
     siteName: "Futels",
-    title: "Futels: Future Intelligence Tools",
-    description,
-    url: "/",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Futels: Future Intelligence Tools",
-    description,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
   formatDetection: { email: false, telephone: false, address: false },
 };

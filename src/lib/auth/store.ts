@@ -31,7 +31,15 @@ export type User = {
 };
 
 export type Session = { tokenHash: string; userId: string; createdAt: Date; expiresAt: Date };
-export type EmailToken = { tokenHash: string; userId: string; purpose: "verify-email"; createdAt: Date; expiresAt: Date };
+export type EmailToken = {
+  tokenHash: string;
+  userId: string;
+  purpose: "verify-email" | "reset-password" | "change-email";
+  /** For "change-email": the address being confirmed. */
+  newEmail?: string;
+  createdAt: Date;
+  expiresAt: Date;
+};
 
 export function accountsStatus(): { available: true } | { available: false; reason: string } {
   if (process.env.NODE_ENV !== "production") return { available: true };
@@ -107,6 +115,36 @@ export async function insertUser(user: User): Promise<boolean> {
   }
 }
 
+/** Moves the account to a new address. Returns false when another account already uses it. */
+export async function changeUserEmail(id: string, email: string): Promise<boolean> {
+  if (usingMemory()) {
+    const taken = await findUserByEmail(email);
+    if (taken && taken.id !== id) return false;
+    await updateUser(id, { email });
+    return true;
+  }
+  try {
+    await updateUser(id, { email });
+    return true;
+  } catch (error) {
+    if ((error as { code?: number }).code === 11000) return false;
+    throw error;
+  }
+}
+
+/** Deletes the user and everything tied to their login (sessions, email tokens). */
+export async function deleteUserRecords(id: string): Promise<void> {
+  if (usingMemory()) {
+    const m = memory();
+    m.users.delete(id);
+    for (const [hash, session] of m.sessions) if (session.userId === id) m.sessions.delete(hash);
+    for (const [hash, token] of m.tokens) if (token.userId === id) m.tokens.delete(hash);
+    return;
+  }
+  const { users, sessions, tokens } = await collections();
+  await Promise.all([users.deleteOne({ id }), sessions.deleteMany({ userId: id }), tokens.deleteMany({ userId: id })]);
+}
+
 /** Shallow update; pass `mfa` as a whole object. */
 export async function updateUser(id: string, changes: Partial<Omit<User, "id" | "createdAt">>): Promise<void> {
   const update = { ...changes, updatedAt: new Date() };
@@ -142,6 +180,23 @@ export async function deleteSession(tokenHash: string): Promise<void> {
   await (await collections()).sessions.deleteOne({ tokenHash });
 }
 
+/** Signs the user out everywhere, optionally keeping one session (the current one). Returns how many ended. */
+export async function deleteSessionsForUser(userId: string, keepTokenHash?: string): Promise<number> {
+  if (usingMemory()) {
+    let count = 0;
+    for (const [hash, session] of memory().sessions) {
+      if (session.userId === userId && hash !== keepTokenHash) {
+        memory().sessions.delete(hash);
+        count++;
+      }
+    }
+    return count;
+  }
+  const filter = keepTokenHash ? { userId, tokenHash: { $ne: keepTokenHash } } : { userId };
+  const result = await (await collections()).sessions.deleteMany(filter);
+  return result.deletedCount;
+}
+
 // ---------- one-time email tokens
 export async function replaceEmailToken(token: EmailToken): Promise<void> {
   if (usingMemory()) {
@@ -154,6 +209,14 @@ export async function replaceEmailToken(token: EmailToken): Promise<void> {
   const { tokens } = await collections();
   await tokens.deleteMany({ userId: token.userId, purpose: token.purpose });
   await tokens.insertOne({ ...token });
+}
+
+/** Looks a token up without using it (to show "this link has expired" before asking for input). */
+export async function peekEmailToken(tokenHash: string, purpose: EmailToken["purpose"]): Promise<EmailToken | null> {
+  const token = usingMemory()
+    ? memory().tokens.get(tokenHash) ?? null
+    : await (await collections()).tokens.findOne({ tokenHash, purpose }, NO_ID);
+  return token && token.purpose === purpose && token.expiresAt > new Date() ? token : null;
 }
 
 /** Deletes and returns the token if it exists and hasn't expired (so a link works once). */

@@ -8,9 +8,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { createApprovalRequestAction } from "@/lib/actions";
 import { requireUser } from "@/lib/auth/session";
+import { PRIVATE_PAGE } from "@/lib/seo";
 
 export const metadata = {
   title: "New request",
+  robots: PRIVATE_PAGE,
 };
 
 export default async function NewRequestPage() {

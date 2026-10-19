@@ -7,10 +7,23 @@ import { getClientIp } from "../request-ip";
 import { isRateLimited } from "../rate-limit";
 import { decrypt, dummyPasswordHash, encrypt, hashPassword, sha256, verifyPassword } from "./crypto";
 import { base32Encode, generateTotpSecret, verifyTotp } from "./totp";
-import { accountsStatus, findUserByEmail, findUserById, insertUser, updateUser, type User } from "./store";
+import {
+  accountsStatus,
+  deleteSessionsForUser,
+  deleteUserRecords,
+  findUserByEmail,
+  findUserById,
+  insertUser,
+  peekEmailToken,
+  consumeEmailToken,
+  updateUser,
+  type User,
+} from "./store";
+import { deleteApprovalRequestsForOwner } from "../data";
 import {
   clearPendingMfa,
   createSession,
+  currentSessionHash,
   endSession,
   getCurrentUser,
   getSessionUser,
@@ -19,7 +32,14 @@ import {
   safeNext,
   setPendingMfa,
 } from "./session";
-import { confirmEmailToken, sendVerificationEmail } from "./verification";
+import {
+  confirmEmailChange,
+  confirmEmailToken,
+  sendEmailChangeLink,
+  sendPasswordResetEmail,
+  sendSecurityNotice,
+  sendVerificationEmail,
+} from "./verification";
 
 export type FormState = {
   error?: string;
@@ -33,6 +53,7 @@ export type FormState = {
 const UNAVAILABLE = "Accounts aren't open yet. Leave your email on the homepage and we'll let you know.";
 
 const email = z.string().trim().toLowerCase().min(1, "Enter your email address.").max(200).email("Enter a valid email address.");
+const newPassword = z.string().min(10, "Use at least 10 characters for your password.").max(128, "Use 128 characters or fewer.");
 const signupSchema = z.object({
   name: z.string().trim().min(1, "Enter your name.").max(80, "That name is a bit long."),
   email,
@@ -231,4 +252,145 @@ export async function disableMfaAction(_previous: FormState, formData: FormData)
     mfa: { enabled: false, secret: null, pendingSecret: null, backupCodes: [], lastStep: -1 },
   });
   redirect("/dashboard/security?mfa=off");
+}
+
+// ---------- forgot / reset password (signed out)
+export async function forgotPasswordAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  if (!accountsStatus().available) return { error: UNAVAILABLE };
+  const fields = { email: String(formData.get("email") ?? "") };
+  const parsed = email.safeParse(fields.email);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Enter a valid email address.", fields };
+
+  // Same answer whether or not the account exists, so this form can't be used to find accounts.
+  const done: FormState = {
+    notice: `If there's a Futels account for ${parsed.data}, we've sent it a link to reset the password. It expires in 1 hour.`,
+  };
+  if (isRateLimited(`forgot:${await getClientIp()}`, 5, 15 * 60_000)) {
+    return { error: "Too many requests. Wait a few minutes and try again.", fields };
+  }
+  if (isRateLimited(`forgot-email:${parsed.data}`, 3, 60 * 60_000)) return done;
+  const user = await findUserByEmail(parsed.data);
+  if (user) await sendPasswordResetEmail(user);
+  return done;
+}
+
+export async function resetPasswordAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  if (isRateLimited(`reset:${await getClientIp()}`, 10, 15 * 60_000)) {
+    return { error: "Too many tries. Wait a few minutes and try again." };
+  }
+  const token = String(formData.get("token") ?? "").slice(0, 200);
+  const password = newPassword.safeParse(formData.get("password"));
+  if (!password.success) return { error: password.error.issues[0]?.message };
+  if (password.data !== formData.get("confirm")) return { error: "The two passwords don't match." };
+
+  // Check first, so a typo above doesn't use up the link.
+  if (!(await peekEmailToken(sha256(token), "reset-password"))) {
+    return { error: "This reset link has expired or was already used. Ask for a new one." };
+  }
+  const record = await consumeEmailToken(sha256(token), "reset-password");
+  const user = record ? await findUserById(record.userId) : null;
+  if (!user) return { error: "This reset link has expired or was already used. Ask for a new one." };
+
+  await updateUser(user.id, {
+    passwordHash: await hashPassword(password.data),
+    // Opening the emailed link proves the address belongs to them.
+    emailVerifiedAt: user.emailVerifiedAt ?? new Date(),
+  });
+  await deleteSessionsForUser(user.id);
+  await clearPendingMfa();
+  await sendSecurityNotice(
+    user,
+    "Your Futels password was reset",
+    "your password was just reset and every device was signed out. If this wasn't you, reply to this email or write to hello@futels.com right away."
+  );
+  redirect("/login?reset=1");
+}
+
+// ---------- account settings (signed in)
+export async function changePasswordAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const user = await signedInUser();
+  if (isRateLimited(`account:${user.id}`, 10, 15 * 60_000)) return { error: "Too many tries. Wait a few minutes." };
+  const current = String(formData.get("current") ?? "").slice(0, 128);
+  if (!(await verifyPassword(current, user.passwordHash))) return { error: "Your current password isn't right." };
+  const password = newPassword.safeParse(formData.get("password"));
+  if (!password.success) return { error: password.error.issues[0]?.message };
+  if (password.data === current) return { error: "Choose a password you haven't used here before." };
+
+  await updateUser(user.id, { passwordHash: await hashPassword(password.data) });
+  const ended = await deleteSessionsForUser(user.id, await currentSessionHash());
+  await sendSecurityNotice(
+    user,
+    "Your Futels password was changed",
+    "your password was just changed. If this wasn't you, reset your password and write to hello@futels.com right away."
+  );
+  return {
+    notice:
+      ended > 0
+        ? `Password changed. ${ended === 1 ? "Your other device was" : `${ended} other devices were`} signed out.`
+        : "Password changed.",
+  };
+}
+
+export async function changeEmailAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const user = await signedInUser();
+  if (isRateLimited(`account:${user.id}`, 10, 15 * 60_000)) return { error: "Too many tries. Wait a few minutes." };
+  const fields = { email: String(formData.get("email") ?? "") };
+  const parsed = email.safeParse(fields.email);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Enter a valid email address.", fields };
+  if (parsed.data === user.email) return { error: "That's already your email.", fields };
+  if (!(await verifyPassword(String(formData.get("password") ?? "").slice(0, 128), user.passwordHash))) {
+    return { error: "Your password isn't right.", fields };
+  }
+  if (await findUserByEmail(parsed.data)) return { error: "Another Futels account already uses that email.", fields };
+
+  const sent = await sendEmailChangeLink(user, parsed.data);
+  return sent
+    ? { notice: `We sent a confirmation link to ${parsed.data}. Your email stays ${user.email} until you open it.` }
+    : { error: "We couldn't send the email just now. Try again shortly.", fields };
+}
+
+export async function confirmEmailChangeAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  if (isRateLimited(`verify-confirm:${await getClientIp()}`, 20, 60_000)) {
+    return { error: "Too many tries. Wait a minute and try again." };
+  }
+  const result = await confirmEmailChange(String(formData.get("token") ?? "").slice(0, 200));
+  if (result === "taken") return { error: "Another Futels account started using that email in the meantime." };
+  if (!result) return { error: "This link has expired or was already used. Ask for a new one from your Security settings." };
+  const current = await getCurrentUser();
+  redirect(current?.id === result.userId ? "/dashboard/security?email=changed" : "/login?email=changed");
+}
+
+export async function signOutOtherSessionsAction(): Promise<FormState> {
+  const user = await signedInUser();
+  const ended = await deleteSessionsForUser(user.id, await currentSessionHash());
+  return {
+    notice:
+      ended === 0
+        ? "You weren't signed in anywhere else."
+        : `Signed out of ${ended === 1 ? "1 other device" : `${ended} other devices`}.`,
+  };
+}
+
+export async function deleteAccountAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const user = await signedInUser();
+  if (isRateLimited(`account:${user.id}`, 10, 15 * 60_000)) return { error: "Too many tries. Wait a few minutes." };
+  if (String(formData.get("confirm") ?? "").trim().toLowerCase() !== "delete") {
+    return { error: "Type DELETE to confirm." };
+  }
+  if (!(await verifyPassword(String(formData.get("password") ?? "").slice(0, 128), user.passwordHash))) {
+    return { error: "Your password isn't right." };
+  }
+  if (user.mfa.enabled && !checkSecondFactor(user, String(formData.get("code") ?? ""))) {
+    return { error: "That two-factor code didn't work." };
+  }
+
+  await deleteApprovalRequestsForOwner(user.id);
+  await deleteUserRecords(user.id);
+  await endSession();
+  await sendSecurityNotice(
+    user,
+    "Your Futels account was deleted",
+    "your Futels account and the requests you sent were deleted. If this wasn't you, write to hello@futels.com right away."
+  );
+  redirect("/login?deleted=1");
 }

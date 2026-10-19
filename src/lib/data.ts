@@ -169,6 +169,15 @@ export async function insertApprovalRequest(
   return request;
 }
 
+/** Removes every request a user sent (account deletion). */
+export async function deleteApprovalRequestsForOwner(ownerId: string): Promise<void> {
+  if (!isDatabaseConfigured()) {
+    for (let i = demoStore.length - 1; i >= 0; i--) if (demoStore[i].ownerId === ownerId) demoStore.splice(i, 1);
+    return;
+  }
+  await (await requestsCollection()).deleteMany({ ownerId });
+}
+
 export async function updateApprovalStatus(
   token: string,
   status: ApprovalStatus,

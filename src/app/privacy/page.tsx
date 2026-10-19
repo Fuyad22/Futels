@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy policy",
   description: "What Futels collects, why, who processes it, how long we keep it, and how to ask for a copy or deletion.",
-  alternates: { canonical: "/privacy" },
-};
+});
 
 export default function PrivacyPage() {
   return (
@@ -77,7 +77,10 @@ export default function PrivacyPage() {
       <h2>How we use your data</h2>
       <ul>
         <li>To run Futels: your account, your requests and your clients&rsquo; responses.</li>
-        <li>To send emails you need: verification links, security messages, and notifications when a client acts on a request.</li>
+        <li>
+          To send emails you need: verification and password reset links, security alerts (for example when your password
+          or email changes), and notifications when a client acts on a request.
+        </li>
         <li>To keep accounts safe and stop abuse.</li>
         <li>If you joined the early-access list, to tell you when the beta opens.</li>
       </ul>
@@ -94,16 +97,18 @@ export default function PrivacyPage() {
 
       <h2>How long we keep it</h2>
       <ul>
-        <li>Account data: until you ask us to delete your account.</li>
+        <li>Account data: until you delete your account (Security settings) or ask us to.</li>
         <li>Sessions: they expire after 30 days, or when you log out.</li>
-        <li>Email verification links: 24 hours, and they stop working once used.</li>
+        <li>Email links: verification and email-change links last 24 hours, password reset links 1 hour, and every link stops working once used.</li>
         <li>Early-access emails: until you ask to be removed.</li>
         <li>Approval requests: until you, or we at your request, delete them.</li>
       </ul>
 
       <h2>Your choices</h2>
       <p>
-        You can ask for a copy of your data, ask us to correct it, or ask us to delete it. Email{" "}
+        You can change your email and password, and delete your account with everything you&rsquo;ve sent, yourself
+        in your account&rsquo;s Security settings. You can also ask for a copy of your data or ask us to correct or delete
+        it. Email{" "}
         <a href="mailto:hello@futels.com">hello@futels.com</a> from the address on your account and we&rsquo;ll reply
         within 30 days. You can turn on two-factor authentication any time in your account&rsquo;s Security settings.
       </p>

@@ -7,9 +7,16 @@ import { Label } from "@/components/ui/label";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Notice } from "@/components/auth/auth-shell";
 import {
+  changeEmailAction,
+  changePasswordAction,
   confirmEmailAction,
+  confirmEmailChangeAction,
   confirmMfaSetupAction,
+  deleteAccountAction,
   disableMfaAction,
+  forgotPasswordAction,
+  resetPasswordAction,
+  signOutOtherSessionsAction,
   loginAction,
   mfaLoginAction,
   regenerateBackupCodesAction,
@@ -82,6 +89,9 @@ export function LoginForm({ next }: { next: string }) {
       <input type="hidden" name="next" value={next} />
       <Field id="email" name="email" type="email" label="Email" autoComplete="email" defaultValue={state.fields?.email} required autoFocus />
       <Field id="password" name="password" type="password" label="Password" autoComplete="current-password" required maxLength={128} />
+      <Link href="/forgot-password" className="-mt-2 self-end text-[13px] font-semibold text-muted hover:text-ink">
+        Forgot password?
+      </Link>
       <Messages state={state} />
       <SubmitButton pendingLabel="Logging in…" className="mt-1 w-full !py-3">
         Log in
@@ -233,6 +243,147 @@ export function DisableMfaForm() {
       <Messages state={state} />
       <SubmitButton variant="secondary" pendingLabel="Turning off…" className="self-start !border-[#e7b4a3] !text-[#a5320f]">
         Turn off two-factor
+      </SubmitButton>
+    </form>
+  );
+}
+
+// ---------- password reset (signed out)
+export function ForgotPasswordForm() {
+  const [state, action] = useActionState(forgotPasswordAction, EMPTY);
+  if (state.notice) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Notice>{state.notice}</Notice>
+        <p className="text-[13.5px] text-muted">Nothing after a few minutes? Check your spam folder, or try again.</p>
+      </div>
+    );
+  }
+  return (
+    <form action={action} className="flex flex-col gap-4">
+      <Field id="email" name="email" type="email" label="Email" autoComplete="email" defaultValue={state.fields?.email} required autoFocus />
+      <Messages state={state} />
+      <SubmitButton pendingLabel="Sending…" className="w-full !py-3">
+        Send reset link
+      </SubmitButton>
+    </form>
+  );
+}
+
+export function ResetPasswordForm({ token }: { token: string }) {
+  const [state, action] = useActionState(resetPasswordAction, EMPTY);
+  return (
+    <form action={action} className="flex flex-col gap-4">
+      <input type="hidden" name="token" value={token} />
+      <Field
+        id="password"
+        name="password"
+        type="password"
+        label="New password"
+        autoComplete="new-password"
+        hint="At least 10 characters."
+        minLength={10}
+        maxLength={128}
+        required
+        autoFocus
+      />
+      <Field id="confirm" name="confirm" type="password" label="Repeat new password" autoComplete="new-password" maxLength={128} required />
+      <Messages state={state} />
+      <SubmitButton pendingLabel="Saving…" className="w-full !py-3">
+        Set new password
+      </SubmitButton>
+      <p className="text-center text-[12.5px] text-muted">This signs you out on every device.</p>
+    </form>
+  );
+}
+
+export function ConfirmEmailChangeForm({ token }: { token: string }) {
+  const [state, action] = useActionState(confirmEmailChangeAction, EMPTY);
+  return (
+    <form action={action} className="flex flex-col gap-4">
+      <input type="hidden" name="token" value={token} />
+      <Messages state={state} />
+      {!state.error && (
+        <SubmitButton pendingLabel="Confirming…" className="w-full !py-3">
+          Confirm new email
+        </SubmitButton>
+      )}
+    </form>
+  );
+}
+
+// ---------- account settings (signed in)
+export function ChangePasswordForm() {
+  const [state, action] = useActionState(changePasswordAction, EMPTY);
+  return (
+    <form action={action} className="flex flex-col gap-3" key={state.notice}>
+      <Field id="current" name="current" type="password" label="Current password" autoComplete="current-password" maxLength={128} required />
+      <Field
+        id="new-password"
+        name="password"
+        type="password"
+        label="New password"
+        autoComplete="new-password"
+        hint="At least 10 characters. Your other devices will be signed out."
+        minLength={10}
+        maxLength={128}
+        required
+      />
+      <Messages state={state} />
+      <SubmitButton variant="secondary" pendingLabel="Saving…" className="self-start">
+        Change password
+      </SubmitButton>
+    </form>
+  );
+}
+
+export function ChangeEmailForm() {
+  const [state, action] = useActionState(changeEmailAction, EMPTY);
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <Field id="new-email" name="email" type="email" label="New email" autoComplete="email" defaultValue={state.fields?.email} required />
+      <Field id="email-password" name="password" type="password" label="Your password" autoComplete="current-password" maxLength={128} required />
+      <Messages state={state} />
+      <SubmitButton variant="secondary" pendingLabel="Sending…" className="self-start">
+        Send confirmation link
+      </SubmitButton>
+    </form>
+  );
+}
+
+export function SignOutOthersForm() {
+  const [state, action] = useActionState(signOutOtherSessionsAction, EMPTY);
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <Messages state={state} />
+      <SubmitButton variant="secondary" pendingLabel="Signing out…" className="self-start">
+        Sign out of other devices
+      </SubmitButton>
+    </form>
+  );
+}
+
+export function DeleteAccountForm({ mfaEnabled }: { mfaEnabled: boolean }) {
+  const [state, action] = useActionState(deleteAccountAction, EMPTY);
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <Field id="delete-password" name="password" type="password" label="Your password" autoComplete="current-password" maxLength={128} required />
+      {mfaEnabled && (
+        <Field
+          id="delete-code"
+          name="code"
+          label="Code from your app, or a backup code"
+          placeholder="123 456"
+          autoComplete="one-time-code"
+          maxLength={20}
+          className="font-mono"
+          required
+        />
+      )}
+      <Field id="delete-confirm" name="confirm" label="Type DELETE to confirm" autoComplete="off" required />
+      <Messages state={state} />
+      <SubmitButton variant="secondary" pendingLabel="Deleting…" className="self-start !border-[#e7b4a3] !text-[#a5320f]">
+        Delete my account
       </SubmitButton>
     </form>
   );

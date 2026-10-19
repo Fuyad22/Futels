@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/terms",
   title: "Terms of service",
   description: "The rules for using Futels: accounts, acceptable use, your content, payments and the beta.",
-  alternates: { canonical: "/terms" },
-};
+});
 
 export default function TermsPage() {
   return (

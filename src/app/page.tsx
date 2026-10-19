@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import { Wordmark } from "@/components/logo";
 import { SignupForm } from "@/components/signup-form";
@@ -11,10 +10,9 @@ import { ArrowRightIcon, CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, Shiel
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
 import "./marketing.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata({ path: "/" });
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 

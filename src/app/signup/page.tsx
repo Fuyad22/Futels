@@ -4,10 +4,13 @@ import { AccountsUnavailable, AuthShell } from "@/components/auth/auth-shell";
 import { SignupForm } from "@/components/auth/forms";
 import { getCurrentUser } from "@/lib/auth/session";
 import { accountsStatus } from "@/lib/auth/store";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/signup",
   title: "Create your account",
-};
+  description: "Create a Futels account: send work, get one round of notes, get approved. Free while we're in beta.",
+});
 
 export default async function SignupPage() {
   if (await getCurrentUser()) redirect("/dashboard");

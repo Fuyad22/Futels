@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/trust",
   title: "Trust & security",
   description:
     "How Futels protects accounts, sessions, payments and your clients' work, what is still in progress, and how to report a vulnerability.",
-  alternates: { canonical: "/trust" },
-};
+});
 
 // Every statement here must stay true to the code. Update this page when the
 // security setup changes.
@@ -32,6 +32,12 @@ export default function TrustPage() {
           Email verification links work once, expire after 24 hours, and are confirmed with a button, so email security
           scanners can&rsquo;t use them up.
         </li>
+        <li>
+          Password reset links work once and expire after an hour. Asking for one gives the same answer whether or not an
+          account exists, and resetting signs out every device. Two-factor is still required at the next login.
+        </li>
+        <li>We email you whenever your password or email address changes, so you&rsquo;d notice if it wasn&rsquo;t you.</li>
+        <li>Changing your email needs your password and a link sent to the new address; the old address is told.</li>
       </ul>
 
       <h2>Sessions</h2>
@@ -39,6 +45,7 @@ export default function TrustPage() {
         <li>Each login gets a random 256-bit token. The database stores only its SHA-256 hash.</li>
         <li>Session cookies are HttpOnly, Secure and SameSite=Lax, and expire after 30 days.</li>
         <li>Logging out deletes the session on our side, not just in your browser.</li>
+        <li>Changing your password signs out your other devices, and you can sign them out yourself at any time.</li>
       </ul>
 
       <h2>On the web</h2>
@@ -72,9 +79,8 @@ export default function TrustPage() {
 
       <h2>Still in progress</h2>
       <p className="legal-note">
-        Being clear about what isn&rsquo;t done yet is part of trust. Accounts open with the beta. Password reset and
-        self-serve account deletion are coming next; until then, email us and we&rsquo;ll help. Futels doesn&rsquo;t
-        hold certifications such as SOC 2 or ISO 27001 yet.
+        Being clear about what isn&rsquo;t done yet is part of trust. Accounts open with the beta. Futels doesn&rsquo;t
+        hold certifications such as SOC 2 or ISO 27001 yet, and doesn&rsquo;t have an independent security audit yet.
       </p>
 
       <h2 id="disclosure">Report a vulnerability</h2>

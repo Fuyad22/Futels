@@ -7,9 +7,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/session";
 import { getApprovalRequests } from "@/lib/data";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
+import { PRIVATE_PAGE } from "@/lib/seo";
 
 export const metadata = {
   title: "Dashboard",
+  robots: PRIVATE_PAGE,
 };
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {

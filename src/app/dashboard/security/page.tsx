@@ -1,21 +1,31 @@
 import QRCode from "qrcode";
 import { AppHeader } from "@/components/app-header";
 import { Notice } from "@/components/auth/auth-shell";
-import { DisableMfaForm, MfaSetupConfirmForm, RegenerateCodesForm } from "@/components/auth/forms";
+import {
+  ChangeEmailForm,
+  ChangePasswordForm,
+  DeleteAccountForm,
+  DisableMfaForm,
+  MfaSetupConfirmForm,
+  RegenerateCodesForm,
+  SignOutOthersForm,
+} from "@/components/auth/forms";
 import { CheckIcon } from "@/components/icons";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { cancelMfaSetupAction, startMfaSetupAction } from "@/lib/auth/actions";
 import { decrypt } from "@/lib/auth/crypto";
 import { getSessionUser, requireUser } from "@/lib/auth/session";
 import { otpauthUri } from "@/lib/auth/totp";
+import { PRIVATE_PAGE } from "@/lib/seo";
 
 export const metadata = {
   title: "Security",
+  robots: PRIVATE_PAGE,
 };
 
 export default async function SecurityPage({ searchParams }: PageProps<"/dashboard/security">) {
   const user = await requireUser();
-  const { mfa } = await searchParams;
+  const { mfa, email } = await searchParams;
 
   let setup: { qr: string; key: string } | null = null;
   if (user.mfaSetupPending) {
@@ -44,6 +54,7 @@ export default async function SecurityPage({ searchParams }: PageProps<"/dashboa
         </div>
 
         {mfa === "off" && <Notice tone="info">Two-factor authentication is off. Your password alone now signs you in.</Notice>}
+        {email === "changed" && <Notice>Email changed. We&rsquo;ve let your old address know.</Notice>}
 
         <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -119,6 +130,12 @@ export default async function SecurityPage({ searchParams }: PageProps<"/dashboa
         </section>
 
         <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+          <h2 className="font-display text-[1.15rem] font-semibold">Password</h2>
+          <p className="mt-2 mb-4 text-[14.5px] text-muted">We&rsquo;ll email you whenever your password changes.</p>
+          <ChangePasswordForm />
+        </section>
+
+        <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
           <h2 className="font-display text-[1.15rem] font-semibold">Email</h2>
           <p className="mt-2 flex flex-wrap items-center gap-2 text-[14.5px]">
             <span className="font-semibold">{user.email}</span>
@@ -126,6 +143,27 @@ export default async function SecurityPage({ searchParams }: PageProps<"/dashboa
               <CheckIcon className="h-3 w-3" /> Verified
             </span>
           </p>
+          <p className="mt-2 mb-4 text-[14.5px] text-muted">
+            To change it, we&rsquo;ll send a link to the new address. Nothing changes until you open it.
+          </p>
+          <ChangeEmailForm />
+        </section>
+
+        <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+          <h2 className="font-display text-[1.15rem] font-semibold">Devices</h2>
+          <p className="mt-2 mb-4 text-[14.5px] text-muted">
+            Signed in on a shared or lost device? Sign out everywhere except this browser.
+          </p>
+          <SignOutOthersForm />
+        </section>
+
+        <section className="rounded-2xl border border-[#f0cfc3] bg-surface p-6 shadow-sm">
+          <h2 className="font-display text-[1.15rem] font-semibold text-[#a5320f]">Delete account</h2>
+          <p className="mt-2 mb-4 text-[14.5px] text-muted">
+            Permanently deletes your account, your sessions and every request you&rsquo;ve sent, including their review
+            links. This can&rsquo;t be undone.
+          </p>
+          <DeleteAccountForm mfaEnabled={user.mfaEnabled} />
         </section>
       </main>
     </div>

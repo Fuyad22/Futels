@@ -3,9 +3,11 @@ import { AuthShell, Notice } from "@/components/auth/auth-shell";
 import { ResendVerificationForm } from "@/components/auth/forms";
 import { logoutAction } from "@/lib/auth/actions";
 import { requireUser } from "@/lib/auth/session";
+import { PRIVATE_PAGE } from "@/lib/seo";
 
 export const metadata = {
   title: "Confirm your email",
+  robots: PRIVATE_PAGE,
 };
 
 export default async function VerifyEmailPage() {

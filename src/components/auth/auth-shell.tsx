@@ -25,7 +25,8 @@ export function AuthShell({
           {subtitle && <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{subtitle}</p>}
           <div className="mt-6">{children}</div>
         </div>
-        {footer && <p className="mt-6 text-center text-[14px] text-muted">{footer}</p>}
+        {/* a div, not a p: some footers contain a form (e.g. "Log out") */}
+        {footer && <div className="mt-6 text-center text-[14px] text-muted">{footer}</div>}
       </div>
     </div>
   );

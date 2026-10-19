@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
   const updated = new Date("2026-10-19");
   return [
-    { url: `${base}/`, lastModified: updated, changeFrequency: "weekly", priority: 1 },
+    { url: base, lastModified: updated, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/trust`, lastModified: updated, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/privacy`, lastModified: updated, changeFrequency: "yearly", priority: 0.4 },
     { url: `${base}/terms`, lastModified: updated, changeFrequency: "yearly", priority: 0.4 },

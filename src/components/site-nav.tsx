@@ -23,6 +23,7 @@ const LINKS: { href: string; label: string; isNew?: boolean }[] = [
   { href: "/#product-finance", label: "Finance", isNew: true },
   { href: "/#log", label: "Build log" },
   { href: "/#approach", label: "Approach" },
+  { href: "/#about", label: "Team" },
   { href: "/#faq", label: "FAQ" },
 ];
 

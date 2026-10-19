@@ -13,6 +13,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Company",
     links: [
       { href: "/#approach", label: "Approach" },
+      { href: "/#about", label: "Team" },
       { href: "/#log", label: "Build log" },
       { href: "/#faq", label: "FAQ" },
       { href: "mailto:hello@futels.com", label: "Contact" },

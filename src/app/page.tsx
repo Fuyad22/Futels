@@ -270,10 +270,10 @@ export default function HomePage() {
             <div className="wrap">
               <div className="section-head" data-reveal>
                 <p className="eyebrow">Team</p>
-                <h2>The people behind Futels.</h2>
-                <p className="section-sub">A small team that believes great software starts with saying no to almost everything.</p>
+                <h2>Who&rsquo;s building Futels.</h2>
+                <p className="section-sub">Founder-led and built in Bangladesh, one sharp tool at a time.</p>
               </div>
-              <div className="founders">
+              <div className={TEAM.length === 1 ? "founders is-solo" : "founders"}>
                 {TEAM.map((member, i) => (
                   <article key={member.name} className="founder-card" data-reveal style={order(i)}>
                     <div className="member-photo">
@@ -291,6 +291,7 @@ export default function HomePage() {
                     <div className="member-body">
                       <h3 className="founder-name">{member.name}</h3>
                       <p className="founder-role mono">{member.role}</p>
+                      {member.education && <p className="founder-edu">{member.education}</p>}
                       <p className="founder-bio">{member.bio}</p>
                       {member.links && (
                         <div className="founder-links">
@@ -387,15 +388,16 @@ export default function HomePage() {
   );
 }
 
-// Team section. Hidden until these placeholders are replaced with real people.
-// For each person: put a photo in public/team/ (portrait or square, at least
-// 800px wide) and set `photo: "/team/their-name.jpg"`. Then set SHOW_ABOUT to
-// true and add { href: "/#about", label: "Team" } back to the nav and footer links.
-const SHOW_ABOUT = false;
+// Team section. To add someone: put their photo in public/team/ (portrait or
+// square, at least 800px wide) and add an entry below. One person gets a wide
+// side-by-side card; two or more share a grid. SHOW_ABOUT hides the whole section
+// (remove the "/#about" Team links from the nav and footer too if you hide it).
+const SHOW_ABOUT = true;
 
 type TeamMember = {
   name: string;
   role: string;
+  education?: string;
   bio: string;
   photo?: string;
   links?: { label: string; href: string }[];
@@ -411,21 +413,14 @@ const initialsOf = (name: string) =>
 
 const TEAM: TeamMember[] = [
   {
-    name: "Founder Name",
+    name: "Fuyad Hassan",
     role: "Founder & CEO",
-    bio: "Short bio about the founder — background, motivation, and what they bring to Futels. Replace this with real details.",
+    education: "BSc in Software Engineering, Metropolitan University, Bangladesh",
+    bio: "Founded Futels Technology to build small, sharp software for the way businesses actually work, starting with client approvals and payments. A full-stack and machine-learning developer who builds every Futels product from design to deployment.",
+    photo: "/team/fuyad-hassan.jpg",
     links: [
-      { label: "LinkedIn", href: "https://linkedin.com/" },
-      { label: "X", href: "https://x.com/" },
-    ],
-  },
-  {
-    name: "Co-Founder Name",
-    role: "Co-founder & CTO",
-    bio: "Short bio about the co-founder — their technical background and vision. Replace this with real details.",
-    links: [
-      { label: "LinkedIn", href: "https://linkedin.com/" },
-      { label: "GitHub", href: "https://github.com/" },
+      { label: "GitHub", href: "https://github.com/Fuyad22" },
+      { label: "Portfolio", href: "https://fuyad22.github.io/fuyad/" },
     ],
   },
 ];
@@ -571,6 +566,7 @@ function organizationJsonLd() {
     url,
     logo: `${url}/icons/futels-512.png`,
     email: "hello@futels.com",
+    founder: { "@type": "Person", name: "Fuyad Hassan", jobTitle: "Founder & CEO" },
     description:
       "Futels is a software studio making small, sharp software one product at a time, from client approvals to payments, AI, education, agriculture and security.",
   };

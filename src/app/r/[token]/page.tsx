@@ -8,6 +8,12 @@ import { approveRequestAction, requestChangesAction } from "@/lib/actions";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
 import type { ApprovalRequest } from "@/lib/types";
 
+// Private links for one client: keep them out of search results.
+export const metadata = {
+  title: "Review request",
+  robots: { index: false, follow: false },
+};
+
 export default async function ClientApprovalPage({
   params,
 }: PageProps<"/r/[token]">) {

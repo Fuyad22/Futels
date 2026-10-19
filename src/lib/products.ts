@@ -10,10 +10,10 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
 };
 
 export type Product = {
-  key: "approvals" | "ai" | "education" | "developer" | "agriculture" | "security";
+  key: "approvals" | "finance" | "ai" | "education" | "developer" | "agriculture" | "security";
   name: string;
   status: ProductStatus;
-  /** Homepage anchor the menus link to. */
+  /** Homepage anchor (as "/#id", so it works from any page). */
   href: string;
   /** One line for menus. */
   summary: string;
@@ -29,38 +29,48 @@ export const FIRST_TOOL: Product = {
   key: "approvals",
   name: "Client approvals",
   status: "in-development",
-  href: "#how",
+  href: "/#how",
   summary: "Send work, collect one round of notes, get approved and paid.",
   description: "Send work, collect one round of notes, get approved and paid — all from a single link.",
-  cta: { label: "Get early access", href: "#contact" },
+  cta: { label: "Get early access", href: "/#contact" },
 };
 
 export const PRODUCT_LINES: Product[] = [
   {
+    key: "finance",
+    name: "Futels Finance",
+    status: "in-development",
+    href: "/#product-finance",
+    summary: "Payments infrastructure businesses build on.",
+    description:
+      "A payments platform for businesses to build on: accept card and mobile-wallet payments through one API, with wallets and payouts to follow.",
+    cta: { label: "Get notified", href: "/#contact" },
+  },
+  {
     key: "ai",
     name: "Futels AI",
     status: "planned",
-    href: "#product-ai",
+    href: "/#product-ai",
     summary: "Small AI tools for everyday business work.",
     description:
       "Small AI-powered tools for everyday business work — like turning a long thread of client feedback into a clear to‑do list.",
-    cta: { label: "Get notified", href: "#contact" },
+    cta: { label: "Get notified", href: "/#contact" },
   },
   {
     key: "education",
     name: "Futels Education",
     status: "planned",
-    href: "#product-education",
+    href: "/#product-education",
     summary: "Online degrees, courses and software for schools.",
     description:
       "Software for learning: online degree programmes with partner universities, courses and training, and tools for schools and coaching centres.",
-    cta: { label: "Get notified", href: "#contact" },
+    cta: { label: "Get notified", href: "/#contact" },
   },
   {
     key: "developer",
     name: "Futels Developer",
     status: "taking-projects",
-    href: "#product-developer",
+    href: "/#product-developer",
     summary: "Custom websites and apps now, developer tools later.",
     description:
       "Custom websites, web apps and mobile apps, built for clients today — with developer tools and APIs to follow.",
@@ -70,20 +80,20 @@ export const PRODUCT_LINES: Product[] = [
     key: "agriculture",
     name: "Futels Agriculture",
     status: "planned",
-    href: "#product-agriculture",
+    href: "/#product-agriculture",
     summary: "Apps for farmers: advice, weather, prices, disease checks.",
     description:
       "Mobile apps for farmers: crop advice, local weather and market prices, and AI that spots plant disease from a photo of a leaf.",
-    cta: { label: "Get notified", href: "#contact" },
+    cta: { label: "Get notified", href: "/#contact" },
   },
   {
     key: "security",
     name: "Futels Security",
     status: "planned",
-    href: "#product-security",
+    href: "/#product-security",
     summary: "Security audits, penetration testing and hardening.",
     description:
       "Security reviews for websites and apps: audits, penetration testing and hardening, so problems are found and fixed before attackers find them.",
-    cta: { label: "Get notified", href: "#contact" },
+    cta: { label: "Get notified", href: "/#contact" },
   },
 ];

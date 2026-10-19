@@ -8,7 +8,7 @@ import { getApprovalRequests } from "@/lib/data";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
 
 export const metadata = {
-  title: "Approvals — Futels",
+  title: "Approvals",
 };
 
 export default async function ApprovalsPage() {

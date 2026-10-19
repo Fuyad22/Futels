@@ -42,7 +42,7 @@ export function MarketingMotion() {
       cleanups.push(() => revealObserver.disconnect());
     }
 
-    const navLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>(".nav-links a[href^='#']"));
+    const navLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>(".nav-links a[href*='#']"));
     const sections = navLinks
       .map((link) => document.getElementById(link.hash.slice(1)))
       .filter((section): section is HTMLElement => section !== null);

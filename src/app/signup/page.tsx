@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { accountsStatus } from "@/lib/auth/store";
 
 export const metadata = {
-  title: "Create your account — Futels",
+  title: "Create your account",
 };
 
 export default async function SignupPage() {

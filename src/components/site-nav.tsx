@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/logo";
-import { CapIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
+import { CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
 
 const PRODUCTS = [FIRST_TOOL, ...PRODUCT_LINES];
 const PRODUCT_ICONS: Record<Product["key"], typeof CheckIcon> = {
   approvals: CheckIcon,
+  finance: CardIcon,
   ai: SparkleIcon,
   education: CapIcon,
   developer: CodeIcon,
@@ -15,11 +17,13 @@ const PRODUCT_ICONS: Record<Product["key"], typeof CheckIcon> = {
   security: ShieldIcon,
 };
 
-const LINKS = [
-  { href: "#how", label: "How it works" },
-  { href: "#log", label: "Build log" },
-  { href: "#approach", label: "Approach" },
-  { href: "#faq", label: "FAQ" },
+// "/#…" so the links also work from the legal and trust pages.
+const LINKS: { href: string; label: string; isNew?: boolean }[] = [
+  { href: "/#how", label: "How it works" },
+  { href: "/#product-finance", label: "Finance", isNew: true },
+  { href: "/#log", label: "Build log" },
+  { href: "/#approach", label: "Approach" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function SiteNav() {
@@ -75,9 +79,9 @@ export function SiteNav() {
       data-floating={scrolled && !productOpen && !mobileOpen ? "" : undefined}
     >
       <div className="nav-bar">
-        <a className="brand" href="#top" aria-label="Futels home" onClick={close}>
+        <Link className="brand" href="/" aria-label="Futels home" onClick={close}>
           <Wordmark size={19} />
-        </a>
+        </Link>
 
         <nav className="nav-main" aria-label="Primary">
           <button
@@ -94,16 +98,19 @@ export function SiteNav() {
           <ul className="nav-links">
             {LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} onClick={close}>{link.label}</a>
+                <Link href={link.href} onClick={close}>
+                  {link.label}
+                  {link.isNew && <span className="nav-new" title="In development"><span className="sr-only"> (in development)</span></span>}
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="nav-actions">
-          <a className="pill pill-dark nav-cta" href="#contact" onClick={close}>
+          <Link className="pill pill-dark nav-cta" href="/#contact" onClick={close}>
             Get early access
-          </a>
+          </Link>
           <button
             type="button"
             className="nav-menu-btn"
@@ -124,7 +131,7 @@ export function SiteNav() {
         <div className="panel-inner">
           <div className="panel-intro">
             <p className="panel-title">Small, sharp software, one product at a time.</p>
-            <a className="pill pill-soft" href="#tools" onClick={close}>All products</a>
+            <Link className="pill pill-soft" href="/#tools" onClick={close}>All products</Link>
           </div>
           <div className="panel-list">
             <p className="panel-label">Products</p>
@@ -132,7 +139,7 @@ export function SiteNav() {
               {PRODUCTS.map((product) => {
                 const Icon = PRODUCT_ICONS[product.key];
                 return (
-                  <a key={product.key} className="panel-item" href={product.href} onClick={close}>
+                  <Link key={product.key} className="panel-item" href={product.href} onClick={close}>
                     <span className="panel-icon"><Icon /></span>
                     <span>
                       <span className="panel-item-title">
@@ -140,7 +147,7 @@ export function SiteNav() {
                       </span>
                       <span className="panel-item-desc">{product.summary}</span>
                     </span>
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -153,17 +160,17 @@ export function SiteNav() {
         <ul>
           {PRODUCTS.map((product) => (
             <li key={product.key}>
-              <a href={product.href} onClick={close}>
+              <Link href={product.href} onClick={close}>
                 {product.name} <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
-              </a>
+              </Link>
             </li>
           ))}
           {LINKS.map((link) => (
-            <li key={link.href}><a href={link.href} onClick={close}>{link.label}</a></li>
+            <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>
           ))}
-          <li><a href="#contact" onClick={close}>Contact</a></li>
+          <li><Link href="/#contact" onClick={close}>Contact</Link></li>
         </ul>
-        <a className="pill pill-dark sheet-cta" href="#contact" onClick={close}>Get early access</a>
+        <Link className="pill pill-dark sheet-cta" href="/#contact" onClick={close}>Get early access</Link>
       </div>
     </header>
   );

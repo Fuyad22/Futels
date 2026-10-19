@@ -1,0 +1,85 @@
+import type { CSSProperties } from "react";
+import { LogoMark } from "@/components/logo";
+import { FIRST_TOOL, PRODUCT_LINES } from "@/lib/products";
+
+type FooterLink = { href: string; label: string };
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Products",
+    links: [FIRST_TOOL, ...PRODUCT_LINES].map((product) => ({ href: product.href, label: product.name })),
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/#approach", label: "Approach" },
+      { href: "/#log", label: "Build log" },
+      { href: "/#faq", label: "FAQ" },
+      { href: "mailto:hello@futels.com", label: "Contact" },
+    ],
+  },
+  {
+    title: "Trust",
+    links: [
+      { href: "/trust", label: "Trust & security" },
+      { href: "/privacy", label: "Privacy policy" },
+      { href: "/terms", label: "Terms of service" },
+      { href: "/trust#disclosure", label: "Report a vulnerability" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { href: "/login", label: "Log in" },
+      { href: "/signup", label: "Create account" },
+    ],
+  },
+];
+
+/** Site-wide footer for the marketing, legal and trust pages. */
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap foot-top">
+        <div className="foot-intro">
+          <p className="foot-statement">One sharp tool at a time.</p>
+          <p className="foot-tagline">Futels: Future Intelligence Tools.</p>
+        </div>
+        <nav className="foot-cols" aria-label="Footer">
+          {COLUMNS.map((column) => (
+            <div key={column.title}>
+              <p className="foot-label">{column.title}</p>
+              <ul>
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div className="wrap">
+        <div className="giant" aria-hidden="true" data-reveal>
+          <LogoMark className="giant-mark" />
+          {"Futels".split("").map((letter, i) => (
+            <span key={i} className="giant-letter" style={{ "--i": i + 2 } as CSSProperties}>
+              {letter}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="foot-bottom">
+        <div className="wrap foot-bottom-row">
+          <span className="mono">&copy; 2026 Futels &middot; v0.1</span>
+          <span className="foot-bottom-links">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="mailto:hello@futels.com">hello@futels.com</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}

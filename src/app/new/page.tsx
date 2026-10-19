@@ -10,7 +10,7 @@ import { createApprovalRequestAction } from "@/lib/actions";
 import { requireUser } from "@/lib/auth/session";
 
 export const metadata = {
-  title: "New request — Futels",
+  title: "New request",
 };
 
 export default async function NewRequestPage() {

@@ -6,7 +6,7 @@ import { getCurrentUser, safeNext } from "@/lib/auth/session";
 import { accountsStatus } from "@/lib/auth/store";
 
 export const metadata = {
-  title: "Log in — Futels",
+  title: "Log in",
 };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {

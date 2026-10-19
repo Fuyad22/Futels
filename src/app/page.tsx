@@ -1,12 +1,20 @@
 import type { CSSProperties } from "react";
-import { LogoMark, Wordmark } from "@/components/logo";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Wordmark } from "@/components/logo";
 import { SignupForm } from "@/components/signup-form";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteNav } from "@/components/site-nav";
+import { SiteFooter } from "@/components/site-footer";
 import { Particles } from "@/components/particles";
-import { ArrowRightIcon, CapIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
+import { ArrowRightIcon, CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
+import { siteUrl } from "@/lib/site-url";
 import "./marketing.css";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 
@@ -16,6 +24,10 @@ const INTRO =
 export default function HomePage() {
   return (
     <div className="futels-marketing">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c") }}
+      />
       <MarketingMotion />
       <SiteNav />
 
@@ -114,7 +126,7 @@ export default function HomePage() {
 
             <div className="tools-grid">
               {PRODUCT_LINES.map((product, i) => (
-                <article key={product.key} id={product.href.slice(1)} className="tool-card" data-reveal style={order(i)}>
+                <article key={product.key} id={product.href.split("#")[1]} className="tool-card" data-reveal style={order(i)}>
                   <div className="tool-media" aria-hidden="true">
                     <span className={`tool-chip chip-${product.status}`}>{STATUS_LABEL[product.status]}</span>
                     <ProductArt kind={product.key} />
@@ -252,6 +264,51 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* about: founders (hidden until real founder details are in FOUNDERS) */}
+        {SHOW_ABOUT && (
+          <section id="about" className="band band-light pad about-sec">
+            <div className="wrap">
+              <div className="section-head" data-reveal>
+                <p className="eyebrow">Team</p>
+                <h2>The people behind Futels.</h2>
+                <p className="section-sub">A small team that believes great software starts with saying no to almost everything.</p>
+              </div>
+              <div className="founders">
+                {TEAM.map((member, i) => (
+                  <article key={member.name} className="founder-card" data-reveal style={order(i)}>
+                    <div className="member-photo">
+                      {member.photo ? (
+                        <Image
+                          src={member.photo}
+                          alt={`${member.name}, ${member.role} at Futels`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 300px"
+                        />
+                      ) : (
+                        <span className="avatar-initials" aria-hidden="true">{initialsOf(member.name)}</span>
+                      )}
+                    </div>
+                    <div className="member-body">
+                      <h3 className="founder-name">{member.name}</h3>
+                      <p className="founder-role mono">{member.role}</p>
+                      <p className="founder-bio">{member.bio}</p>
+                      {member.links && (
+                        <div className="founder-links">
+                          {member.links.map((link) => (
+                            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="founder-link">
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* build log */}
         <section id="log" className="band band-light pad log-sec">
           <div className="wrap">
@@ -265,12 +322,17 @@ export default function HomePage() {
                 <div className="log-title">Studio founded</div>
                 <div className="log-body">Started Futels. Spending the first weeks scoping the first tool &mdash; something to replace the email thread where clients approve work.</div>
               </div>
-              <div className="log-entry current" data-reveal style={order(1)}>
+              <div className="log-entry" data-reveal style={order(1)}>
                 <div className="log-date mono">2026&#8211;10</div>
                 <div className="log-title">Product lineup set</div>
                 <div className="log-body">Futels AI, Education, Developer, Agriculture and Security join the roadmap. Futels Developer takes client projects from today; client approvals still ships first.</div>
               </div>
-              <div className="log-entry upcoming" data-reveal style={order(2)}>
+              <div className="log-entry current" data-reveal style={order(2)}>
+                <div className="log-date mono">2026&#8211;10</div>
+                <div className="log-title">Accounts, and Futels Finance in development</div>
+                <div className="log-body">Sign-up with email verification and two-factor security is built and opens with the beta. Work has started on Futels Finance, a payments platform for businesses to build on.</div>
+              </div>
+              <div className="log-entry upcoming" data-reveal style={order(3)}>
                 <div className="log-date mono">Next</div>
                 <div className="log-title">Closed beta</div>
                 <div className="log-body">A small group of freelancers and agencies try the first version before anyone else.</div>
@@ -320,49 +382,53 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="wrap foot-top">
-          <p className="foot-statement">One sharp tool at a time.</p>
-          <div className="foot-cols">
-            <div>
-              <p className="foot-label">Products</p>
-              <ul>
-                {[FIRST_TOOL, ...PRODUCT_LINES].map((product) => (
-                  <li key={product.key}><a href={product.href}>{product.name}</a></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="foot-label">Studio</p>
-              <ul>
-                <li><a href="#approach">Approach</a></li>
-                <li><a href="#log">Build log</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="mailto:hello@futels.com">Contact</a></li>
-                <li><a href="/login">Log in</a></li>
-                <li><a href="/signup">Create account</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="wrap">
-          <div className="giant" aria-hidden="true" data-reveal>
-            <LogoMark className="giant-mark" />
-            {"Futels".split("").map((letter, i) => (
-              <span key={i} className="giant-letter" style={{ "--i": i + 2 } as CSSProperties}>{letter}</span>
-            ))}
-          </div>
-        </div>
-        <div className="foot-bottom">
-          <div className="wrap foot-bottom-row">
-            <span className="mono">&copy; 2026 Futels &middot; v0.1</span>
-            <a href="mailto:hello@futels.com">hello@futels.com</a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
+
+// Team section. Hidden until these placeholders are replaced with real people.
+// For each person: put a photo in public/team/ (portrait or square, at least
+// 800px wide) and set `photo: "/team/their-name.jpg"`. Then set SHOW_ABOUT to
+// true and add { href: "/#about", label: "Team" } back to the nav and footer links.
+const SHOW_ABOUT = false;
+
+type TeamMember = {
+  name: string;
+  role: string;
+  bio: string;
+  photo?: string;
+  links?: { label: string; href: string }[];
+};
+
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join("");
+
+const TEAM: TeamMember[] = [
+  {
+    name: "Founder Name",
+    role: "Founder & CEO",
+    bio: "Short bio about the founder — background, motivation, and what they bring to Futels. Replace this with real details.",
+    links: [
+      { label: "LinkedIn", href: "https://linkedin.com/" },
+      { label: "X", href: "https://x.com/" },
+    ],
+  },
+  {
+    name: "Co-Founder Name",
+    role: "Co-founder & CTO",
+    bio: "Short bio about the co-founder — their technical background and vision. Replace this with real details.",
+    links: [
+      { label: "LinkedIn", href: "https://linkedin.com/" },
+      { label: "GitHub", href: "https://github.com/" },
+    ],
+  },
+];
 
 const FAQ = [
   {
@@ -409,6 +475,27 @@ function ChevronRightIcon() {
 
 // Small illustrations for the product-line cards (decorative; the card text carries the meaning).
 function ProductArt({ kind }: { kind: Product["key"] }) {
+  if (kind === "finance") {
+    return (
+      <div className="art art-fin">
+        <div className="fin-receipt">
+          <div className="fin-row">
+            <span className="fin-label">Payment</span>
+            <span className="fin-status">
+              <span className="fin-pending">Processing</span>
+              <span className="fin-done"><CheckIcon /> Succeeded</span>
+            </span>
+          </div>
+          <div className="fin-amount">&#2547; 4,500.00</div>
+          <div className="fin-methods">
+            <span><CardIcon /> Card</span>
+            <span>Mobile wallet</span>
+          </div>
+        </div>
+        <code className="fin-api">POST /v1/payments</code>
+      </div>
+    );
+  }
   if (kind === "ai") {
     return (
       <div className="art art-ai">
@@ -472,4 +559,19 @@ function ProductArt({ kind }: { kind: Product["key"] }) {
       <span className="dev-ok"><CodeIcon /> Deployed</span>
     </div>
   );
+}
+
+function organizationJsonLd() {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Futels",
+    alternateName: "Futels: Future Intelligence Tools",
+    url,
+    logo: `${url}/icons/futels-512.png`,
+    email: "hello@futels.com",
+    description:
+      "Futels is a software studio making small, sharp software one product at a time, from client approvals to payments, AI, education, agriculture and security.",
+  };
 }

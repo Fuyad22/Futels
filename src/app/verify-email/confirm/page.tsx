@@ -3,7 +3,7 @@ import { AuthShell, Notice } from "@/components/auth/auth-shell";
 import { ConfirmEmailForm } from "@/components/auth/forms";
 
 export const metadata = {
-  title: "Confirm your email — Futels",
+  title: "Confirm your email",
 };
 
 // The emailed link opens this page instead of verifying straight away: email

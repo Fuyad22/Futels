@@ -5,7 +5,7 @@ import { logoutAction } from "@/lib/auth/actions";
 import { requireUser } from "@/lib/auth/session";
 
 export const metadata = {
-  title: "Confirm your email — Futels",
+  title: "Confirm your email",
 };
 
 export default async function VerifyEmailPage() {

@@ -9,7 +9,7 @@ import { getApprovalRequests } from "@/lib/data";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
 
 export const metadata = {
-  title: "Dashboard — Futels",
+  title: "Dashboard",
 };
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {

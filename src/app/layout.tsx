@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Google_Sans, Google_Sans_Code, Google_Sans_Flex } from "next/font/google";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 // Google's own type family, as used across Google's sites: Google Sans Flex
@@ -21,24 +22,43 @@ const googleSansCode = Google_Sans_Code({
   subsets: ["latin"],
 });
 
-const title = "Futels — One sharp tool at a time";
 const description =
-  "Futels is a software studio making small, sharp software one product at a time: client approvals first, then Futels AI, Education, Agriculture and Security, plus Futels Developer, which takes custom website and app projects today.";
+  "Futels is a software studio making small, sharp software one product at a time: client approvals first, then payments with Futels Finance, plus AI, education, agriculture and security tools, and custom websites and apps with Futels Developer.";
 
 export const metadata: Metadata = {
-  title,
+  metadataBase: new URL(siteUrl()),
+  title: {
+    default: "Futels: Future Intelligence Tools",
+    template: "%s | Futels",
+  },
   description,
+  applicationName: "Futels",
+  keywords: [
+    "Futels",
+    "client approval software",
+    "payments platform",
+    "software studio Bangladesh",
+    "custom web development",
+    "AI tools for business",
+  ],
   openGraph: {
-    title,
-    description,
-    siteName: "Futels",
     type: "website",
+    siteName: "Futels",
+    title: "Futels: Future Intelligence Tools",
+    description,
+    url: "/",
+    locale: "en_US",
   },
   twitter: {
-    card: "summary",
-    title,
+    card: "summary_large_image",
+    title: "Futels: Future Intelligence Tools",
     description,
   },
+  formatDetection: { email: false, telephone: false, address: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

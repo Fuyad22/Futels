@@ -10,7 +10,7 @@ import { getSessionUser, requireUser } from "@/lib/auth/session";
 import { otpauthUri } from "@/lib/auth/totp";
 
 export const metadata = {
-  title: "Security — Futels",
+  title: "Security",
 };
 
 export default async function SecurityPage({ searchParams }: PageProps<"/dashboard/security">) {

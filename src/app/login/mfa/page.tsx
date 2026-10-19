@@ -5,7 +5,7 @@ import { MfaLoginForm } from "@/components/auth/forms";
 import { readPendingMfa } from "@/lib/auth/session";
 
 export const metadata = {
-  title: "Two-factor check — Futels",
+  title: "Two-factor check",
 };
 
 export default async function MfaLoginPage() {

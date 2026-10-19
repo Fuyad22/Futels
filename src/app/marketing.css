@@ -1116,6 +1116,70 @@
   .futels-marketing [data-reveal].is-in .p-prune span:not(.cut) { background-color: var(--mkt-sage); }
 }
 
+/* ===== about: founders ===== */
+.futels-marketing .about-sec { border-top: 1px solid rgba(0, 0, 0, 0.06); }
+.futels-marketing .founders { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+@media (max-width: 640px) { .futels-marketing .founders { grid-template-columns: 1fr; gap: 16px; } }
+.futels-marketing .founder-card {
+  padding: 12px 12px 26px;
+  border-radius: 26px;
+  background: var(--soft);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease, background-color 0.4s ease;
+}
+.futels-marketing .founder-card:hover {
+  transform: translateY(-6px);
+  background: #ffffff;
+  box-shadow: 0 30px 60px -30px rgba(10, 10, 10, 0.3), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+/* portrait photo, or brand-coloured initials until a photo is added */
+.futels-marketing .member-photo {
+  position: relative; overflow: hidden;
+  display: grid; place-items: center;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, var(--mkt-brass) 0%, #b5652a 45%, var(--mkt-sage) 100%);
+}
+.futels-marketing .member-photo img {
+  object-fit: cover;
+  transition: scale 0.7s var(--ease-out);
+}
+.futels-marketing .founder-card:hover .member-photo img { scale: 1.04; }
+.futels-marketing .member-body { padding: 0 12px; }
+.futels-marketing .avatar-initials {
+  font-family: var(--font-google-sans-flex), sans-serif;
+  font-size: 56px; font-weight: 600;
+  color: rgba(255, 255, 255, 0.92); letter-spacing: 0.02em;
+}
+.futels-marketing .founder-name {
+  margin: 0 0 4px;
+  font-family: var(--font-google-sans-flex), sans-serif;
+  font-size: 1.35rem; font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.futels-marketing .founder-role {
+  margin: 0 0 14px;
+  font-size: 13px; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.futels-marketing .founder-bio {
+  margin: 0 0 16px;
+  font-size: 15px; line-height: 1.6;
+  color: var(--muted); max-width: 40ch;
+}
+.futels-marketing .founder-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.futels-marketing .founder-link {
+  font-size: 13px; font-weight: 500;
+  color: var(--fg); text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.futels-marketing .founder-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* ===== build log ===== */
 .futels-marketing .log-sec,
 .futels-marketing .faq-sec { border-top: 1px solid rgba(0, 0, 0, 0.06); }
@@ -1253,7 +1317,11 @@
   font-family: var(--font-google-sans-flex), sans-serif; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 500;
   letter-spacing: -0.015em;
 }
-.futels-marketing .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(140px, auto)); gap: 40px 80px; }
+.futels-marketing .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(130px, auto)); gap: 40px 56px; }
+@media (max-width: 900px) {
+  .futels-marketing .foot-cols { grid-template-columns: repeat(2, minmax(130px, 1fr)); width: 100%; }
+}
+.futels-marketing .foot-tagline { margin: 10px 0 0; font-size: 14.5px; color: #6b6a6e; }
 .futels-marketing .foot-label { margin: 0 0 16px; font-size: 14px; color: #6b6a6e; }
 .futels-marketing .foot-cols ul { display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 0; }
 .futels-marketing .foot-cols a {
@@ -1330,6 +1398,91 @@
       animation-range: entry 40% cover 60%;
     }
   }
+}
+
+.futels-marketing .foot-bottom-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.futels-marketing .foot-bottom-links a { color: inherit; text-decoration: none; }
+.futels-marketing .foot-bottom-links a:hover { color: #121212; }
+
+/* ===== nav: small "in development" dot next to Finance ===== */
+.futels-marketing .nav-new {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--mkt-sage);
+  box-shadow: 0 0 0 3px rgba(92, 124, 110, 0.18);
+}
+
+/* ===== Futels Finance art: a payment that settles on hover ===== */
+.futels-marketing .art-fin { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.futels-marketing .fin-receipt {
+  width: 230px; padding: 16px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 22px 44px -24px rgba(10, 10, 10, 0.32);
+  transition: translate 0.6s var(--spring);
+}
+.futels-marketing .fin-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.futels-marketing .fin-label { font-size: 12px; color: #6b6a6e; }
+.futels-marketing .fin-status { display: grid; font-size: 11.5px; font-weight: 600; }
+.futels-marketing .fin-status > span {
+  grid-area: 1 / 1;
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px;
+  padding: 3px 8px; border-radius: 999px;
+  transition: opacity 0.3s ease, scale 0.45s var(--spring);
+}
+.futels-marketing .fin-pending { background: rgba(0, 0, 0, 0.06); color: #56555a; }
+.futels-marketing .fin-done { background: rgba(92, 124, 110, 0.16); color: #3f5d50; opacity: 0; scale: 0.8; }
+.futels-marketing .fin-done svg { width: 11px; height: 11px; }
+.futels-marketing .fin-amount {
+  margin: 10px 0 12px;
+  font-family: var(--font-google-sans-flex), sans-serif; font-size: 26px; font-weight: 600;
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
+.futels-marketing .fin-methods { display: flex; gap: 6px; flex-wrap: wrap; }
+.futels-marketing .fin-methods span {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border-radius: 999px;
+  background: var(--soft); font-size: 11.5px; color: #46454a;
+}
+.futels-marketing .fin-methods svg { width: 13px; height: 13px; }
+.futels-marketing .fin-api {
+  padding: 5px 11px; border-radius: 8px;
+  background: #121212; color: #9cc2b1;
+  font-family: var(--font-google-sans-code), monospace; font-size: 11.5px;
+}
+.futels-marketing .tool-card:hover .fin-receipt { translate: 0 -4px; }
+.futels-marketing .tool-card:hover .fin-pending { opacity: 0; scale: 0.8; }
+.futels-marketing .tool-card:hover .fin-done { opacity: 1; scale: 1; }
+
+/* ===== legal & trust pages ===== */
+.futels-marketing .legal-sec { padding-block: clamp(56px, 8vw, 100px) clamp(72px, 9vw, 120px); }
+.futels-marketing .legal-sec .eyebrow { color: var(--accent); }
+.futels-marketing .legal-title { font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.06; letter-spacing: -0.02em; }
+.futels-marketing .legal-updated { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.futels-marketing .legal-intro { margin: 22px 0 0; max-width: 40em; font-size: 19px; line-height: 1.6; color: #3c3b40; }
+.futels-marketing .legal-body { margin-top: 12px; }
+.futels-marketing .legal-body h2 {
+  margin: 44px 0 12px; scroll-margin-top: 96px;
+  font-size: 22px; line-height: 1.25; letter-spacing: -0.01em;
+}
+.futels-marketing .legal-body p,
+.futels-marketing .legal-body li { font-size: 16px; line-height: 1.7; color: #3c3b40; }
+.futels-marketing .legal-body p { margin: 0 0 14px; }
+.futels-marketing .legal-body ul { margin: 0 0 16px; padding-left: 20px; list-style: disc; }
+.futels-marketing .legal-body li { margin: 6px 0; }
+.futels-marketing .legal-body li::marker { color: var(--mkt-brass); }
+.futels-marketing .legal-body strong { color: #121212; font-weight: 600; }
+.futels-marketing .legal-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.futels-marketing .legal-note { padding: 16px 18px; border-radius: 16px; background: var(--soft); }
+.futels-marketing .legal-table { margin: 8px 0 16px; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 16px; overflow: hidden; }
+.futels-marketing .legal-row {
+  display: grid; grid-template-columns: 1.1fr 2fr 0.9fr; gap: 12px;
+  padding: 12px 16px; font-size: 15px; color: #3c3b40;
+}
+.futels-marketing .legal-row + .legal-row { border-top: 1px solid rgba(0, 0, 0, 0.06); }
+.futels-marketing .legal-head { background: var(--soft); font-size: 13px; font-weight: 600; color: #56555a; }
+@media (max-width: 560px) {
+  .futels-marketing .legal-row { grid-template-columns: 1fr; gap: 2px; }
+  .futels-marketing .legal-head { display: none; }
 }
 
 /* ===== reduced motion: everything settles on its finished frame ===== */

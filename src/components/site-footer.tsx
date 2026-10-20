@@ -1,6 +1,10 @@
 import type { CSSProperties } from "react";
+import { FacebookIcon, InstagramIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
 import { FIRST_TOOL, PRODUCT_LINES } from "@/lib/products";
+import { SOCIAL_LINKS } from "@/lib/social";
+
+const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon };
 
 type FooterLink = { href: string; label: string };
 
@@ -45,6 +49,18 @@ export function SiteFooter() {
         <div className="foot-intro">
           <p className="foot-statement">One sharp tool at a time.</p>
           <p className="foot-tagline">Futels: Future Intelligence Tools.</p>
+          <ul className="foot-social" aria-label="Futels on social media">
+            {SOCIAL_LINKS.map((link) => {
+              const Icon = SOCIAL_ICONS[link.network];
+              return (
+                <li key={link.network}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`Futels on ${link.label}`} title={link.label}>
+                    <Icon />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
         <nav className="foot-cols" aria-label="Footer">
           {COLUMNS.map((column) => (

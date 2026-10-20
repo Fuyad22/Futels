@@ -197,3 +197,24 @@ export function CardIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <rect x="3" y="3" width="14" height="14" rx="4.2" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="10" cy="10" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="14.1" cy="5.9" r="0.95" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function FacebookIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M11.3 17.5v-6.3h2.15l.33-2.5H11.3V7.1c0-.72.2-1.21 1.24-1.21h1.32V3.65a17.6 17.6 0 00-1.93-.1c-1.9 0-3.21 1.16-3.21 3.3v1.85H6.56v2.5h2.16v6.3h2.58z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

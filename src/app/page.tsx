@@ -5,6 +5,7 @@ import { SignupForm } from "@/components/signup-form";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { SOCIAL_LINKS } from "@/lib/social";
 import { Particles } from "@/components/particles";
 import { ArrowRightIcon, CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
@@ -565,6 +566,7 @@ function organizationJsonLd() {
     url,
     logo: `${url}/icons/futels-512.png`,
     email: "hello@futels.com",
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
     founder: {
       "@type": "Person",
       name: "Fuyad Hassan",

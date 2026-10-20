@@ -7,6 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { Particles } from "@/components/particles";
+import { RiceLeaf } from "@/components/rice-leaf";
 import { ArrowRightIcon, CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
@@ -518,14 +519,9 @@ function ProductArt({ kind }: { kind: Product["key"] }) {
   if (kind === "agriculture") {
     return (
       <div className="art art-agri">
-        <div className="agri-photo">
-          <LeafIcon />
-          <span className="agri-scan" />
-          <span className="agri-corner tl" /><span className="agri-corner tr" />
-          <span className="agri-corner bl" /><span className="agri-corner br" />
-        </div>
+        <RiceLeaf />
         <div className="agri-chips">
-          <span className="agri-chip agri-ok"><CheckIcon /> Leaf looks healthy</span>
+          <span className="agri-chip agri-found"><LeafIcon /> 3 spots of leaf blast</span>
           <span className="agri-chip">Weather &middot; Prices &middot; Advice</span>
         </div>
       </div>

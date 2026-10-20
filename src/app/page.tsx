@@ -7,6 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { Particles } from "@/components/particles";
+import { PaymentCard } from "@/components/payment-card";
 import { RiceLeaf } from "@/components/rice-leaf";
 import { ArrowRightIcon, CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
@@ -474,21 +475,27 @@ function ProductArt({ kind }: { kind: Product["key"] }) {
   if (kind === "finance") {
     return (
       <div className="art art-fin">
-        <div className="fin-receipt">
-          <div className="fin-row">
-            <span className="fin-label">Payment</span>
-            <span className="fin-status">
-              <span className="fin-pending">Processing</span>
-              <span className="fin-done"><CheckIcon /> Succeeded</span>
-            </span>
-          </div>
-          <div className="fin-amount">&#2547; 4,500.00</div>
-          <div className="fin-methods">
-            <span><CardIcon /> Card</span>
-            <span>Mobile wallet</span>
+        <div className="fin-stage">
+          <PaymentCard />
+          <div className="fin-receipt">
+            <div className="fin-row">
+              <span className="fin-label">Payment</span>
+              <span className="fin-status">
+                <span className="fin-pending">Processing</span>
+                <span className="fin-done"><CheckIcon /> Succeeded</span>
+              </span>
+            </div>
+            <div className="fin-amount">&#2547; 4,500.00</div>
+            <div className="fin-methods">
+              <span><CardIcon /> Card</span>
+              <span>Mobile wallet</span>
+            </div>
           </div>
         </div>
-        <code className="fin-api">POST /v1/payments</code>
+        <div className="fin-flow">
+          <span className="fin-wire"><span className="fin-pulse" /></span>
+          <code className="fin-api">POST /v1/payments</code>
+        </div>
       </div>
     );
   }

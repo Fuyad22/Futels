@@ -18,6 +18,8 @@ const securityHeaders = [
 // www.futels.com/futels-education as a "zone": its basePath is /futels-education, and
 // these rewrites forward that path, pages and assets alike, to its own deployment.
 const EDUCATION_ORIGIN = (process.env.FUTELS_EDUCATION_ORIGIN || "https://futels-education.vercel.app").replace(/\/$/, "");
+// Futels AI (repo Fuyad22/futels-ai) works the same way at www.futels.com/futels-ai.
+const AI_ORIGIN = (process.env.FUTELS_AI_ORIGIN || "https://futels-ai.vercel.app").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -28,6 +30,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/futels-education", destination: `${EDUCATION_ORIGIN}/futels-education` },
       { source: "/futels-education/:path+", destination: `${EDUCATION_ORIGIN}/futels-education/:path+` },
+      { source: "/futels-ai", destination: `${AI_ORIGIN}/futels-ai` },
+      { source: "/futels-ai/:path+", destination: `${AI_ORIGIN}/futels-ai/:path+` },
     ];
   },
   async headers() {

@@ -49,12 +49,13 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "ai",
     name: "Futels AI",
-    status: "planned",
+    status: "in-development",
     href: "/#product-ai",
     summary: "Small AI tools for everyday business work.",
     description:
       "Small AI-powered tools for everyday business work — like turning a long thread of client feedback into a clear to‑do list.",
-    cta: { label: "Get notified", href: "/#contact" },
+    // A separate app served at /futels-ai (a plain <a> on the card, not next/link).
+    cta: { label: "Try Futels AI", href: "/futels-ai" },
   },
   {
     key: "education",

@@ -59,12 +59,13 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "education",
     name: "Futels Education",
-    status: "planned",
+    status: "in-development",
     href: "/#product-education",
     summary: "Online degrees, courses and software for schools.",
     description:
       "Software for learning: online degree programmes with partner universities, courses and training, and tools for schools and coaching centres.",
-    cta: { label: "Get notified", href: "/#contact" },
+    // A separate app served at /futels-education (a plain <a> on the card, not next/link).
+    cta: { label: "See Futels Education", href: "/futels-education" },
   },
   {
     key: "developer",

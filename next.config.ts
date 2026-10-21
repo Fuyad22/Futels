@@ -14,10 +14,21 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
 ];
 
+// Futels Education is a separate Next.js app (repo Fuyad22/futels-education) served at
+// www.futels.com/futels-education as a "zone": its basePath is /futels-education, and
+// these rewrites forward that path, pages and assets alike, to its own deployment.
+const EDUCATION_ORIGIN = (process.env.FUTELS_EDUCATION_ORIGIN || "https://futels-education.vercel.app").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [{ source: "/index", destination: "/", permanent: true }];
+  },
+  async rewrites() {
+    return [
+      { source: "/futels-education", destination: `${EDUCATION_ORIGIN}/futels-education` },
+      { source: "/futels-education/:path+", destination: `${EDUCATION_ORIGIN}/futels-education/:path+` },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

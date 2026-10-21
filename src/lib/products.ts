@@ -80,7 +80,7 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "agriculture",
     name: "Futels Agriculture",
-    status: "planned",
+    status: "in-development",
     href: "/#product-agriculture",
     summary: "Apps for farmers: advice, weather, prices, disease checks.",
     description:

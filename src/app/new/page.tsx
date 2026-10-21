@@ -42,7 +42,7 @@ export default async function NewRequestPage() {
             <Input
               id="clientName"
               name="clientName"
-              placeholder="Jordan Casey"
+              placeholder="Nusrat Jahan"
               required
             />
           </div>
@@ -53,7 +53,7 @@ export default async function NewRequestPage() {
               id="clientEmail"
               name="clientEmail"
               type="email"
-              placeholder="jordan@casey.co"
+              placeholder="nusrat.jahan@example.com"
               required
             />
           </div>

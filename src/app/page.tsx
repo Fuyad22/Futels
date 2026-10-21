@@ -104,7 +104,7 @@ export default function HomePage() {
               <div className="tool-media" aria-hidden="true">
                 <span className={`tool-chip chip-${FIRST_TOOL.status}`}>{STATUS_LABEL[FIRST_TOOL.status]}</span>
                 <div className="tool-shot">
-                  <div className="ts-from">From <b>Hollis Studio</b></div>
+                  <div className="ts-from">From <b>Nakshi Studio</b></div>
                   <div className="ts-title">Brand identity, round 2</div>
                   <div className="ts-file" />
                   <div className="ts-btn">
@@ -166,12 +166,12 @@ export default function HomePage() {
                     <div className="pf-bar"><span /><span /><span /></div>
                     <div className="mini-form">
                       <div className="mini-title">New request</div>
-                      <div className="mini-field"><label>Client name</label><div className="stub"><span className="type type-1">Marlowe &amp; Finch</span></div></div>
+                      <div className="mini-field"><label>Client name</label><div className="stub"><span className="type type-1">Meghna Traders</span></div></div>
                       <div className="mini-field"><label>Project title</label><div className="stub"><span className="type type-2">Brand identity, round 2</span></div></div>
-                      <div className="mini-field" style={{ maxWidth: 90 }}><label>Deposit</label><div className="stub"><span className="type type-3">$450</span></div></div>
+                      <div className="mini-field" style={{ maxWidth: 90 }}><label>Deposit</label><div className="stub"><span className="type type-3">&#2547;15,000</span></div></div>
                       <span className="mini-submit">Send for approval</span>
                     </div>
-                    <div className="demo-toast"><CheckIcon /> Link sent to Marlowe &amp; Finch</div>
+                    <div className="demo-toast"><CheckIcon /> Link sent to Meghna Traders</div>
                   </div>
                 </div>
               </article>
@@ -185,13 +185,13 @@ export default function HomePage() {
                 <div className="row-card card-glow">
                   <div className="preview-frame mini-phone demo demo-phone">
                     <div className="pf-bar" style={{ margin: "0 -14px 12px", paddingLeft: 14 }}><span /><span /><span /></div>
-                    <div className="mini-from">From <b>Hollis Studio</b></div>
+                    <div className="mini-from">From <b>Nakshi Studio</b></div>
                     <div className="mini-proj">Brand identity, round 2</div>
                     <div className="mini-file" />
                     <div className="mini-notes"><span className="type type-4">Love it &mdash; ship it!</span></div>
                     <span className="mini-approve">
-                      <span className="approve-a">Approve &amp; pay deposit &mdash; $450</span>
-                      <span className="approve-b"><CheckIcon /> Approved &middot; $450 paid</span>
+                      <span className="approve-a">Approve &amp; pay &#2547;15,000</span>
+                      <span className="approve-b"><CheckIcon /> Approved &middot; &#2547;15,000 paid</span>
                     </span>
                   </div>
                 </div>
@@ -212,17 +212,17 @@ export default function HomePage() {
                         <span className="mini-btn">+ New request</span>
                       </div>
                       <div className="mini-row row-live">
-                        <div><div className="mini-client">Marlowe &amp; Finch</div><div className="mini-project">Brand identity, round 2</div></div>
+                        <div><div className="mini-client">Meghna Traders</div><div className="mini-project">Brand identity, round 2</div></div>
                         <span className="pill-swap">
                           <span className="mini-pill await">Awaiting client</span>
                           <span className="mini-pill ok">Approved</span>
                         </span>
-                        <span className="mini-amt">$450</span>
+                        <span className="mini-amt">&#2547;15,000</span>
                       </div>
                       <div className="mini-row">
-                        <div><div className="mini-client">Petra Voss</div><div className="mini-project">Logo concepts</div></div>
+                        <div><div className="mini-client">Nusrat Jahan</div><div className="mini-project">Logo concepts</div></div>
                         <span className="mini-pill ok">Approved</span>
-                        <span className="mini-amt">$300</span>
+                        <span className="mini-amt">&#2547;8,000</span>
                       </div>
                     </div>
                   </div>

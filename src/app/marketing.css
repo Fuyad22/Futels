@@ -861,13 +861,14 @@
 .futels-marketing .mini-dash { padding: 14px; }
 .futels-marketing .mini-dash .mini-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .futels-marketing .mini-btn { background: #c97a22; color: #16140f; font-size: 9.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
-.futels-marketing .mini-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(0, 0, 0, 0.06); gap: 8px; border-radius: 4px; }
+.futels-marketing .mini-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; justify-items: end; padding: 9px 0; border-top: 1px solid rgba(0, 0, 0, 0.06); gap: 8px; border-radius: 4px; }
+.futels-marketing .mini-row > div:first-child { justify-self: start; min-width: 0; }
 .futels-marketing .mini-row .mini-client { font-size: 11.5px; font-weight: 600; }
 .futels-marketing .mini-row .mini-project { font-size: 10px; color: #68666b; margin-top: 1px; }
 .futels-marketing .mini-pill { font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
 .futels-marketing .mini-pill.await { background: rgba(0, 0, 0, 0.06); color: #55545a; }
 .futels-marketing .mini-pill.ok { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
-.futels-marketing .mini-amt { font-family: var(--font-google-sans-code), monospace; font-size: 10.5px; }
+.futels-marketing .mini-amt { min-width: 7.5ch; text-align: right; font-family: var(--font-google-sans-code), monospace; font-size: 10.5px; }
 
 .futels-marketing .mini-form { padding: 16px; }
 .futels-marketing .mini-form .mini-title { font-weight: 700; font-size: 13px; margin-bottom: 12px; }
@@ -890,7 +891,8 @@
   padding: 8px; border-radius: 999px;
 }
 
-/* --- live demos: one 7.5s loop per card; send (45%) → approve (52%) → dashboard flips (62%) --- */
+/* --- live demos (steps(n) = characters typed: "Meghna Traders" 14, "Brand identity, round 2" 23, "৳15,000" 7,
+   "Love it — ship it!" 18): one 7.5s loop per card; send (45%) → approve (52%) → dashboard flips (62%) --- */
 .futels-marketing .demo { --demo: 7.5s; }
 .futels-marketing .demo .type {
   display: inline-block; max-width: 100%;
@@ -903,7 +905,7 @@
 .futels-marketing .demo .type-3 { animation: futels-type-3 var(--demo) linear infinite; }
 .futels-marketing .demo .type-4 { line-height: 24px; animation: futels-type-4 var(--demo) linear infinite; }
 @keyframes futels-type-1 {
-  0%, 4% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(15, end); }
+  0%, 4% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(14, end); }
   16%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
   95%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
 }
@@ -913,7 +915,7 @@
   95%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
 }
 @keyframes futels-type-3 {
-  0%, 35% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(4, end); }
+  0%, 35% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(7, end); }
   40%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
   95%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
 }
@@ -984,7 +986,7 @@
   62%, 100% { opacity: 0; transform: scale(9); }
 }
 
-.futels-marketing .pill-swap { display: inline-grid; justify-items: center; }
+.futels-marketing .pill-swap { display: inline-grid; justify-items: end; }
 .futels-marketing .pill-swap > .mini-pill { grid-area: 1 / 1; }
 .futels-marketing .pill-swap > .ok { opacity: 0; }
 .futels-marketing .demo .pill-swap > .await { animation: futels-pill-out var(--demo) ease infinite; }

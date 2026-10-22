@@ -39,7 +39,15 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // The farmer app may ask for the phone's location (for the local weather forecast) on its
+      // own pages only; everywhere else it stays off. Later rules override earlier ones.
+      ...["/futels-agriculture", "/futels-agriculture/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), browsing-topics=()" }],
+      })),
+    ];
   },
 };
 

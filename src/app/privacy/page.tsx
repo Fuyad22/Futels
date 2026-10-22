@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy policy"
-      updated="19 October 2026"
+      updated="22 October 2026"
       intro="What Futels collects, why we collect it, and what you can ask us to do with it. In plain English."
     >
       <h2>Who we are</h2>
@@ -54,6 +54,14 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
+      <h2>The ফসলবন্ধু farmer app</h2>
+      <p>
+        If you choose &ldquo;use my location&rdquo; for the weather, the app rounds your location to about 1 km
+        and sends only that to Open-Meteo to get the forecast. It&rsquo;s saved on your phone or in your browser,
+        not on our servers, and it isn&rsquo;t used for anything else. You can switch back to a district at any
+        time, and the price notebook stays on your device too.
+      </p>
+
       <h2>Cookies</h2>
       <p>We only use cookies that the service needs to work. No advertising, analytics or tracking cookies.</p>
       <div className="legal-table" role="table" aria-label="Cookies">
@@ -93,6 +101,7 @@ export default function PrivacyPage() {
         <li><strong>MongoDB Atlas</strong>: stores accounts, requests and the early-access list.</li>
         <li><strong>Resend</strong>: delivers our emails.</li>
         <li><strong>Stripe</strong>: processes payments, once payments are switched on.</li>
+        <li><strong>Open-Meteo</strong>: weather forecasts for the ফসলবন্ধু farmer app (receives only a rounded location).</li>
       </ul>
 
       <h2>How long we keep it</h2>

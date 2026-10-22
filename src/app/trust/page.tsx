@@ -15,7 +15,7 @@ export default function TrustPage() {
     <LegalPage
       eyebrow="Trust"
       title="Trust & security"
-      updated="19 October 2026"
+      updated="22 October 2026"
       intro="Futels handles your clients’ work and, soon, payments. Here is exactly how we protect them, and what’s still in progress."
     >
       <h2>Accounts</h2>
@@ -55,7 +55,10 @@ export default function TrustPage() {
           Pages can&rsquo;t be embedded in other sites (clickjacking protection), browsers are told not to guess file
           types, and links don&rsquo;t leak full addresses to other sites.
         </li>
-        <li>Camera, microphone and location access are switched off for the whole site.</li>
+        <li>
+          Camera and microphone access are switched off for the whole site. Location is too, except in the
+          ফসলবন্ধু farmer app, which can ask for your approximate location to show the local weather.
+        </li>
       </ul>
 
       <h2>Your clients&rsquo; work</h2>

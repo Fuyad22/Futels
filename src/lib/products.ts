@@ -22,6 +22,8 @@ export type Product = {
   /** Card copy on the homepage. */
   description: string;
   cta: { label: string; href: string };
+  /** An optional second link under the card, e.g. past work for Futels Developer. */
+  more?: { label: string; href: string };
 };
 
 export const PROJECT_INQUIRY_HREF =
@@ -84,6 +86,7 @@ export const PRODUCT_LINES: Product[] = [
     description:
       "We build websites, web apps and mobile apps for businesses. Tell us what you need and we'll tell you the cost and how long it takes.",
     cta: { label: "Start a project", href: PROJECT_INQUIRY_HREF },
+    more: { label: "See past work", href: "/work" },
   },
   {
     key: "agriculture",

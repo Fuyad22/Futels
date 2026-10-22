@@ -138,6 +138,7 @@ export default function HomePage() {
                     <p className="tool-desc">{product.description}</p>
                     <div className="tool-links">
                       <a className="tool-link" href={product.cta.href}>{product.cta.label} <ChevronRightIcon /></a>
+                      {product.more && <a className="tool-link" href={product.more.href}>{product.more.label} <ChevronRightIcon /></a>}
                     </div>
                   </div>
                 </article>

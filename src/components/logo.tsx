@@ -28,8 +28,9 @@ export function LogoMark({ className, style }: { className?: string; style?: CSS
   );
 }
 
-/** Mark + "Futels" lockup. The text takes the surrounding colour (white on dark, ink on light). */
-export function Wordmark({ size = 19 }: { size?: number | string }) {
+/** Mark + "Futels" lockup. The text takes the surrounding colour (white on dark, ink on light).
+ *  With `product`, the product's name follows in a lighter weight: "Futels Education". */
+export function Wordmark({ size = 19, product }: { size?: number | string; product?: string }) {
   return (
     <span className="inline-flex items-center" style={{ fontSize: size, gap: "0.28em", lineHeight: 1 }}>
       <LogoMark style={{ height: "0.92em", width: "auto", flex: "none" }} />
@@ -41,6 +42,7 @@ export function Wordmark({ size = 19 }: { size?: number | string }) {
         }}
       >
         Futels
+        {product && <span style={{ fontWeight: 400, opacity: 0.62, letterSpacing: "-0.02em" }}> {product}</span>}
       </span>
     </span>
   );

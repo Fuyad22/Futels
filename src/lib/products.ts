@@ -12,6 +12,8 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
 export type Product = {
   key: "approvals" | "finance" | "ai" | "education" | "developer" | "agriculture" | "security";
   name: string;
+  /** The word after "Futels" in the product's logo lockup. */
+  brand: string;
   status: ProductStatus;
   /** Homepage anchor (as "/#id", so it works from any page). */
   href: string;
@@ -28,6 +30,7 @@ export const PROJECT_INQUIRY_HREF =
 export const FIRST_TOOL: Product = {
   key: "approvals",
   name: "Client approvals",
+  brand: "Approvals",
   status: "in-development",
   href: "/#how",
   summary: "Get client work approved and paid from one link.",
@@ -39,6 +42,7 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "finance",
     name: "Futels Finance",
+    brand: "Finance",
     status: "in-development",
     href: "/#product-finance",
     summary: "Take card and mobile-wallet payments online.",
@@ -49,6 +53,7 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "ai",
     name: "Futels AI",
+    brand: "AI",
     status: "in-development",
     href: "/#product-ai",
     summary: "Small AI tools for everyday business work.",
@@ -60,6 +65,7 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "education",
     name: "Futels Education",
+    brand: "Education",
     status: "in-development",
     href: "/#product-education",
     summary: "Online courses, and tools for schools and coaching centres.",
@@ -71,6 +77,7 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "developer",
     name: "Futels Developer",
+    brand: "Developer",
     status: "taking-projects",
     href: "/#product-developer",
     summary: "Custom websites and apps, built for you.",
@@ -81,6 +88,7 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "agriculture",
     name: "Futels Agriculture",
+    brand: "Agriculture",
     status: "in-development",
     href: "/#product-agriculture",
     summary: "A Bangla app for farmers: weather, crop diseases, prices.",
@@ -92,9 +100,10 @@ export const PRODUCT_LINES: Product[] = [
   {
     key: "security",
     name: "Futels Security",
+    brand: "Security",
     status: "planned",
     href: "/#product-security",
-    summary: "Security audits, penetration testing and hardening.",
+    summary: "We find and fix security holes in websites and apps.",
     description:
       "We check websites and apps for security holes and help fix them before someone else finds them.",
     cta: { label: "Get notified", href: "/#contact" },

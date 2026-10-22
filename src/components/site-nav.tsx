@@ -131,7 +131,7 @@ export function SiteNav() {
       <div id="nav-product" className="nav-panel" hidden={!productOpen}>
         <div className="panel-inner">
           <div className="panel-intro">
-            <p className="panel-title">Small, sharp software, one product at a time.</p>
+            <p className="panel-title">Software for everyday work.</p>
             <Link className="pill pill-soft" href="/#tools" onClick={close}>All products</Link>
           </div>
           <div className="panel-list">
@@ -144,7 +144,8 @@ export function SiteNav() {
                     <span className="panel-icon"><Icon /></span>
                     <span>
                       <span className="panel-item-title">
-                        {product.name} <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
+                        <span className="sr-only">{product.name}</span>
+                        <span aria-hidden="true"><Wordmark size={17} product={product.brand} /></span> <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
                       </span>
                       <span className="panel-item-desc">{product.summary}</span>
                     </span>
@@ -162,7 +163,8 @@ export function SiteNav() {
           {PRODUCTS.map((product) => (
             <li key={product.key}>
               <Link href={product.href} onClick={close}>
-                {product.name} <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
+                <span className="sr-only">{product.name}</span>
+                <span aria-hidden="true"><Wordmark size={18} product={product.brand} /></span> <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
               </Link>
             </li>
           ))}

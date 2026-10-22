@@ -1,0 +1,24 @@
+import { UserProfile } from "@clerk/nextjs";
+import { AppHeader } from "@/components/app-header";
+import { requireUser } from "@/lib/auth/session";
+import { PRIVATE_PAGE } from "@/lib/seo";
+
+export const metadata = {
+  title: "Account and security",
+  robots: PRIVATE_PAGE,
+};
+
+// Clerk's account screen: name, email and phone, password, two-step login, signed-in
+// devices, connected Google account, and deleting the account (which also deletes
+// the person's approval requests, through the webhook in api/webhooks/clerk).
+export default async function SecurityPage() {
+  const user = await requireUser();
+  return (
+    <div className="min-h-screen">
+      <AppHeader user={user} current="security" />
+      <main className="mx-auto flex max-w-[1120px] justify-center px-4 py-8 sm:px-10 sm:py-12">
+        <UserProfile path="/dashboard/security" />
+      </main>
+    </div>
+  );
+}

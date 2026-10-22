@@ -20,32 +20,21 @@ export default function TrustPage() {
     >
       <h2>Accounts</h2>
       <ul>
-        <li>Passwords are stored only as scrypt hashes, a slow, memory-hard algorithm built to resist cracking.</li>
         <li>
-          Two-factor authentication with any authenticator app, plus ten single-use backup codes. A code can&rsquo;t be
-          used twice.
-        </li>
-        <li>Authenticator secrets are encrypted with AES-256-GCM. Backup codes are stored only as hashes.</li>
-        <li>Wrong email and wrong password give the same message, so the login form can&rsquo;t be used to find accounts.</li>
-        <li>Login, sign-up, two-factor and email actions are rate-limited to slow down guessing and abuse.</li>
-        <li>
-          Email verification links work once, expire after 24 hours, and are confirmed with a button, so email security
-          scanners can&rsquo;t use them up.
+          Sign-in is run by Clerk, a company that specialises in logins. One Futels account works across futels.com and
+          its apps, such as Futels Education.
         </li>
         <li>
-          Password reset links work once and expire after an hour. Asking for one gives the same answer whether or not an
-          account exists, and resetting signs out every device. Two-factor is still required at the next login.
+          You can sign in with email and password, a one-time email code, Google, or your phone. Passwords are kept by
+          Clerk, never by Futels, and only in hashed form.
         </li>
-        <li>We email you whenever your password or email address changes, so you&rsquo;d notice if it wasn&rsquo;t you.</li>
-        <li>Changing your email needs your password and a link sent to the new address; the old address is told.</li>
-      </ul>
-
-      <h2>Sessions</h2>
-      <ul>
-        <li>Each login gets a random 256-bit token. The database stores only its SHA-256 hash.</li>
-        <li>Session cookies are HttpOnly, Secure and SameSite=Lax, and expire after 30 days.</li>
-        <li>Logging out deletes the session on our side, not just in your browser.</li>
-        <li>Changing your password signs out your other devices, and you can sign them out yourself at any time.</li>
+        <li>Two-step login with an authenticator app, plus backup codes, is available in Account and security.</li>
+        <li>Clerk confirms your email address or phone number before the account is used.</li>
+        <li>In Account and security you can see the devices you&rsquo;re signed in on and sign any of them out.</li>
+        <li>
+          Deleting your account removes it from Clerk, and the approval requests you sent are deleted from our database
+          at the same time.
+        </li>
       </ul>
 
       <h2>On the web</h2>
@@ -75,7 +64,7 @@ export default function TrustPage() {
 
       <h2>Data and providers</h2>
       <p>
-        We use Vercel for hosting, MongoDB Atlas for the database, Resend for email and Stripe for payments. We
+        We use Vercel for hosting, Clerk for sign-in, MongoDB Atlas for the database, Resend for email and Stripe for payments. We
         don&rsquo;t sell data and don&rsquo;t use advertising or tracking cookies. Full details are in the{" "}
         <a href="/privacy">privacy policy</a>.
       </p>

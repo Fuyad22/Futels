@@ -28,13 +28,10 @@ export default function PrivacyPage() {
           <strong>Early-access list.</strong> Your email address and the date you joined.
         </li>
         <li>
-          <strong>Your account.</strong> Your name, email address and password. The password is stored only as a
-          one-way scrypt hash, so nobody at Futels can read it. We also store whether your email is verified and your
-          two-factor settings: the authenticator secret is encrypted, and backup codes are stored only as hashes.
-        </li>
-        <li>
-          <strong>Sessions.</strong> When you log in we create a session record: a random token (stored only as a
-          hash) plus when it was created and when it expires.
+          <strong>Your account.</strong> Your name and the email address or phone number you sign in with, plus your
+          password (hashed) and two-step login settings if you use them. These are held by Clerk, our sign-in provider;
+          Futels never sees your password. If you sign in with Google, Clerk receives your name, email and profile picture
+          from Google.
         </li>
         <li>
           <strong>Approval requests you create.</strong> Your client&rsquo;s name and email, the project title, file
@@ -74,14 +71,19 @@ export default function PrivacyPage() {
           <span role="columnheader">How long</span>
         </div>
         <div role="row" className="legal-row">
-          <span role="cell" className="mono">futels_session</span>
-          <span role="cell">Keeps you logged in</span>
-          <span role="cell">30 days</span>
+          <span role="cell" className="mono">__session</span>
+          <span role="cell">Proves to our servers that you&rsquo;re logged in (set by Clerk)</span>
+          <span role="cell">A short time, renewed while you&rsquo;re logged in</span>
         </div>
         <div role="row" className="legal-row">
-          <span role="cell" className="mono">futels_mfa</span>
-          <span role="cell">Remembers your password step while you enter a two-factor code</span>
-          <span role="cell">10 minutes</span>
+          <span role="cell" className="mono">__client_uat</span>
+          <span role="cell">Tells the site when you last logged in or out (set by Clerk)</span>
+          <span role="cell">Until you log out</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">__client</span>
+          <span role="cell">Keeps you logged in, on Clerk&rsquo;s sign-in address for Futels</span>
+          <span role="cell">Until you log out</span>
         </div>
       </div>
 
@@ -89,8 +91,8 @@ export default function PrivacyPage() {
       <ul>
         <li>To run Futels: your account, your requests and your clients&rsquo; responses.</li>
         <li>
-          To send emails you need: verification and password reset links, security alerts (for example when your password
-          or email changes), and notifications when a client acts on a request.
+          To send messages you need: sign-in codes and security alerts (sent by Clerk), and notifications when a client
+          acts on a request.
         </li>
         <li>To keep accounts safe and stop abuse.</li>
         <li>If you joined the early-access list, to tell you when the beta opens.</li>
@@ -101,28 +103,27 @@ export default function PrivacyPage() {
       <p>We use a small number of providers, each only for its own job:</p>
       <ul>
         <li><strong>Vercel</strong>: hosts the website and app.</li>
-        <li><strong>MongoDB Atlas</strong>: stores accounts, requests and the early-access list.</li>
-        <li><strong>Resend</strong>: delivers our emails.</li>
+        <li><strong>Clerk</strong>: runs sign-in and stores your account.</li>
+        <li><strong>MongoDB Atlas</strong>: stores your requests and the early-access list.</li>
+        <li><strong>Resend</strong>: delivers our notification emails.</li>
         <li><strong>Stripe</strong>: processes payments, once payments are switched on.</li>
         <li><strong>Open-Meteo</strong>: weather forecasts for the ফসলবন্ধু farmer app (receives only a rounded location).</li>
       </ul>
 
       <h2>How long we keep it</h2>
       <ul>
-        <li>Account data: until you delete your account (Security settings) or ask us to.</li>
-        <li>Sessions: they expire after 30 days, or when you log out.</li>
-        <li>Email links: verification and email-change links last 24 hours, password reset links 1 hour, and every link stops working once used.</li>
+        <li>Account data: until you delete your account (Account and security) or ask us to.</li>
         <li>Early-access emails: until you ask to be removed.</li>
         <li>Approval requests: until you, or we at your request, delete them.</li>
       </ul>
 
       <h2>Your choices</h2>
       <p>
-        You can change your email and password, and delete your account with everything you&rsquo;ve sent, yourself
-        in your account&rsquo;s Security settings. You can also ask for a copy of your data or ask us to correct or delete
+        You can change your name, email, phone and password, and delete your account with everything you&rsquo;ve
+        sent, yourself in Account and security. You can also ask for a copy of your data or ask us to correct or delete
         it. Email{" "}
         <a href="mailto:hello@futels.com">hello@futels.com</a> from the address on your account and we&rsquo;ll reply
-        within 30 days. You can turn on two-factor authentication any time in your account&rsquo;s Security settings.
+        within 30 days. You can turn on two-step login any time in Account and security.
       </p>
 
       <h2>Security</h2>

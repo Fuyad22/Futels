@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
+import { clerkAppearance } from "@/lib/clerk-appearance";
 import { Google_Sans, Google_Sans_Code, Google_Sans_Flex } from "next/font/google";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
@@ -66,7 +68,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${googleSansFlex.variable} ${googleSans.variable} ${googleSansCode.variable}`}
     >
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
-        {children}
+        <ClerkProvider signInUrl="/login" signUpUrl="/signup" appearance={clerkAppearance}>
+          {children}
+        </ClerkProvider>
       </body>
     </html>
   );

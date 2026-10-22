@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { AppHeader } from "@/components/app-header";
-import { Notice } from "@/components/auth/auth-shell";
 import { StatusPill } from "@/components/status-pill";
-import { CheckIcon, PlusIcon } from "@/components/icons";
+import { PlusIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/session";
 import { getApprovalRequests } from "@/lib/data";
@@ -14,9 +13,8 @@ export const metadata = {
   robots: PRIVATE_PAGE,
 };
 
-export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
+export default async function DashboardPage() {
   const user = await requireUser();
-  const { verified } = await searchParams;
   const requests = await getApprovalRequests(user.id);
 
   const count = (statuses: string[]) => requests.filter((r) => statuses.includes(r.status)).length;
@@ -32,7 +30,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       <AppHeader user={user} current="dashboard" />
 
       <main className="mx-auto flex max-w-[1120px] flex-col gap-8 px-5 py-10 sm:px-10">
-        {verified === "1" && <Notice>Email confirmed. You&rsquo;re all set.</Notice>}
 
         <div>
           <h1 className="font-display text-[2rem] font-semibold tracking-tight">Hi, {firstName}</h1>
@@ -95,16 +92,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             <h2 className="font-display text-[1.15rem] font-semibold">Your account</h2>
             <dl className="flex flex-col gap-3 text-[14px]">
               <div>
-                <dt className="text-muted">Email</dt>
-                <dd className="mt-0.5 flex flex-wrap items-center gap-2 font-semibold">
-                  {user.email}
-                  <span className="inline-flex items-center gap-1 rounded-full bg-sage-bg px-2 py-0.5 text-[11.5px] text-sage-text">
-                    <CheckIcon className="h-3 w-3" /> Verified
-                  </span>
-                </dd>
+                <dt className="text-muted">Signed in as</dt>
+                <dd className="mt-0.5 font-semibold break-all">{user.email || user.name}</dd>
               </div>
               <div>
-                <dt className="text-muted">Two-factor authentication</dt>
+                <dt className="text-muted">Two-step login</dt>
                 <dd className="mt-0.5 font-semibold">{user.mfaEnabled ? "On" : "Off"}</dd>
               </div>
               <div>
@@ -118,7 +110,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
               <div className="rounded-xl border border-[#f0d9b8] bg-[#fdf6ec] p-4 text-[13.5px]">
                 <p className="font-semibold text-[#7a4a10]">Protect your account</p>
                 <p className="mt-1 text-[#7a5a30]">
-                  Turn on two-factor authentication so a stolen password isn&rsquo;t enough to get in.
+                  Turn on two-step login so a stolen password isn&rsquo;t enough to get in.
                 </p>
                 <Link href="/dashboard/security" className="mt-2 inline-block font-semibold text-[#7a4a10] underline underline-offset-4">
                   Set it up

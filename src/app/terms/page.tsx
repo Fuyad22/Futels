@@ -24,7 +24,7 @@ export default function TermsPage() {
       <h2>2. Your account</h2>
       <ul>
         <li>Give accurate details, and keep your email address up to date.</li>
-        <li>Keep your password private. We recommend turning on two-factor authentication.</li>
+        <li>Keep your password private. We recommend turning on two-step login.</li>
         <li>You&rsquo;re responsible for what happens in your account.</li>
         <li>
           Tell us straight away at <a href="mailto:hello@futels.com">hello@futels.com</a> if you think someone else has

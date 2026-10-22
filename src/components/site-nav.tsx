@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Show, UserButton } from "@clerk/nextjs";
 import { Wordmark } from "@/components/logo";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
 
@@ -99,6 +100,13 @@ export function SiteNav() {
         </nav>
 
         <div className="nav-actions">
+          <Show when="signed-out">
+            <Link className="nav-login" href="/login" onClick={close}>Log in</Link>
+          </Show>
+          <Show when="signed-in">
+            <Link className="nav-login" href="/dashboard" onClick={close}>Dashboard</Link>
+            <UserButton userProfileUrl="/dashboard/security" />
+          </Show>
           <Link className="pill pill-dark nav-cta" href="/#contact" onClick={close}>
             Get early access
           </Link>
@@ -158,6 +166,12 @@ export function SiteNav() {
             <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>
           ))}
           <li><Link href="/#contact" onClick={close}>Contact</Link></li>
+          <Show when="signed-out">
+            <li><Link href="/login" onClick={close}>Log in</Link></li>
+          </Show>
+          <Show when="signed-in">
+            <li><Link href="/dashboard" onClick={close}>Dashboard</Link></li>
+          </Show>
         </ul>
         <Link className="pill pill-dark sheet-cta" href="/#contact" onClick={close}>Get early access</Link>
       </div>

@@ -225,6 +225,13 @@
 .futels-marketing .nav-trigger[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
 .futels-marketing .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .futels-marketing .nav-cta.pill { height: 40px; padding: 0 18px; font-size: 14.5px; }
+.futels-marketing .nav-login {
+  padding: 8px 12px; border-radius: 999px;
+  font-size: 14.5px; color: inherit; text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.futels-marketing .nav-login:hover { background: rgba(0, 0, 0, 0.05); }
+@media (max-width: 640px) { .futels-marketing .nav-login { display: none; } }
 .futels-marketing .nav-menu-btn {
   display: none; place-items: center;
   width: 40px; height: 40px;

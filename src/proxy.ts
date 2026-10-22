@@ -1,18 +1,16 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 
-// Optimistic check only: no session cookie, no entry. The cookie is validated
-// against the database in each page/action (src/lib/auth/session.ts).
-const SESSION_COOKIE = "futels_session";
+// Clerk reads the session on every request. Each private page and action checks it
+// itself with requireUser() (src/lib/auth/session.ts), which sends signed-out
+// visitors to our own /login (not Clerk's hosted page) and back afterwards.
+export default clerkMiddleware({ signInUrl: "/login", signUpUrl: "/signup" });
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/approvals/:path*", "/new/:path*", "/verify-email"],
+  matcher: [
+    // Everything except Next internals, static files and the other apps served
+    // under futels.com (/futels-education, /futels-ai, /futels-agriculture),
+    // which run their own Clerk middleware or have no accounts.
+    "/((?!_next|futels-education|futels-ai|futels-agriculture|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/(api|trpc)(.*)",
+  ],
 };
-
-export function proxy(request: NextRequest) {
-  if (request.cookies.has(SESSION_COOKIE)) return NextResponse.next();
-
-  const loginUrl = new URL("/login", request.url);
-  loginUrl.searchParams.set("next", request.nextUrl.pathname);
-  return NextResponse.redirect(loginUrl);
-}

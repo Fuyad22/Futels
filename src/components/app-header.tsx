@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/logo";
 import { PlusIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
-import { logoutAction } from "@/lib/auth/actions";
+import { UserButton } from "@clerk/nextjs";
 import type { CurrentUser } from "@/lib/auth/session";
 import { cn } from "@/lib/cn";
 
@@ -14,7 +14,7 @@ const LINKS = [
 
 export type AppSection = (typeof LINKS)[number]["key"] | "new";
 
-/** Header for signed-in pages: logo, section links, new request, account initial, log out. */
+/** Header for signed-in pages: logo, section links, new request, and the account menu (Clerk). */
 export function AppHeader({ user, current }: { user: CurrentUser; current: AppSection }) {
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur-md">
@@ -42,17 +42,8 @@ export function AppHeader({ user, current }: { user: CurrentUser; current: AppSe
             <PlusIcon className="h-[15px] w-[15px]" />
             <span className="hidden sm:inline">New request</span>
           </Link>
-          <div
-            title={user.email}
-            className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full bg-[#EFE3D3] font-display text-[13px] font-bold text-[#8a5416] shadow-sm ring-1 ring-black/5"
-          >
-            {user.name.trim().charAt(0).toUpperCase() || "?"}
-          </div>
-          <form action={logoutAction}>
-            <button type="submit" className={buttonVariants({ variant: "ghost" })}>
-              Log out
-            </button>
-          </form>
+          <span className="sr-only">Signed in as {user.email || user.name}</span>
+          <UserButton userProfileUrl="/dashboard/security" afterSwitchSessionUrl="/dashboard" />
         </div>
       </div>
     </header>

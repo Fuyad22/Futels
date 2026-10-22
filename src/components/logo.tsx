@@ -37,12 +37,14 @@ export function Wordmark({ size = 19, product }: { size?: number | string; produ
       <span
         style={{
           fontFamily: "var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif",
-          fontWeight: 680,
-          letterSpacing: "-0.03em",
+          // A product lockup matches the product apps' own logo (e.g. Futels Education):
+          // a lighter "Futels" and the product name in grey.
+          fontWeight: product ? 500 : 680,
+          letterSpacing: product ? "-0.02em" : "-0.03em",
         }}
       >
         Futels
-        {product && <span style={{ fontWeight: 400, opacity: 0.62, letterSpacing: "-0.02em" }}> {product}</span>}
+        {product && <span style={{ fontWeight: 400, color: "#66656b" }}> {product}</span>}
       </span>
     </span>
   );

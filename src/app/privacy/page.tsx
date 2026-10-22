@@ -56,10 +56,13 @@ export default function PrivacyPage() {
 
       <h2>The ফসলবন্ধু farmer app</h2>
       <p>
-        If you choose &ldquo;use my location&rdquo; for the weather, the app rounds your location to about 1 km
-        and sends only that to Open-Meteo to get the forecast. It&rsquo;s saved on your phone or in your browser,
-        not on our servers, and it isn&rsquo;t used for anything else. You can switch back to a district at any
-        time, and the price notebook stays on your device too.
+        If you choose &ldquo;use my location&rdquo; for the weather, the app sends your location rounded to about
+        100 m to our server, which replies with the name of your union, paurashava or city-corporation ward, and
+        sends it rounded to about 1 km to Open-Meteo for the forecast. Our server doesn&rsquo;t store or log it. Only
+        the place name and the 1 km location are saved, on your phone or in your browser, and they aren&rsquo;t used
+        for anything else. You can switch back to a district at any time, and the price notebook stays on your
+        device too. Area boundaries come from the Bangladesh Bureau of Statistics via geoBoundaries
+        (CC BY 3.0 IGO).
       </p>
 
       <h2>Cookies</h2>

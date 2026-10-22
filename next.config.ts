@@ -26,6 +26,8 @@ const AI_ORIGIN = (process.env.FUTELS_AI_ORIGIN || "https://futels-ai.vercel.app
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The union / ward boundaries are read from disk by /api/places (src/lib/places.ts).
+  outputFileTracingIncludes: { "/api/places": ["./src/data/bd-places.json"] },
   async redirects() {
     return [{ source: "/index", destination: "/", permanent: true }];
   },

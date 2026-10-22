@@ -100,7 +100,8 @@ export const PRODUCT_LINES: Product[] = [
     summary: "Make your website faster, work on phones and get found.",
     description:
       "Services for the website you already have, or a new one: designs that work on every screen, faster loading, search engine optimisation (SEO) and visitor analytics.",
-    cta: { label: "Ask about your website", href: WEB_INQUIRY_HREF },
+    cta: { label: "See Futels Web services", href: "/futels-web" },
+    more: { label: "Ask about your website", href: WEB_INQUIRY_HREF },
   },
   {
     key: "agriculture",

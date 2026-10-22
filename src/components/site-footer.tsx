@@ -47,7 +47,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap foot-top">
         <div className="foot-intro">
-          <p className="foot-statement">One sharp tool at a time.</p>
+          <p className="foot-statement">Software for everyday work.</p>
           <p className="foot-tagline">Futels: Future Intelligence Tools.</p>
           <ul className="foot-social" aria-label="Futels on social media">
             {SOCIAL_LINKS.map((link) => {

@@ -20,7 +20,7 @@ export const metadata = pageMetadata({ path: "/" });
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 
 const INTRO =
-  "Futels builds small, focused software for the parts of running a business that still live in email threads and spreadsheets — client approvals, contract renewals, the follow‑up nobody has time for.".split(" ");
+  "We make apps and websites for real, everyday jobs: getting a client to approve your work, running a class and collecting fees, checking on a rice crop. We also build custom websites and apps for other businesses.".split(" ");
 
 export default function HomePage() {
   return (
@@ -39,20 +39,21 @@ export default function HomePage() {
           <div className="wrap hero-center">
             <p className="hero-chip">
               <span className="live-dot" aria-hidden="true" />
-              <span className="chip-studio">Software studio</span>
+              <span className="chip-studio">Software company</span>
               <span className="chip-sep" aria-hidden="true" />
-              Now building a client&#8209;approval tool
+              Made in Bangladesh
             </p>
             <h1 className="hero-title">
-              <span className="line"><span>One sharp</span></span>{" "}
-              <span className="line"><span>tool at a time.</span></span>
+              <span className="line"><span>Software for</span></span>{" "}
+              <span className="line"><span>everyday work.</span></span>
             </h1>
+            <p className="hero-sub">Apps for freelancers, schools, farmers and small businesses, plus custom websites and apps built to order.</p>
             <div className="hero-ctas">
-              <a className="pill pill-dark pill-lg" href="#contact" data-magnetic>
-                Get early access
+              <a className="pill pill-dark pill-lg" href="#tools" data-magnetic>
+                See our products
                 <ArrowRightIcon />
               </a>
-              <a className="pill pill-soft pill-lg" href="#how" data-magnetic>See how it works</a>
+              <a className="pill pill-soft pill-lg" href="#contact" data-magnetic>Contact us</a>
             </div>
           </div>
         </section>
@@ -96,8 +97,8 @@ export default function HomePage() {
           <div className="wrap">
             <div className="section-head" data-reveal>
               <p className="eyebrow">Products</p>
-              <h2>What Futels makes.</h2>
-              <p className="section-sub">Client approvals ships first. The rest follow one at a time &mdash; each only when it&rsquo;s ready.</p>
+              <h2>What we make.</h2>
+              <p className="section-sub">Some of these you can open today, others are still being built. Each card says which.</p>
             </div>
 
             <article className="tool-card tool-featured" data-reveal>
@@ -117,7 +118,7 @@ export default function HomePage() {
                 <p className="tool-kicker mono">First tool</p>
                 <h3 className="tool-name">{FIRST_TOOL.name}</h3>
                 <p className="tool-desc">{FIRST_TOOL.description}</p>
-                <p className="tool-meta">Pricing set at launch &middot; early access gets a preferential rate</p>
+                <p className="tool-meta">Price not set yet &middot; early sign-ups get a lower rate</p>
                 <div className="tool-links">
                   <a className="tool-link" href={FIRST_TOOL.cta.href}>{FIRST_TOOL.cta.label} <ChevronRightIcon /></a>
                   <a className="tool-link" href="#how">How it works <ChevronRightIcon /></a>
@@ -149,9 +150,9 @@ export default function HomePage() {
         <section id="how" className="band band-light how-sec">
           <div className="wrap">
             <div className="section-head" data-reveal>
-              <p className="eyebrow">The product</p>
-              <h2>How it works.</h2>
-              <p className="section-sub">One link replaces the whole email thread. Here&rsquo;s the loop, live.</p>
+              <p className="eyebrow">Client approvals</p>
+              <h2>How client approvals work.</h2>
+              <p className="section-sub">Instead of a long email thread, your client gets one link to check the work, approve it and pay.</p>
             </div>
 
             <div className="rows">
@@ -159,7 +160,7 @@ export default function HomePage() {
                 <div className="row-copy">
                   <span className="step-num mono">01</span>
                   <h3>Send it</h3>
-                  <p>Attach the file, set the deposit, send a link. No account required on their end.</p>
+                  <p>Add the file and the deposit amount, then send your client the link. They don&rsquo;t need an account.</p>
                 </div>
                 <div className="row-card card-soft">
                   <div className="preview-frame demo demo-form">
@@ -180,7 +181,7 @@ export default function HomePage() {
                 <div className="row-copy">
                   <span className="step-num mono">02</span>
                   <h3>They approve</h3>
-                  <p>One round of notes, then approve and pay the deposit &mdash; all from the link.</p>
+                  <p>Your client leaves their notes, approves the work and pays the deposit, all from that link.</p>
                 </div>
                 <div className="row-card card-glow">
                   <div className="preview-frame mini-phone demo demo-phone">
@@ -188,7 +189,7 @@ export default function HomePage() {
                     <div className="mini-from">From <b>Nakshi Studio</b></div>
                     <div className="mini-proj">Brand identity, round 2</div>
                     <div className="mini-file" />
-                    <div className="mini-notes"><span className="type type-4">Love it &mdash; ship it!</span></div>
+                    <div className="mini-notes"><span className="type type-4">Looks great, go ahead!</span></div>
                     <span className="mini-approve">
                       <span className="approve-a">Approve &amp; pay &#2547;15,000</span>
                       <span className="approve-b"><CheckIcon /> Approved &middot; &#2547;15,000 paid</span>
@@ -201,7 +202,7 @@ export default function HomePage() {
                 <div className="row-copy">
                   <span className="step-num mono">03</span>
                   <h3>Stay on top of it</h3>
-                  <p>Every request and its status, in one place &mdash; the dashboard updates the moment a client acts.</p>
+                  <p>See every request and where it stands. The list updates as soon as a client replies.</p>
                 </div>
                 <div className="row-card card-night">
                   <div className="preview-frame demo demo-dash">
@@ -236,29 +237,29 @@ export default function HomePage() {
         <section id="approach" className="band band-light pad">
           <div className="wrap">
             <div className="section-head" data-reveal>
-              <p className="eyebrow">Approach</p>
-              <h2>Great software is mostly what you <span className="accent">leave out.</span></h2>
+              <p className="eyebrow">How we work</p>
+              <h2>Simple apps that are <span className="accent">easy to use.</span></h2>
             </div>
             <div className="principles">
               <div data-reveal style={order(0)}>
                 <div className="principle-card">
                   <div className="p-illo p-narrow" aria-hidden="true"><span /><span /><span /><span /></div>
-                  <div className="principle-word">Narrow.</div>
-                  <p className="principle-copy">One problem per product. If the pitch needs a slide to explain what it does, it isn&rsquo;t narrow enough yet.</p>
+                  <div className="principle-word">One job each.</div>
+                  <p className="principle-copy">Every app solves one problem, so you can learn it in a few minutes.</p>
                 </div>
               </div>
               <div data-reveal style={order(1)}>
                 <div className="principle-card">
                   <div className="p-illo p-ship" aria-hidden="true"><span className="track" /><span className="box" /><span className="flag" /></div>
-                  <div className="principle-word">Ship.</div>
-                  <p className="principle-copy">Small releases, real usage. The roadmap is whatever people actually ask for after using it &mdash; not what we guessed upfront.</p>
+                  <div className="principle-word">Early and often.</div>
+                  <p className="principle-copy">We release early versions, listen to the people using them, and improve what they ask for.</p>
                 </div>
               </div>
               <div data-reveal style={order(2)}>
                 <div className="principle-card">
                   <div className="p-illo p-prune" aria-hidden="true"><span /><span className="cut" /><span /><span className="cut" /></div>
-                  <div className="principle-word">Prune.</div>
-                  <p className="principle-copy">Unused features come back out. Software should get simpler as it matures, not heavier.</p>
+                  <div className="principle-word">Nothing extra.</div>
+                  <p className="principle-copy">Features nobody uses get removed, so the apps stay quick and clear.</p>
                 </div>
               </div>
             </div>
@@ -272,7 +273,7 @@ export default function HomePage() {
               <div className="section-head" data-reveal>
                 <p className="eyebrow">Team</p>
                 <h2>Who&rsquo;s building Futels.</h2>
-                <p className="section-sub">Founder-led and built in Bangladesh, one sharp tool at a time.</p>
+                <p className="section-sub">Futels is run by its founder and built in Bangladesh.</p>
               </div>
               <div className={TEAM.length === 1 ? "founders is-solo" : "founders"}>
                 {TEAM.map((member, i) => (
@@ -316,28 +317,28 @@ export default function HomePage() {
           <div className="wrap">
             <div className="section-head" data-reveal>
               <p className="eyebrow">Progress</p>
-              <h2>Build log.</h2>
+              <h2>What we&rsquo;ve done so far.</h2>
             </div>
             <div className="log">
               <div className="log-entry" data-reveal style={order(0)}>
                 <div className="log-date mono">2026&#8211;09</div>
                 <div className="log-title">Studio founded</div>
-                <div className="log-body">Started Futels. Spending the first weeks scoping the first tool &mdash; something to replace the email thread where clients approve work.</div>
+                <div className="log-body">Started Futels and planned the first app: a simple way for clients to approve work without long email threads.</div>
               </div>
               <div className="log-entry" data-reveal style={order(1)}>
                 <div className="log-date mono">2026&#8211;10</div>
                 <div className="log-title">Product lineup set</div>
-                <div className="log-body">Futels AI, Education, Developer, Agriculture and Security join the roadmap. Futels Developer takes client projects from today; client approvals still ships first.</div>
+                <div className="log-body">Added Futels AI, Education, Developer, Agriculture and Security to the plan. Futels Developer started taking client projects.</div>
               </div>
               <div className="log-entry current" data-reveal style={order(2)}>
                 <div className="log-date mono">2026&#8211;10</div>
-                <div className="log-title">Accounts, and Futels Finance in development</div>
-                <div className="log-body">Sign-up with email verification and two-factor security is built and opens with the beta. Work has started on Futels Finance, a payments platform for businesses to build on.</div>
+                <div className="log-title">First apps online</div>
+                <div className="log-body">Early versions of Futels Education, Futels AI and the Futels Agriculture farmer app are online, with some features opening soon. Accounts with email checks and two-step login are ready for the beta, and work on Futels Finance has begun.</div>
               </div>
               <div className="log-entry upcoming" data-reveal style={order(3)}>
                 <div className="log-date mono">Next</div>
                 <div className="log-title">Closed beta</div>
-                <div className="log-body">A small group of freelancers and agencies try the first version before anyone else.</div>
+                <div className="log-body">A small group of freelancers and agencies will try client approvals first and tell us what to fix.</div>
               </div>
             </div>
           </div>
@@ -348,7 +349,7 @@ export default function HomePage() {
           <div className="wrap faq-grid">
             <div className="section-head" data-reveal>
               <p className="eyebrow">Questions</p>
-              <h2>Before you ask.</h2>
+              <h2>Common questions.</h2>
             </div>
             <div className="faq-list">
               {FAQ.map((item, i) => (
@@ -373,12 +374,12 @@ export default function HomePage() {
             <div className="grain" aria-hidden="true" />
             <div className="wrap-narrow statement-wrap" data-reveal>
               <p className="eyebrow">Get in touch</p>
-              <h2 className="contact-title">Let&rsquo;s build something narrow.</h2>
+              <h2 className="contact-title">Talk to us.</h2>
               <p className="contact-sub">
-                Working in the same space, or want early access when the first tool ships? Leave your email &mdash; a real person reads every one.
+                Want early access, need a website or app built, or have a question? Leave your email and we&rsquo;ll get back to you ourselves.
               </p>
               <SignupForm />
-              <p className="signup-note">We&rsquo;ll never share your email &mdash; no spam, just a note when the first tool ships. Or reach us directly at <a href="mailto:hello@futels.com">hello@futels.com</a>.</p>
+              <p className="signup-note">We won&rsquo;t share your email or send spam. Or write to us directly at <a href="mailto:hello@futels.com">hello@futels.com</a>.</p>
             </div>
           </div>
         </section>
@@ -429,28 +430,32 @@ const TEAM: TeamMember[] = [
 
 const FAQ = [
   {
-    q: "How is this different from DocuSign or HelloSign?",
-    a: "Those are built for signing any document. Futels is built for one specific loop: send the work, get one round of notes, get approved, get the deposit — the exact back-and-forth freelancers run on every project, not a general e‑sign tool.",
+    q: "Which Futels products can I use today?",
+    a: "Futels Developer is taking website and app projects now. Early versions of Futels Education, Futels AI and Futels Agriculture are online, and some of their features are still being switched on. Client approvals, Futels Finance and Futels Security are still being built.",
+  },
+  {
+    q: "How is client approvals different from DocuSign?",
+    a: "DocuSign is for signing any kind of document. Client approvals does one thing: you send your work, the client gives notes, approves it and pays the deposit. It's made for freelancers and agencies, not for contracts in general.",
   },
   {
     q: "Do my clients need to create an account?",
-    a: "No. They open a link, leave their notes, and approve. Nothing to sign up for on their end — that friction is exactly what this replaces.",
+    a: "No. They open the link, leave notes and approve. There is nothing for them to sign up for.",
   },
   {
-    q: "Is the deposit payment handled safely?",
-    a: "Payments run through Stripe directly — Futels never sees or stores card details.",
+    q: "Is the deposit payment safe?",
+    a: "Payments go through Stripe, a well-known payment company. Futels never sees or stores card details.",
   },
   {
     q: "What does it cost?",
-    a: "Not set yet. Early access users get a say in that and a preferential rate once it is.",
+    a: "The price isn't set yet. People who sign up early can tell us what feels fair, and will pay a lower rate.",
   },
   {
     q: "Can Futels build something custom for me?",
     a: "Yes. Through Futels Developer we take on a small number of website, web app and mobile app projects. Email hello@futels.com with what you need and a rough timeline.",
   },
   {
-    q: "When does it launch?",
-    a: "No fixed date — see the build log above. A small closed beta comes first; early access signups hear about it before anyone else.",
+    q: "When does client approvals launch?",
+    a: "There is no fixed date yet. A small test group tries it first, and people on the early access list hear about it before anyone else.",
   },
 ];
 
@@ -517,9 +522,9 @@ function ProductArt({ kind }: { kind: Product["key"] }) {
   if (kind === "education") {
     return (
       <div className="art art-edu">
-        <span className="edu-card"><CapIcon /> Online degrees</span>
-        <span className="edu-card"><SparkleIcon /> Courses</span>
-        <span className="edu-card"><CheckIcon /> Schools</span>
+        <span className="edu-card"><CapIcon /> Online courses</span>
+        <span className="edu-card"><SparkleIcon /> Classes &amp; marks</span>
+        <span className="edu-card"><CheckIcon /> Fees &amp; receipts</span>
       </div>
     );
   }
@@ -528,7 +533,7 @@ function ProductArt({ kind }: { kind: Product["key"] }) {
       <div className="art art-agri">
         <RiceLeaf />
         <div className="agri-chips">
-          <span className="agri-chip agri-found"><LeafIcon /> 3 spots of leaf blast</span>
+          <span className="agri-chip agri-found"><LeafIcon /> Rice disease guide</span>
           <span className="agri-chip">Weather &middot; Prices &middot; Advice</span>
         </div>
       </div>
@@ -577,6 +582,6 @@ function organizationJsonLd() {
       sameAs: ["https://www.linkedin.com/in/fuyad-hassan/", "https://github.com/Fuyad22"],
     },
     description:
-      "Futels is a software studio making small, sharp software one product at a time, from client approvals to payments, AI, education, agriculture and security.",
+      "Futels is a software company in Bangladesh making simple apps for freelancers, schools, farmers and small businesses, and building custom websites and apps.",
   };
 }

@@ -393,6 +393,11 @@
   from { transform: translateY(108%); }
   to { transform: none; }
 }
+.futels-marketing .hero-sub {
+  margin: 26px auto 0; max-width: 40ch;
+  font-size: clamp(17px, 2vw, 20px); color: var(--muted);
+  animation: futels-fade-up 0.9s var(--ease-out) 0.35s both;
+}
 .futels-marketing .hero-ctas {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
   margin-top: 46px;

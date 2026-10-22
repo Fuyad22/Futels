@@ -30,8 +30,8 @@ export const FIRST_TOOL: Product = {
   name: "Client approvals",
   status: "in-development",
   href: "/#how",
-  summary: "Send work, collect one round of notes, get approved and paid.",
-  description: "Send work, collect one round of notes, get approved and paid — all from a single link.",
+  summary: "Get client work approved and paid from one link.",
+  description: "Send your work to a client as one link. They leave notes, approve it and pay the deposit, with no back-and-forth emails.",
   cta: { label: "Get early access", href: "/#contact" },
 };
 
@@ -41,9 +41,9 @@ export const PRODUCT_LINES: Product[] = [
     name: "Futels Finance",
     status: "in-development",
     href: "/#product-finance",
-    summary: "Payments infrastructure businesses build on.",
+    summary: "Take card and mobile-wallet payments online.",
     description:
-      "A payments platform for businesses to build on: accept card and mobile-wallet payments through one API, with wallets and payouts to follow.",
+      "A payment service for businesses: take card and mobile-wallet payments on your website or app. Wallets and payouts will come later.",
     cta: { label: "Get notified", href: "/#contact" },
   },
   {
@@ -53,7 +53,7 @@ export const PRODUCT_LINES: Product[] = [
     href: "/#product-ai",
     summary: "Small AI tools for everyday business work.",
     description:
-      "Small AI-powered tools for everyday business work — like turning a long thread of client feedback into a clear to‑do list.",
+      "Small AI tools that save time on office work, like turning a long list of client comments into a clear to-do list.",
     // A separate app served at /futels-ai (a plain <a> on the card, not next/link).
     cta: { label: "Try Futels AI", href: "/futels-ai" },
   },
@@ -62,9 +62,9 @@ export const PRODUCT_LINES: Product[] = [
     name: "Futels Education",
     status: "in-development",
     href: "/#product-education",
-    summary: "Online degrees, courses and software for schools.",
+    summary: "Online courses, and tools for schools and coaching centres.",
     description:
-      "Software for learning: online degree programmes with partner universities, courses and training, and tools for schools and coaching centres.",
+      "Free online courses in Bangla, and simple tools for schools, madrasas, tutors and coaching centres to manage classes, fees and exam marks.",
     // A separate app served at /futels-education (a plain <a> on the card, not next/link).
     cta: { label: "See Futels Education", href: "/futels-education" },
   },
@@ -73,9 +73,9 @@ export const PRODUCT_LINES: Product[] = [
     name: "Futels Developer",
     status: "taking-projects",
     href: "/#product-developer",
-    summary: "Custom websites and apps now, developer tools later.",
+    summary: "Custom websites and apps, built for you.",
     description:
-      "Custom websites, web apps and mobile apps, built for clients today — with developer tools and APIs to follow.",
+      "We build websites, web apps and mobile apps for businesses. Tell us what you need and we'll tell you the cost and how long it takes.",
     cta: { label: "Start a project", href: PROJECT_INQUIRY_HREF },
   },
   {
@@ -83,9 +83,9 @@ export const PRODUCT_LINES: Product[] = [
     name: "Futels Agriculture",
     status: "in-development",
     href: "/#product-agriculture",
-    summary: "Apps for farmers: advice, weather, prices, disease checks.",
+    summary: "A Bangla app for farmers: weather, crop diseases, prices.",
     description:
-      "Mobile apps for farmers: crop advice, local weather and market prices, and AI that spots plant disease from a photo of a leaf.",
+      "A Bangla app for farmers with local weather, a guide to common rice diseases and a notebook for crop prices. Checking a leaf photo for disease is being worked on.",
     // The Flutter web build in public/futels-agriculture (a plain <a> on the card, not next/link).
     cta: { label: "See Futels Agriculture", href: "/futels-agriculture" },
   },
@@ -96,7 +96,7 @@ export const PRODUCT_LINES: Product[] = [
     href: "/#product-security",
     summary: "Security audits, penetration testing and hardening.",
     description:
-      "Security reviews for websites and apps: audits, penetration testing and hardening, so problems are found and fixed before attackers find them.",
+      "We check websites and apps for security holes and help fix them before someone else finds them.",
     cta: { label: "Get notified", href: "/#contact" },
   },
 ];

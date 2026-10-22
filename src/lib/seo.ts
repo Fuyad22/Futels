@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 export const DEFAULT_TITLE = "Futels: Future Intelligence Tools";
 export const DEFAULT_DESCRIPTION =
-  "Futels is a software studio making small, sharp software one product at a time: client approvals first, then payments with Futels Finance, plus AI, education, agriculture and security tools, and custom websites and apps with Futels Developer.";
+  "Futels is a software company in Bangladesh. We make simple apps for freelancers, schools, farmers and small businesses, covering client approvals, payments, AI, education, agriculture and security, and we build custom websites and apps.";
 
 // A page that sets its own openGraph loses the image inherited from app/opengraph-image.png,
 // so it is listed explicitly.

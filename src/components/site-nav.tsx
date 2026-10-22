@@ -3,19 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/logo";
-import { CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
-import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
+import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
 
 const PRODUCTS = [FIRST_TOOL, ...PRODUCT_LINES];
-const PRODUCT_ICONS: Record<Product["key"], typeof CheckIcon> = {
-  approvals: CheckIcon,
-  finance: CardIcon,
-  ai: SparkleIcon,
-  education: CapIcon,
-  developer: CodeIcon,
-  agriculture: LeafIcon,
-  security: ShieldIcon,
-};
 
 // "/#…" so the links also work from the legal and trust pages.
 const LINKS: { href: string; label: string; isNew?: boolean }[] = [
@@ -137,11 +127,8 @@ export function SiteNav() {
           <div className="panel-list">
             <p className="panel-label">Products</p>
             <div className="panel-grid">
-              {PRODUCTS.map((product) => {
-                const Icon = PRODUCT_ICONS[product.key];
-                return (
+              {PRODUCTS.map((product) => (
                   <Link key={product.key} className="panel-item" href={product.href} onClick={close}>
-                    <span className="panel-icon"><Icon /></span>
                     <span>
                       <span className="panel-item-title">
                         <span className="sr-only">{product.name}</span>
@@ -150,8 +137,7 @@ export function SiteNav() {
                       <span className="panel-item-desc">{product.summary}</span>
                     </span>
                   </Link>
-                );
-              })}
+              ))}
             </div>
           </div>
         </div>

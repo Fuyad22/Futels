@@ -284,14 +284,6 @@
   transition: background-color 0.2s ease;
 }
 .futels-marketing .panel-item:hover { background: var(--soft); }
-.futels-marketing .panel-icon {
-  flex: none; display: grid; place-items: center;
-  width: 36px; height: 36px; border-radius: 11px;
-  background: var(--soft); color: #121212;
-  transition: background-color 0.2s ease;
-}
-.futels-marketing .panel-icon svg { width: 16px; height: 16px; }
-.futels-marketing .panel-item:hover .panel-icon { background: #ffffff; }
 .futels-marketing .panel-item-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 16px; font-weight: 500; }
 .futels-marketing .panel-item-desc { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: #6b6a6e; }
 .futels-marketing .panel-item.is-muted .panel-item-title { color: #45444a; }

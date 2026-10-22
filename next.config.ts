@@ -20,6 +20,9 @@ const securityHeaders = [
 const EDUCATION_ORIGIN = (process.env.FUTELS_EDUCATION_ORIGIN || "https://futels-education.vercel.app").replace(/\/$/, "");
 // Futels AI (repo Fuyad22/futels-ai) works the same way at www.futels.com/futels-ai.
 const AI_ORIGIN = (process.env.FUTELS_AI_ORIGIN || "https://futels-ai.vercel.app").replace(/\/$/, "");
+// Futels Agriculture's farmer app is Flutter, built to static files in public/futels-agriculture
+// by futels-agriculture/app/tool/publish_web.sh. Files there are served as they are; the bare
+// path needs its index.html.
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -32,6 +35,7 @@ const nextConfig: NextConfig = {
       { source: "/futels-education/:path+", destination: `${EDUCATION_ORIGIN}/futels-education/:path+` },
       { source: "/futels-ai", destination: `${AI_ORIGIN}/futels-ai` },
       { source: "/futels-ai/:path+", destination: `${AI_ORIGIN}/futels-ai/:path+` },
+      { source: "/futels-agriculture", destination: "/futels-agriculture/index.html" },
     ];
   },
   async headers() {

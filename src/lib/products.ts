@@ -86,7 +86,8 @@ export const PRODUCT_LINES: Product[] = [
     summary: "Apps for farmers: advice, weather, prices, disease checks.",
     description:
       "Mobile apps for farmers: crop advice, local weather and market prices, and AI that spots plant disease from a photo of a leaf.",
-    cta: { label: "Get notified", href: "/#contact" },
+    // The Flutter web build in public/futels-agriculture (a plain <a> on the card, not next/link).
+    cta: { label: "See Futels Agriculture", href: "/futels-agriculture" },
   },
   {
     key: "security",

@@ -1,11 +1,11 @@
 {
-  "name": "Futels কৃষি",
-  "short_name": "Futels কৃষি",
+  "name": "ফসলবন্ধু · Futels Agriculture",
+  "short_name": "ফসলবন্ধু",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#F7F5EF",
   "theme_color": "#5C7C6E",
-  "description": "ধানের রোগ চেনা, আবহাওয়া আর বাজারদর খাতা: কৃষকের জন্য Futels কৃষি।",
+  "description": "ধানের রোগ চেনা, আবহাওয়া আর বাজারদর খাতা: কৃষকের জন্য ফসলবন্ধু, Futels Agriculture-এর অ্যাপ।",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

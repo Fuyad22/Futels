@@ -10,7 +10,7 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
 };
 
 export type Product = {
-  key: "approvals" | "finance" | "ai" | "education" | "developer" | "agriculture" | "security";
+  key: "approvals" | "finance" | "ai" | "education" | "developer" | "web" | "agriculture" | "security";
   name: string;
   /** The word after "Futels" in the product's logo lockup. */
   brand: string;
@@ -28,6 +28,9 @@ export type Product = {
 
 export const PROJECT_INQUIRY_HREF =
   "mailto:hello@futels.com?subject=Project%20inquiry%20%E2%80%94%20Futels%20Developer";
+
+export const WEB_INQUIRY_HREF =
+  "mailto:hello@futels.com?subject=Website%20work%20%E2%80%94%20Futels%20Web";
 
 export const FIRST_TOOL: Product = {
   key: "approvals",
@@ -87,6 +90,17 @@ export const PRODUCT_LINES: Product[] = [
       "We build websites, web apps and mobile apps for businesses. Tell us what you need and we'll tell you the cost and how long it takes.",
     cta: { label: "Start a project", href: PROJECT_INQUIRY_HREF },
     more: { label: "See past work", href: "/work" },
+  },
+  {
+    key: "web",
+    name: "Futels Web",
+    brand: "Web",
+    status: "taking-projects",
+    href: "/#product-web",
+    summary: "Make your website faster, work on phones and get found.",
+    description:
+      "Services for the website you already have, or a new one: designs that work on every screen, faster loading, search engine optimisation (SEO) and visitor analytics.",
+    cta: { label: "Ask about your website", href: WEB_INQUIRY_HREF },
   },
   {
     key: "agriculture",

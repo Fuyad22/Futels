@@ -529,6 +529,21 @@ function ProductArt({ kind }: { kind: Product["key"] }) {
       </div>
     );
   }
+  if (kind === "web") {
+    return (
+      <div className="art art-web">
+        <div className="web-devices" aria-hidden="true">
+          <span className="web-desktop"><span className="web-bar" /><span className="web-line" /><span className="web-line short" /></span>
+          <span className="web-phone"><span className="web-line" /><span className="web-line short" /></span>
+        </div>
+        <div className="art-list">
+          <span className="art-item"><CheckIcon /> Fits every screen</span>
+          <span className="art-item"><CheckIcon /> Loads fast</span>
+          <span className="art-item"><CheckIcon /> Found on Google</span>
+        </div>
+      </div>
+    );
+  }
   if (kind === "agriculture") {
     return (
       <div className="art art-agri">

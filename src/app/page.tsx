@@ -580,24 +580,54 @@ function ProductArt({ kind }: { kind: Product["key"] }) {
   );
 }
 
+// What search engines read about Futels: the site's name (shown above the address in results),
+// who runs it and what it does. Only facts that are true today: no ratings, prices or street address.
 function organizationJsonLd() {
   const url = siteUrl();
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Futels",
-    alternateName: "Futels: Future Intelligence Tools",
-    url,
-    logo: `${url}/icons/futels-512.png`,
-    email: "hello@futels.com",
-    sameAs: SOCIAL_LINKS.map((link) => link.href),
-    founder: {
-      "@type": "Person",
-      name: "Fuyad Hassan",
-      jobTitle: "Founder & CEO",
-      sameAs: ["https://www.linkedin.com/in/fuyad-hassan/", "https://github.com/Fuyad22"],
-    },
-    description:
-      "Futels is a software company in Bangladesh making simple apps for freelancers, schools, farmers and small businesses, and building custom websites and apps.",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${url}/#website`,
+        url,
+        name: "Futels",
+        alternateName: ["Futels: Future Intelligence Tools", "Futels Technology"],
+        inLanguage: "en",
+        publisher: { "@id": `${url}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${url}/#organization`,
+        name: "Futels",
+        alternateName: "Futels: Future Intelligence Tools",
+        url,
+        logo: `${url}/icons/futels-512.png`,
+        image: `${url}/opengraph-image.png`,
+        email: "hello@futels.com",
+        description:
+          "Futels is a software company in Bangladesh making simple apps for freelancers, schools, farmers and small businesses, and building custom websites and apps.",
+        address: { "@type": "PostalAddress", addressCountry: "BD" },
+        areaServed: "Bangladesh",
+        knowsAbout: ["Custom website development", "Web and mobile app development", "Education software", "Agriculture apps", "Client approvals and payments"],
+        sameAs: SOCIAL_LINKS.map((link) => link.href),
+        founder: {
+          "@type": "Person",
+          name: "Fuyad Hassan",
+          jobTitle: "Founder & CEO",
+          image: `${url}/team/fuyad-hassan.jpg`,
+          sameAs: ["https://www.linkedin.com/in/fuyad-hassan/", "https://github.com/Fuyad22", "https://fuyad22.github.io/fuyad/"],
+        },
+        makesOffer: {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Custom websites, web apps and mobile apps",
+            provider: { "@id": `${url}/#organization` },
+            areaServed: "Bangladesh",
+          },
+        },
+      },
+    ],
   };
 }

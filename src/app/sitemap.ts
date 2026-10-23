@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, lastModified: updated, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/futels-web`, lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/work`, lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
+    // Futels Agriculture's web app is static files here; Education and AI have their own sitemaps.
+    { url: `${base}/futels-agriculture`, lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/trust`, lastModified: updated, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/privacy`, lastModified: updated, changeFrequency: "yearly", priority: 0.4 },
     { url: `${base}/terms`, lastModified: updated, changeFrequency: "yearly", priority: 0.4 },

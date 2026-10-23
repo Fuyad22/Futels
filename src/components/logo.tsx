@@ -29,12 +29,11 @@ export function LogoMark({ className, style }: { className?: string; style?: CSS
 }
 
 /** Mark + "Futels" lockup. The text takes the surrounding colour (white on dark, ink on light).
- *  With `product`, the product's name follows in a lighter weight: "Futels Education".
- *  `mark={false}` drops the F for lists where it would repeat on every row (the product menu). */
-export function Wordmark({ size = 19, product, mark = true }: { size?: number | string; product?: string; mark?: boolean }) {
+ *  With `product`, the product's name follows in a lighter weight: "Futels Education". */
+export function Wordmark({ size = 19, product }: { size?: number | string; product?: string }) {
   return (
     <span className="inline-flex items-center" style={{ fontSize: size, gap: "0.28em", lineHeight: 1 }}>
-      {mark && <LogoMark style={{ height: "0.92em", width: "auto", flex: "none" }} />}
+      <LogoMark style={{ height: "0.92em", width: "auto", flex: "none" }} />
       <span
         style={{
           fontFamily: "var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif",
@@ -47,6 +46,24 @@ export function Wordmark({ size = 19, product, mark = true }: { size?: number | 
         Futels
         {product && <span style={{ fontWeight: 400, color: "#66656b" }}> {product}</span>}
       </span>
+    </span>
+  );
+}
+
+/** Just a product's name ("Education"), in the same type as the lockup. For lists where every
+ *  row would otherwise start with "Futels" (the product menu). */
+export function ProductName({ size = 17, children }: { size?: number | string; children: string }) {
+  return (
+    <span
+      style={{
+        fontSize: size,
+        lineHeight: 1,
+        fontFamily: "var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif",
+        fontWeight: 500,
+        letterSpacing: "-0.02em",
+      }}
+    >
+      {children}
     </span>
   );
 }

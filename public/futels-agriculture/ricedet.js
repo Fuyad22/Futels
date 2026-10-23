@@ -1,0 +1,71 @@
+// The rice leaf photo check, run entirely in the browser with onnxruntime-web: the photo
+// never leaves the phone. The engine (~14 MB) and the model load only when the photo
+// check is first used, then the browser caches them.
+(function () {
+  "use strict";
+  const base = new URL("./", document.baseURI); // .../futels-agriculture/
+  let ready = null;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("could not load " + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  function load() {
+    if (!ready) {
+      ready = (async () => {
+        if (!window.ort) await loadScript(new URL("ort/ort.wasm.min.js", base).href);
+        ort.env.wasm.wasmPaths = new URL("ort/", base).href;
+        ort.env.wasm.numThreads = 1; // more threads would need cross-origin isolation headers
+        const meta = await (await fetch(new URL("model/rice-classifier.json", base))).json();
+        const session = await ort.InferenceSession.create(new URL("model/rice-classifier.onnx", base).href, {
+          executionProviders: ["wasm"],
+        });
+        return { meta, session };
+      })().catch((e) => {
+        ready = null; // let the next try start again (e.g. after a dropped connection)
+        throw e;
+      });
+    }
+    return ready;
+  }
+
+  // Same preparation as in training: shorter side to `resize`, centre crop `input`,
+  // ImageNet mean/std, channels first.
+  async function toTensor(bytes, meta) {
+    const bitmap = await createImageBitmap(new Blob([bytes]), { imageOrientation: "from-image" });
+    const size = meta.input;
+    const scale = meta.resize / Math.min(bitmap.width, bitmap.height);
+    const w = bitmap.width * scale, h = bitmap.height * scale;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bitmap, (size - w) / 2, (size - h) / 2, w, h);
+    bitmap.close && bitmap.close();
+    const px = ctx.getImageData(0, 0, size, size).data;
+    const plane = size * size, data = new Float32Array(3 * plane);
+    for (let i = 0; i < plane; i++) {
+      for (let c = 0; c < 3; c++) data[c * plane + i] = (px[i * 4 + c] / 255 - meta.mean[c]) / meta.std[c];
+    }
+    return new ort.Tensor("float32", data, [1, 3, size, size]);
+  }
+
+  async function classify(bytes) {
+    const { meta, session } = await load();
+    const out = await session.run({ image: await toTensor(bytes, meta) });
+    const logits = Array.from(out.logits.data);
+    const max = Math.max(...logits);
+    const exp = logits.map((v) => Math.exp(v - max));
+    const sum = exp.reduce((a, b) => a + b, 0);
+    return { classes: meta.classes, probs: exp.map((v) => v / sum) };
+  }
+
+  window.futelsRice = { classify, warmUp: () => load().then(() => true) };
+})();

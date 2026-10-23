@@ -59,7 +59,8 @@ export default function PrivacyPage() {
         the place name and the 1 km location are saved, on your phone or in your browser, and they aren&rsquo;t used
         for anything else. You can switch back to a district at any time, and the price notebook stays on your
         device too. Area boundaries come from the Bangladesh Bureau of Statistics via geoBoundaries
-        (CC BY 3.0 IGO).
+        (CC BY 3.0 IGO). The photo check runs inside your browser: leaf photos are checked on your
+        phone and are never uploaded to us or anyone else.
       </p>
 
       <h2>Cookies</h2>

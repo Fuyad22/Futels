@@ -29,11 +29,12 @@ export function LogoMark({ className, style }: { className?: string; style?: CSS
 }
 
 /** Mark + "Futels" lockup. The text takes the surrounding colour (white on dark, ink on light).
- *  With `product`, the product's name follows in a lighter weight: "Futels Education". */
-export function Wordmark({ size = 19, product }: { size?: number | string; product?: string }) {
+ *  With `product`, the product's name follows in a lighter weight: "Futels Education".
+ *  `mark={false}` drops the F for lists where it would repeat on every row (the product menu). */
+export function Wordmark({ size = 19, product, mark = true }: { size?: number | string; product?: string; mark?: boolean }) {
   return (
     <span className="inline-flex items-center" style={{ fontSize: size, gap: "0.28em", lineHeight: 1 }}>
-      <LogoMark style={{ height: "0.92em", width: "auto", flex: "none" }} />
+      {mark && <LogoMark style={{ height: "0.92em", width: "auto", flex: "none" }} />}
       <span
         style={{
           fontFamily: "var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif",

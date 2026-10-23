@@ -140,7 +140,7 @@ export function SiteNav() {
                     <span>
                       <span className="panel-item-title">
                         <span className="sr-only">{product.name}</span>
-                        <span aria-hidden="true"><Wordmark size={17} product={product.brand} /></span> <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
+                        <span aria-hidden="true"><Wordmark size={17} product={product.brand} mark={false} /></span> <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
                       </span>
                       <span className="panel-item-desc">{product.summary}</span>
                     </span>
@@ -158,7 +158,7 @@ export function SiteNav() {
             <li key={product.key}>
               <Link href={product.href} onClick={close}>
                 <span className="sr-only">{product.name}</span>
-                <span aria-hidden="true"><Wordmark size={18} product={product.brand} /></span> <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
+                <span aria-hidden="true"><Wordmark size={18} product={product.brand} mark={false} /></span> <span className={`panel-tag tag-${product.status}`}>{STATUS_LABEL[product.status]}</span>
               </Link>
             </li>
           ))}

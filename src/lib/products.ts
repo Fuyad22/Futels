@@ -97,9 +97,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Web",
     status: "taking-projects",
     href: "/#product-web",
-    summary: "Make your website faster, work on phones and get found.",
+    summary: "Make the website you have faster, work on phones and get found.",
     description:
-      "Services for the website you already have, or a new one: designs that work on every screen, faster loading, search engine optimisation (SEO) and visitor analytics.",
+      "For the website you already have: make it work on every screen, load faster, show up in search (SEO) and see who visits with analytics.",
     cta: { label: "See Futels Web services", href: "/futels-web" },
     more: { label: "Ask about your website", href: WEB_INQUIRY_HREF },
   },

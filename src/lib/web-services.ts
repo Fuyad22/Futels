@@ -1,4 +1,5 @@
-// What Futels Web offers, shown on /futels-web. Keep it to work we actually do:
+// What Futels Web offers, shown on /futels-web: making an existing website better.
+// Building new sites and apps is Futels Developer. Keep it to work we actually do:
 // no prices until they're set, no ranking guarantees, no results we can't show.
 
 export type WebService = {
@@ -47,16 +48,6 @@ export const WEB_SERVICES: WebService[] = [
       "Google Analytics 4, or a privacy-friendly alternative",
       "Track the actions that matter: enquiries, calls, orders",
       "A simple dashboard you can read without help",
-    ],
-  },
-  {
-    slug: "web-development",
-    name: "Web development",
-    summary: "A new website, or a rebuild of one that's become hard to change.",
-    includes: [
-      "Fast, modern sites built to work on every screen from the start",
-      "Contact forms, booking and payment links",
-      "Handed over with the access and code, so it stays yours",
     ],
   },
 ];

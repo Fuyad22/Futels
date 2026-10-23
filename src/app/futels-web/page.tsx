@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/futels-web",
   title: "Futels Web",
   description:
-    "Website services from Futels: responsive design, faster loading, SEO, visitor analytics and web development, for the site you have or a new one.",
+    "Website services from Futels for the site you already have: responsive design, faster loading, SEO and visitor analytics.",
 });
 
 export default function FutelsWebPage() {
@@ -23,8 +23,8 @@ export default function FutelsWebPage() {
             <p className="eyebrow">Futels Web</p>
             <h1 className="legal-title">Websites that work on every screen, load fast and get found.</h1>
             <p className="legal-intro">
-              Services for the website you already have, or a new one. Send us the link and tell us what isn&rsquo;t
-              working: we&rsquo;ll tell you what we&rsquo;d change, what it costs and how long it takes.
+              Services for the website you already have. Send us the link and tell us what isn&rsquo;t working:
+              we&rsquo;ll tell you what we&rsquo;d change, what it costs and how long it takes.
             </p>
           </header>
 
@@ -41,6 +41,11 @@ export default function FutelsWebPage() {
                 </article>
               ))}
             </div>
+            <p className="fw-build-note">
+              Need a new website or app built? That&rsquo;s{" "}
+              <Link href="/#product-developer">Futels Developer</Link>: tell us what you need and we&rsquo;ll quote
+              the cost and the time.
+            </p>
           </section>
 
           <section className="fw-how" aria-labelledby="fw-how-title">
@@ -63,8 +68,8 @@ export default function FutelsWebPage() {
           <section className="work-cta" aria-labelledby="fw-cta-title">
             <h2 id="fw-cta-title">Want your website looked at?</h2>
             <p>
-              Email us the link and what you&rsquo;d like to improve. For a bigger web or mobile app, see{" "}
-              <Link href="/#product-developer">Futels Developer</Link> and <Link href="/work">past work</Link>.
+              Email us the link and what you&rsquo;d like to improve. To see what we&rsquo;ve built, look at{" "}
+              <Link href="/work">past work</Link>.
             </p>
             <a className="pill pill-dark pill-lg" href={WEB_INQUIRY_HREF}>Ask about your website</a>
           </section>

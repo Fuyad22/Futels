@@ -600,7 +600,7 @@ function organizationJsonLd() {
         "@type": "Organization",
         "@id": `${url}/#organization`,
         name: "Futels",
-        alternateName: "Futels: Future Intelligence Tools",
+        alternateName: ["Futels Technology", "Futels: Future Intelligence Tools"],
         url,
         logo: `${url}/icons/futels-512.png`,
         image: `${url}/opengraph-image.png`,

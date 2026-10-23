@@ -90,7 +90,7 @@ export function SiteFooter() {
       </div>
       <div className="foot-bottom">
         <div className="wrap foot-bottom-row">
-          <span className="mono">&copy; 2026 Futels &middot; v0.1</span>
+          <span className="mono">&copy; 2026 Futels Technology &middot; v0.1</span>
           <span className="foot-bottom-links">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>

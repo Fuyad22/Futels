@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   applicationName: "Futels",
   keywords: [
     "Futels",
+    "Futels Technology",
+    "Futels Bangladesh",
+    "software company Bangladesh",
     "client approval software",
     "payments platform",
     "software studio Bangladesh",

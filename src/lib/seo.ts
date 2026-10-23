@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 // every page points search engines and link previews at its own www.futels.com URL
 // (not the homepage, and not a variant with ?next=… or a different host).
 
-export const DEFAULT_TITLE = "Futels: Software Company in Bangladesh, Websites & Apps";
+export const DEFAULT_TITLE = "Futels Technology: Software Company in Bangladesh";
 export const DEFAULT_DESCRIPTION =
-  "Futels is a software company in Bangladesh. We build custom websites and apps, and make tools for schools, farmers and freelancers.";
+  "Futels Technology (Futels) is a software company in Bangladesh. We build custom websites and apps, and make tools for schools, farmers and freelancers.";
 
 // A page that sets its own openGraph loses the image inherited from app/opengraph-image.png,
 // so it is listed explicitly.

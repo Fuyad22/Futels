@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     >
       <h2>Who we are</h2>
       <p>
-        Futels is a software studio. In this policy, &ldquo;Futels&rdquo;, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean
+        Futels, also known as Futels Technology, is a software company in Bangladesh. In this policy, &ldquo;Futels&rdquo;, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean
         the team behind the Futels website and apps. Questions about your data go to{" "}
         <a href="mailto:hello@futels.com">hello@futels.com</a>.
       </p>

@@ -21,7 +21,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: "/#about", label: "Team" },
       { href: "/#log", label: "Build log" },
       { href: "/#faq", label: "FAQ" },
-      { href: "mailto:hello@futels.com", label: "Contact" },
+      { href: "mailto:support@futels.tech", label: "Contact" },
     ],
   },
   {
@@ -94,7 +94,7 @@ export function SiteFooter() {
           <span className="foot-bottom-links">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>
-            <a href="mailto:hello@futels.com">hello@futels.com</a>
+            <a href="mailto:support@futels.tech">support@futels.tech</a>
           </span>
         </div>
       </div>

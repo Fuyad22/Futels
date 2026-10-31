@@ -12,7 +12,7 @@ export default function AppleIcon() {
   const top = (size.height - MARK_VIEWBOX.height * SCALE) / 2;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#121212" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#ffffff" }}>
         {MARK_BLOCKS.map((block) => (
           <div
             key={block.fill}

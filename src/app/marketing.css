@@ -1652,3 +1652,21 @@
 @media (max-width: 640px) {
   .futels-marketing .fw-services, .futels-marketing .fw-steps { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===== /founder ===== */
+.futels-marketing .founder-hero {
+  display: grid; grid-template-columns: minmax(200px, 320px) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 56px); align-items: center;
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+@media (max-width: 720px) { .futels-marketing .founder-hero { grid-template-columns: minmax(0, 1fr); } }
+.futels-marketing .founder-portrait { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 24px; background: var(--soft); }
+.futels-marketing .founder-portrait img { object-fit: cover; }
+.futels-marketing .founder-facts { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: #3c3b40; }
+.futels-marketing .founder-facts span { display: inline-block; min-width: 6.5em; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.futels-marketing .founder-section { max-width: 760px; }
+.futels-marketing .founder-builds { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 14px; }
+.futels-marketing .founder-builds li { display: grid; gap: 2px; }
+.futels-marketing .founder-builds a { font-weight: 500; }
+.futels-marketing .founder-builds span { font-size: 15px; color: var(--muted); }
+.futels-marketing .founder-contact { margin-top: 14px; font-size: 14px; }

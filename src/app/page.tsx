@@ -11,6 +11,7 @@ import { PaymentCard } from "@/components/payment-card";
 import { RiceLeaf } from "@/components/rice-leaf";
 import { ArrowRightIcon, CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
+import { FOUNDER, founderPersonJsonLd } from "@/lib/founder";
 import { siteUrl } from "@/lib/site-url";
 import "./marketing.css";
 import { pageMetadata } from "@/lib/seo";
@@ -292,7 +293,7 @@ export default function HomePage() {
                       )}
                     </div>
                     <div className="member-body">
-                      <h3 className="founder-name">{member.name}</h3>
+                      <h3 className="founder-name"><a href="/founder">{member.name}</a></h3>
                       <p className="founder-role mono">{member.role}</p>
                       {member.education && <p className="founder-edu">{member.education}</p>}
                       <p className="founder-bio">{member.bio}</p>
@@ -414,20 +415,7 @@ const initialsOf = (name: string) =>
     .map((part) => part.charAt(0).toUpperCase())
     .join("");
 
-const TEAM: TeamMember[] = [
-  {
-    name: "Fuyad Hassan",
-    role: "Founder & CEO",
-    education: "BSc in Software Engineering, Metropolitan University, Bangladesh",
-    bio: "Founded Futels Technology to build small, sharp software for the way businesses actually work, starting with client approvals and payments. A full-stack and machine-learning developer who builds every Futels product from design to deployment.",
-    photo: "/team/fuyad-hassan.jpg",
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/fuyad-hassan/" },
-      { label: "GitHub", href: "https://github.com/Fuyad22" },
-      { label: "Portfolio", href: "https://fuyad22.github.io/fuyad/" },
-    ],
-  },
-];
+const TEAM: TeamMember[] = [FOUNDER];
 
 const FAQ = [
   {
@@ -611,13 +599,7 @@ function organizationJsonLd() {
         areaServed: "Bangladesh",
         knowsAbout: ["Custom website development", "Web and mobile app development", "Education software", "Agriculture apps", "Client approvals and payments"],
         sameAs: SOCIAL_LINKS.map((link) => link.href),
-        founder: {
-          "@type": "Person",
-          name: "Fuyad Hassan",
-          jobTitle: "Founder & CEO",
-          image: `${url}/team/fuyad-hassan.jpg`,
-          sameAs: ["https://www.linkedin.com/in/fuyad-hassan/", "https://github.com/Fuyad22", "https://fuyad22.github.io/fuyad/"],
-        },
+        founder: { ...founderPersonJsonLd(url) },
         makesOffer: {
           "@type": "Offer",
           itemOffered: {

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
       <p>
         Futels, also known as Futels Technology, is a software company in Bangladesh. In this policy, &ldquo;Futels&rdquo;, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean
         the team behind the Futels website and apps. Questions about your data go to{" "}
-        <a href="mailto:hello@futels.com">hello@futels.com</a>.
+        <a href="mailto:support@futels.tech">support@futels.tech</a>.
       </p>
 
       <h2>What we collect</h2>
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
         You can change your name, email, phone and password, and delete your account with everything you&rsquo;ve
         sent, yourself in Account and security. You can also ask for a copy of your data or ask us to correct or delete
         it. Email{" "}
-        <a href="mailto:hello@futels.com">hello@futels.com</a> from the address on your account and we&rsquo;ll reply
+        <a href="mailto:support@futels.tech">support@futels.tech</a> from the address on your account and we&rsquo;ll reply
         within 30 days. You can turn on two-step login any time in Account and security.
       </p>
 

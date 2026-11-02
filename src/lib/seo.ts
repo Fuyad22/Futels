@@ -14,7 +14,7 @@ const SHARE_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Futels: Future Intelligence Tools. The Futels logo on black with the product lines Approvals, Finance, AI, Education, Developer, Agriculture and Security.",
+  alt: "Futels: Future Intelligence Tools. The Futels logo on black with the product lines Finance, AI, Education, Developer, Agriculture and Security.",
 };
 
 /** Metadata for a public page: canonical URL plus matching Open Graph and X/Twitter tags. */

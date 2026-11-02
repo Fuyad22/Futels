@@ -77,7 +77,7 @@ export default function TrustPage() {
 
       <h2 id="disclosure">Report a vulnerability</h2>
       <p>
-        If you find a security problem, email <a href="mailto:hello@futels.com">hello@futels.com</a> with the steps to
+        If you find a security problem, email <a href="mailto:support@futels.tech">support@futels.tech</a> with the steps to
         reproduce it. We aim to reply within three working days.
       </p>
       <ul>

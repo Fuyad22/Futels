@@ -7,7 +7,7 @@ export const FOUNDER = {
   role: "Founder & CEO",
   company: "Futels Technology",
   education: "BSc in Software Engineering, Metropolitan University, Bangladesh",
-  bio: "Founded Futels Technology to build small, sharp software for the way businesses actually work, starting with client approvals and payments. A full-stack and machine-learning developer who builds every Futels product from design to deployment.",
+  bio: "Founded Futels Technology to build small, sharp software for the way people actually work, starting with tools for schools, farmers and freelancers. A full-stack and machine-learning developer who builds every Futels product from design to deployment.",
   photo: "/team/fuyad-hassan.jpg",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/fuyad-hassan/" },

@@ -213,7 +213,7 @@ export async function joinWaitlistAction(
     console.error("Waitlist signup failed", error);
     return {
       status: "error",
-      message: "Something went wrong on our side. Please try again, or email hello@futels.com.",
+      message: "Something went wrong on our side. Please try again, or email support@futels.tech.",
     };
   }
   // Same answer for new and existing emails, so the form can't be used to

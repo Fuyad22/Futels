@@ -27,7 +27,7 @@ export default function TermsPage() {
         <li>Keep your password private. We recommend turning on two-step login.</li>
         <li>You&rsquo;re responsible for what happens in your account.</li>
         <li>
-          Tell us straight away at <a href="mailto:hello@futels.com">hello@futels.com</a> if you think someone else has
+          Tell us straight away at <a href="mailto:support@futels.tech">support@futels.tech</a> if you think someone else has
           used it.
         </li>
       </ul>
@@ -92,7 +92,7 @@ export default function TermsPage() {
 
       <h2>11. Contact</h2>
       <p>
-        Questions about these terms: <a href="mailto:hello@futels.com">hello@futels.com</a>.
+        Questions about these terms: <a href="mailto:support@futels.tech">support@futels.tech</a>.
       </p>
     </LegalPage>
   );

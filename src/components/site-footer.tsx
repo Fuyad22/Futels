@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
-import { FIRST_TOOL, PRODUCT_LINES } from "@/lib/products";
+import { PRODUCT_LINES } from "@/lib/products";
 import { SOCIAL_LINKS } from "@/lib/social";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon };
@@ -11,7 +11,7 @@ type FooterLink = { href: string; label: string };
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Products",
-    links: [FIRST_TOOL, ...PRODUCT_LINES].map((product) => ({ href: product.href, label: product.name })),
+    links: PRODUCT_LINES.map((product) => ({ href: product.href, label: product.name })),
   },
   {
     title: "Company",

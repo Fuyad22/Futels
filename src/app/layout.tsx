@@ -38,8 +38,6 @@ export const metadata: Metadata = {
     "Futels Technology",
     "Futels Bangladesh",
     "software company Bangladesh",
-    "client approval software",
-    "payments platform",
     "software studio Bangladesh",
     "custom web development",
     "AI tools for business",

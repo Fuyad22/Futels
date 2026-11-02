@@ -4,13 +4,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Show, UserButton } from "@clerk/nextjs";
 import { ProductName, Wordmark } from "@/components/logo";
-import { FIRST_TOOL, PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
+import { PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
 
-const PRODUCTS = [FIRST_TOOL, ...PRODUCT_LINES];
+const PRODUCTS = PRODUCT_LINES;
 
 // "/#…" so the links also work from the legal and trust pages.
 const LINKS: { href: string; label: string; isNew?: boolean }[] = [
-  { href: "/#how", label: "How it works" },
   { href: "/#product-finance", label: "Finance", isNew: true },
   { href: "/#log", label: "Build log" },
   { href: "/#approach", label: "Approach" },

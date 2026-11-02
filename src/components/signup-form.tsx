@@ -14,7 +14,7 @@ export function SignupForm() {
     if (state.status !== "fallback") return;
     const subject = encodeURIComponent("Early access");
     const body = encodeURIComponent(`Sign me up for early access to Futels.\n\nMy email: ${state.email}`);
-    window.location.href = `mailto:hello@futels.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:support@futels.tech?subject=${subject}&body=${body}`;
   }, [state]);
 
   if (state.status === "joined") {

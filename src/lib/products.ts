@@ -27,11 +27,12 @@ export type Product = {
 };
 
 export const PROJECT_INQUIRY_HREF =
-  "mailto:hello@futels.com?subject=Project%20inquiry%20%E2%80%94%20Futels%20Developer";
+  "mailto:support@futels.tech?subject=Project%20inquiry%20%E2%80%94%20Futels%20Developer";
 
 export const WEB_INQUIRY_HREF =
-  "mailto:hello@futels.com?subject=Website%20work%20%E2%80%94%20Futels%20Web";
+  "mailto:support@futels.tech?subject=Website%20work%20%E2%80%94%20Futels%20Web";
 
+// Client approvals: hidden from the public site until it launches (the /approvals app code is kept).
 export const FIRST_TOOL: Product = {
   key: "approvals",
   name: "Client approvals",

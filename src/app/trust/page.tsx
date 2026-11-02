@@ -5,7 +5,7 @@ export const metadata = pageMetadata({
   path: "/trust",
   title: "Trust & security",
   description:
-    "How Futels protects accounts, sessions, payments and your clients' work, what is still in progress, and how to report a vulnerability.",
+    "How Futels protects accounts, sessions and payments, what is still in progress, and how to report a vulnerability.",
 });
 
 // Every statement here must stay true to the code. Update this page when the
@@ -16,7 +16,7 @@ export default function TrustPage() {
       eyebrow="Trust"
       title="Trust & security"
       updated="22 October 2026"
-      intro="Futels handles your clients’ work and, soon, payments. Here is exactly how we protect them, and what’s still in progress."
+      intro="Futels handles your account and, soon, payments. Here is exactly how we protect them, and what’s still in progress."
     >
       <h2>Accounts</h2>
       <ul>
@@ -32,8 +32,8 @@ export default function TrustPage() {
         <li>Clerk confirms your email address or phone number before the account is used.</li>
         <li>In Account and security you can see the devices you&rsquo;re signed in on and sign any of them out.</li>
         <li>
-          Deleting your account removes it from Clerk, and the approval requests you sent are deleted from our database
-          at the same time.
+          Deleting your account removes it from Clerk, and any data stored with your account is deleted from our
+          database at the same time.
         </li>
       </ul>
 
@@ -48,12 +48,6 @@ export default function TrustPage() {
           Camera and microphone access are switched off for the whole site. Location is too, except in the
           ফসলবন্ধু farmer app, which can ask for your approximate location to show the local weather.
         </li>
-      </ul>
-
-      <h2>Your clients&rsquo; work</h2>
-      <ul>
-        <li>Each request has its own link containing a random code, and only you see your requests in your dashboard.</li>
-        <li>Anyone with a request&rsquo;s link can open it, so share it only with your client.</li>
       </ul>
 
       <h2>Payments</h2>

@@ -47,11 +47,7 @@ export default function TermsPage() {
       <h2>4. Your content</h2>
       <p>
         What you write and upload stays yours. You let Futels store, process and show it only as needed to run the
-        service, for example showing a request to the client you sent it to.
-      </p>
-      <p>
-        <strong>Review links:</strong> anyone with a request&rsquo;s link can open it, so share it only with your
-        client.
+        service.
       </p>
 
       <h2>5. Payments</h2>

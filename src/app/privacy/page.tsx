@@ -34,12 +34,8 @@ export default function PrivacyPage() {
           from Google.
         </li>
         <li>
-          <strong>Approval requests you create.</strong> Your client&rsquo;s name and email, the project title, file
-          name, your notes, the deposit amount, the request&rsquo;s status and its dates and times.
-        </li>
-        <li>
-          <strong>Your clients&rsquo; responses.</strong> When a client opens a review link, we store the notes they
-          leave and whether they approve or ask for changes. Clients don&rsquo;t need an account.
+          <strong>What you send us.</strong> Messages and project inquiries you email or submit to us, including your
+          name, email address and what you tell us about your project.
         </li>
         <li>
           <strong>Payments, once switched on.</strong> Card payments are handled by Stripe. Card details go straight
@@ -90,10 +86,10 @@ export default function PrivacyPage() {
 
       <h2>How we use your data</h2>
       <ul>
-        <li>To run Futels: your account, your requests and your clients&rsquo; responses.</li>
+        <li>To run Futels: your account and the products you use.</li>
         <li>
-          To send messages you need: sign-in codes and security alerts (sent by Clerk), and notifications when a client
-          acts on a request.
+          To send messages you need: sign-in codes and security alerts (sent by Clerk), and replies to your
+          messages.
         </li>
         <li>To keep accounts safe and stop abuse.</li>
         <li>If you joined the early-access list, to tell you when the beta opens.</li>
@@ -115,7 +111,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Account data: until you delete your account (Account and security) or ask us to.</li>
         <li>Early-access emails: until you ask to be removed.</li>
-        <li>Approval requests: until you, or we at your request, delete them.</li>
+        <li>Messages and project inquiries: until you ask us to delete them.</li>
       </ul>
 
       <h2>Your choices</h2>
@@ -129,7 +125,7 @@ export default function PrivacyPage() {
 
       <h2>Security</h2>
       <p>
-        How we protect your account and your clients&rsquo; work is described on our{" "}
+        How we protect your account and your data is described on our{" "}
         <a href="/trust">Trust &amp; security</a> page.
       </p>
 

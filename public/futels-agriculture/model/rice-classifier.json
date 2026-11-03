@@ -9,6 +9,7 @@
     "tungro",
     "healthy"
   ],
+  "cache": 288,
   "input": 224,
   "resize": 256,
   "mean": [

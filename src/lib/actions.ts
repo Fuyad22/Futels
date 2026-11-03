@@ -17,6 +17,8 @@ import { getClientIp } from "./request-ip";
 import { isRateLimited } from "./rate-limit";
 import { isDatabaseConfigured } from "./mongodb";
 import { addToWaitlist } from "./waitlist";
+import { saveInquiry } from "./inquiries";
+import { CONTACT_TOPICS, isContactTopic, type ContactTopic } from "./contact-topics";
 
 const ACTION_LIMIT = 20;
 const ACTION_WINDOW_MS = 60_000;
@@ -219,4 +221,84 @@ export async function joinWaitlistAction(
   // Same answer for new and existing emails, so the form can't be used to
   // check who's on the list.
   return { status: "joined" };
+}
+
+export type ContactValues = { name: string; email: string; topic: string; organization: string; message: string };
+
+export type ContactState =
+  | { status: "idle" }
+  | { status: "sent" }
+  // `values` refills the form (React clears it after every submit); `at` remounts it.
+  | { status: "error"; message: string; values: ContactValues; at: number }
+  | { status: "fallback"; subject: string; body: string };
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Please tell us your name.").max(100, "That name is too long."),
+  email: z.string().trim().toLowerCase().max(200).email("That email doesn't look right. Mind checking it?"),
+  topic: z.string().refine(isContactTopic, "Please pick what your message is about."),
+  organization: z.string().trim().max(150, "That business name is too long."),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Please write a little more so we can help.")
+    .max(5000, "Please keep your message under 5,000 characters."),
+});
+
+export async function sendContactAction(_previous: ContactState, formData: FormData): Promise<ContactState> {
+  const field = (key: string) => {
+    const value = formData.get(key);
+    return typeof value === "string" ? value.slice(0, 6000) : "";
+  };
+  const values: ContactValues = {
+    name: field("name"),
+    email: field("email"),
+    topic: field("topic"),
+    organization: field("organization"),
+    message: field("message"),
+  };
+  const fail = (message: string): ContactState => ({ status: "error", message, values, at: Date.now() });
+
+  const ip = await getClientIp();
+  if (isRateLimited(`contact:${ip}`, 5, ACTION_WINDOW_MS)) {
+    return fail("Too many messages. Please wait a minute and try again.");
+  }
+
+  // Hidden honeypot field: people never see it, form-filling bots do.
+  if (formData.get("website")) return { status: "sent" };
+
+  const parsed = contactSchema.safeParse(values);
+  if (!parsed.success) {
+    return fail(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
+  }
+  const { name, email, organization, message } = parsed.data;
+  const topic = parsed.data.topic as ContactTopic;
+  const topicLabel = CONTACT_TOPICS[topic];
+
+  const html =
+    `<p><strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}) sent a message from futels.com/contact.</p>` +
+    `<p><strong>About:</strong> ${escapeHtml(topicLabel)}</p>` +
+    (organization ? `<p><strong>Business:</strong> ${escapeHtml(organization)}</p>` : "") +
+    `<p style="white-space:pre-wrap">${escapeHtml(message)}</p>`;
+  const subject = `New message: ${topicLabel}`;
+
+  let saved = false;
+  if (isDatabaseConfigured()) {
+    try {
+      await saveInquiry({ name, email, topic, organization, message });
+      saved = true;
+    } catch (error) {
+      console.error("Saving contact message failed", error);
+    }
+  }
+  const emailed = await sendNotificationEmail(subject, html, email);
+
+  if (saved || emailed) return { status: "sent" };
+
+  // Nowhere to deliver it (e.g. a local preview, or both services down): hand the
+  // visitor a prefilled email instead of losing what they wrote.
+  return {
+    status: "fallback",
+    subject: `${topicLabel} — ${name}`,
+    body: `${message}\n\n${name}${organization ? `, ${organization}` : ""}\n${email}`,
+  };
 }

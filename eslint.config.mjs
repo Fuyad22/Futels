@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Compiled Flutter web build of the farmer app (not our source; megabytes of minified JS).
+    "public/futels-agriculture/**",
+    // Static design mockups and the brand kit.
+    "design/**",
+    "marketing/**",
+    "brand/**",
   ]),
 ]);
 

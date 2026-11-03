@@ -1670,3 +1670,77 @@
 .futels-marketing .founder-builds a { font-weight: 500; }
 .futels-marketing .founder-builds span { font-size: 15px; color: var(--muted); }
 .futels-marketing .founder-contact { margin-top: 14px; font-size: 14px; }
+
+/* ===== /contact: message form beside contact details ===== */
+.futels-marketing .contact-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .futels-marketing .contact-steps { grid-template-columns: minmax(0, 1fr); } }
+.futels-marketing .contact-layout {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start;
+}
+@media (max-width: 880px) { .futels-marketing .contact-layout { grid-template-columns: minmax(0, 1fr); } }
+.futels-marketing .contact-card {
+  padding: clamp(22px, 3.4vw, 36px); border-radius: 28px;
+  background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.07); box-shadow: 0 22px 44px -32px rgba(10, 10, 10, 0.28);
+}
+.futels-marketing .contact-form { display: flex; flex-direction: column; gap: 18px; }
+.futels-marketing .contact-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 600px) { .futels-marketing .contact-row { grid-template-columns: minmax(0, 1fr); } }
+.futels-marketing .contact-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.futels-marketing .contact-field label { font-size: 14px; font-weight: 600; color: #2a292d; }
+.futels-marketing .contact-optional { font-weight: 400; color: var(--muted); }
+.futels-marketing .contact-field input,
+.futels-marketing .contact-field select,
+.futels-marketing .contact-field textarea {
+  width: 100%; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.14); background: #ffffff; color: #121212;
+  font: inherit; font-size: 16px; line-height: 1.45;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.futels-marketing .contact-field select { appearance: auto; min-height: 49px; }
+.futels-marketing .contact-field textarea { resize: vertical; min-height: 150px; }
+.futels-marketing .contact-field input::placeholder,
+.futels-marketing .contact-field textarea::placeholder { color: #9a989d; }
+.futels-marketing .contact-field input:hover,
+.futels-marketing .contact-field select:hover,
+.futels-marketing .contact-field textarea:hover { border-color: rgba(0, 0, 0, 0.26); }
+.futels-marketing .contact-field input:focus-visible,
+.futels-marketing .contact-field select:focus-visible,
+.futels-marketing .contact-field textarea:focus-visible {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(168, 101, 26, 0.16);
+}
+.futels-marketing .contact-error {
+  margin: 0; padding: 12px 14px; border-radius: 14px; background: #fbeee9; color: #8f2d14; font-size: 15px;
+}
+.futels-marketing .contact-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px; }
+.futels-marketing .contact-submit .pill[disabled] { opacity: 0.6; cursor: progress; }
+.futels-marketing .contact-fine { margin: 0; font-size: 13px; color: var(--muted); }
+.futels-marketing .contact-fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.futels-marketing .contact-done { outline: none; padding: 8px 0; }
+.futels-marketing .contact-done-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(92, 124, 110, 0.16); color: #3f5d50;
+}
+.futels-marketing .contact-done-icon svg { width: 22px; height: 22px; }
+.futels-marketing .contact-done h2 { margin: 18px 0 8px; font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.015em; }
+.futels-marketing .contact-done p { margin: 0; color: #4a494e; }
+.futels-marketing .contact-done a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.futels-marketing .contact-aside { display: flex; flex-direction: column; gap: 14px; }
+.futels-marketing .contact-block { padding: 20px 22px; border-radius: 20px; background: var(--soft); }
+.futels-marketing .contact-block h2 { margin: 0 0 6px; font-size: 15px; letter-spacing: 0; }
+.futels-marketing .contact-block p { margin: 0; font-size: 15px; line-height: 1.55; }
+.futels-marketing .contact-block p + p { margin-top: 4px; }
+.futels-marketing .contact-block a { color: #121212; font-weight: 600; text-underline-offset: 3px; }
+.futels-marketing .contact-muted { color: #56555a; }
+.futels-marketing .contact-social { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 4px 0 0; padding: 0; list-style: none; }
+.futels-marketing .contact-social a { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; text-decoration: none; }
+.futels-marketing .contact-social svg { width: 18px; height: 18px; }
+
+/* ===== 404 and error pages ===== */
+.futels-marketing .oops-sec { min-height: 62vh; display: grid; align-items: center; }
+.futels-marketing .oops-code {
+  margin: 0 0 8px; font-family: var(--font-google-sans-code), ui-monospace, monospace; font-size: 14px; color: var(--muted);
+}
+.futels-marketing .oops-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.futels-marketing .oops-links { margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.futels-marketing .oops-links a { color: #3c3b40; text-underline-offset: 4px; }
+.futels-marketing .contact-sub a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }

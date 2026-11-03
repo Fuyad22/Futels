@@ -1,4 +1,4 @@
-Contact: mailto:hello@futels.com
+Contact: mailto:support@futels.tech
 Expires: 2027-10-19T00:00:00.000Z
 Preferred-Languages: en
 Policy: https://www.futels.com/trust#disclosure

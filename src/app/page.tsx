@@ -53,7 +53,7 @@ export default function HomePage() {
                 See our products
                 <ArrowRightIcon />
               </a>
-              <a className="pill pill-soft pill-lg" href="#contact" data-magnetic>Contact us</a>
+              <a className="pill pill-soft pill-lg" href="/contact" data-magnetic>Contact us</a>
             </div>
           </div>
         </section>
@@ -190,8 +190,8 @@ export default function HomePage() {
             <div className="log">
               <div className="log-entry" data-reveal style={order(0)}>
                 <div className="log-date mono">2026&#8211;09</div>
-                <div className="log-title">Studio founded</div>
-                <div className="log-body">Started Futels and planned the first app: a simple way for clients to approve work without long email threads.</div>
+                <div className="log-title">Company founded</div>
+                <div className="log-body">Started Futels Technology in Bangladesh and planned the first apps and services.</div>
               </div>
               <div className="log-entry" data-reveal style={order(1)}>
                 <div className="log-date mono">2026&#8211;10</div>
@@ -244,7 +244,7 @@ export default function HomePage() {
               <p className="eyebrow">Get in touch</p>
               <h2 className="contact-title">Talk to us.</h2>
               <p className="contact-sub">
-                Want early access to a product, need a website or app built, or have a question? Leave your email and we&rsquo;ll get back to you ourselves.
+                Want early access to a new Futels product? Leave your email and we&rsquo;ll tell you when it opens. Need a website or app built, or have a question? <a href="/contact">Send us a message</a>.
               </p>
               <SignupForm />
               <p className="signup-note">We won&rsquo;t share your email or send spam. Or write to us directly at <a href="mailto:support@futels.tech">support@futels.tech</a>.</p>
@@ -293,8 +293,24 @@ const FAQ = [
     a: "Yes. Through Futels Developer we take on a small number of website, web app and mobile app projects. Email support@futels.tech with what you need and a rough timeline.",
   },
   {
+    q: "How much does a website or app cost?",
+    a: "It depends on what it needs to do, so we don't publish one price. Tell us about your project on the contact page and we'll reply with a written quote, the cost and the time it takes, before any work starts. Asking for a quote is free.",
+  },
+  {
+    q: "Do you work with clients outside Bangladesh?",
+    a: "Yes. We're based in Bangladesh and work online, so we can take on projects from anywhere. We write and talk in English and Bangla.",
+  },
+  {
+    q: "Can you improve the website I already have?",
+    a: "Yes, that's Futels Web: making a site work on phones, load faster, show up in search and measure visitors. Send us the link and what you'd like to be better.",
+  },
+  {
     q: "Is Futels AI free?",
     a: "Futels AI is in early access and free to try. Check important answers before you use them, because AI can make mistakes.",
+  },
+  {
+    q: "How do I get help with my account?",
+    a: "Use the contact page and choose \u201cHelp with my account\u201d, or email support@futels.tech from the address you signed up with.",
   },
 ];
 
@@ -459,6 +475,15 @@ function organizationJsonLd() {
             areaServed: "Bangladesh",
           },
         },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}/#faq`,
+        mainEntity: FAQ.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
       },
     ],
   };

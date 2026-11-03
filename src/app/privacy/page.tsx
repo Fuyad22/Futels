@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy policy"
-      updated="22 October 2026"
+      updated="3 November 2026"
       intro="What Futels collects, why we collect it, and what you can ask us to do with it. In plain English."
     >
       <h2>Who we are</h2>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Vercel</strong>: hosts the website and app.</li>
         <li><strong>Clerk</strong>: runs sign-in and stores your account.</li>
-        <li><strong>MongoDB Atlas</strong>: stores your requests and the early-access list.</li>
+        <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form and the early-access list.</li>
         <li><strong>Resend</strong>: delivers our notification emails.</li>
         <li><strong>Stripe</strong>: processes payments, once payments are switched on.</li>
         <li><strong>Open-Meteo</strong>: weather forecasts for the ফসলবন্ধু farmer app (receives only a rounded location).</li>

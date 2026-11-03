@@ -26,11 +26,10 @@ export type Product = {
   more?: { label: string; href: string };
 };
 
-export const PROJECT_INQUIRY_HREF =
-  "mailto:support@futels.tech?subject=Project%20inquiry%20%E2%80%94%20Futels%20Developer";
+// Both open the /contact form with the right topic already chosen.
+export const PROJECT_INQUIRY_HREF = "/contact?topic=project";
 
-export const WEB_INQUIRY_HREF =
-  "mailto:support@futels.tech?subject=Website%20work%20%E2%80%94%20Futels%20Web";
+export const WEB_INQUIRY_HREF = "/contact?topic=web";
 
 // Client approvals: hidden from the public site until it launches (the /approvals app code is kept).
 export const FIRST_TOOL: Product = {

@@ -39,10 +39,22 @@
     return ready;
   }
 
-  // Same preparation as in training: shorter side to `resize`, centre crop `input`,
-  // ImageNet mean/std, channels first.
+  // Same preparation as in training. Training never saw full-size photos: each was first
+  // shrunk to a `cache` px (shorter side) JPEG (ricedet/classify.py, prepare), so do that
+  // too, then shorter side to `resize`, centre crop `input`, ImageNet mean/std, channels
+  // first. Skipping the cached copy changed the top answer on 4 of 5 test photos.
   async function toTensor(bytes, meta) {
-    const bitmap = await createImageBitmap(new Blob([bytes]), { imageOrientation: "from-image" });
+    const photo = await createImageBitmap(new Blob([bytes]), { imageOrientation: "from-image" });
+    const shrink = Math.min(1, (meta.cache || 288) / Math.min(photo.width, photo.height));
+    const cached = document.createElement("canvas");
+    cached.width = Math.round(photo.width * shrink);
+    cached.height = Math.round(photo.height * shrink);
+    const cctx = cached.getContext("2d");
+    cctx.imageSmoothingQuality = "high";
+    cctx.drawImage(photo, 0, 0, cached.width, cached.height);
+    photo.close && photo.close();
+    const jpeg = await new Promise((resolve) => cached.toBlob(resolve, "image/jpeg", 0.92));
+    const bitmap = await createImageBitmap(jpeg);
     const size = meta.input;
     const scale = meta.resize / Math.min(bitmap.width, bitmap.height);
     const w = bitmap.width * scale, h = bitmap.height * scale;

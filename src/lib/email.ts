@@ -25,17 +25,20 @@ export async function sendEmail({
   subject,
   html,
   text,
+  replyTo,
 }: {
   to: string;
   subject: string;
   html: string;
   text: string;
+  /** Where replies go, e.g. the visitor who filled in the contact form. */
+  replyTo?: string;
 }): Promise<boolean> {
   if (!canSendEmail()) return false;
   const resend = new Resend(process.env.RESEND_API_KEY);
   const from = process.env.EMAIL_FROM || "Futels <onboarding@resend.dev>";
   try {
-    const { error } = await resend.emails.send({ from, to, subject, html, text });
+    const { error } = await resend.emails.send({ from, to, subject, html, text, ...(replyTo ? { replyTo } : {}) });
     if (error) {
       console.error("Resend rejected the email:", error);
       return false;
@@ -47,7 +50,7 @@ export async function sendEmail({
   }
 }
 
-export async function sendNotificationEmail(subject: string, html: string): Promise<void> {
-  if (!isEmailConfigured()) return;
-  await sendEmail({ to: process.env.NOTIFY_EMAIL!, subject, html, text: subject });
+export async function sendNotificationEmail(subject: string, html: string, replyTo?: string): Promise<boolean> {
+  if (!isEmailConfigured()) return false;
+  return sendEmail({ to: process.env.NOTIFY_EMAIL!, subject, html, text: subject, replyTo });
 }

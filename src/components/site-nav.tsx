@@ -11,7 +11,7 @@ const PRODUCTS = PRODUCT_LINES;
 // "/#…" so the links also work from the legal and trust pages.
 const LINKS: { href: string; label: string; isNew?: boolean }[] = [
   { href: "/#product-finance", label: "Finance", isNew: true },
-  { href: "/#log", label: "Build log" },
+  { href: "/work", label: "Work" },
   { href: "/#approach", label: "Approach" },
   { href: "/#about", label: "Team" },
   { href: "/#faq", label: "FAQ" },
@@ -106,8 +106,8 @@ export function SiteNav() {
             <Link className="nav-login" href="/dashboard" onClick={close}>Dashboard</Link>
             <UserButton userProfileUrl="/dashboard/security" />
           </Show>
-          <Link className="pill pill-dark nav-cta" href="/#contact" onClick={close}>
-            Get early access
+          <Link className="pill pill-dark nav-cta" href="/contact" onClick={close}>
+            Contact us
           </Link>
           <button
             type="button"
@@ -164,7 +164,7 @@ export function SiteNav() {
           {LINKS.map((link) => (
             <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>
           ))}
-          <li><Link href="/#contact" onClick={close}>Contact</Link></li>
+          <li><Link href="/contact" onClick={close}>Contact</Link></li>
           <Show when="signed-out">
             <li><Link href="/login" onClick={close}>Log in</Link></li>
           </Show>
@@ -172,7 +172,7 @@ export function SiteNav() {
             <li><Link href="/dashboard" onClick={close}>Dashboard</Link></li>
           </Show>
         </ul>
-        <Link className="pill pill-dark sheet-cta" href="/#contact" onClick={close}>Get early access</Link>
+        <Link className="pill pill-dark sheet-cta" href="/contact" onClick={close}>Contact us</Link>
       </div>
     </header>
   );

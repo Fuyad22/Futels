@@ -17,11 +17,12 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Company",
     links: [
       { href: "/work", label: "Work" },
+      { href: "/futels-web", label: "Website services" },
       { href: "/#approach", label: "Approach" },
       { href: "/founder", label: "Founder" },
       { href: "/#log", label: "Build log" },
       { href: "/#faq", label: "FAQ" },
-      { href: "mailto:support@futels.tech", label: "Contact" },
+      { href: "/contact", label: "Contact" },
     ],
   },
   {
@@ -90,7 +91,7 @@ export function SiteFooter() {
       </div>
       <div className="foot-bottom">
         <div className="wrap foot-bottom-row">
-          <span className="mono">&copy; 2026 Futels Technology &middot; v0.1</span>
+          <span className="mono">&copy; {new Date().getFullYear()} Futels Technology &middot; Made in Bangladesh</span>
           <span className="foot-bottom-links">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>

@@ -1,41 +1,65 @@
-<<<<<<< HEAD
 # Futels
-Website for the Software Company bangladesh
-=======
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+Website and web app for **Futels Technology**, a software company in Bangladesh — live at
+[www.futels.com](https://www.futels.com).
 
-First, run the development server:
+Built with Next.js (App Router), React, Clerk (accounts), MongoDB (data), Resend (email) and Stripe
+(payments, once switched on).
+
+## What's here
+
+| Path | What it is |
+| --- | --- |
+| `/` | Homepage: products, approach, team, build log, FAQ, early-access signup |
+| `/contact` | Contact form (`?topic=project`, `web`, `product`, `security`, `support` or `other` preselects a topic) |
+| `/futels-web` | Website services |
+| `/work` | Past projects |
+| `/founder` | Founder profile |
+| `/trust`, `/privacy`, `/terms` | Security, privacy policy, terms of service |
+| `/login`, `/signup`, `/dashboard` | Accounts (Clerk) |
+| `/futels-education`, `/futels-ai` | Separate apps, proxied in as zones (see `next.config.ts`) |
+| `/futels-agriculture` | Flutter web build, served from `public/futels-agriculture` |
+
+Contact form messages are saved to the `inquiries` collection and emailed to `NOTIFY_EMAIL`
+(with reply-to set to the sender). Early-access signups go to the `waitlist` collection.
+If neither the database nor email is configured, both forms fall back to opening a prefilled
+email to support@futels.tech, so nothing is lost.
+
+## Running locally
+
+Requires Node.js 20 or newer.
 
 ```bash
+npm ci
+cp .env.example .env.local   # then fill in what you need
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Everything works without any keys: data is in memory and forms fall
+back to email.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Deploying
 
-To learn more about Next.js, take a look at the following resources:
+The site is deployed on Vercel. Before a production release, set these in the project's
+environment variables (see `.env.example` for details):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `MONGODB_URI` (and optionally `MONGODB_DB`): stores signups, contact messages and requests
+- `RESEND_API_KEY`, `NOTIFY_EMAIL`, `EMAIL_FROM` (a sender on a domain verified in Resend)
+- Clerk keys: `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SIGNING_SECRET`
+- `APP_URL=https://www.futels.com`
+- Stripe keys only when payments are switched on
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Database backups: see `scripts/db-backup.mjs` and `scripts/backup.env.example`.
 
-## Deploy on Vercel
+## Security
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
->>>>>>> dae94c7 (Initial commit from Create Next App)
+Report vulnerabilities as described at [/trust#disclosure](https://www.futels.com/trust#disclosure)
+or in `public/.well-known/security.txt`.

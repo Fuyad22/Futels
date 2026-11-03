@@ -22,8 +22,12 @@
         if (!window.ort) await loadScript(new URL("ort/ort.wasm.min.js", base).href);
         ort.env.wasm.wasmPaths = new URL("ort/", base).href;
         ort.env.wasm.numThreads = 1; // more threads would need cross-origin isolation headers
-        const meta = await (await fetch(new URL("model/rice-classifier.json", base))).json();
-        const session = await ort.InferenceSession.create(new URL("model/rice-classifier.onnx", base).href, {
+        // The small description is always re-checked with the server; its `version` (set by
+        // `ricedet cls-export`) then names the model file, so a new model replaces a cached old one.
+        const meta = await (await fetch(new URL("model/rice-classifier.json", base), { cache: "no-cache" })).json();
+        const model = new URL("model/rice-classifier.onnx", base);
+        if (meta.version) model.searchParams.set("v", meta.version);
+        const session = await ort.InferenceSession.create(model.href, {
           executionProviders: ["wasm"],
         });
         return { meta, session };

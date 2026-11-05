@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { APPROVALS_LIVE } from "@/lib/products";
 import { AppHeader } from "@/components/app-header";
 import { ArrowLeftIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
@@ -16,6 +18,7 @@ export const metadata = {
 };
 
 export default async function NewRequestPage() {
+  if (!APPROVALS_LIVE) redirect("/dashboard");
   const user = await requireUser();
   return (
     <div className="min-h-screen">

@@ -1,11 +1,11 @@
+import type { ComponentType, SVGProps } from "react";
 import Link from "next/link";
 import { AppHeader } from "@/components/app-header";
-import { StatusPill } from "@/components/status-pill";
-import { PlusIcon } from "@/components/icons";
+import { ArrowRightIcon, CapIcon, CodeIcon, LeafIcon, SparkleIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/session";
-import { getApprovalRequests } from "@/lib/data";
-import { formatDate, formatTime, formatUsd } from "@/lib/format";
+import { formatDate, formatTime } from "@/lib/format";
+import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import { PRIVATE_PAGE } from "@/lib/seo";
 
 export const metadata = {
@@ -13,16 +13,20 @@ export const metadata = {
   robots: PRIVATE_PAGE,
 };
 
+// The signed-in home: the Futels apps a member can open, plus account details. Client
+// approvals is hidden until it launches (APPROVALS_LIVE in lib/products.ts); its old dashboard
+// is in git history (before this file stopped importing getApprovalRequests).
+type App = { name: string; href: string; status: string; summary: string; Icon: ComponentType<SVGProps<SVGSVGElement>>; tint: string };
+
+// Separate apps under futels.com, so plain <a> links (not next/link).
+const APPS: App[] = [
+  { name: "Futels AI", href: "/futels-ai", status: "Early access", summary: "Chat, business writing, to-do lists from client feedback and exam questions, in Bangla and English.", Icon: SparkleIcon, tint: "bg-[#fbe5dd] text-[#b8401f]" },
+  { name: "Futels Education", href: "/futels-education", status: "Early access", summary: "Free Bangla courses, and tools for schools and coaching centres.", Icon: CapIcon, tint: "bg-[#f6e7d3] text-[#8a5416]" },
+  { name: "Futels Agriculture", href: "/futels-agriculture", status: "Early access", summary: "A Bangla app for farmers: weather, rice diseases and crop prices.", Icon: LeafIcon, tint: "bg-[#e1ebe5] text-[#3f5a4e]" },
+];
+
 export default async function DashboardPage() {
   const user = await requireUser();
-  const requests = await getApprovalRequests(user.id);
-
-  const count = (statuses: string[]) => requests.filter((r) => statuses.includes(r.status)).length;
-  const stats = [
-    { label: "Awaiting client", value: count(["awaiting_client"]) },
-    { label: "Changes requested", value: count(["changes_requested"]) },
-    { label: "Approved", value: count(["approved", "deposit_paid"]) },
-  ];
   const firstName = user.name.split(" ")[0];
 
   return (
@@ -30,63 +34,47 @@ export default async function DashboardPage() {
       <AppHeader user={user} current="dashboard" />
 
       <main className="mx-auto flex max-w-[1120px] flex-col gap-8 px-5 py-10 sm:px-10">
-
         <div>
           <h1 className="font-display text-[2rem] font-semibold tracking-tight">Hi, {firstName}</h1>
-          <p className="mt-1 text-[15px] text-muted">Here&rsquo;s where your client approvals stand.</p>
+          <p className="mt-1 text-[15px] text-muted">Your Futels account works across every Futels app.</p>
         </div>
 
-        <section aria-label="Overview" className="grid gap-3 sm:grid-cols-3">
-          {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
-              <p className="text-[13px] text-muted">{stat.label}</p>
-              <p className="mt-1 font-display text-[2rem] font-semibold tabular-nums">{stat.value}</p>
-            </div>
-          ))}
-        </section>
-
         <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-          <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="font-display text-[1.15rem] font-semibold">Recent requests</h2>
-              {requests.length > 0 && (
-                <Link href="/approvals" className="text-[13.5px] font-semibold text-muted hover:text-ink">
-                  View all
-                </Link>
-              )}
-            </div>
-            {requests.length === 0 ? (
-              <div className="flex flex-col items-start gap-3 rounded-xl bg-paper p-5">
-                <p className="text-[14.5px] text-muted">
-                  No requests yet. Send your first one and your client can approve it from a single link.
-                </p>
-                <Link href="/new" className={buttonVariants({ variant: "primary" })}>
-                  <PlusIcon className="h-[15px] w-[15px]" />
-                  New request
-                </Link>
-              </div>
-            ) : (
+          <div className="flex flex-col gap-6">
+            <section aria-labelledby="apps-title" className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+              <h2 id="apps-title" className="mb-4 font-display text-[1.15rem] font-semibold">Your apps</h2>
               <ul className="flex flex-col divide-y divide-line">
-                {requests.slice(0, 5).map((request) => (
-                  <li key={request.id}>
-                    <Link href={`/r/${request.token}`} className="flex items-center gap-4 py-3 hover:opacity-80">
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14.5px] font-semibold">{request.clientName}</p>
-                        <p className="truncate text-[13px] text-muted">{request.projectTitle}</p>
-                      </div>
-                      <StatusPill status={request.status} />
-                      <div className="hidden w-[92px] text-right sm:block">
-                        <p className="font-mono text-[13px] tabular-nums">{formatUsd(request.depositCents)}</p>
-                        <p className="text-[11.5px] text-muted">
-                          {formatDate(request.createdAt)}, {formatTime(request.createdAt)}
-                        </p>
-                      </div>
-                    </Link>
+                {APPS.map(({ name, href, status, summary, Icon, tint }) => (
+                  <li key={href}>
+                    <a href={href} className="group flex items-center gap-4 py-3.5 hover:opacity-90">
+                      <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-xl ${tint}`}>
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="text-[15px] font-semibold">{name}</span>
+                          <span className="rounded-full bg-paper px-2 py-0.5 text-[11.5px] font-medium text-muted">{status}</span>
+                        </span>
+                        <span className="mt-0.5 block text-[13.5px] text-muted">{summary}</span>
+                      </span>
+                      <ArrowRightIcon className="h-4 w-4 flex-none text-muted transition-transform group-hover:translate-x-0.5" />
+                    </a>
                   </li>
                 ))}
               </ul>
-            )}
-          </section>
+            </section>
+
+            <section aria-labelledby="build-title" className="flex flex-col items-start gap-3 rounded-2xl border border-line bg-surface p-6 shadow-sm sm:flex-row sm:items-center">
+              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-paper text-ink">
+                <CodeIcon className="h-5 w-5" />
+              </span>
+              <div className="flex-1">
+                <h2 id="build-title" className="font-display text-[1.05rem] font-semibold">Need a website or an app?</h2>
+                <p className="mt-0.5 text-[13.5px] text-muted">Futels builds and improves websites and apps for businesses.</p>
+              </div>
+              <a href={PROJECT_INQUIRY_HREF} className={buttonVariants({ variant: "secondary" })}>Start a project</a>
+            </section>
+          </div>
 
           <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 shadow-sm">
             <h2 className="font-display text-[1.15rem] font-semibold">Your account</h2>
@@ -117,6 +105,9 @@ export default async function DashboardPage() {
                 </Link>
               </div>
             )}
+            <p className="mt-auto text-[13px] text-muted">
+              Questions? Write to <a href="mailto:support@futels.tech" className="font-semibold text-ink underline underline-offset-4">support@futels.tech</a>.
+            </p>
           </section>
         </div>
       </main>

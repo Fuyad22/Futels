@@ -31,6 +31,10 @@ export const PROJECT_INQUIRY_HREF = "/contact?topic=project";
 
 export const WEB_INQUIRY_HREF = "/contact?topic=web";
 
+/** Client approvals is hidden until it launches: off, /approvals and /new send people to the dashboard
+ * and no new requests can be created. Existing client links (/r/…) keep working. */
+export const APPROVALS_LIVE = false;
+
 // Client approvals: hidden from the public site until it launches (the /approvals app code is kept).
 export const FIRST_TOOL: Product = {
   key: "approvals",

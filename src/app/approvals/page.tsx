@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { APPROVALS_LIVE } from "@/lib/products";
 import { AppHeader } from "@/components/app-header";
 import { StatusPill } from "@/components/status-pill";
 import { PlusIcon, FileIcon } from "@/components/icons";
@@ -14,6 +16,7 @@ export const metadata = {
 };
 
 export default async function ApprovalsPage() {
+  if (!APPROVALS_LIVE) redirect("/dashboard");
   const user = await requireUser();
   const requests = await getApprovalRequests(user.id);
 

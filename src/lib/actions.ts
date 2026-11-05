@@ -13,6 +13,7 @@ import { getStripe, isStripeConfigured } from "./stripe";
 import { escapeHtml, sendNotificationEmail } from "./email";
 import { notifyOwner } from "./notify";
 import { requireUser } from "./auth/session";
+import { APPROVALS_LIVE } from "./products";
 import { getClientIp } from "./request-ip";
 import { isRateLimited } from "./rate-limit";
 import { isDatabaseConfigured } from "./mongodb";
@@ -46,6 +47,7 @@ const tokenActionSchema = z.object({
 
 export async function createApprovalRequestAction(formData: FormData) {
   const user = await requireUser();
+  if (!APPROVALS_LIVE) throw new Error("Client approvals isn't available yet.");
   await assertNotRateLimited("create-request");
 
   const parsed = newRequestSchema.safeParse({

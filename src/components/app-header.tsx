@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { UserButton } from "@clerk/nextjs";
 import type { CurrentUser } from "@/lib/auth/session";
 import { cn } from "@/lib/cn";
+import { APPROVALS_LIVE } from "@/lib/products";
 
 const LINKS = [
   { href: "/dashboard", label: "Dashboard", key: "dashboard" },
@@ -14,7 +15,7 @@ const LINKS = [
 
 export type AppSection = (typeof LINKS)[number]["key"] | "new";
 
-/** Header for signed-in pages: logo, section links, new request, and the account menu (Clerk). */
+/** Header for signed-in pages: logo, section links, new request (when approvals is live), and the account menu (Clerk). */
 export function AppHeader({ user, current }: { user: CurrentUser; current: AppSection }) {
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur-md">
@@ -23,7 +24,7 @@ export function AppHeader({ user, current }: { user: CurrentUser; current: AppSe
           <Wordmark size={19} />
         </Link>
         <nav aria-label="Account" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">
-          {LINKS.map((link) => (
+          {LINKS.filter((link) => APPROVALS_LIVE || link.key !== "approvals").map((link) => (
             <Link
               key={link.key}
               href={link.href}
@@ -38,10 +39,12 @@ export function AppHeader({ user, current }: { user: CurrentUser; current: AppSe
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-3">
-          <Link href="/new" className={buttonVariants({ variant: "primary", className: "!px-4" })}>
-            <PlusIcon className="h-[15px] w-[15px]" />
-            <span className="hidden sm:inline">New request</span>
-          </Link>
+          {APPROVALS_LIVE && (
+            <Link href="/new" className={buttonVariants({ variant: "primary", className: "!px-4" })}>
+              <PlusIcon className="h-[15px] w-[15px]" />
+              <span className="hidden sm:inline">New request</span>
+            </Link>
+          )}
           <span className="sr-only">Signed in as {user.email || user.name}</span>
           <UserButton userProfileUrl="/dashboard/security" afterSwitchSessionUrl="/dashboard" />
         </div>

@@ -1,5 +1,5 @@
 {
-  "version": "6d96cfd4cf06",
+  "version": "abaf1706cfff",
   "classes": [
     "bacterial_leaf_blight",
     "blast",
@@ -24,7 +24,8 @@
   ],
   "credits": [
     "RiceLeafBD (Mendeley Data, doi:10.17632/sjkptpgv79.1), CC BY 4.0",
-    "Rice Leaf Disease Image Samples, Sethy et al. (Mendeley Data, doi:10.17632/fwcj7stb8r.2), CC BY 4.0"
+    "Rice Leaf Disease Image Samples, Sethy et al. (Mendeley Data, doi:10.17632/fwcj7stb8r.2), CC BY 4.0",
+    "Rice Disease Dataset (Kaggle, anshuhlm257/rice-disease-dataset), CC BY 4.0"
   ],
   "model": "MobileNetV3-Large (timm mobilenetv3_large_100, ImageNet weights, Apache-2.0), fine-tuned"
 }

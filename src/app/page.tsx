@@ -201,7 +201,7 @@ export default function HomePage() {
               <div className="log-entry current" data-reveal style={order(2)}>
                 <div className="log-date mono">2026&#8211;10</div>
                 <div className="log-title">First apps online</div>
-                <div className="log-body">Early versions of Futels Education, Futels AI and the Futels Agriculture farmer app are online, with some features opening soon. Accounts with email checks and two-step login are ready for the beta, and work on Futels Finance has begun.</div>
+                <div className="log-body">Early versions of Futels Education, Futels AI and the Futels Agriculture farmer app are online, with some features opening soon. Accounts with email checks and two-step login are ready for the beta.</div>
               </div>
               <div className="log-entry upcoming" data-reveal style={order(3)}>
                 <div className="log-date mono">Next</div>
@@ -286,7 +286,7 @@ const TEAM: TeamMember[] = [FOUNDER];
 const FAQ = [
   {
     q: "Which Futels products can I use today?",
-    a: "Futels Developer is taking website and app projects now. Early versions of Futels Education, Futels AI and Futels Agriculture are online, and some of their features are still being switched on. Futels Finance and Futels Security are still being built.",
+    a: "Futels Developer is taking website and app projects now. Early versions of Futels Education, Futels AI and Futels Agriculture are online, and some of their features are still being switched on. Futels Finance and Futels Security are planned.",
   },
   {
     q: "Can Futels build something custom for me?",

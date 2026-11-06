@@ -52,8 +52,8 @@ export default function TermsPage() {
 
       <h2>5. Payments</h2>
       <p>
-        Futels is free during the beta. When payments are switched on, they&rsquo;re processed by Stripe under
-        Stripe&rsquo;s terms, and prices are always shown before you pay.
+        Futels is free during the beta. When payments are switched on, they&rsquo;re processed by SSLCommerz under
+        its terms, and prices are always shown before you pay.
       </p>
 
       <h2>6. Custom work</h2>

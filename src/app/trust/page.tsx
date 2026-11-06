@@ -52,13 +52,16 @@ export default function TrustPage() {
 
       <h2>Payments</h2>
       <ul>
-        <li>Card payments are handled by Stripe. Card details never touch Futels&rsquo; servers.</li>
-        <li>Payment notifications from Stripe are accepted only with a valid signature.</li>
+        <li>
+          Payments are not switched on yet. When they are, card, bKash and Nagad payments will go through SSLCommerz, a
+          Bangladeshi payment gateway. Card details never touch Futels&rsquo; servers, and Futels never holds customers&rsquo; money.
+        </li>
+        <li>Payment notifications from the gateway will be accepted only after their signature is checked.</li>
       </ul>
 
       <h2>Data and providers</h2>
       <p>
-        We use Vercel for hosting, Clerk for sign-in, MongoDB Atlas for the database, Resend for email and Stripe for payments. We
+        We use Vercel for hosting, Clerk for sign-in, MongoDB Atlas for the database, Resend for email and, once payments are switched on, SSLCommerz for payments. We
         don&rsquo;t sell data and don&rsquo;t use advertising or tracking cookies. Full details are in the{" "}
         <a href="/privacy">privacy policy</a>.
       </p>

@@ -10,7 +10,7 @@ const PRODUCTS = PRODUCT_LINES;
 
 // "/#…" so the links also work from the legal and trust pages.
 const LINKS: { href: string; label: string; isNew?: boolean }[] = [
-  { href: "/#product-finance", label: "Finance", isNew: true },
+  { href: "/#product-finance", label: "Finance" },
   { href: "/work", label: "Work" },
   { href: "/#approach", label: "Approach" },
   { href: "/#about", label: "Team" },

@@ -38,8 +38,8 @@ export default function PrivacyPage() {
           name, email address and what you tell us about your project.
         </li>
         <li>
-          <strong>Payments, once switched on.</strong> Card payments are handled by Stripe. Card details go straight
-          to Stripe; Futels never sees or stores them.
+          <strong>Payments, once switched on.</strong> Payments are handled by SSLCommerz, a Bangladeshi payment
+          gateway. Card and mobile-banking details go straight to the gateway; Futels never sees or stores them.
         </li>
         <li>
           <strong>Technical data.</strong> Your IP address is used briefly, in memory, to block abuse such as repeated
@@ -103,7 +103,7 @@ export default function PrivacyPage() {
         <li><strong>Clerk</strong>: runs sign-in and stores your account.</li>
         <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form and the early-access list.</li>
         <li><strong>Resend</strong>: delivers our notification emails.</li>
-        <li><strong>Stripe</strong>: processes payments, once payments are switched on.</li>
+        <li><strong>SSLCommerz</strong>: processes payments, once payments are switched on.</li>
         <li><strong>Open-Meteo</strong>: weather forecasts for the ফসলবন্ধু farmer app (receives only a rounded location).</li>
       </ul>
 

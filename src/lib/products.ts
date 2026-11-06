@@ -52,11 +52,11 @@ export const PRODUCT_LINES: Product[] = [
     key: "finance",
     name: "Futels Finance",
     brand: "Finance",
-    status: "in-development",
+    status: "planned",
     href: "/#product-finance",
-    summary: "Take card and mobile-wallet payments online.",
+    summary: "Invoices, receipts and payments for small businesses.",
     description:
-      "A payment service for businesses: take card and mobile-wallet payments on your website or app. Wallets and payouts will come later.",
+      "Software for small businesses to send invoices, collect card, bKash and Nagad payments through licensed gateways like SSLCommerz, and keep simple accounts. Futels never holds customers' money.",
     cta: { label: "Get notified", href: "/#contact" },
   },
   {

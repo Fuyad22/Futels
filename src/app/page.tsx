@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { SignupForm } from "@/components/signup-form";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteNav } from "@/components/site-nav";
@@ -209,6 +210,7 @@ export default function HomePage() {
                 <div className="log-body">More features in Futels AI, Futels Education and Futels Agriculture switch on, and we fix what early users tell us.</div>
               </div>
             </div>
+            <p className="log-more"><Link className="tool-link" href="/news">Read all news <ChevronRightIcon /></Link></p>
           </div>
         </section>
 

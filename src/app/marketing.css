@@ -1756,3 +1756,21 @@
   .futels-marketing .site-nav[data-raised]::before,
   .futels-marketing .site-nav[data-floating]::before { background: #ffffff; }
 }
+
+/* ===== /news ===== */
+.futels-marketing .news-list { list-style: none; margin: 0; padding: 0; max-width: 820px; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .news-item { padding: 28px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .news-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+.futels-marketing .news-title { margin: 0 0 8px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.25; letter-spacing: -0.01em; }
+.futels-marketing .news-title a { color: var(--fg); text-decoration: none; }
+.futels-marketing .news-title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.futels-marketing .news-summary { margin: 0; font-size: 16px; line-height: 1.6; color: #3c3b40; }
+.futels-marketing .news-article { max-width: 760px; }
+.futels-marketing .news-back { margin: 0 0 24px; font-size: 14px; }
+.futels-marketing .news-back a { color: var(--muted); text-decoration: none; }
+.futels-marketing .news-back a:hover { color: var(--fg); }
+.futels-marketing .news-body p { font-size: 17px; }
+.futels-marketing .news-cta { margin: 28px 0 0; }
+.futels-marketing .news-byline { margin: 32px 0 0; padding-top: 18px; border-top: 1px solid rgba(0, 0, 0, 0.08); font-size: 14px; color: var(--muted); }
+.futels-marketing .news-byline a { color: var(--fg); }
+.futels-marketing .log-more { margin: 28px 0 0; }

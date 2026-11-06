@@ -22,6 +22,7 @@ function hasSignInCookie() {
 const LINKS: { href: string; label: string; isNew?: boolean }[] = [
   { href: "/#product-finance", label: "Finance" },
   { href: "/work", label: "Work" },
+  { href: "/news", label: "News" },
   { href: "/#approach", label: "Approach" },
   { href: "/#about", label: "Team" },
   { href: "/#faq", label: "FAQ" },

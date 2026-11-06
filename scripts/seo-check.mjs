@@ -27,7 +27,7 @@ const tag = (html, re) => html.match(re)?.[1] ?? "";
 const noindex = (html) => /<meta name="robots" content="[^"]*noindex/i.test(html);
 
 // Public pages that must be indexable, each with its expected canonical path.
-const PAGES = ["/", "/founder", "/work", "/futels-web", "/contact", "/trust", "/privacy", "/terms"];
+const PAGES = ["/", "/founder", "/work", "/futels-web", "/contact", "/news", "/trust", "/privacy", "/terms"];
 
 for (const path of PAGES) {
   try {

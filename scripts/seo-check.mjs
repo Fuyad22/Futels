@@ -72,6 +72,9 @@ try {
     const loc = path === "/" ? `<loc>${SITE}</loc>` : `<loc>${SITE}${path}</loc>`;
     check(`sitemap lists ${path}`, sitemap.text.includes(loc), "");
   }
+  const feed = await get("/news/feed.xml");
+  check("news RSS feed live", feed.status === 200 && feed.type.includes("rss"), `HTTP ${feed.status} ${feed.type}`);
+  check("news RSS feed has posts", (feed.text.match(/<item>/g) ?? []).length > 0, "");
   const robots = await get("/robots.txt");
   check("robots.txt live", robots.status === 200, `HTTP ${robots.status}`);
   check("robots.txt allows the site", /Allow: \/\s/.test(robots.text) && !/Disallow: \/\s*$/m.test(robots.text), "");

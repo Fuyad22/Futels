@@ -5,12 +5,18 @@ import { NEWS, formatNewsDate } from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
 import "../marketing.css";
 
-export const metadata = pageMetadata({
+const base = pageMetadata({
   path: "/news",
   title: "News",
   description:
     "News from Futels Technology: product launches and updates for Futels AI, Futels Education and Futels Agriculture.",
 });
+
+// The feed link lets browsers and feed readers find /news/feed.xml from this page.
+export const metadata = {
+  ...base,
+  alternates: { ...base.alternates, types: { "application/rss+xml": [{ url: "/news/feed.xml", title: "Futels News" }] } },
+};
 
 export default function NewsPage() {
   return (
@@ -22,6 +28,10 @@ export default function NewsPage() {
             <p className="eyebrow">News</p>
             <h1 className="legal-title">What&rsquo;s new at Futels.</h1>
             <p className="legal-intro">Launches, updates and plans from Futels Technology, newest first.</p>
+            <p className="news-subscribe">
+              <a href="/news/feed.xml">Subscribe with RSS</a>
+              <span>Paste this link into a feed reader such as Feedly to get new posts.</span>
+            </p>
           </header>
 
           <ol className="news-list">

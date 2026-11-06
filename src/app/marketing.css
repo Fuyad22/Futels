@@ -1774,3 +1774,7 @@
 .futels-marketing .news-byline { margin: 32px 0 0; padding-top: 18px; border-top: 1px solid rgba(0, 0, 0, 0.08); font-size: 14px; color: var(--muted); }
 .futels-marketing .news-byline a { color: var(--fg); }
 .futels-marketing .log-more { margin: 28px 0 0; }
+
+/* /news: RSS subscribe line */
+.futels-marketing .news-subscribe { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 15px; color: #6b6a70; }
+.futels-marketing .news-subscribe a { font-weight: 600; color: #111; text-decoration: underline; text-underline-offset: 3px; }

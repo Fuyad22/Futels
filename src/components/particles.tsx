@@ -29,6 +29,9 @@ export function Particles({ tone = "light" }: { tone?: "light" | "dark" }) {
     if (!canvas || !ctx || !host) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones and tablets get fewer, lower-resolution dashes at about 30 fps, so scrolling
+    // and taps stay quick on modest hardware.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     const inkRgb = tone === "dark" ? "255, 255, 255" : "17, 17, 17";
     const baseAlpha = tone === "dark" ? 0.9 : 0.85;
 
@@ -141,17 +144,26 @@ export function Particles({ tone = "light" }: { tone?: "light" | "dark" }) {
     };
 
     const step = (now: number) => {
+      if (coarse && now - last < 30) {
+        frame = requestAnimationFrame(step);
+        return;
+      }
       const dt = Math.min(3, Math.max(0.25, (now - last) / 16.667));
       last = now;
       clock += dt * 16.667;
 
       // The well follows the pointer while it's over the field, otherwise a
       // slow Lissajous ghost path at half strength.
-      const rect = canvas.getBoundingClientRect();
-      const px = clientX - rect.left;
-      const py = clientY - rect.top;
-      const live =
-        now - lastPointer < 2600 && px > -40 && py > -40 && px < width + 40 && py < height + 40;
+      // Measuring the canvas forces a layout, so only do it while the pointer is active.
+      let px = 0;
+      let py = 0;
+      let live = false;
+      if (now - lastPointer < 2600) {
+        const rect = canvas.getBoundingClientRect();
+        px = clientX - rect.left;
+        py = clientY - rect.top;
+        live = px > -40 && py > -40 && px < width + 40 && py < height + 40;
+      }
       const targetX = live ? px : width * (0.5 + Math.sin(clock * 0.00021) * 0.32);
       const targetY = live ? py : height * (0.48 + Math.sin(clock * 0.00033 + 1.3) * 0.3);
       wellX += (targetX - wellX) * Math.min(1, 0.1 * dt);
@@ -238,7 +250,7 @@ export function Particles({ tone = "light" }: { tone?: "light" | "dark" }) {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
       const scaleX = width ? rect.width / width : 1;
       const scaleY = height ? rect.height / height : 1;
       const first = width === 0;
@@ -264,8 +276,10 @@ export function Particles({ tone = "light" }: { tone?: "light" | "dark" }) {
       }
 
       const area = width * height;
-      const moteCount = Math.round(Math.max(80, Math.min(280, area / 4200)));
-      const dustCount = Math.round(Math.min(260, area / 4000));
+      const moteCount = coarse
+        ? Math.round(Math.max(50, Math.min(120, area / 6000)))
+        : Math.round(Math.max(80, Math.min(280, area / 4200)));
+      const dustCount = Math.round(coarse ? Math.min(90, area / 7000) : Math.min(260, area / 4000));
       while (motes.length < moteCount) motes.push(makeMote());
       motes.length = moteCount;
       while (dust.length < dustCount) {

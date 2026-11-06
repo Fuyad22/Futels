@@ -1744,3 +1744,15 @@
 .futels-marketing .oops-links { margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .futels-marketing .oops-links a { color: #3c3b40; text-underline-offset: 4px; }
 .futels-marketing .contact-sub a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phones: a frosted (backdrop-filter) bar is repainted on every scroll frame, which is slow on
+   modest Android phones, so the sticky nav gets a solid background there instead. */
+@media (pointer: coarse), (max-width: 768px) {
+  .futels-marketing .site-nav::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.97);
+  }
+  .futels-marketing .site-nav[data-raised]::before,
+  .futels-marketing .site-nav[data-floating]::before { background: #ffffff; }
+}

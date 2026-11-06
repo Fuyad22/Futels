@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
 import { PRODUCT_LINES } from "@/lib/products";
@@ -7,6 +8,10 @@ import { SOCIAL_LINKS } from "@/lib/social";
 const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon };
 
 type FooterLink = { href: string; label: string };
+
+// Pages of this app open with next/link (prefetched, no full reload); the other Futels apps
+// (Education, AI, Agriculture) and mailto links need a plain <a>.
+const isAppPage = (href: string) => href.startsWith("/") && !/^\/futels-(education|ai|agriculture)/.test(href);
 
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
@@ -71,7 +76,7 @@ export function SiteFooter() {
               <ul>
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href}>{link.label}</a>
+                    {isAppPage(link.href) ? <Link href={link.href}>{link.label}</Link> : <a href={link.href}>{link.label}</a>}
                   </li>
                 ))}
               </ul>
@@ -93,8 +98,8 @@ export function SiteFooter() {
         <div className="wrap foot-bottom-row">
           <span className="mono">&copy; {new Date().getFullYear()} Futels Technology &middot; Made in Bangladesh</span>
           <span className="foot-bottom-links">
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
             <a href="mailto:support@futels.tech">support@futels.tech</a>
           </span>
         </div>

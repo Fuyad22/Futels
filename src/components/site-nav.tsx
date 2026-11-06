@@ -1,12 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Show, UserButton } from "@clerk/nextjs";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ProductName, Wordmark } from "@/components/logo";
 import { PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
 
 const PRODUCTS = PRODUCT_LINES;
+
+// Signed in or not, read from Clerk's __client_uat cookie (a sign-in timestamp, "0" when
+// signed out) instead of loading Clerk on every public page. A stale cookie only means the
+// Dashboard link sends someone to the login page.
+const noSubscribe = () => () => {};
+function hasSignInCookie() {
+  return document.cookie.split("; ").some((pair) => {
+    const [name, value] = pair.split("=");
+    return name.startsWith("__client_uat") && Boolean(value) && value !== "0";
+  });
+}
 
 // "/#…" so the links also work from the legal and trust pages.
 const LINKS: { href: string; label: string; isNew?: boolean }[] = [
@@ -21,6 +31,7 @@ export function SiteNav() {
   const [productOpen, setProductOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const signedIn = useSyncExternalStore(noSubscribe, hasSignInCookie, () => false);
   const headerRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -99,13 +110,11 @@ export function SiteNav() {
         </nav>
 
         <div className="nav-actions">
-          <Show when="signed-out">
-            <Link className="nav-login" href="/login" onClick={close}>Log in</Link>
-          </Show>
-          <Show when="signed-in">
+          {signedIn ? (
             <Link className="nav-login" href="/dashboard" onClick={close}>Dashboard</Link>
-            <UserButton userProfileUrl="/dashboard/security" />
-          </Show>
+          ) : (
+            <Link className="nav-login" href="/login" onClick={close}>Log in</Link>
+          )}
           <Link className="pill pill-dark nav-cta" href="/contact" onClick={close}>
             Contact us
           </Link>
@@ -165,12 +174,11 @@ export function SiteNav() {
             <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>
           ))}
           <li><Link href="/contact" onClick={close}>Contact</Link></li>
-          <Show when="signed-out">
-            <li><Link href="/login" onClick={close}>Log in</Link></li>
-          </Show>
-          <Show when="signed-in">
+          {signedIn ? (
             <li><Link href="/dashboard" onClick={close}>Dashboard</Link></li>
-          </Show>
+          ) : (
+            <li><Link href="/login" onClick={close}>Log in</Link></li>
+          )}
         </ul>
         <Link className="pill pill-dark sheet-cta" href="/contact" onClick={close}>Contact us</Link>
       </div>

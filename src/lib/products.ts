@@ -54,9 +54,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Finance",
     status: "planned",
     href: "/#product-finance",
-    summary: "Invoices, receipts and payments for small businesses.",
+    summary: "Invoices and payments for small businesses.",
     description:
-      "Software for small businesses to send invoices, collect card, bKash and Nagad payments through licensed gateways like SSLCommerz, and keep simple accounts. Futels never holds customers' money.",
+      "Send invoices and get paid by card, bKash or Nagad, through trusted payment gateways like SSLCommerz. Your money never sits with Futels.",
     cta: { label: "Get notified", href: "/#contact" },
   },
   {
@@ -65,9 +65,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "AI",
     status: "in-development",
     href: "/#product-ai",
-    summary: "Small AI tools for everyday business work.",
+    summary: "Small AI helpers for daily office work.",
     description:
-      "Small AI tools that save time on office work, like turning a long list of client comments into a clear to-do list.",
+      "Small AI helpers that save you time at work. For example, turn a long client chat into a clear to-do list.",
     // A separate app served at /futels-ai (a plain <a> on the card, not next/link).
     cta: { label: "Try Futels AI", href: "/futels-ai" },
   },
@@ -77,9 +77,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Education",
     status: "in-development",
     href: "/#product-education",
-    summary: "Online courses, and tools for schools and coaching centres.",
+    summary: "Courses, and tools for schools and coaching centres.",
     description:
-      "Free online courses in Bangla, and simple tools for schools, madrasas, tutors and coaching centres to manage classes, fees and exam marks.",
+      "Free courses in Bangla, and easy tools for schools, madrasas, tutors and coaching centres: attendance, fees and exam results.",
     // A separate app served at /futels-education (a plain <a> on the card, not next/link).
     cta: { label: "See Futels Education", href: "/futels-education" },
   },
@@ -89,9 +89,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Developer",
     status: "taking-projects",
     href: "/#product-developer",
-    summary: "Custom websites and apps, built for you.",
+    summary: "Websites and apps, made for you.",
     description:
-      "We build websites, web apps and mobile apps for businesses. Tell us what you need and we'll tell you the cost and how long it takes.",
+      "Need a website or an app? Tell us what you want, and we’ll tell you the cost and the time before we start.",
     cta: { label: "Start a project", href: PROJECT_INQUIRY_HREF },
     more: { label: "See past work", href: "/work" },
   },
@@ -101,9 +101,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Web",
     status: "taking-projects",
     href: "/#product-web",
-    summary: "Make the website you have faster, work on phones and get found.",
+    summary: "Make your website faster and easier to find.",
     description:
-      "For the website you already have: make it work on every screen, load faster, show up in search (SEO) and see who visits with analytics.",
+      "Already have a website? We make it work on every phone, load faster and show up on Google, and help you see who visits.",
     cta: { label: "See Futels Web services", href: "/futels-web" },
     more: { label: "Ask about your website", href: WEB_INQUIRY_HREF },
   },
@@ -115,7 +115,7 @@ export const PRODUCT_LINES: Product[] = [
     href: "/#product-agriculture",
     summary: "A Bangla app for farmers: weather, crop diseases, prices.",
     description:
-      "A Bangla app for farmers with local weather, a guide to common rice diseases and a notebook for crop prices. Checking a leaf photo for disease is being worked on.",
+      "A free Bangla app for farmers: local weather, a guide to rice diseases and a notebook for crop prices. Checking a leaf for disease from a photo is being tested.",
     // The Flutter web build in public/futels-agriculture (a plain <a> on the card, not next/link).
     cta: { label: "See Futels Agriculture", href: "/futels-agriculture" },
     // Built by futels-agriculture/app/tool/publish_apk.sh into public/downloads.
@@ -127,9 +127,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Security",
     status: "planned",
     href: "/#product-security",
-    summary: "We find and fix security holes in websites and apps.",
+    summary: "We find and fix security holes.",
     description:
-      "We check websites and apps for security holes and help fix them before someone else finds them.",
+      "We check websites and apps for security holes and help you fix them before someone else finds them.",
     cta: { label: "Get notified", href: "/#contact" },
   },
 ];

@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/terms",
-  title: "সেবার শর্তাবলি",
+  title: "ব্যবহারের শর্ত",
   description:
     "Futels ব্যবহারের নিয়ম: অ্যাকাউন্ট, গ্রহণযোগ্য ব্যবহার, আপনার কনটেন্ট, পেমেন্ট আর বেটা।",
   lang: "bn",

@@ -45,9 +45,6 @@ function PrivacyEn() {
           <strong>Technical data.</strong> Your IP address is used briefly, in memory, to block abuse such as repeated
           login attempts. It isn&rsquo;t saved in our database. Our hosting provider keeps standard request logs.
         </li>
-        <li>
-          <strong>Your language.</strong> If you switch the site to Bangla or English, a cookie remembers that choice.
-        </li>
       </ul>
 
       <h2>The ফসলবন্ধু farmer app</h2>
@@ -84,11 +81,6 @@ function PrivacyEn() {
           <span role="cell" className="mono">__client</span>
           <span role="cell">Keeps you logged in, on Clerk&rsquo;s sign-in address for Futels</span>
           <span role="cell">Until you log out</span>
-        </div>
-        <div role="row" className="legal-row">
-          <span role="cell" className="mono">futels_lang</span>
-          <span role="cell">Remembers whether you chose Bangla or English</span>
-          <span role="cell">One year</span>
         </div>
       </div>
 
@@ -188,9 +180,6 @@ function PrivacyBn() {
           <strong>প্রযুক্তিগত তথ্য।</strong> বারবার লগইনের চেষ্টার মতো অপব্যবহার ঠেকাতে আপনার IP ঠিকানা অল্প সময়ের জন্য মেমরিতে
           ব্যবহার হয়। এটি আমাদের ডেটাবেসে সংরক্ষণ হয় না। আমাদের হোস্টিং সেবাদাতা সাধারণ রিকোয়েস্ট লগ রাখে।
         </li>
-        <li>
-          <strong>আপনার ভাষা।</strong> সাইট বাংলা বা ইংরেজিতে বদলালে একটি কুকি সেই পছন্দ মনে রাখে।
-        </li>
       </ul>
 
       <h2>ফসলবন্ধু কৃষক অ্যাপ</h2>
@@ -226,11 +215,6 @@ function PrivacyBn() {
           <span role="cell" className="mono">__client</span>
           <span role="cell">Futels-এর জন্য Clerk-এর সাইন-ইন ঠিকানায় আপনাকে লগইন রাখে</span>
           <span role="cell">লগআউট পর্যন্ত</span>
-        </div>
-        <div role="row" className="legal-row">
-          <span role="cell" className="mono">futels_lang</span>
-          <span role="cell">আপনি বাংলা না ইংরেজি বেছে নিয়েছেন তা মনে রাখে</span>
-          <span role="cell">এক বছর</span>
         </div>
       </div>
 

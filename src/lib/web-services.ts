@@ -12,7 +12,7 @@ export type WebService = {
 export const WEB_SERVICES: WebService[] = [
   {
     slug: "responsive-design",
-    name: "Responsive design",
+    name: "Works on every screen",
     summary: "Your site looks right and is easy to use on phones, tablets and computers.",
     includes: [
       "Fix layouts that break or overflow on small screens",
@@ -22,28 +22,28 @@ export const WEB_SERVICES: WebService[] = [
   },
   {
     slug: "speed",
-    name: "Speed optimisation",
-    summary: "Pages that open quickly, even on a slow mobile connection.",
+    name: "Loads faster",
+    summary: "Pages open quickly, even on slow mobile internet.",
     includes: [
       "Smaller images, fonts and scripts",
-      "Caching and loading only what each page needs",
-      "Core Web Vitals measured before and after",
+      "Each page loads only what it needs",
+      "Speed measured before and after",
     ],
   },
   {
     slug: "seo",
-    name: "SEO",
-    summary: "Help search engines find, understand and show your pages.",
+    name: "Shows up on Google",
+    summary: "Help people find your site when they search on Google.",
     includes: [
       "Page titles, descriptions and headings that match what people search",
-      "Sitemap, structured data and Google Search Console set up",
+      "Google Search Console and a sitemap set up",
       "Google Business Profile for local businesses",
     ],
   },
   {
     slug: "analytics",
-    name: "Analytics",
-    summary: "Know how many people visit, where they come from and what they do.",
+    name: "Know your visitors",
+    summary: "See how many people visit, where they come from and what they do.",
     includes: [
       "Google Analytics 4, or a privacy-friendly alternative",
       "Track the actions that matter: enquiries, calls, orders",

@@ -3,11 +3,8 @@
 
 export type Lang = "en" | "bn";
 
-/** Remembers the visitor's choice; the proxy sends English pages to /bn when it is "bn". */
-export const LANG_COOKIE = "futels_lang";
-
 /** English pages that have a Bangla version under /bn (news posts too, under /news/…). */
-export const BN_PAGES = ["/", "/founder", "/work", "/futels-web", "/contact", "/news", "/trust", "/privacy", "/terms"];
+export const BN_PAGES = ["/", "/founder", "/work", "/futels-web", "/contact", "/news", "/trust", "/privacy", "/terms", "/refund"];
 
 export const hasBangla = (path: string) => BN_PAGES.includes(path) || path.startsWith("/news/");
 
@@ -24,16 +21,10 @@ export function englishPath(pathname: string): string {
   return pathname === "/bn" ? "/" : pathname.startsWith("/bn/") ? pathname.slice(3) : pathname;
 }
 
-/** The current page in the other language, for the language switch. English links carry
- * ?lang=en, which tells the proxy to stop opening pages in Bangla. */
+/** The current page in the other language, for the language switch. */
 export function switchHref(pathname: string, to: Lang): string {
   const en = englishPath(pathname);
-  return to === "bn" ? href("bn", en) : englishLink(en);
-}
-
-/** A deliberate link to an English page from a Bangla one (the proxy then remembers English). */
-export function englishLink(path: string): string {
-  return `${path}${path.includes("?") ? "&" : "?"}lang=en`;
+  return to === "bn" ? href("bn", en) : en;
 }
 
 /** "21 October 2026" in English, "২১ অক্টোবর ২০২৬" in Bangla. */

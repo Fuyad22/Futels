@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
-import { englishLink, href, translator, type Lang } from "@/lib/i18n";
+import { href, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES } from "@/lib/products";
 import { SOCIAL_LINKS } from "@/lib/social";
 
@@ -105,8 +105,8 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
           <span className="foot-bottom-links">
             <Link href={to("/privacy")}>{t("Privacy")}</Link>
             <Link href={to("/terms")}>{t("Terms")}</Link>
-            <Link href="/refund">{t("Refunds")}</Link>
-            <a href={other === "bn" ? "/bn" : englishLink("/")} hrefLang={other} lang={other}>{other === "bn" ? "বাংলা" : "English"}</a>
+            <Link href={to("/refund")}>{t("Refunds")}</Link>
+            <a href={other === "bn" ? "/bn" : "/"} hrefLang={other} lang={other}>{other === "bn" ? "বাংলা" : "English"}</a>
             <a href="mailto:support@futels.tech">support@futels.tech</a>
           </span>
         </div>

@@ -19,7 +19,7 @@ import "@/app/marketing.css";
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 
 const INTRO =
-  "We make apps and websites for real, everyday jobs: running a class and collecting fees, checking on a rice crop, writing in Bangla and English. We also build custom websites and apps for other businesses.";
+  "We’re a small software company in Bangladesh. We make apps for everyday jobs, like taking attendance, collecting fees, checking a rice field or writing in Bangla. We also build websites and apps for other businesses.";
 
 /** The homepage, in English (/) or Bangla (/bn). */
 export function HomePage({ lang }: { lang: Lang }) {
@@ -49,7 +49,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <span className="line"><span>{t("Software for")}</span></span>{" "}
               <span className="line"><span>{t("everyday work.")}</span></span>
             </h1>
-            <p className="hero-sub">{t("Apps for freelancers, schools, farmers and small businesses, plus custom websites and apps built to order.")}</p>
+            <p className="hero-sub">{t("Simple apps for schools, farmers and small businesses. And if you need a website or an app, we build that too.")}</p>
             <div className="hero-ctas">
               <a className="pill pill-dark pill-lg" href="#tools" data-magnetic>
                 {t("See our products")}
@@ -78,8 +78,8 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="wrap">
             <div className="section-head" data-reveal>
               <p className="eyebrow">{t("Products")}</p>
-              <h2>{t("What we make.")}</h2>
-              <p className="section-sub">{t("Some of these you can open today, others are still being built. Each card says which.")}</p>
+              <h2>{t("Our products")}</h2>
+              <p className="section-sub">{t("Some are ready to use today. Some are still being built. Each card tells you which.")}</p>
             </div>
 
             <div className="tools-grid">
@@ -108,28 +108,28 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="wrap">
             <div className="section-head" data-reveal>
               <p className="eyebrow">{t("How we work")}</p>
-              <h2>{t("Simple apps that are")} <span className="accent">{t("easy to use.")}</span></h2>
+              <h2>{t("Simple apps,")} <span className="accent">{t("easy to use.")}</span></h2>
             </div>
             <div className="principles">
               <div data-reveal style={order(0)}>
                 <div className="principle-card">
                   <div className="p-illo p-narrow" aria-hidden="true"><span /><span /><span /><span /></div>
                   <div className="principle-word">{t("One job each.")}</div>
-                  <p className="principle-copy">{t("Every app solves one problem, so you can learn it in a few minutes.")}</p>
+                  <p className="principle-copy">{t("Each app does one job well, so you can learn it in a few minutes.")}</p>
                 </div>
               </div>
               <div data-reveal style={order(1)}>
                 <div className="principle-card">
                   <div className="p-illo p-ship" aria-hidden="true"><span className="track" /><span className="box" /><span className="flag" /></div>
-                  <div className="principle-word">{t("Early and often.")}</div>
-                  <p className="principle-copy">{t("We release early versions, listen to the people using them, and improve what they ask for.")}</p>
+                  <div className="principle-word">{t("Built with you.")}</div>
+                  <p className="principle-copy">{t("We share early versions, listen to the people who use them and improve what they ask for.")}</p>
                 </div>
               </div>
               <div data-reveal style={order(2)}>
                 <div className="principle-card">
                   <div className="p-illo p-prune" aria-hidden="true"><span /><span className="cut" /><span /><span className="cut" /></div>
                   <div className="principle-word">{t("Nothing extra.")}</div>
-                  <p className="principle-copy">{t("Features nobody uses get removed, so the apps stay quick and clear.")}</p>
+                  <p className="principle-copy">{t("If nobody uses a feature, we remove it. The apps stay fast and clear.")}</p>
                 </div>
               </div>
             </div>
@@ -142,8 +142,8 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="wrap">
               <div className="section-head" data-reveal>
                 <p className="eyebrow">{t("Team")}</p>
-                <h2>{t("Who’s building Futels.")}</h2>
-                <p className="section-sub">{t("Futels is run by its founder and built in Bangladesh.")}</p>
+                <h2>{t("Who’s behind Futels")}</h2>
+                <p className="section-sub">{t("Futels is run by its founder, here in Bangladesh.")}</p>
               </div>
               <div className={TEAM.length === 1 ? "founders is-solo" : "founders"}>
                 {TEAM.map((member, i) => (
@@ -187,28 +187,28 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="wrap">
             <div className="section-head" data-reveal>
               <p className="eyebrow">{t("Progress")}</p>
-              <h2>{t("What we’ve done so far.")}</h2>
+              <h2>{t("Our progress so far")}</h2>
             </div>
             <div className="log">
               <div className="log-entry" data-reveal style={order(0)}>
                 <div className="log-date mono">{t("2026–09")}</div>
                 <div className="log-title">{t("Company founded")}</div>
-                <div className="log-body">{t("Started Futels Technology in Bangladesh and planned the first apps and services.")}</div>
+                <div className="log-body">{t("Futels Technology started in Bangladesh, with a plan for the first apps and services.")}</div>
               </div>
               <div className="log-entry" data-reveal style={order(1)}>
                 <div className="log-date mono">{t("2026–10")}</div>
-                <div className="log-title">{t("Product lineup set")}</div>
-                <div className="log-body">{t("Added Futels AI, Education, Developer, Agriculture and Security to the plan. Futels Developer started taking client projects.")}</div>
+                <div className="log-title">{t("Products planned")}</div>
+                <div className="log-body">{t("We planned Futels AI, Education, Developer, Agriculture and Security. Futels Developer started taking client projects.")}</div>
               </div>
               <div className="log-entry current" data-reveal style={order(2)}>
                 <div className="log-date mono">{t("2026–10")}</div>
                 <div className="log-title">{t("First apps online")}</div>
-                <div className="log-body">{t("Early versions of Futels Education, Futels AI and the Futels Agriculture farmer app are online, with some features opening soon. Accounts with email checks and two-step login are ready for the beta.")}</div>
+                <div className="log-body">{t("Early versions of Futels Education, Futels AI and the Futels Agriculture farmer app went online. Accounts with email checks and two-step login are ready.")}</div>
               </div>
               <div className="log-entry upcoming" data-reveal style={order(3)}>
                 <div className="log-date mono">{t("Next")}</div>
                 <div className="log-title">{t("More features")}</div>
-                <div className="log-body">{t("More features in Futels AI, Futels Education and Futels Agriculture switch on, and we fix what early users tell us.")}</div>
+                <div className="log-body">{t("More features are coming to Futels AI, Education and Agriculture, and we’re fixing what early users tell us.")}</div>
               </div>
             </div>
             <p className="log-more"><Link className="tool-link" href={to("/news")}>{t("Read all news")} <ChevronRightIcon /></Link></p>
@@ -220,7 +220,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="wrap faq-grid">
             <div className="section-head" data-reveal>
               <p className="eyebrow">{t("Questions")}</p>
-              <h2>{t("Common questions.")}</h2>
+              <h2>{t("Questions people ask")}</h2>
             </div>
             <div className="faq-list">
               {FAQ.map((item, i) => (
@@ -247,11 +247,11 @@ export function HomePage({ lang }: { lang: Lang }) {
               <p className="eyebrow">{t("Get in touch")}</p>
               <h2 className="contact-title">{t("Talk to us.")}</h2>
               <p className="contact-sub">
-                {t("Want early access to a new Futels product? Leave your email and we’ll tell you when it opens. Need a website or app built, or have a question?")}{" "}
+                {t("Want to know when a new Futels app opens? Leave your email below. Need a website or an app, or have a question?")}{" "}
                 <a href={to("/contact")}>{t("Send us a message")}</a>.
               </p>
               <SignupForm lang={lang} />
-              <p className="signup-note">{t("We won’t share your email or send spam. Or write to us directly at")} <a href="mailto:support@futels.tech">support@futels.tech</a>.</p>
+              <p className="signup-note">{t("We won’t share your email or send spam. You can also write to us at")} <a href="mailto:support@futels.tech">support@futels.tech</a>.</p>
             </div>
           </div>
         </section>
@@ -290,31 +290,31 @@ const TEAM: TeamMember[] = [FOUNDER];
 const FAQ = [
   {
     q: "Which Futels products can I use today?",
-    a: "Futels Developer is taking website and app projects now. Early versions of Futels Education, Futels AI and Futels Agriculture are online, and some of their features are still being switched on. Futels Finance and Futels Security are planned.",
+    a: "Futels Developer is taking website and app projects now. Early versions of Futels Education, Futels AI and Futels Agriculture are online, and more features are on the way. Futels Finance and Futels Security are planned.",
   },
   {
-    q: "Can Futels build something custom for me?",
-    a: "Yes. Through Futels Developer we take on a small number of website, web app and mobile app projects. Email support@futels.tech with what you need and a rough timeline.",
+    q: "Can Futels build something just for me?",
+    a: "Yes. We build websites, web apps and mobile apps for businesses. Email support@futels.tech and tell us what you need and when you need it.",
   },
   {
     q: "How much does a website or app cost?",
-    a: "It depends on what it needs to do, so we don't publish one price. Tell us about your project on the contact page and we'll reply with a written quote, the cost and the time it takes, before any work starts. Asking for a quote is free.",
+    a: "It depends on what it needs to do, so there’s no fixed price. Tell us about your project and we’ll send a written quote with the cost and the time, before any work starts. Asking is free.",
   },
   {
     q: "Do you work with clients outside Bangladesh?",
-    a: "Yes. We're based in Bangladesh and work online, so we can take on projects from anywhere. We write and talk in English and Bangla.",
+    a: "Yes. We work online, so we can work with you from anywhere. We speak English and Bangla.",
   },
   {
     q: "Can you improve the website I already have?",
-    a: "Yes, that's Futels Web: making a site work on phones, load faster, show up in search and measure visitors. Send us the link and what you'd like to be better.",
+    a: "Yes, that’s Futels Web. We make websites work on phones, load faster and show up on Google. Send us the link and tell us what you’d like to fix.",
   },
   {
     q: "Is Futels AI free?",
-    a: "Futels AI is in early access and free to try. Check important answers before you use them, because AI can make mistakes.",
+    a: "Yes, it’s free to try while it’s in early access. AI can make mistakes, so please check important answers.",
   },
   {
     q: "How do I get help with my account?",
-    a: "Use the contact page and choose “Help with my account”, or email support@futels.tech from the address you signed up with.",
+    a: "Use the contact page and choose “Help with my account”, or email support@futels.tech from the email you signed up with.",
   },
 ];
 

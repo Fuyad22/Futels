@@ -10,7 +10,7 @@ export const DEFAULT_DESCRIPTION =
   "Futels Technology (Futels) is a software company in Bangladesh. We build custom websites and apps, and make tools for schools, farmers and freelancers.";
 export const DEFAULT_TITLE_BN = "Futels Technology: বাংলাদেশের সফটওয়্যার কোম্পানি";
 export const DEFAULT_DESCRIPTION_BN =
-  "Futels Technology (ফুটেলস) বাংলাদেশের একটি সফটওয়্যার কোম্পানি। আমরা ব্যবসার জন্য ওয়েবসাইট ও অ্যাপ বানাই, আর স্কুল, কৃষক ও ফ্রিল্যান্সারদের জন্য সহজ টুল তৈরি করি।";
+  "Futels Technology বাংলাদেশের একটি সফটওয়্যার কোম্পানি। আমরা ব্যবসার জন্য ওয়েবসাইট আর অ্যাপ বানাই, আর স্কুল, কৃষক ও ফ্রিল্যান্সারদের জন্য সহজ অ্যাপ তৈরি করি।";
 
 // A page that sets its own openGraph loses the image inherited from app/opengraph-image.png,
 // so it is listed explicitly.

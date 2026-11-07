@@ -8,10 +8,10 @@ import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
 
 const BUILDS = [
-  { name: "Futels AI", href: "/futels-ai", note: "Chat, business writing, to-do lists from client feedback, and exam questions, in Bangla and English." },
-  { name: "Futels Education", href: "/futels-education", note: "Tools for coaching centres and schools to run classes and track students." },
-  { name: "Futels Agriculture", href: "/futels-agriculture", note: "A farmer app with a rice-leaf disease checker that works in the browser." },
-  { name: "Futels Web", href: "/futels-web", note: "Custom websites and apps built for other businesses." },
+  { name: "Futels AI", href: "/futels-ai", note: "Chat, writing help, to-do lists and exam questions, in Bangla and English." },
+  { name: "Futels Education", href: "/futels-education", note: "Attendance, fees and results for schools and coaching centres." },
+  { name: "Futels Agriculture", href: "/futels-agriculture", note: "A farmer app that can check a rice leaf for disease from a photo." },
+  { name: "Futels Web", href: "/futels-web", note: "Websites and apps built for other businesses." },
 ];
 
 function profileJsonLd() {
@@ -62,7 +62,7 @@ export function FounderPage({ lang }: { lang: Lang }) {
               <p className="eyebrow">{t("Founder & CEO")}</p>
               <h1 className="legal-title">{name}</h1>
               <p className="legal-intro">
-                {t("Fuyad Hassan is the founder and CEO of Futels Technology, a software company in Bangladesh. Fuyad Hassan is a full-stack and machine-learning developer who builds every Futels product, from design to deployment.")}
+                {t("Fuyad Hassan started Futels Technology, a software company in Bangladesh, and runs it as CEO. A full-stack and machine-learning developer who designs, builds and launches every Futels product.")}
               </p>
               <ul className="founder-facts">
                 <li><span>{t("Role")}</span>{t(FOUNDER.role)}, {FOUNDER.company}</li>
@@ -85,7 +85,7 @@ export function FounderPage({ lang }: { lang: Lang }) {
           </section>
 
           <section className="legal-body founder-section" aria-labelledby="founder-builds">
-            <h2 id="founder-builds">{t("What Fuyad Hassan builds at Futels")}</h2>
+            <h2 id="founder-builds">{t("What’s being built at Futels")}</h2>
             <ul className="founder-builds">
               {BUILDS.map((b) => (
                 <li key={b.href}>
@@ -95,13 +95,13 @@ export function FounderPage({ lang }: { lang: Lang }) {
               ))}
             </ul>
             <p>
-              {t("Earlier projects, including a campus app and a live bus tracker, are on the")} <a href={to("/work")}>{t("Work page")}</a>.
+              {t("See earlier projects, like a campus app and a live bus tracker, on the")} <a href={to("/work")}>{t("Work page")}</a>.
             </p>
           </section>
 
           <section className="work-cta" aria-labelledby="founder-cta">
             <h2 id="founder-cta">{t("Work with Futels")}</h2>
-            <p>{t("Need a website or an app? Tell us what you need and we’ll tell you the cost and how long it takes.")}</p>
+            <p>{t("Need a website or an app? Tell us what you need, and we’ll tell you the cost and the time.")}</p>
             <a className="pill pill-dark pill-lg" href={to(PROJECT_INQUIRY_HREF)}>{t("Start a project")}</a>
             <p className="founder-contact">{t("Or write to")} <a href="mailto:support@futels.tech">support@futels.tech</a>.</p>
           </section>

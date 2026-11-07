@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ProductName, Wordmark } from "@/components/logo";
-import { LANG_COOKIE, href, switchHref, type Lang } from "@/lib/i18n-paths";
+import { href, switchHref, type Lang } from "@/lib/i18n-paths";
 import type { ProductStatus } from "@/lib/products";
 
 // The site's top bar. Its text arrives already translated (see site-nav.tsx), so the
@@ -36,11 +36,6 @@ function hasSignInCookie() {
     const [name, value] = pair.split("=");
     return name.startsWith("__client_uat") && Boolean(value) && value !== "0";
   });
-}
-
-/** Remember the language for next time; the proxy uses it to open English addresses in Bangla. */
-function rememberLang(lang: Lang) {
-  document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
 }
 
 export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: NavLabels; links: NavLink[]; products: NavProduct[] }) {
@@ -92,10 +87,6 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
     setProductOpen(false);
     setMobileOpen(false);
   };
-  const switchLang = () => {
-    rememberLang(other);
-    close();
-  };
 
   return (
     <header
@@ -131,7 +122,7 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
         </nav>
 
         <div className="nav-actions">
-          <Link className="nav-lang" href={switchTo} hrefLang={other} lang={other} onClick={switchLang}>
+          <Link className="nav-lang" href={switchTo} hrefLang={other} lang={other} onClick={close}>
             {switchLabel}
           </Link>
           {signedIn ? (
@@ -187,7 +178,7 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
       <div id="nav-mobile" className="nav-sheet" hidden={!mobileOpen}>
         <ul>
           <li>
-            <Link href={switchTo} hrefLang={other} lang={other} onClick={switchLang}>
+            <Link href={switchTo} hrefLang={other} lang={other} onClick={close}>
               <span aria-hidden="true">🌐 </span>{switchLabel}
             </Link>
           </li>

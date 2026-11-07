@@ -17,9 +17,9 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <header className="work-head">
             <p className="eyebrow">Futels Web</p>
-            <h1 className="legal-title">{t("Websites that work on every screen, load fast and get found.")}</h1>
+            <h1 className="legal-title">{t("Make your website better")}</h1>
             <p className="legal-intro">
-              {t("Services for the website you already have. Send us the link and tell us what isn’t working: we’ll tell you what we’d change, what it costs and how long it takes.")}
+              {t("Already have a website? Send us the link and tell us what’s not working. We’ll tell you what we’d fix, what it costs and how long it takes.")}
             </p>
           </header>
 
@@ -54,14 +54,14 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
               ))}
             </ol>
             <p className="work-more">
-              {t("One promise we won’t make: first place on Google. No one can promise that honestly. We fix what holds a site back and show you the numbers before and after.")}
+              {t("One thing we won’t promise: first place on Google. Nobody can honestly promise that. We fix what holds your site back and show you the numbers before and after.")}
             </p>
           </section>
 
           <section className="work-cta" aria-labelledby="fw-cta-title">
-            <h2 id="fw-cta-title">{t("Want your website looked at?")}</h2>
+            <h2 id="fw-cta-title">{t("Want us to look at your website?")}</h2>
             <p>
-              {t("Email us the link and what you’d like to improve. To see what we’ve built, look at")}{" "}
+              {t("Send us the link and tell us what you’d like to improve. To see what we’ve built, look at")}{" "}
               <Link href={to("/work")}>{t("past work")}</Link>.
             </p>
             <a className="pill pill-dark pill-lg" href={to(WEB_INQUIRY_HREF)}>{t("Ask about your website")}</a>

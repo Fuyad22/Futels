@@ -46,9 +46,9 @@ export function WorkPage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <header className="work-head">
             <p className="eyebrow">{t("Work")}</p>
-            <h1 className="legal-title">{t("Things we’ve built.")}</h1>
+            <h1 className="legal-title">{t("What we’ve built")}</h1>
             <p className="legal-intro">
-              {t("Futels is new, so this is the work its founder, Fuyad Hassan, built before Futels: campus apps that are in use, and machine-learning projects from university. Client projects will appear here as they ship, with each client’s permission.")}
+              {t("Futels is new, so here is what its founder, Fuyad Hassan, built before Futels: campus apps that are in use, and machine-learning projects from university. Client projects will appear here once they’re live, with each client’s permission.")}
             </p>
           </header>
 
@@ -65,7 +65,7 @@ export function WorkPage({ lang }: { lang: Lang }) {
 
           <section className="work-cta" aria-labelledby="work-cta-title">
             <h2 id="work-cta-title">{t("Need a website or an app?")}</h2>
-            <p>{t("Futels Developer builds websites, web apps and mobile apps for businesses. Tell us what you need and we’ll tell you the cost and how long it takes.")}</p>
+            <p>{t("Futels Developer builds websites, web apps and mobile apps for businesses. Tell us what you need, and we’ll tell you the cost and the time.")}</p>
             <a className="pill pill-dark pill-lg" href={href(lang, PROJECT_INQUIRY_HREF)}>{t("Start a project")}</a>
           </section>
         </div>

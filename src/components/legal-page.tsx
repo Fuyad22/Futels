@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { englishLink, type Lang } from "@/lib/i18n-paths";
+import type { Lang } from "@/lib/i18n-paths";
 import "@/app/marketing.css";
 
 /** Layout for the privacy, terms and trust pages: site nav, a readable column, site footer. */
@@ -34,7 +34,7 @@ export function LegalPage({
           {intro && <p className="legal-intro">{intro}</p>}
           {translatedFrom && (
             <p className="legal-note">
-              এটি ইংরেজি সংস্করণের অনুবাদ। দুটির মধ্যে কোনো পার্থক্য থাকলে <a href={englishLink(translatedFrom)} hrefLang="en">ইংরেজি সংস্করণটি</a> প্রযোজ্য হবে।
+              এটা ইংরেজি পেজের বাংলা অনুবাদ। দুটোর মধ্যে কোথাও অমিল থাকলে <a href={translatedFrom} hrefLang="en">ইংরেজি পেজের</a> কথাই মানা হবে।
             </p>
           )}
           <div className="legal-body">{children}</div>

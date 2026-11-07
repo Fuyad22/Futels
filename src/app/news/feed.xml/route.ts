@@ -47,7 +47,7 @@ ${items}
 
   return new Response(xml, {
     headers: {
-      "Content-Type": "application/rss+xml; charset=utf-8",
+      "Content-Type": "application/xml; charset=utf-8",
       // Cached at Vercel's edge for an hour; the posts only change on a deploy.
       "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
     },

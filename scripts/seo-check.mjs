@@ -73,7 +73,7 @@ try {
     check(`sitemap lists ${path}`, sitemap.text.includes(loc), "");
   }
   const feed = await get("/news/feed.xml");
-  check("news RSS feed live", feed.status === 200 && feed.type.includes("rss"), `HTTP ${feed.status} ${feed.type}`);
+  check("news RSS feed live", feed.status === 200 && feed.type.includes("xml"), `HTTP ${feed.status} ${feed.type}`);
   check("news RSS feed has posts", (feed.text.match(/<item>/g) ?? []).length > 0, "");
   const robots = await get("/robots.txt");
   check("robots.txt live", robots.status === 200, `HTTP ${robots.status}`);

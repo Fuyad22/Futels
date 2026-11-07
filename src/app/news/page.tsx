@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
+import { NewsSubscribe } from "@/components/news-subscribe";
 import { SiteNav } from "@/components/site-nav";
 import { NEWS, formatNewsDate } from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
@@ -28,10 +29,7 @@ export default function NewsPage() {
             <p className="eyebrow">News</p>
             <h1 className="legal-title">What&rsquo;s new at Futels.</h1>
             <p className="legal-intro">Launches, updates and plans from Futels Technology, newest first.</p>
-            <p className="news-subscribe">
-              <a href="/news/feed.xml">Subscribe with RSS</a>
-              <span>Paste this link into a feed reader such as Feedly to get new posts.</span>
-            </p>
+            <NewsSubscribe />
           </header>
 
           <ol className="news-list">

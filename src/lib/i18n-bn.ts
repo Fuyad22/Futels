@@ -181,10 +181,10 @@ export const BN: Record<string, string> = {
   "Founder & CEO": "প্রতিষ্ঠাতা ও সিইও",
   "BSc in Software Engineering, Metropolitan University, Bangladesh": "সফটওয়্যার ইঞ্জিনিয়ারিংয়ে বিএসসি, মেট্রোপলিটন ইউনিভার্সিটি, বাংলাদেশ",
   "Started Futels Technology to make simple, useful software for how people really work, beginning with schools, farmers and freelancers. A full-stack and machine-learning developer who designs, builds and launches every Futels product.":
-    "মানুষের আসল কাজে লাগে এমন সহজ সফটওয়্যার বানাতে Futels Technology শুরু করেছেন, প্রথমে স্কুল, কৃষক আর ফ্রিল্যান্সারদের জন্য। একজন ফুল-স্ট্যাক ও মেশিন লার্নিং ডেভেলপার; Futels-এর প্রতিটি অ্যাপ নিজেই ডিজাইন করেন, বানান আর চালু করেন।",
+    "মানুষের কাজে লাগে এমন সহজ সফটওয়্যার বানাতে ফুয়াদ Futels Technology শুরু করেছেন। শুরুটা স্কুল, কৃষক আর ফ্রিল্যান্সারদের দিয়ে। তিনি ফুল-স্ট্যাক ও মেশিন লার্নিং ডেভেলপার, Futels-এর প্রতিটি অ্যাপ নিজের হাতে ডিজাইন করেন, বানান আর চালু করেন।",
   "Fuyad Hassan started Futels Technology, a software company in Bangladesh, and runs it as CEO. A full-stack and machine-learning developer who designs, builds and launches every Futels product.":
-    "ফুয়াদ হাসান বাংলাদেশের সফটওয়্যার কোম্পানি Futels Technology শুরু করেছেন, আর সিইও হিসেবে চালাচ্ছেন। একজন ফুল-স্ট্যাক ও মেশিন লার্নিং ডেভেলপার; Futels-এর প্রতিটি অ্যাপ নিজেই ডিজাইন করেন, বানান আর চালু করেন।",
-  "Role": "দায়িত্ব",
+    "ফুয়াদ হাসান বাংলাদেশের সফটওয়্যার কোম্পানি Futels Technology-র প্রতিষ্ঠাতা ও সিইও। তিনি ফুল-স্ট্যাক ও মেশিন লার্নিং ডেভেলপার, Futels-এর প্রতিটি অ্যাপ নিজের হাতে ডিজাইন করেন, বানান আর চালু করেন।",
+  "Role": "পদ",
   "Education": "পড়াশোনা",
   "Based in": "থাকেন",
   "Bangladesh": "বাংলাদেশ",
@@ -192,8 +192,8 @@ export const BN: Record<string, string> = {
   "What’s being built at Futels": "Futels-এ যা তৈরি হচ্ছে",
   "Chat, writing help, to-do lists and exam questions, in Bangla and English.": "বাংলা ও ইংরেজিতে চ্যাট, লেখায় সাহায্য, কাজের তালিকা আর পরীক্ষার প্রশ্ন।",
   "Attendance, fees and results for schools and coaching centres.": "স্কুল আর কোচিং সেন্টারের হাজিরা, বেতন আর ফলাফল।",
-  "A farmer app that can check a rice leaf for disease from a photo.": "কৃষকের অ্যাপ, যা ছবি দেখে ধানপাতার রোগ চিনতে পারে।",
-  "Websites and apps built for other businesses.": "অন্য ব্যবসার জন্য বানানো ওয়েবসাইট আর অ্যাপ।",
+  "A farmer app that can check a rice leaf for disease from a photo.": "কৃষকদের অ্যাপ: ধানপাতার ছবি তুললেই রোগ চিনে নেয়।",
+  "Websites and apps built for other businesses.": "অন্যদের ব্যবসার জন্য ওয়েবসাইট আর অ্যাপ বানিয়ে দেওয়া।",
   "See earlier projects, like a campus app and a live bus tracker, on the": "আগের কাজগুলো, যেমন ক্যাম্পাস অ্যাপ আর লাইভ বাস ট্র্যাকার, দেখতে পাবেন",
   "Work page": "আমাদের কাজ পেজে",
   "Work with Futels": "Futels-এর সাথে কাজ করুন",
@@ -245,7 +245,7 @@ export const BN: Record<string, string> = {
   "Your site looks right and is easy to use on phones, tablets and computers.": "ফোন, ট্যাবলেট বা কম্পিউটার, সবখানে আপনার সাইট সুন্দর দেখাবে আর সহজে চলবে।",
   "Fix layouts that break or overflow on small screens": "ছোট স্ক্রিনে ভেঙে যাওয়া বা বেরিয়ে যাওয়া অংশ ঠিক করা",
   "Readable text and buttons big enough to tap": "পড়ার মতো লেখা, আর আঙুলে চাপার মতো বড় বোতাম",
-  "Checked at real phone, tablet and desktop sizes": "আসল ফোন, ট্যাবলেট আর কম্পিউটারের মাপে দেখে নেওয়া",
+  "Checked at real phone, tablet and desktop sizes": "ফোন, ট্যাবলেট আর কম্পিউটারে চালিয়ে দেখে নেওয়া",
   "Loads faster": "দ্রুত খোলে",
   "Pages open quickly, even on slow mobile internet.": "মোবাইলের ধীর ইন্টারনেটেও পেজ তাড়াতাড়ি খোলে।",
   "Smaller images, fonts and scripts": "ছবি, ফন্ট আর কোড হালকা করা",
@@ -349,13 +349,13 @@ export const BN: Record<string, string> = {
   "Our Trust, Privacy and Terms pages now describe this plan. We will announce Futels Finance here when it opens.":
     "আমাদের নিরাপত্তা, গোপনীয়তা আর ব্যবহারের শর্তের পেজে এখন এই পরিকল্পনা লেখা আছে। Futels Finance চালু হলে এখানেই জানাব।",
   "Read how we protect payments": "পেমেন্ট কীভাবে সুরক্ষিত রাখি পড়ুন",
-  "A new rice leaf checker, trained on photos from real fields": "ধানপাতা চেনার নতুন সংস্করণ, আসল মাঠের ছবি দিয়ে শেখানো",
+  "A new rice leaf checker, trained on photos from real fields": "ধানপাতা চেনার নতুন সংস্করণ, মাঠে তোলা ছবি দিয়ে শেখানো",
   "The photo check in the ফসলবন্ধু farmer app has a new version, trained with photos taken in rice fields instead of only lab photos. It is still a test version.":
     "ফসলবন্ধু অ্যাপে ছবি দেখে রোগ চেনার নতুন সংস্করণ এসেছে। এবার শুধু ল্যাবের ছবি নয়, ধানক্ষেতে তোলা ছবি দিয়েও শেখানো হয়েছে। এটা এখনো পরীক্ষামূলক।",
   "ফসলবন্ধু, the Bangla farmer app from Futels Agriculture, can look at a photo of a rice leaf and suggest which common disease it might have.":
     "Futels Agriculture-এর বাংলা অ্যাপ ফসলবন্ধু ধানপাতার ছবি দেখে বলতে পারে পাতায় কোন সাধারণ রোগ হতে পারে।",
   "The first version learned mostly from clean photos taken in a lab, and it did poorly on photos taken by farmers in the field. The new version was trained with real field photos, and it does much better on them in our own tests.":
-    "প্রথম সংস্করণ বেশিরভাগ শিখেছিল ল্যাবে তোলা পরিষ্কার ছবি থেকে, তাই মাঠে কৃষকের তোলা ছবিতে ভালো কাজ করত না। নতুনটা শিখেছে আসল মাঠের ছবি থেকে, আর আমাদের নিজেদের পরীক্ষায় সেসব ছবিতে অনেক ভালো করছে।",
+    "প্রথম সংস্করণ বেশিরভাগ শিখেছিল ল্যাবে তোলা পরিষ্কার ছবি থেকে, তাই মাঠে কৃষকের তোলা ছবিতে ভালো কাজ করত না। নতুনটা শিখেছে মাঠে তোলা ছবি থেকে, আর আমাদের নিজেদের পরীক্ষায় সেসব ছবিতে অনেক ভালো করছে।",
   "It is still a test version and it can be wrong. The app says so, and farmers should confirm a disease with a local agriculture officer before spending money on treatment.":
     "এটা এখনো পরীক্ষামূলক, ভুলও হতে পারে। অ্যাপেও সেটা বলা আছে। ওষুধে টাকা খরচের আগে স্থানীয় কৃষি কর্মকর্তার কাছ থেকে রোগটা নিশ্চিত হয়ে নিন।",
   "Open ফসলবন্ধু": "ফসলবন্ধু খুলুন",
@@ -394,7 +394,7 @@ export const BN: Record<string, string> = {
   "The first version covers the daily work: classes and students, attendance in a few taps, monthly fees with numbered receipts, and exam results with ranks and grades.":
     "প্রথম সংস্করণে আছে রোজকার কাজ: ক্লাস আর শিক্ষার্থী, কয়েক ট্যাপে হাজিরা, নম্বর দেওয়া রসিদসহ মাসিক বেতন, আর মেধাক্রম ও গ্রেডসহ পরীক্ষার ফল।",
   "It is a working demo with sample data for now. We are preparing a pilot with a small number of real centres before it opens to everyone.":
-    "এখন এটা নমুনা তথ্য দিয়ে চলা ডেমো। সবার জন্য খোলার আগে কয়েকটা আসল সেন্টারে চালিয়ে দেখার প্রস্তুতি নিচ্ছি।",
+    "এখন এটা নমুনা তথ্য দিয়ে চলা ডেমো। সবার জন্য খোলার আগে কয়েকটা সেন্টারে চালিয়ে দেখব।",
   "Futels Technology is founded": "Futels Technology-এর যাত্রা শুরু",
   "Fuyad Hassan started Futels Technology in Bangladesh to build simple software for everyday work, in Bangla and English.":
     "বাংলা আর ইংরেজিতে রোজকার কাজের সহজ সফটওয়্যার বানাতে ফুয়াদ হাসান বাংলাদেশে Futels Technology শুরু করেন।",

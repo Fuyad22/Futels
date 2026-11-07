@@ -20,6 +20,7 @@ import { isDatabaseConfigured } from "./mongodb";
 import { addToWaitlist } from "./waitlist";
 import { saveInquiry } from "./inquiries";
 import { CONTACT_TOPICS, isContactTopic, type ContactTopic } from "./contact-topics";
+import { translator } from "./i18n";
 
 const ACTION_LIMIT = 20;
 const ACTION_WINDOW_MS = 60_000;
@@ -188,9 +189,10 @@ export async function joinWaitlistAction(
   _previous: WaitlistState,
   formData: FormData
 ): Promise<WaitlistState> {
+  const t = translator(formData.get("lang") === "bn" ? "bn" : "en");
   const ip = await getClientIp();
   if (isRateLimited(`waitlist:${ip}`, 5, ACTION_WINDOW_MS)) {
-    return { status: "error", message: "Too many tries. Please wait a minute and try again." };
+    return { status: "error", message: t("Too many tries. Please wait a minute and try again.") };
   }
 
   // Hidden honeypot field: people never see it, form-filling bots do.
@@ -198,7 +200,7 @@ export async function joinWaitlistAction(
 
   const parsed = waitlistEmailSchema.safeParse(formData.get("email"));
   if (!parsed.success) {
-    return { status: "error", message: "That email doesn't look right. Mind checking it?" };
+    return { status: "error", message: t("That email doesn't look right. Mind checking it?") };
   }
   const email = parsed.data;
 
@@ -217,7 +219,7 @@ export async function joinWaitlistAction(
     console.error("Waitlist signup failed", error);
     return {
       status: "error",
-      message: "Something went wrong on our side. Please try again, or email support@futels.tech.",
+      message: t("Something went wrong on our side. Please try again, or email support@futels.tech."),
     };
   }
   // Same answer for new and existing emails, so the form can't be used to
@@ -258,7 +260,8 @@ export async function sendContactAction(_previous: ContactState, formData: FormD
     organization: field("organization"),
     message: field("message"),
   };
-  const fail = (message: string): ContactState => ({ status: "error", message, values, at: Date.now() });
+  const t = translator(formData.get("lang") === "bn" ? "bn" : "en");
+  const fail = (message: string): ContactState => ({ status: "error", message: t(message), values, at: Date.now() });
 
   const ip = await getClientIp();
   if (isRateLimited(`contact:${ip}`, 5, ACTION_WINDOW_MS)) {

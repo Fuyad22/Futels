@@ -15,7 +15,7 @@
   min-height: 100vh;
   background: var(--mkt-paper);
   color: #121212;
-  font-family: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-bengali), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -86,16 +86,16 @@
 .futels-marketing h1,
 .futels-marketing h2,
 .futels-marketing h3 {
-  font-family: var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif;
   font-weight: 500;
   text-wrap: balance;
   margin: 0;
 }
 
-.futels-marketing .mono { font-family: var(--font-google-sans-code), ui-monospace, "SF Mono", monospace; }
+.futels-marketing .mono { font-family: var(--font-bengali), var(--font-google-sans-code), ui-monospace, "SF Mono", monospace; }
 
 .futels-marketing .eyebrow {
-  font-family: var(--font-google-sans-code), ui-monospace, monospace;
+  font-family: var(--font-bengali), var(--font-google-sans-code), ui-monospace, monospace;
   font-size: 12.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -274,7 +274,7 @@
 .futels-marketing .panel-intro { padding-right: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .futels-marketing .panel-title {
   margin: 0;
-  font-family: var(--font-google-sans-flex), sans-serif; font-size: 24px; font-weight: 500;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-size: 24px; font-weight: 500;
   line-height: 1.2; letter-spacing: -0.01em;
 }
 .futels-marketing .panel-list {
@@ -297,7 +297,7 @@
 .futels-marketing .panel-tag {
   padding: 3px 8px; border-radius: 999px;
   background: rgba(92, 124, 110, 0.14); color: #3f5d50;
-  font-family: var(--font-google-sans), sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+  font-family: var(--font-bengali), var(--font-google-sans), sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
 }
 .futels-marketing .panel-tag.tag-planned { background: rgba(0, 0, 0, 0.06); color: #56555a; }
 .futels-marketing .panel-tag.tag-taking-projects { background: rgba(201, 122, 34, 0.15); color: #8a5314; }
@@ -317,7 +317,7 @@
   display: flex; align-items: center; gap: 10px;
   padding: 18px 4px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.07);
-  font-family: var(--font-google-sans-flex), sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.01em;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.01em;
   color: #121212; text-decoration: none;
 }
 .futels-marketing .sheet-cta.pill { width: 100%; height: 52px; margin-top: 28px; }
@@ -479,7 +479,7 @@
 .futels-marketing .big-statement {
   max-width: 23em;
   margin: 0;
-  font-family: var(--font-google-sans-flex), sans-serif;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif;
   font-size: clamp(1.75rem, 3.3vw, 2.85rem);
   font-weight: 400;
   line-height: 1.24;
@@ -580,7 +580,7 @@
 .futels-marketing .ts-from b { color: #121212; font-weight: 600; }
 .futels-marketing .ts-title {
   margin: 3px 0 12px;
-  font-family: var(--font-google-sans-flex), sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
 }
 .futels-marketing .ts-file {
   position: relative;
@@ -686,7 +686,7 @@
   display: block; width: min(320px, 78vw); height: auto; overflow: visible;
   rotate: -6deg;
   filter: drop-shadow(0 16px 18px rgba(10, 10, 10, 0.16));
-  font-family: var(--font-google-sans-flex), sans-serif;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif;
   transition: rotate 0.7s var(--spring);
 }
 .futels-marketing .rice-leaf-scan { fill: #f3c37f; opacity: 0; filter: drop-shadow(0 0 3px #e2a253); }
@@ -773,7 +773,7 @@
 .futels-marketing .art-dev .pf-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
 .futels-marketing .dev-code {
   display: flex; flex-direction: column; gap: 6px;
-  font-family: var(--font-google-sans-code), ui-monospace, monospace; font-size: 11.5px; white-space: nowrap;
+  font-family: var(--font-bengali), var(--font-google-sans-code), ui-monospace, monospace; font-size: 11.5px; white-space: nowrap;
 }
 .futels-marketing .dev-code i { font-style: normal; }
 .futels-marketing .c-key { color: #e2a253; }
@@ -892,7 +892,7 @@
 .futels-marketing .mini-pill { font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
 .futels-marketing .mini-pill.await { background: rgba(0, 0, 0, 0.06); color: #55545a; }
 .futels-marketing .mini-pill.ok { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
-.futels-marketing .mini-amt { min-width: 7.5ch; text-align: right; font-family: var(--font-google-sans-code), monospace; font-size: 10.5px; }
+.futels-marketing .mini-amt { min-width: 7.5ch; text-align: right; font-family: var(--font-bengali), var(--font-google-sans-code), monospace; font-size: 10.5px; }
 
 .futels-marketing .mini-form { padding: 16px; }
 .futels-marketing .mini-form .mini-title { font-weight: 700; font-size: 13px; margin-bottom: 12px; }
@@ -1053,7 +1053,7 @@
 }
 .futels-marketing .principle-word {
   margin-bottom: 12px;
-  font-family: var(--font-google-sans-flex), sans-serif; font-size: 1.9rem; font-weight: 500;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-size: 1.9rem; font-weight: 500;
   letter-spacing: -0.01em;
 }
 .futels-marketing .principle-copy { margin: 0; max-width: 40ch; color: var(--muted); font-size: 16px; }
@@ -1184,13 +1184,13 @@
   .futels-marketing .founders.is-solo .member-body { padding: 0 10px; }
 }
 .futels-marketing .avatar-initials {
-  font-family: var(--font-google-sans-flex), sans-serif;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif;
   font-size: 56px; font-weight: 600;
   color: rgba(255, 255, 255, 0.92); letter-spacing: 0.02em;
 }
 .futels-marketing .founder-name {
   margin: 0 0 4px;
-  font-family: var(--font-google-sans-flex), sans-serif;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif;
   font-size: 1.35rem; font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -1256,7 +1256,7 @@
 }
 .futels-marketing .log-title {
   margin-bottom: 8px;
-  font-family: var(--font-google-sans-flex), sans-serif; font-weight: 500; font-size: 22px; letter-spacing: -0.01em;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-weight: 500; font-size: 22px; letter-spacing: -0.01em;
 }
 .futels-marketing .log-entry.upcoming .log-title { color: var(--muted); }
 .futels-marketing .log-body { color: var(--muted); font-size: 16px; max-width: 52ch; }
@@ -1351,7 +1351,7 @@
 .futels-marketing .foot-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 48px; }
 .futels-marketing .foot-statement {
   margin: 0;
-  font-family: var(--font-google-sans-flex), sans-serif; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 500;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 500;
   letter-spacing: -0.015em;
 }
 .futels-marketing .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(130px, auto)); gap: 40px 56px; }
@@ -1386,7 +1386,7 @@
 .futels-marketing .giant {
   display: flex; align-items: baseline;
   margin-top: clamp(48px, 7vw, 96px);
-  font-family: var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(76px, 20vw, 300px);
   font-weight: 600;
   line-height: 0.86;
@@ -1465,7 +1465,7 @@
   display: block; width: 150px; height: auto;
   rotate: -9deg;
   filter: drop-shadow(0 16px 20px rgba(150, 70, 20, 0.28));
-  font-family: var(--font-google-sans-flex), sans-serif;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif;
   transition: rotate 0.7s var(--spring), translate 0.7s var(--spring);
 }
 .futels-marketing .fin-receipt {
@@ -1490,7 +1490,7 @@
 .futels-marketing .fin-done svg { width: 11px; height: 11px; }
 .futels-marketing .fin-amount {
   margin: 9px 0 11px;
-  font-family: var(--font-google-sans-flex), sans-serif; font-size: 24px; font-weight: 600;
+  font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-size: 24px; font-weight: 600;
   letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
 }
 .futels-marketing .fin-methods { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -1515,7 +1515,7 @@
 .futels-marketing .fin-api {
   padding: 5px 11px; border-radius: 8px;
   background: #121212; color: #9cc2b1;
-  font-family: var(--font-google-sans-code), monospace; font-size: 11.5px;
+  font-family: var(--font-bengali), var(--font-google-sans-code), monospace; font-size: 11.5px;
 }
 /* on hover: the request travels up, the card tilts away, and the payment settles when it arrives */
 .futels-marketing .tool-card:hover .fin-pulse { animation: futels-fin-pulse 0.5s linear 1 both; }
@@ -1609,7 +1609,7 @@
 .futels-marketing .work-stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 0; padding: 0; list-style: none; }
 .futels-marketing .work-stack li {
   padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.05);
-  font-family: var(--font-google-sans-code), ui-monospace, monospace; font-size: 12.5px; color: #46454a;
+  font-family: var(--font-bengali), var(--font-google-sans-code), ui-monospace, monospace; font-size: 12.5px; color: #46454a;
 }
 .futels-marketing .work-featured .work-stack li { background: #ffffff; }
 .futels-marketing .work-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: auto; padding-top: 20px; }
@@ -1738,7 +1738,7 @@
 /* ===== 404 and error pages ===== */
 .futels-marketing .oops-sec { min-height: 62vh; display: grid; align-items: center; }
 .futels-marketing .oops-code {
-  margin: 0 0 8px; font-family: var(--font-google-sans-code), ui-monospace, monospace; font-size: 14px; color: var(--muted);
+  margin: 0 0 8px; font-family: var(--font-bengali), var(--font-google-sans-code), ui-monospace, monospace; font-size: 14px; color: var(--muted);
 }
 .futels-marketing .oops-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .futels-marketing .oops-links { margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
@@ -1781,3 +1781,19 @@
 .futels-marketing .news-subscribe-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .futels-marketing .news-subscribe-actions button { font: inherit; cursor: pointer; border: 0; }
 .futels-marketing .news-subscribe-hint { margin: 12px 0 0; font-size: 14px; color: #6b6a70; }
+
+/* Bangla (/bn): Tiro Bangla has one weight, so its letters are never made bold artificially;
+   English words keep Google Sans's real weights. Bangla also needs a little more line height. */
+.futels-marketing:lang(bn) { font-synthesis-weight: none; }
+.futels-marketing:lang(bn) :is(p, li, .faq-answer, .legal-intro, .section-sub, .hero-sub, .tool-desc) { line-height: 1.75; }
+.futels-marketing:lang(bn) :is(h1, h2, h3, .hero-title, .legal-title) { line-height: 1.3; }
+
+/* language switch in the top bar */
+.futels-marketing .nav-lang {
+  padding: 8px 12px; border-radius: 999px;
+  font-size: 14.5px; color: inherit; text-decoration: none;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  transition: background-color 0.2s ease;
+}
+.futels-marketing .nav-lang:hover { background: rgba(0, 0, 0, 0.05); }
+@media (max-width: 640px) { .futels-marketing .nav-lang { padding: 6px 10px; font-size: 13.5px; } }

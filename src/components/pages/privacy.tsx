@@ -1,0 +1,287 @@
+import { LegalPage } from "@/components/legal-page";
+import type { Lang } from "@/lib/i18n";
+
+/** Privacy policy, in English (/privacy) or Bangla (/bn/privacy). */
+export function PrivacyPage({ lang }: { lang: Lang }) {
+  return lang === "bn" ? <PrivacyBn /> : <PrivacyEn />;
+}
+
+function PrivacyEn() {
+  return (
+    <LegalPage
+      lang="en"
+      eyebrow="Legal"
+      title="Privacy policy"
+      updated="7 November 2026"
+      intro="What Futels collects, why we collect it, and what you can ask us to do with it. In plain English."
+    >
+      <h2>Who we are</h2>
+      <p>
+        Futels, also known as Futels Technology, is a software company in Bangladesh. In this policy, &ldquo;Futels&rdquo;, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean
+        the team behind the Futels website and apps. Questions about your data go to{" "}
+        <a href="mailto:support@futels.tech">support@futels.tech</a>.
+      </p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li>
+          <strong>Early-access list.</strong> Your email address and the date you joined.
+        </li>
+        <li>
+          <strong>Your account.</strong> Your name and the email address or phone number you sign in with, plus your
+          password (hashed) and two-step login settings if you use them. These are held by Clerk, our sign-in provider;
+          Futels never sees your password. If you sign in with Google, Clerk receives your name, email and profile picture
+          from Google.
+        </li>
+        <li>
+          <strong>What you send us.</strong> Messages and project inquiries you email or submit to us, including your
+          name, email address and what you tell us about your project.
+        </li>
+        <li>
+          <strong>Payments, once switched on.</strong> Payments are handled by SSLCommerz, a Bangladeshi payment
+          gateway. Card and mobile-banking details go straight to the gateway; Futels never sees or stores them.
+        </li>
+        <li>
+          <strong>Technical data.</strong> Your IP address is used briefly, in memory, to block abuse such as repeated
+          login attempts. It isn&rsquo;t saved in our database. Our hosting provider keeps standard request logs.
+        </li>
+        <li>
+          <strong>Your language.</strong> If you switch the site to Bangla or English, a cookie remembers that choice.
+        </li>
+      </ul>
+
+      <h2>The ফসলবন্ধু farmer app</h2>
+      <p>
+        If you choose &ldquo;use my location&rdquo; for the weather, the app sends your location rounded to about
+        100 m to our server, which replies with the name of your union, paurashava or city-corporation ward, and
+        sends it rounded to about 1 km to Open-Meteo for the forecast. Our server doesn&rsquo;t store or log it. Only
+        the place name and the 1 km location are saved, on your phone or in your browser, and they aren&rsquo;t used
+        for anything else. You can switch back to a district at any time, and the price notebook stays on your
+        device too. Area boundaries come from the Bangladesh Bureau of Statistics via geoBoundaries
+        (CC BY 3.0 IGO). The photo check runs inside your browser: leaf photos are checked on your
+        phone and are never uploaded to us or anyone else.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>We only use cookies that the service needs to work. No advertising, analytics or tracking cookies.</p>
+      <div className="legal-table" role="table" aria-label="Cookies">
+        <div role="row" className="legal-row legal-head">
+          <span role="columnheader">Cookie</span>
+          <span role="columnheader">What it does</span>
+          <span role="columnheader">How long</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">__session</span>
+          <span role="cell">Proves to our servers that you&rsquo;re logged in (set by Clerk)</span>
+          <span role="cell">A short time, renewed while you&rsquo;re logged in</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">__client_uat</span>
+          <span role="cell">Tells the site when you last logged in or out (set by Clerk)</span>
+          <span role="cell">Until you log out</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">__client</span>
+          <span role="cell">Keeps you logged in, on Clerk&rsquo;s sign-in address for Futels</span>
+          <span role="cell">Until you log out</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">futels_lang</span>
+          <span role="cell">Remembers whether you chose Bangla or English</span>
+          <span role="cell">One year</span>
+        </div>
+      </div>
+
+      <h2>How we use your data</h2>
+      <ul>
+        <li>To run Futels: your account and the products you use.</li>
+        <li>
+          To send messages you need: sign-in codes and security alerts (sent by Clerk), and replies to your
+          messages.
+        </li>
+        <li>To keep accounts safe and stop abuse.</li>
+        <li>If you joined the early-access list, to tell you when the beta opens.</li>
+      </ul>
+      <p>We don&rsquo;t sell your data, and we don&rsquo;t use it for advertising.</p>
+
+      <h2>Who processes it for us</h2>
+      <p>We use a small number of providers, each only for its own job:</p>
+      <ul>
+        <li><strong>Vercel</strong>: hosts the website and app.</li>
+        <li><strong>Clerk</strong>: runs sign-in and stores your account.</li>
+        <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form and the early-access list.</li>
+        <li><strong>Resend</strong>: delivers our notification emails.</li>
+        <li><strong>SSLCommerz</strong>: processes payments, once payments are switched on.</li>
+        <li><strong>Open-Meteo</strong>: weather forecasts for the ফসলবন্ধু farmer app (receives only a rounded location).</li>
+      </ul>
+
+      <h2>How long we keep it</h2>
+      <ul>
+        <li>Account data: until you delete your account (Account and security) or ask us to.</li>
+        <li>Early-access emails: until you ask to be removed.</li>
+        <li>Messages and project inquiries: until you ask us to delete them.</li>
+      </ul>
+
+      <h2>Your choices</h2>
+      <p>
+        You can change your name, email, phone and password, and delete your account with everything you&rsquo;ve
+        sent, yourself in Account and security. You can also ask for a copy of your data or ask us to correct or delete
+        it. Email{" "}
+        <a href="mailto:support@futels.tech">support@futels.tech</a> from the address on your account and we&rsquo;ll reply
+        within 30 days. You can turn on two-step login any time in Account and security.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        How we protect your account and your data is described on our{" "}
+        <a href="/trust">Trust &amp; security</a> page.
+      </p>
+
+      <h2>Children</h2>
+      <p>Futels is a tool for businesses and isn&rsquo;t meant for children.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If we change this policy we&rsquo;ll update the date at the top. For important changes, we&rsquo;ll also email
+        account holders before they take effect.
+      </p>
+    </LegalPage>
+  );
+}
+
+function PrivacyBn() {
+  return (
+    <LegalPage
+      lang="bn"
+      eyebrow="আইনি"
+      title="গোপনীয়তা নীতি"
+      updated="৭ নভেম্বর ২০২৬"
+      intro="Futels কী তথ্য নেয়, কেন নেয়, আর সেই তথ্য নিয়ে আপনি আমাদের কী করতে বলতে পারেন। সহজ ভাষায়।"
+      translatedFrom="/privacy"
+    >
+      <h2>আমরা কারা</h2>
+      <p>
+        Futels, যা Futels Technology নামেও পরিচিত, বাংলাদেশের একটি সফটওয়্যার কোম্পানি। এই নীতিতে &ldquo;Futels&rdquo;,
+        &ldquo;আমরা&rdquo; ও &ldquo;আমাদের&rdquo; বলতে Futels ওয়েবসাইট ও অ্যাপের পেছনের টিমকে বোঝায়। আপনার তথ্য নিয়ে প্রশ্ন
+        থাকলে লিখুন <a href="mailto:support@futels.tech">support@futels.tech</a>-এ।
+      </p>
+
+      <h2>আমরা কী তথ্য নিই</h2>
+      <ul>
+        <li>
+          <strong>আর্লি অ্যাক্সেস তালিকা।</strong> আপনার ইমেইল ঠিকানা আর যোগ দেওয়ার তারিখ।
+        </li>
+        <li>
+          <strong>আপনার অ্যাকাউন্ট।</strong> আপনার নাম, সাইন ইনের ইমেইল বা ফোন নম্বর, পাসওয়ার্ড (হ্যাশ করা) আর ব্যবহার করলে
+          ২-ধাপ লগইনের সেটিং। এগুলো রাখে আমাদের সাইন-ইন সেবাদাতা Clerk; Futels কখনো আপনার পাসওয়ার্ড দেখে না। Google দিয়ে সাইন
+          ইন করলে Clerk Google থেকে আপনার নাম, ইমেইল ও প্রোফাইল ছবি পায়।
+        </li>
+        <li>
+          <strong>আপনি যা পাঠান।</strong> আমাদের ইমেইল করা বা ফর্মে পাঠানো বার্তা ও প্রজেক্টের অনুরোধ, যার মধ্যে আপনার নাম, ইমেইল
+          ঠিকানা আর প্রজেক্ট নিয়ে আপনি যা জানান।
+        </li>
+        <li>
+          <strong>পেমেন্ট, চালু হলে।</strong> পেমেন্ট সামলায় বাংলাদেশি পেমেন্ট গেটওয়ে SSLCommerz। কার্ড ও মোবাইল ব্যাংকিংয়ের
+          তথ্য সরাসরি গেটওয়েতে যায়; Futels কখনো তা দেখে না বা রাখে না।
+        </li>
+        <li>
+          <strong>প্রযুক্তিগত তথ্য।</strong> বারবার লগইনের চেষ্টার মতো অপব্যবহার ঠেকাতে আপনার IP ঠিকানা অল্প সময়ের জন্য মেমরিতে
+          ব্যবহার হয়। এটি আমাদের ডেটাবেসে সংরক্ষণ হয় না। আমাদের হোস্টিং সেবাদাতা সাধারণ রিকোয়েস্ট লগ রাখে।
+        </li>
+        <li>
+          <strong>আপনার ভাষা।</strong> সাইট বাংলা বা ইংরেজিতে বদলালে একটি কুকি সেই পছন্দ মনে রাখে।
+        </li>
+      </ul>
+
+      <h2>ফসলবন্ধু কৃষক অ্যাপ</h2>
+      <p>
+        আবহাওয়ার জন্য &ldquo;আমার অবস্থান ব্যবহার করুন&rdquo; বেছে নিলে অ্যাপটি প্রায় ১০০ মিটার পর্যন্ত গোল করা অবস্থান আমাদের
+        সার্ভারে পাঠায়, যা আপনার ইউনিয়ন, পৌরসভা বা সিটি কর্পোরেশন ওয়ার্ডের নাম ফেরত দেয়, আর পূর্বাভাসের জন্য প্রায় ১ কিলোমিটার
+        পর্যন্ত গোল করা অবস্থান Open-Meteo-তে পাঠায়। আমাদের সার্ভার এটি সংরক্ষণ বা লগ করে না। শুধু জায়গার নাম আর ১ কিলোমিটারের
+        অবস্থান আপনার ফোনে বা ব্রাউজারে সংরক্ষিত থাকে, অন্য কোনো কাজে ব্যবহার হয় না। যেকোনো সময় আবার জেলা বেছে নিতে পারেন, আর
+        দামের খাতাও আপনার ডিভাইসেই থাকে। এলাকার সীমানা নেওয়া হয়েছে বাংলাদেশ পরিসংখ্যান ব্যুরো থেকে, geoBoundaries-এর মাধ্যমে
+        (CC BY 3.0 IGO)। ছবি যাচাই আপনার ব্রাউজারের ভেতরেই চলে: পাতার ছবি আপনার ফোনেই যাচাই হয়, আমাদের বা অন্য কারো কাছে কখনো
+        আপলোড হয় না।
+      </p>
+
+      <h2>কুকি</h2>
+      <p>আমরা শুধু সেই কুকি ব্যবহার করি যা সেবা চালাতে দরকার। কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং কুকি নেই।</p>
+      <div className="legal-table" role="table" aria-label="কুকি">
+        <div role="row" className="legal-row legal-head">
+          <span role="columnheader">কুকি</span>
+          <span role="columnheader">কী কাজ করে</span>
+          <span role="columnheader">কতদিন</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">__session</span>
+          <span role="cell">আমাদের সার্ভারকে জানায় যে আপনি লগইন করা আছেন (Clerk রাখে)</span>
+          <span role="cell">অল্প সময়, লগইন থাকা অবস্থায় নবায়ন হয়</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">__client_uat</span>
+          <span role="cell">আপনি শেষ কবে লগইন বা লগআউট করেছেন তা সাইটকে জানায় (Clerk রাখে)</span>
+          <span role="cell">লগআউট পর্যন্ত</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">__client</span>
+          <span role="cell">Futels-এর জন্য Clerk-এর সাইন-ইন ঠিকানায় আপনাকে লগইন রাখে</span>
+          <span role="cell">লগআউট পর্যন্ত</span>
+        </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">futels_lang</span>
+          <span role="cell">আপনি বাংলা না ইংরেজি বেছে নিয়েছেন তা মনে রাখে</span>
+          <span role="cell">এক বছর</span>
+        </div>
+      </div>
+
+      <h2>আমরা আপনার তথ্য কীভাবে ব্যবহার করি</h2>
+      <ul>
+        <li>Futels চালাতে: আপনার অ্যাকাউন্ট আর আপনি যে পণ্য ব্যবহার করেন।</li>
+        <li>দরকারি বার্তা পাঠাতে: সাইন-ইন কোড ও নিরাপত্তা সতর্কতা (Clerk পাঠায়), আর আপনার বার্তার উত্তর।</li>
+        <li>অ্যাকাউন্ট নিরাপদ রাখতে ও অপব্যবহার ঠেকাতে।</li>
+        <li>আর্লি অ্যাক্সেস তালিকায় যোগ দিলে, বেটা চালু হলে জানাতে।</li>
+      </ul>
+      <p>আমরা আপনার তথ্য বিক্রি করি না, বিজ্ঞাপনেও ব্যবহার করি না।</p>
+
+      <h2>আমাদের হয়ে কারা তথ্য প্রক্রিয়া করে</h2>
+      <p>আমরা অল্প কয়েকটি সেবাদাতা ব্যবহার করি, প্রত্যেকে শুধু নিজের কাজের জন্য:</p>
+      <ul>
+        <li><strong>Vercel</strong>: ওয়েবসাইট ও অ্যাপ হোস্ট করে।</li>
+        <li><strong>Clerk</strong>: সাইন-ইন চালায় ও আপনার অ্যাকাউন্ট রাখে।</li>
+        <li><strong>MongoDB Atlas</strong>: আপনার অনুরোধ, যোগাযোগ ফর্মের বার্তা আর আর্লি অ্যাক্সেস তালিকা রাখে।</li>
+        <li><strong>Resend</strong>: আমাদের নোটিফিকেশন ইমেইল পৌঁছে দেয়।</li>
+        <li><strong>SSLCommerz</strong>: পেমেন্ট চালু হলে পেমেন্ট প্রক্রিয়া করে।</li>
+        <li><strong>Open-Meteo</strong>: ফসলবন্ধু কৃষক অ্যাপের আবহাওয়ার পূর্বাভাস দেয় (শুধু গোল করা অবস্থান পায়)।</li>
+      </ul>
+
+      <h2>কতদিন রাখি</h2>
+      <ul>
+        <li>অ্যাকাউন্টের তথ্য: আপনি অ্যাকাউন্ট মুছে দেওয়া (Account and security) বা আমাদের বলা পর্যন্ত।</li>
+        <li>আর্লি অ্যাক্সেসের ইমেইল: আপনি সরিয়ে দিতে বলা পর্যন্ত।</li>
+        <li>বার্তা ও প্রজেক্টের অনুরোধ: আপনি মুছে দিতে বলা পর্যন্ত।</li>
+      </ul>
+
+      <h2>আপনার পছন্দ</h2>
+      <p>
+        Account and security-তে আপনি নিজেই নাম, ইমেইল, ফোন ও পাসওয়ার্ড বদলাতে পারেন, আর পাঠানো সবকিছুসহ অ্যাকাউন্ট মুছে দিতে
+        পারেন। আপনার তথ্যের একটি কপি চাইতে, বা তা ঠিক করতে বা মুছে দিতে বলতেও পারেন। আপনার অ্যাকাউন্টের ঠিকানা থেকে{" "}
+        <a href="mailto:support@futels.tech">support@futels.tech</a>-এ ইমেইল করুন, আমরা ৩০ দিনের মধ্যে উত্তর দেব। যেকোনো সময়
+        Account and security-তে ২-ধাপ লগইন চালু করতে পারেন।
+      </p>
+
+      <h2>নিরাপত্তা</h2>
+      <p>
+        আমরা আপনার অ্যাকাউন্ট ও তথ্য কীভাবে সুরক্ষিত রাখি তা লেখা আছে আমাদের{" "}
+        <a href="/bn/trust">আস্থা ও নিরাপত্তা</a> পেজে।
+      </p>
+
+      <h2>শিশু</h2>
+      <p>Futels ব্যবসার জন্য একটি টুল, শিশুদের জন্য নয়।</p>
+
+      <h2>এই নীতির পরিবর্তন</h2>
+      <p>
+        এই নীতি বদলালে ওপরের তারিখ হালনাগাদ করব। গুরুত্বপূর্ণ পরিবর্তন কার্যকর হওয়ার আগে অ্যাকাউন্টধারীদের ইমেইলেও জানাব।
+      </p>
+    </LegalPage>
+  );
+}

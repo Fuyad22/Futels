@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Google_Sans, Google_Sans_Code, Google_Sans_Flex } from "next/font/google";
+import localFont from "next/font/local";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -21,6 +22,19 @@ const googleSans = Google_Sans({
 const googleSansCode = Google_Sans_Code({
   variable: "--font-google-sans-code",
   subsets: ["latin"],
+});
+
+// Bangla text: Tiro Bangla (Google Fonts, SIL Open Font License, see src/fonts/TiroBangla-OFL.txt),
+// the same face as Futels Education and ফসলবন্ধু. The file holds only Bengali characters and
+// unicode-range limits it to them, so it can lead every font stack (globals.css, marketing.css)
+// without touching English letters or digits. It has one weight, regular.
+const tiroBangla = localFont({
+  src: "../fonts/tiro-bangla-bengali.woff2",
+  variable: "--font-bengali",
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC" }],
 });
 
 export const metadata: Metadata = {
@@ -64,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${googleSansFlex.variable} ${googleSans.variable} ${googleSansCode.variable}`}
+      className={`${googleSansFlex.variable} ${googleSans.variable} ${googleSansCode.variable} ${tiroBangla.variable}`}
     >
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         {/* Clerk is added only where sign-in UI is shown (components/clerk-root.tsx). */}

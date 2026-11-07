@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
+import { englishLink, href, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES } from "@/lib/products";
 import { SOCIAL_LINKS } from "@/lib/social";
 
@@ -36,6 +37,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: "/trust", label: "Trust & security" },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/terms", label: "Terms of service" },
+      { href: "/refund", label: "Refund policy" },
       { href: "/trust#disclosure", label: "Report a vulnerability" },
     ],
   },
@@ -48,15 +50,18 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
-/** Site-wide footer for the marketing, legal and trust pages. */
-export function SiteFooter() {
+/** Site-wide footer for the marketing, legal and trust pages, in English or Bangla. */
+export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
+  const t = translator(lang);
+  const to = (path: string) => href(lang, path);
+  const other: Lang = lang === "bn" ? "en" : "bn";
   return (
     <footer className="site-footer">
       <div className="wrap foot-top">
         <div className="foot-intro">
-          <p className="foot-statement">Software for everyday work.</p>
+          <p className="foot-statement">{t("Software for everyday work.")}</p>
           <p className="foot-tagline">Futels: Future Intelligence Tools.</p>
-          <ul className="foot-social" aria-label="Futels on social media">
+          <ul className="foot-social" aria-label={t("Futels on social media")}>
             {SOCIAL_LINKS.map((link) => {
               const Icon = SOCIAL_ICONS[link.network];
               return (
@@ -69,14 +74,14 @@ export function SiteFooter() {
             })}
           </ul>
         </div>
-        <nav className="foot-cols" aria-label="Footer">
+        <nav className="foot-cols" aria-label={t("Footer")}>
           {COLUMNS.map((column) => (
             <div key={column.title}>
-              <p className="foot-label">{column.title}</p>
+              <p className="foot-label">{t(column.title)}</p>
               <ul>
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    {isAppPage(link.href) ? <Link href={link.href}>{link.label}</Link> : <a href={link.href}>{link.label}</a>}
+                    {isAppPage(link.href) ? <Link href={to(link.href)}>{t(link.label)}</Link> : <a href={link.href}>{t(link.label)}</a>}
                   </li>
                 ))}
               </ul>
@@ -96,10 +101,12 @@ export function SiteFooter() {
       </div>
       <div className="foot-bottom">
         <div className="wrap foot-bottom-row">
-          <span className="mono">&copy; {new Date().getFullYear()} Futels Technology &middot; Made in Bangladesh</span>
+          <span className="mono">&copy; {new Date().getFullYear()} Futels Technology &middot; {t("Made in Bangladesh")}</span>
           <span className="foot-bottom-links">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
+            <Link href={to("/privacy")}>{t("Privacy")}</Link>
+            <Link href={to("/terms")}>{t("Terms")}</Link>
+            <Link href="/refund">{t("Refunds")}</Link>
+            <a href={other === "bn" ? "/bn" : englishLink("/")} hrefLang={other} lang={other}>{other === "bn" ? "বাংলা" : "English"}</a>
             <a href="mailto:support@futels.tech">support@futels.tech</a>
           </span>
         </div>

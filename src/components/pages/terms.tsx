@@ -1,0 +1,184 @@
+import { LegalPage } from "@/components/legal-page";
+import type { Lang } from "@/lib/i18n";
+
+/** Terms of service, in English (/terms) or Bangla (/bn/terms). */
+export function TermsPage({ lang }: { lang: Lang }) {
+  return lang === "bn" ? <TermsBn /> : <TermsEn />;
+}
+
+function TermsEn() {
+  return (
+    <LegalPage
+      lang="en"
+      eyebrow="Legal"
+      title="Terms of service"
+      updated="19 October 2026"
+      intro="The rules for using Futels. By creating an account or using the service, you agree to them."
+    >
+      <h2>1. Futels is in beta</h2>
+      <p>
+        Futels is in early development. Features can change, and there may be bugs. We&rsquo;ll tell you about
+        significant changes, but please keep your own copies of anything important.
+      </p>
+
+      <h2>2. Your account</h2>
+      <ul>
+        <li>Give accurate details, and keep your email address up to date.</li>
+        <li>Keep your password private. We recommend turning on two-step login.</li>
+        <li>You&rsquo;re responsible for what happens in your account.</li>
+        <li>
+          Tell us straight away at <a href="mailto:support@futels.tech">support@futels.tech</a> if you think someone else has
+          used it.
+        </li>
+      </ul>
+
+      <h2>3. Acceptable use</h2>
+      <p>Don&rsquo;t use Futels to:</p>
+      <ul>
+        <li>break the law, or share content you don&rsquo;t have the right to share;</li>
+        <li>send spam, malware or misleading content, or harass anyone;</li>
+        <li>try to break, overload or get around the service&rsquo;s security, or access other people&rsquo;s data.</li>
+      </ul>
+      <p>
+        Security research is welcome when it follows our{" "}
+        <a href="/trust#disclosure">responsible disclosure guidelines</a>.
+      </p>
+
+      <h2>4. Your content</h2>
+      <p>
+        What you write and upload stays yours. You let Futels store, process and show it only as needed to run the
+        service.
+      </p>
+
+      <h2>5. Payments</h2>
+      <p>
+        Futels is free during the beta. When payments are switched on, they&rsquo;re processed by SSLCommerz under
+        its terms, and prices are always shown before you pay. Refunds and cancellations follow our{" "}
+        <a href="/refund">refund policy</a>.
+      </p>
+
+      <h2>6. Custom work</h2>
+      <p>
+        Projects through Futels Developer are agreed separately in writing (a quote or contract), which covers scope,
+        price and ownership for that project.
+      </p>
+
+      <h2>7. No guarantees during the beta</h2>
+      <p>
+        We work hard to keep Futels reliable and secure, but during the beta the service is provided &ldquo;as
+        is&rdquo;, without guarantees of availability or fitness for a particular purpose.
+      </p>
+
+      <h2>8. Limits on liability</h2>
+      <p>
+        To the extent the law allows, Futels isn&rsquo;t liable for indirect or consequential losses, and our total
+        liability to you is limited to the amount you paid us in the 12 months before the claim.
+      </p>
+
+      <h2>9. Ending your use</h2>
+      <p>
+        You can stop using Futels at any time and ask us to delete your account. We may suspend or close accounts that
+        break these terms, and we&rsquo;ll tell you why unless the law prevents it.
+      </p>
+
+      <h2>10. Changes to these terms</h2>
+      <p>
+        We&rsquo;ll post updates here and change the date at the top. For important changes we&rsquo;ll email account
+        holders before they take effect.
+      </p>
+
+      <h2>11. Contact</h2>
+      <p>
+        Questions about these terms: <a href="mailto:support@futels.tech">support@futels.tech</a>.
+      </p>
+    </LegalPage>
+  );
+}
+
+function TermsBn() {
+  return (
+    <LegalPage
+      lang="bn"
+      eyebrow="আইনি"
+      title="সেবার শর্তাবলি"
+      updated="১৯ অক্টোবর ২০২৬"
+      intro="Futels ব্যবহারের নিয়ম। অ্যাকাউন্ট খুললে বা সেবা ব্যবহার করলে আপনি এগুলোতে সম্মত হন।"
+      translatedFrom="/terms"
+    >
+      <h2>১. Futels বেটা পর্যায়ে আছে</h2>
+      <p>
+        Futels এখন প্রাথমিক উন্নয়ন পর্যায়ে। ফিচার বদলাতে পারে, ত্রুটিও থাকতে পারে। বড় পরিবর্তন হলে আমরা জানাব, তবে
+        গুরুত্বপূর্ণ সবকিছুর নিজের কপি রেখে দিন।
+      </p>
+
+      <h2>২. আপনার অ্যাকাউন্ট</h2>
+      <ul>
+        <li>সঠিক তথ্য দিন, আর ইমেইল ঠিকানা হালনাগাদ রাখুন।</li>
+        <li>পাসওয়ার্ড গোপন রাখুন। আমরা ২-ধাপ লগইন চালু করার পরামর্শ দিই।</li>
+        <li>আপনার অ্যাকাউন্টে যা ঘটে তার দায় আপনার।</li>
+        <li>
+          অন্য কেউ আপনার অ্যাকাউন্ট ব্যবহার করেছে মনে হলে সাথে সাথে <a href="mailto:support@futels.tech">support@futels.tech</a>-এ
+          জানান।
+        </li>
+      </ul>
+
+      <h2>৩. গ্রহণযোগ্য ব্যবহার</h2>
+      <p>Futels দিয়ে যা করবেন না:</p>
+      <ul>
+        <li>আইন ভাঙা, বা এমন কিছু শেয়ার করা যা শেয়ার করার অধিকার আপনার নেই;</li>
+        <li>স্প্যাম, ম্যালওয়্যার বা বিভ্রান্তিকর কিছু পাঠানো, বা কাউকে হয়রানি করা;</li>
+        <li>সেবা ভাঙার, অতিরিক্ত চাপ দেওয়ার বা নিরাপত্তা এড়ানোর চেষ্টা, বা অন্যের তথ্যে ঢোকা।</li>
+      </ul>
+      <p>
+        আমাদের <a href="/bn/trust#disclosure">দায়িত্বশীল প্রকাশের নির্দেশিকা</a> মেনে নিরাপত্তা গবেষণাকে আমরা স্বাগত জানাই।
+      </p>
+
+      <h2>৪. আপনার কনটেন্ট</h2>
+      <p>
+        আপনি যা লেখেন ও আপলোড করেন তা আপনারই থাকে। সেবা চালানোর জন্য যতটুকু দরকার, শুধু ততটুকুই Futels তা রাখতে, প্রক্রিয়া
+        করতে ও দেখাতে পারবে।
+      </p>
+
+      <h2>৫. পেমেন্ট</h2>
+      <p>
+        বেটা চলাকালে Futels বিনামূল্যে। পেমেন্ট চালু হলে তা SSLCommerz তাদের শর্ত অনুযায়ী প্রক্রিয়া করবে, আর পেমেন্টের আগে
+        সবসময় দাম দেখানো হবে। টাকা ফেরত ও বাতিলের নিয়ম আমাদের <a href="/refund">রিফান্ড নীতিতে</a> আছে (ইংরেজিতে)।
+      </p>
+
+      <h2>৬. কাস্টম কাজ</h2>
+      <p>
+        Futels Developer-এর প্রজেক্টের শর্ত আলাদাভাবে লিখিতভাবে (কোটেশন বা চুক্তি) ঠিক হয়, যেখানে সেই প্রজেক্টের কাজের পরিধি,
+        দাম ও মালিকানা লেখা থাকে।
+      </p>
+
+      <h2>৭. বেটা চলাকালে কোনো নিশ্চয়তা নেই</h2>
+      <p>
+        Futels নির্ভরযোগ্য ও নিরাপদ রাখতে আমরা যথেষ্ট চেষ্টা করি, তবে বেটা চলাকালে সেবাটি &ldquo;যেমন আছে&rdquo; তেমনভাবে
+        দেওয়া হয়, সবসময় চালু থাকা বা নির্দিষ্ট কোনো কাজের উপযোগী হওয়ার নিশ্চয়তা ছাড়া।
+      </p>
+
+      <h2>৮. দায়ের সীমা</h2>
+      <p>
+        আইন যতটুকু অনুমতি দেয়, পরোক্ষ বা পরিণামগত ক্ষতির জন্য Futels দায়ী নয়, আর আপনার প্রতি আমাদের মোট দায় দাবির আগের ১২
+        মাসে আপনি আমাদের যত টাকা দিয়েছেন তার মধ্যে সীমিত।
+      </p>
+
+      <h2>৯. ব্যবহার বন্ধ করা</h2>
+      <p>
+        যেকোনো সময় Futels ব্যবহার বন্ধ করে অ্যাকাউন্ট মুছে দিতে বলতে পারেন। এই শর্ত ভাঙলে আমরা অ্যাকাউন্ট স্থগিত বা বন্ধ করতে
+        পারি, আর আইনে বাধা না থাকলে কারণ জানাব।
+      </p>
+
+      <h2>১০. শর্তাবলির পরিবর্তন</h2>
+      <p>
+        পরিবর্তন হলে এখানে প্রকাশ করব এবং ওপরের তারিখ বদলাব। গুরুত্বপূর্ণ পরিবর্তন কার্যকর হওয়ার আগে অ্যাকাউন্টধারীদের ইমেইলে
+        জানাব।
+      </p>
+
+      <h2>১১. যোগাযোগ</h2>
+      <p>
+        এই শর্তাবলি নিয়ে প্রশ্ন: <a href="mailto:support@futels.tech">support@futels.tech</a>।
+      </p>
+    </LegalPage>
+  );
+}

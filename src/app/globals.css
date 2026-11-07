@@ -29,8 +29,8 @@
   --color-gold-bg: var(--gold-bg);
   --color-gold-text: var(--gold-text);
 
-  --font-sans: var(--font-google-sans);
-  --font-display: var(--font-google-sans-flex);
+  --font-sans: var(--font-bengali), var(--font-google-sans);
+  --font-display: var(--font-bengali), var(--font-google-sans-flex);
   --font-mono: var(--font-google-sans-code);
 }
 

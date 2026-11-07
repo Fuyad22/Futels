@@ -1,24 +1,40 @@
 import type { MetadataRoute } from "next";
+import { hasBangla, href } from "@/lib/i18n-paths";
 import { NEWS } from "@/lib/news";
 import { siteUrl } from "@/lib/site-url";
+
+type Entry = MetadataRoute.Sitemap[number];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
   const updated = new Date("2026-10-19");
-  return [
-    { url: base, lastModified: updated, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/futels-web`, lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/founder`, lastModified: new Date("2026-10-31"), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/contact`, lastModified: new Date("2026-11-03"), changeFrequency: "yearly", priority: 0.8 },
-    { url: `${base}/news`, lastModified: new Date(NEWS[0].date), changeFrequency: "weekly", priority: 0.7 },
-    ...NEWS.map((post) => ({ url: `${base}/news/${post.slug}`, lastModified: new Date(post.date), changeFrequency: "yearly" as const, priority: 0.5 })),
-    { url: `${base}/work`, lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
+  const bangla = new Date("2026-11-07");
+  const pages: (Omit<Entry, "url"> & { path: string })[] = [
+    { path: "/", lastModified: bangla, changeFrequency: "weekly", priority: 1 },
+    { path: "/futels-web", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
+    { path: "/founder", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
+    { path: "/contact", lastModified: bangla, changeFrequency: "yearly", priority: 0.8 },
+    { path: "/news", lastModified: new Date(NEWS[0].date), changeFrequency: "weekly", priority: 0.7 },
+    ...NEWS.map((post) => ({ path: `/news/${post.slug}`, lastModified: new Date(post.date), changeFrequency: "yearly" as const, priority: 0.5 })),
+    { path: "/work", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
     // Futels Agriculture's web app is static files here; Education and AI have their own sitemaps.
-    { url: `${base}/futels-agriculture`, lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/trust`, lastModified: updated, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/privacy`, lastModified: updated, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${base}/terms`, lastModified: updated, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${base}/signup`, lastModified: updated, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${base}/login`, lastModified: updated, changeFrequency: "yearly", priority: 0.3 },
+    { path: "/futels-agriculture", lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
+    { path: "/trust", lastModified: bangla, changeFrequency: "monthly", priority: 0.6 },
+    { path: "/privacy", lastModified: bangla, changeFrequency: "yearly", priority: 0.4 },
+    { path: "/terms", lastModified: bangla, changeFrequency: "yearly", priority: 0.4 },
+    { path: "/refund", lastModified: new Date("2026-11-07"), changeFrequency: "yearly", priority: 0.4 },
+    { path: "/signup", lastModified: updated, changeFrequency: "monthly", priority: 0.5 },
+    { path: "/login", lastModified: updated, changeFrequency: "yearly", priority: 0.3 },
   ];
+  const url = (path: string) => (path === "/" ? base : `${base}${path}`);
+
+  // Each page with a Bangla version is listed in both languages, each naming the other (hreflang).
+  return pages.flatMap(({ path, ...entry }) => {
+    if (!hasBangla(path)) return [{ ...entry, url: url(path) }];
+    const languages = { en: url(path), bn: url(href("bn", path)) };
+    return [
+      { ...entry, url: url(path), alternates: { languages } },
+      { ...entry, url: url(href("bn", path)), alternates: { languages } },
+    ];
+  });
 }

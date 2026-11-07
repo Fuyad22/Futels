@@ -1,0 +1,224 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ProductName, Wordmark } from "@/components/logo";
+import { LANG_COOKIE, href, switchHref, type Lang } from "@/lib/i18n-paths";
+import type { ProductStatus } from "@/lib/products";
+
+// The site's top bar. Its text arrives already translated (see site-nav.tsx), so the
+// Bangla dictionary stays on the server.
+
+export type NavProduct = { key: string; name: string; brand: string; status: ProductStatus; statusLabel: string; summary: string; href: string };
+export type NavLink = { href: string; label: string };
+export type NavLabels = {
+  home: string;
+  primary: string;
+  product: string;
+  products: string;
+  allProducts: string;
+  tagline: string;
+  logIn: string;
+  dashboard: string;
+  contactUs: string;
+  contact: string;
+  openMenu: string;
+  closeMenu: string;
+};
+
+// Signed in or not, read from Clerk's __client_uat cookie (a sign-in timestamp, "0" when
+// signed out) instead of loading Clerk on every public page. A stale cookie only means the
+// Dashboard link sends someone to the login page.
+const noSubscribe = () => () => {};
+function hasSignInCookie() {
+  return document.cookie.split("; ").some((pair) => {
+    const [name, value] = pair.split("=");
+    return name.startsWith("__client_uat") && Boolean(value) && value !== "0";
+  });
+}
+
+/** Remember the language for next time; the proxy uses it to open English addresses in Bangla. */
+function rememberLang(lang: Lang) {
+  document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
+}
+
+export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: NavLabels; links: NavLink[]; products: NavProduct[] }) {
+  const [productOpen, setProductOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const signedIn = useSyncExternalStore(noSubscribe, hasSignInCookie, () => false);
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const other: Lang = lang === "bn" ? "en" : "bn";
+  const switchTo = switchHref(pathname, other);
+  const switchLabel = other === "bn" ? "বাংলা" : "English";
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!productOpen && !mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setProductOpen(false);
+      setMobileOpen(false);
+      triggerRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setProductOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [productOpen, mobileOpen]);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const close = () => {
+    setProductOpen(false);
+    setMobileOpen(false);
+  };
+  const switchLang = () => {
+    rememberLang(other);
+    close();
+  };
+
+  return (
+    <header
+      ref={headerRef}
+      className="site-nav"
+      data-raised={productOpen || mobileOpen ? "" : undefined}
+      data-floating={scrolled && !productOpen && !mobileOpen ? "" : undefined}
+    >
+      <div className="nav-bar">
+        <Link className="brand" href={href(lang, "/")} aria-label={labels.home} onClick={close}>
+          <Wordmark size={19} />
+        </Link>
+
+        <nav className="nav-main" aria-label={labels.primary}>
+          <button
+            ref={triggerRef}
+            type="button"
+            className="nav-trigger"
+            aria-expanded={productOpen}
+            aria-controls="nav-product"
+            onClick={() => setProductOpen((open) => !open)}
+          >
+            {labels.product}
+            <ChevronDown />
+          </button>
+          <ul className="nav-links">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} onClick={close}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="nav-actions">
+          <Link className="nav-lang" href={switchTo} hrefLang={other} lang={other} onClick={switchLang}>
+            {switchLabel}
+          </Link>
+          {signedIn ? (
+            <Link className="nav-login" href="/dashboard" onClick={close}>{labels.dashboard}</Link>
+          ) : (
+            <Link className="nav-login" href="/login" onClick={close}>{labels.logIn}</Link>
+          )}
+          <Link className="pill pill-dark nav-cta" href={href(lang, "/contact")} onClick={close}>
+            {labels.contactUs}
+          </Link>
+          <button
+            type="button"
+            className="nav-menu-btn"
+            aria-expanded={mobileOpen}
+            aria-controls="nav-mobile"
+            aria-label={mobileOpen ? labels.closeMenu : labels.openMenu}
+            onClick={() => {
+              setMobileOpen((open) => !open);
+              setProductOpen(false);
+            }}
+          >
+            <span className="burger" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div id="nav-product" className="nav-panel" hidden={!productOpen}>
+        <div className="panel-inner">
+          <div className="panel-intro">
+            <p className="panel-title">{labels.tagline}</p>
+            <Link className="pill pill-soft" href={href(lang, "/#tools")} onClick={close}>{labels.allProducts}</Link>
+          </div>
+          <div className="panel-list">
+            <p className="panel-label">{labels.products}</p>
+            <div className="panel-grid">
+              {products.map((product) => (
+                <Link key={product.key} className="panel-item" href={product.href} onClick={close}>
+                  <span>
+                    <span className="panel-item-title">
+                      <span className="sr-only">{product.name}</span>
+                      <span aria-hidden="true"><ProductName size={17}>{product.brand}</ProductName></span> <span className={`panel-tag tag-${product.status}`}>{product.statusLabel}</span>
+                    </span>
+                    <span className="panel-item-desc">{product.summary}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="nav-scrim" hidden={!productOpen} aria-hidden="true" onClick={close} />
+
+      <div id="nav-mobile" className="nav-sheet" hidden={!mobileOpen}>
+        <ul>
+          <li>
+            <Link href={switchTo} hrefLang={other} lang={other} onClick={switchLang}>
+              <span aria-hidden="true">🌐 </span>{switchLabel}
+            </Link>
+          </li>
+          {products.map((product) => (
+            <li key={product.key}>
+              <Link href={product.href} onClick={close}>
+                <span className="sr-only">{product.name}</span>
+                <span aria-hidden="true"><ProductName size={18}>{product.brand}</ProductName></span> <span className={`panel-tag tag-${product.status}`}>{product.statusLabel}</span>
+              </Link>
+            </li>
+          ))}
+          {links.map((link) => (
+            <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>
+          ))}
+          <li><Link href={href(lang, "/contact")} onClick={close}>{labels.contact}</Link></li>
+          {signedIn ? (
+            <li><Link href="/dashboard" onClick={close}>{labels.dashboard}</Link></li>
+          ) : (
+            <li><Link href="/login" onClick={close}>{labels.logIn}</Link></li>
+          )}
+        </ul>
+        <Link className="pill pill-dark sheet-cta" href={href(lang, "/contact")} onClick={close}>{labels.contactUs}</Link>
+      </div>
+    </header>
+  );
+}
+
+function ChevronDown() {
+  return (
+    <svg className="nav-chevron" viewBox="0 0 20 20" fill="none" width="14" height="14" aria-hidden="true">
+      <path d="M5 7.5l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

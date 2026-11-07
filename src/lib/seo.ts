@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hasBangla, href, type Lang } from "./i18n-paths";
 
 // One place for the canonical address and social-sharing tags of public pages, so
 // every page points search engines and link previews at its own www.futels.com URL
@@ -7,6 +8,9 @@ import type { Metadata } from "next";
 export const DEFAULT_TITLE = "Futels Technology: Software Company in Bangladesh";
 export const DEFAULT_DESCRIPTION =
   "Futels Technology (Futels) is a software company in Bangladesh. We build custom websites and apps, and make tools for schools, farmers and freelancers.";
+export const DEFAULT_TITLE_BN = "Futels Technology: বাংলাদেশের সফটওয়্যার কোম্পানি";
+export const DEFAULT_DESCRIPTION_BN =
+  "Futels Technology (ফুটেলস) বাংলাদেশের একটি সফটওয়্যার কোম্পানি। আমরা ব্যবসার জন্য ওয়েবসাইট ও অ্যাপ বানাই, আর স্কুল, কৃষক ও ফ্রিল্যান্সারদের জন্য সহজ টুল তৈরি করি।";
 
 // A page that sets its own openGraph loses the image inherited from app/opengraph-image.png,
 // so it is listed explicitly.
@@ -21,29 +25,37 @@ const SHARE_IMAGE = {
 export function pageMetadata({
   path,
   title,
-  description = DEFAULT_DESCRIPTION,
+  description,
+  lang = "en",
 }: {
-  /** Site-relative path, e.g. "/trust". Resolved against metadataBase (www.futels.com). */
+  /** The page's English path, e.g. "/trust" (Bangla pages pass the same path with lang "bn"). Resolved against metadataBase (www.futels.com). */
   path: string;
   /** Page title without the brand; omit for the homepage. */
   title?: string;
   description?: string;
+  lang?: Lang;
 }): Metadata {
-  const fullTitle = title ? `${title} | Futels` : DEFAULT_TITLE;
+  const bn = lang === "bn";
+  const url = href(lang, path);
+  const desc = description ?? (bn ? DEFAULT_DESCRIPTION_BN : DEFAULT_DESCRIPTION);
+  const fullTitle = title ? `${title} | Futels` : bn ? DEFAULT_TITLE_BN : DEFAULT_TITLE;
+  // Pages in both languages point search engines at each other (hreflang).
+  const languages = hasBangla(path) ? { en: path, bn: href("bn", path), "x-default": path } : undefined;
   return {
-    ...(title ? { title } : {}),
-    description,
-    alternates: { canonical: path },
+    ...(title ? { title } : bn ? { title: { absolute: DEFAULT_TITLE_BN } } : {}),
+    description: desc,
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       type: "website",
       siteName: "Futels",
-      locale: "en_US",
-      url: path,
+      locale: bn ? "bn_BD" : "en_US",
+      alternateLocale: languages ? [bn ? "en_US" : "bn_BD"] : undefined,
+      url,
       title: fullTitle,
-      description,
+      description: desc,
       images: [SHARE_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title: fullTitle, description: desc, images: [SHARE_IMAGE] },
   };
 }
 

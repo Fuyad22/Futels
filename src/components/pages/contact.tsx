@@ -1,0 +1,113 @@
+import { ContactForm } from "@/components/contact-form";
+import { FacebookIcon, InstagramIcon } from "@/components/icons";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteNav } from "@/components/site-nav";
+import { CONTACT_TOPICS, type ContactTopic } from "@/lib/contact-topics";
+import { href, translator, type Lang } from "@/lib/i18n";
+import { SOCIAL_LINKS } from "@/lib/social";
+import "@/app/marketing.css";
+
+const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon };
+
+const STEPS = [
+  { title: "We read it", body: "A person at Futels reads every message. No bots, no ticket queue." },
+  { title: "We ask what we need", body: "For a project, we may ask a few questions about what it should do and when you need it." },
+  { title: "You get a clear answer", body: "For projects, a written quote with the cost and the time it takes, before any work starts." },
+];
+
+/** The contact page, in English (/contact) or Bangla (/bn/contact). */
+export function ContactPage({ lang, defaultTopic }: { lang: Lang; defaultTopic?: ContactTopic }) {
+  const t = translator(lang);
+  return (
+    <div className="futels-marketing" lang={lang}>
+      <SiteNav lang={lang} />
+      <main id="top" className="band band-light legal-sec">
+        <div className="wrap">
+          <header className="work-head">
+            <p className="eyebrow">{t("Contact")}</p>
+            <h1 className="legal-title">{t("Talk to us.")}</h1>
+            <p className="legal-intro">
+              {t("Need a website or app built, want to fix the one you have, or have a question about a Futels product? Tell us below and we’ll get back to you ourselves.")}
+            </p>
+          </header>
+
+          <div className="contact-layout">
+            <section className="contact-card" aria-label={t("Send us a message")}>
+              <ContactForm
+                defaultTopic={defaultTopic}
+                lang={lang}
+                labels={{
+                  thanks: t("Thanks, your message is on its way."),
+                  thanksBody: t("We read every message ourselves and will reply by email. You can also write to us at"),
+                  name: t("Your name"),
+                  email: t("Email"),
+                  topic: t("What is it about?"),
+                  chooseOne: t("Choose one"),
+                  organization: t("Business or school"),
+                  optional: t("(optional)"),
+                  message: t("Message"),
+                  messagePlaceholder: t("What do you need, and by when? Links to your current website or examples you like help too."),
+                  sending: t("Sending…"),
+                  send: t("Send message"),
+                  privacyNote: t("We use your details only to reply. See our"),
+                  privacyLink: t("privacy policy"),
+                  privacyHref: href(lang, "/privacy"),
+                  topics: Object.fromEntries(
+                    Object.entries(CONTACT_TOPICS).map(([key, label]) => [key, t(label)])
+                  ) as Record<ContactTopic, string>,
+                }}
+              />
+            </section>
+
+            <aside className="contact-aside">
+              <div className="contact-block">
+                <h2>{t("Email")}</h2>
+                <p><a href="mailto:support@futels.tech">support@futels.tech</a></p>
+                <p className="contact-muted">{t("For projects, support and anything else.")}</p>
+              </div>
+              <div className="contact-block">
+                <h2>{t("Security")}</h2>
+                <p className="contact-muted">
+                  {t("Found a security problem? See")} <a href={href(lang, "/trust#disclosure")}>{t("how to report it")}</a>.
+                </p>
+              </div>
+              <div className="contact-block">
+                <h2>{t("Where we are")}</h2>
+                <p className="contact-muted">{t("Futels Technology is based in Bangladesh and works with clients online.")}</p>
+              </div>
+              <div className="contact-block">
+                <h2>{t("Follow Futels")}</h2>
+                <ul className="contact-social">
+                  {SOCIAL_LINKS.map((link) => {
+                    const Icon = SOCIAL_ICONS[link.network];
+                    return (
+                      <li key={link.network}>
+                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                          <Icon /> {link.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </aside>
+          </div>
+
+          <section className="fw-how" aria-labelledby="contact-next-title">
+            <h2 id="contact-next-title" className="fw-section-title">{t("What happens next")}</h2>
+            <ol className="fw-steps contact-steps">
+              {STEPS.map((step, i) => (
+                <li key={step.title}>
+                  <span className="fw-step-num" aria-hidden="true">{t(String(i + 1))}</span>
+                  <h3>{t(step.title)}</h3>
+                  <p>{t(step.body)}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </main>
+      <SiteFooter lang={lang} />
+    </div>
+  );
+}

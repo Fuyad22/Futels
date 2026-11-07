@@ -3,10 +3,18 @@
 import { useActionState, useEffect } from "react";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { joinWaitlistAction, type WaitlistState } from "@/lib/actions";
+import type { Lang } from "@/lib/i18n-paths";
 
 const INITIAL_STATE: WaitlistState = { status: "idle" };
 
-export function SignupForm() {
+// Its few words in both languages, so this client component needs no dictionary.
+const TEXT = {
+  en: { joined: "You’re on the list. We’ll email you when the beta opens.", email: "Email address", joining: "Joining…", join: "Get early access" },
+  bn: { joined: "আপনি তালিকায় আছেন। বেটা চালু হলে আমরা আপনাকে ইমেইল করব।", email: "ইমেইল ঠিকানা", joining: "যোগ হচ্ছে…", join: "আর্লি অ্যাক্সেস নিন" },
+};
+
+export function SignupForm({ lang = "en" }: { lang?: Lang }) {
+  const text = TEXT[lang];
   const [state, formAction, pending] = useActionState(joinWaitlistAction, INITIAL_STATE);
 
   // Without a database (e.g. a local preview) signups go out as a prefilled email.
@@ -21,25 +29,26 @@ export function SignupForm() {
     return (
       <p className="signup-done" role="status">
         <CheckIcon />
-        You&rsquo;re on the list. We&rsquo;ll email you when the beta opens.
+        {text.joined}
       </p>
     );
   }
 
   return (
     <form className="signup-row" action={formAction}>
+      <input type="hidden" name="lang" value={lang} />
       <input
         type="email"
         name="email"
         className="signup-input"
         placeholder="you@studio.com"
-        aria-label="Email address"
+        aria-label={text.email}
         autoComplete="email"
         required
       />
       <input type="text" name="company" className="signup-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button type="submit" className="cta-btn" data-magnetic disabled={pending}>
-        {pending ? "Joining…" : "Get early access"}
+        {pending ? text.joining : text.join}
         <ArrowRightIcon />
       </button>
       {state.status === "error" && (

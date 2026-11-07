@@ -179,7 +179,7 @@ export const BN: Record<string, string> = {
   // ---- founder
   "Fuyad Hassan": "ফুয়াদ হাসান",
   "Founder & CEO": "প্রতিষ্ঠাতা ও সিইও",
-  "BSc in Software Engineering, Metropolitan University, Bangladesh": "সফটওয়্যার ইঞ্জিনিয়ারিংয়ে বিএসসি, মেট্রোপলিটন ইউনিভার্সিটি, বাংলাদেশ",
+  "BSc in Software Engineering, Metropolitan University, Bangladesh": "বিএসসি ইন সফটওয়্যার ইঞ্জিনিয়ারিং, মেট্রোপলিটন ইউনিভার্সিটি, বাংলাদেশ",
   "Started Futels Technology to make simple, useful software for how people really work, beginning with schools, farmers and freelancers. A full-stack and machine-learning developer who designs, builds and launches every Futels product.":
     "মানুষের কাজে লাগে এমন সহজ সফটওয়্যার বানাতে ফুয়াদ Futels Technology শুরু করেছেন। শুরুটা স্কুল, কৃষক আর ফ্রিল্যান্সারদের দিয়ে। তিনি ফুল-স্ট্যাক ও মেশিন লার্নিং ডেভেলপার, Futels-এর প্রতিটি অ্যাপ নিজের হাতে ডিজাইন করেন, বানান আর চালু করেন।",
   "Fuyad Hassan started Futels Technology, a software company in Bangladesh, and runs it as CEO. A full-stack and machine-learning developer who designs, builds and launches every Futels product.":

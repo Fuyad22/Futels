@@ -2,7 +2,7 @@
 // Anything missing here shows in English, so a new sentence never breaks a page.
 // Product and technology names (Futels AI, Flutter, SEO…) stay in English, as people
 // in Bangladesh see them in apps and ads. Keep the tone plain and friendly.
-// Check coverage: node <scratch>/keys.mjs <repo> --missing (see the commit that added this).
+// Check coverage: node scripts/bangla-missing.mjs . --missing (tech names and the hidden Approvals text stay English on purpose).
 
 export const BN: Record<string, string> = {
   // ---- navigation, footer, shared

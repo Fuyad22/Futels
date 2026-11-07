@@ -302,12 +302,12 @@
 .futels-marketing .panel-tag.tag-planned { background: rgba(0, 0, 0, 0.06); color: #56555a; }
 .futels-marketing .panel-tag.tag-taking-projects { background: rgba(201, 122, 34, 0.15); color: #8a5314; }
 .futels-marketing .nav-scrim {
-  position: fixed; inset: 64px 0 0 0; z-index: 1;
+  position: fixed; inset: var(--nav-bottom, 64px) 0 0 0; z-index: 1;
   background: rgba(10, 10, 10, 0.18);
   animation: futels-fade 0.3s ease both;
 }
 .futels-marketing .nav-sheet {
-  position: fixed; inset: 64px 0 0 0; z-index: 2;
+  position: fixed; inset: var(--nav-bottom, 64px) 0 0 0; z-index: 2;
   padding: 8px 24px 32px;
   background: #ffffff; overflow-y: auto;
   animation: futels-drop 0.3s var(--ease-out) both;
@@ -1909,3 +1909,49 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .futels-marketing .bn-hint-close:hover { background: rgba(0, 0, 0, 0.06); color: #121212; }
+
+/* Phones: Apple-style press feedback instead of hover. A tapped button dips slightly and a
+   tapped menu row lights up with the same glass, then springs back. Pure CSS (no JavaScript),
+   only transform/opacity change, so it costs nothing while scrolling. */
+@media (hover: none) and (pointer: coarse) {
+  .futels-marketing .pill,
+  .futels-marketing .nav-lang,
+  .futels-marketing .nav-menu-btn,
+  .futels-marketing .bn-hint-link,
+  .futels-marketing .nav-sheet a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .futels-marketing .pill,
+  .futels-marketing .nav-lang,
+  .futels-marketing .nav-menu-btn {
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.05), background-color 0.2s ease;
+  }
+  .futels-marketing .pill:active,
+  .futels-marketing .nav-lang:active,
+  .futels-marketing .nav-menu-btn:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
+  }
+  .futels-marketing .nav-sheet a,
+  .futels-marketing .bn-hint-link { position: relative; isolation: isolate; }
+  .futels-marketing .nav-sheet a::before,
+  .futels-marketing .bn-hint-link::before {
+    content: ""; position: absolute; inset: 4px -10px; z-index: -1;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 249, 246, 0.7) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 0 0 1px rgba(20, 20, 30, 0.07),
+      0 8px 20px -10px rgba(20, 20, 30, 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .futels-marketing .bn-hint-link::before { inset: 0; border-radius: 999px; }
+  .futels-marketing .nav-sheet a:active::before,
+  .futels-marketing .bn-hint-link:active::before { opacity: 1; transition-duration: 0.06s; }
+}
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
+  .futels-marketing .pill:active,
+  .futels-marketing .nav-lang:active,
+  .futels-marketing .nav-menu-btn:active { transform: none; }
+}

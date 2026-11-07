@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
 import { ProductName, Wordmark } from "@/components/logo";
 import { href, switchHref, type Lang } from "@/lib/i18n-paths";
 import type { ProductStatus } from "@/lib/products";
@@ -76,6 +76,14 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
     };
+  }, [productOpen, mobileOpen]);
+
+  // The open menu starts right under the bar, wherever the bar is (the "বাংলায় পড়ুন" line can
+  // sit above it at the top of the page). Measured before paint, so nothing jumps.
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header || (!productOpen && !mobileOpen)) return;
+    header.style.setProperty("--nav-bottom", `${Math.max(0, Math.round(header.getBoundingClientRect().bottom))}px`);
   }, [productOpen, mobileOpen]);
 
   useEffect(() => {

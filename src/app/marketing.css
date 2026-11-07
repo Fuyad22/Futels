@@ -321,12 +321,30 @@
   color: #121212; text-decoration: none;
 }
 .futels-marketing .sheet-cta.pill { width: 100%; height: 52px; margin-top: 28px; }
-@media (max-width: 900px) {
+/* Menu items never wrap onto two lines. When the full menu doesn't fit, the bar switches to
+   the menu button instead: English needs about 1000px, Bangla (longer words) about 1120px. */
+.futels-marketing .nav-trigger,
+.futels-marketing .nav-links a,
+.futels-marketing .nav-login,
+.futels-marketing .nav-lang,
+.futels-marketing .nav-cta { white-space: nowrap; }
+.futels-marketing[lang="bn"] .nav-bar { gap: 18px; }
+.futels-marketing[lang="bn"] .nav-trigger,
+.futels-marketing[lang="bn"] .nav-links a { padding: 0 10px; }
+.futels-marketing[lang="bn"] .nav-actions { gap: 4px; }
+@media (max-width: 1000px) {
   .futels-marketing .nav-main { display: none; }
   .futels-marketing .nav-menu-btn { display: inline-grid; }
 }
-@media (min-width: 901px) {
-  .futels-marketing .nav-sheet { display: none; }
+@media (min-width: 1001px) {
+  .futels-marketing:not([lang="bn"]) .nav-sheet { display: none; }
+}
+@media (max-width: 1120px) {
+  .futels-marketing[lang="bn"] .nav-main { display: none; }
+  .futels-marketing[lang="bn"] .nav-menu-btn { display: inline-grid; }
+}
+@media (min-width: 1121px) {
+  .futels-marketing[lang="bn"] .nav-sheet { display: none; }
 }
 @media (max-width: 480px) {
   .futels-marketing .nav-bar { padding: 0 16px; gap: 12px; }

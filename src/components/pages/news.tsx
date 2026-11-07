@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
-import { NewsSubscribe } from "@/components/news-subscribe";
 import { SiteNav } from "@/components/site-nav";
 import { FOUNDER } from "@/lib/founder";
 import { formatDate, href, translator, type Lang } from "@/lib/i18n";
@@ -20,7 +19,6 @@ export function NewsListPage({ lang }: { lang: Lang }) {
             <p className="eyebrow">{t("News")}</p>
             <h1 className="legal-title">{t("What’s new at Futels.")}</h1>
             <p className="legal-intro">{t("Launches, updates and plans from Futels Technology, newest first.")}</p>
-            <NewsSubscribe lang={lang} />
           </header>
 
           <ol className="news-list">

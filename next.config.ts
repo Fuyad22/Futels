@@ -49,6 +49,14 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), browsing-topics=()" }],
       })),
+      // The ফসলবন্ধু Android app (public/downloads), so phones save it as an installable app.
+      {
+        source: "/downloads/:file*.apk",
+        headers: [
+          { key: "Content-Type", value: "application/vnd.android.package-archive" },
+          { key: "Content-Disposition", value: "attachment" },
+        ],
+      },
     ];
   },
 };

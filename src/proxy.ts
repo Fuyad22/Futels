@@ -10,7 +10,7 @@ export const config = {
     // Everything except Next internals, static files and the other apps served
     // under futels.com (/futels-education, /futels-ai, /futels-agriculture),
     // which run their own Clerk middleware or have no accounts.
-    "/((?!_next|futels-education|futels-ai|futels-agriculture|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/((?!_next|futels-education|futels-ai|futels-agriculture|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|apk|webmanifest)).*)",
     "/(api|trpc)(.*)",
   ],
 };

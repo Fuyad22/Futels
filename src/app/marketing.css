@@ -1883,3 +1883,29 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
   .futels-marketing .nav-glass { transition: opacity 0.15s ease; }
 }
+
+/* "বাংলায় পড়ুন" line above the bar on English pages (nav-bar.tsx); closed = hidden for good */
+.futels-marketing .bn-hint {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 0 44px;
+  background: #f4f2ed;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 14.5px;
+}
+html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
+.futels-marketing .bn-hint-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px; border-radius: 999px;
+  color: #1d1c20; text-decoration: none; font-weight: 500;
+}
+.futels-marketing .bn-hint-link span { transition: transform 0.25s var(--ease-out); }
+.futels-marketing .bn-hint-link:hover span { transform: translateX(3px); }
+.futels-marketing .bn-hint-close {
+  position: absolute; right: 8px; top: 50%; translate: 0 -50%;
+  display: inline-grid; place-items: center;
+  width: 32px; height: 32px; border: 0; border-radius: 999px;
+  background: transparent; color: #6b6a70; cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.futels-marketing .bn-hint-close:hover { background: rgba(0, 0, 0, 0.06); color: #121212; }

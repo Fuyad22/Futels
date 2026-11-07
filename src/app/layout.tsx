@@ -78,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${googleSansFlex.variable} ${googleSans.variable} ${googleSansCode.variable} ${tiroBangla.variable}`}
     >
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">

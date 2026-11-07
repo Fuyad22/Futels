@@ -113,6 +113,8 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
   };
 
   return (
+    <>
+    {lang === "en" && switchTo.startsWith("/bn") && <BanglaHint href={switchTo} />}
     <header
       ref={headerRef}
       className="site-nav"
@@ -228,6 +230,35 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
         <Link className="pill pill-dark sheet-cta" href={href(lang, "/contact")} onClick={close}>{labels.contactUs}</Link>
       </div>
     </header>
+    </>
+  );
+}
+
+// "Read in Bangla" line above the bar on English pages that have a Bangla version. Closing it
+// is remembered in this browser; the inline script hides it before the first paint, so a
+// closed line never flashes. It's plain HTML and CSS, so it costs nothing while scrolling.
+const HINT_KEY = "futels-bn-hint";
+const HINT_SCRIPT = `try{if(localStorage.getItem("${HINT_KEY}")==="off")document.documentElement.setAttribute("data-bn-hint","off")}catch(e){}`;
+
+function BanglaHint({ href }: { href: string }) {
+  const close = () => {
+    document.documentElement.setAttribute("data-bn-hint", "off");
+    try {
+      localStorage.setItem(HINT_KEY, "off");
+    } catch {}
+  };
+  return (
+    <div className="bn-hint" lang="bn">
+      <script dangerouslySetInnerHTML={{ __html: HINT_SCRIPT }} />
+      <Link href={href} hrefLang="bn" className="bn-hint-link">
+        বাংলায় পড়ুন <span aria-hidden="true">→</span>
+      </Link>
+      <button type="button" className="bn-hint-close" onClick={close} aria-label="বন্ধ করুন" title="বন্ধ করুন">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      </button>
+    </div>
   );
 }
 

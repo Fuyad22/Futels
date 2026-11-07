@@ -19,7 +19,7 @@ import "@/app/marketing.css";
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 
 const INTRO =
-  "We’re a small software company in Bangladesh. We make apps for everyday jobs, like taking attendance, collecting fees, checking a rice field or writing in Bangla. We also build websites and apps for other businesses.";
+  "We’re a software company in Bangladesh, and we do two things. We build our own software products (SaaS), like Futels Education and Futels Finance. And we build and train AI models: Futels AI, which works in Bangla and English, and the rice disease checker for farmers are our own. If a business needs its own AI, we build that too.";
 
 /** The homepage, in English (/) or Bangla (/bn). */
 export function HomePage({ lang }: { lang: Lang }) {
@@ -49,7 +49,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <span className="line"><span>{t("Software for")}</span></span>{" "}
               <span className="line"><span>{t("everyday work.")}</span></span>
             </h1>
-            <p className="hero-sub">{t("Simple apps for schools, farmers and small businesses. And if you need a website or an app, we build that too.")}</p>
+            <p className="hero-sub">{t("Ready-to-use software for schools, farms and businesses, and AI that understands Bangla, trained for your work.")}</p>
             <div className="hero-ctas">
               <a className="pill pill-dark pill-lg" href="#tools" data-magnetic>
                 {t("See our products")}

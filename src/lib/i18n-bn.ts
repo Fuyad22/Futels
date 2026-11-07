@@ -86,12 +86,12 @@ export const BN: Record<string, string> = {
   "Software company": "সফটওয়্যার কোম্পানি",
   "Software for": "দৈনন্দিন কাজের",
   "everyday work.": "জন্য সফটওয়্যার।",
-  "Simple apps for schools, farmers and small businesses. And if you need a website or an app, we build that too.":
-    "স্কুল, কৃষক আর ছোট ব্যবসার জন্য সহজ অ্যাপ। আর আপনার ওয়েবসাইট বা অ্যাপ লাগলে, সেটাও আমরা বানিয়ে দিই।",
+  "Ready-to-use software for schools, farms and businesses, and AI that understands Bangla, trained for your work.":
+    "স্কুল, কৃষি আর ব্যবসার জন্য তৈরি সফটওয়্যার, আর বাংলা বোঝে এমন AI, আপনার কাজের জন্য ট্রেনিং দেওয়া।",
   "See our products": "আমাদের অ্যাপগুলো দেখুন",
   "What Futels does": "Futels কী করে",
-  "We’re a small software company in Bangladesh. We make apps for everyday jobs, like taking attendance, collecting fees, checking a rice field or writing in Bangla. We also build websites and apps for other businesses.":
-    "আমরা বাংলাদেশের ছোট একটি সফটওয়্যার কোম্পানি। রোজকার কাজের জন্য অ্যাপ বানাই, যেমন হাজিরা নেওয়া, বেতন তোলা, ধানক্ষেতের খোঁজ রাখা বা বাংলায় লেখা। অন্য ব্যবসার জন্যও ওয়েবসাইট আর অ্যাপ বানিয়ে দিই।",
+  "We’re a software company in Bangladesh, and we do two things. We build our own software products (SaaS), like Futels Education and Futels Finance. And we build and train AI models: Futels AI, which works in Bangla and English, and the rice disease checker for farmers are our own. If a business needs its own AI, we build that too.":
+    "আমরা বাংলাদেশের একটি সফটওয়্যার কোম্পানি, আমাদের মূল কাজ দুটো। এক, নিজেদের সফটওয়্যার (SaaS) বানানো, যেমন Futels Education আর Futels Finance। দুই, AI মডেল বানানো আর ট্রেনিং দেওয়া: বাংলা-ইংরেজির Futels AI আর কৃষকের জন্য ধানের রোগ চেনার মডেল আমাদের নিজেদের বানানো। কোনো প্রতিষ্ঠানের নিজস্ব AI লাগলে, সেটাও আমরা বানিয়ে দিই।",
   "Our products": "আমাদের অ্যাপ ও সেবা",
   "Some are ready to use today. Some are still being built. Each card tells you which.":
     "কিছু আজই ব্যবহার করতে পারবেন, কিছু এখনো তৈরি হচ্ছে। কোনটা কোন অবস্থায় আছে, কার্ডেই লেখা আছে।",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
 import { ProductName, Wordmark } from "@/components/logo";
 import { href, switchHref, type Lang } from "@/lib/i18n-paths";
 import type { ProductStatus } from "@/lib/products";
@@ -46,6 +46,8 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const glassRef = useRef<HTMLSpanElement>(null);
   const other: Lang = lang === "bn" ? "en" : "bn";
   const switchTo = switchHref(pathname, other);
   const switchLabel = other === "bn" ? "বাংলা" : "English";
@@ -83,6 +85,28 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
     };
   }, [mobileOpen]);
 
+  // Glass highlight that slides under the hovered menu item (mouse only; styled in
+  // marketing.css). It only moves with transform/width/opacity, so it costs nothing while
+  // scrolling and never touches the rest of the page.
+  const moveGlass = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const main = mainRef.current;
+    const glass = glassRef.current;
+    const item = (event.target as Element).closest<HTMLElement>(".nav-trigger, .nav-links a");
+    if (!main || !glass || !item) return;
+    const x = item.getBoundingClientRect().left - main.getBoundingClientRect().left;
+    const first = !glass.hasAttribute("data-show");
+    if (first) glass.style.transition = "none"; // appear in place, then glide between items
+    glass.style.setProperty("--gx", `${x}px`);
+    glass.style.setProperty("--gw", `${item.offsetWidth}px`);
+    if (first) {
+      void glass.offsetWidth;
+      glass.style.transition = "";
+    }
+    glass.setAttribute("data-show", "");
+  };
+  const hideGlass = () => glassRef.current?.removeAttribute("data-show");
+
   const close = () => {
     setProductOpen(false);
     setMobileOpen(false);
@@ -100,7 +124,8 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
           <Wordmark size={19} />
         </Link>
 
-        <nav className="nav-main" aria-label={labels.primary}>
+        <nav ref={mainRef} className="nav-main" aria-label={labels.primary} onPointerOver={moveGlass} onPointerLeave={hideGlass}>
+          <span ref={glassRef} className="nav-glass" aria-hidden="true" />
           <button
             ref={triggerRef}
             type="button"

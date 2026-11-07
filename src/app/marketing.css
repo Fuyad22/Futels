@@ -1797,3 +1797,71 @@
 }
 .futels-marketing .nav-lang:hover { background: rgba(0, 0, 0, 0.05); }
 @media (max-width: 640px) { .futels-marketing .nav-lang { padding: 6px 10px; font-size: 13.5px; } }
+
+/* ===== glass hover in the top bar (mouse only) =====
+   A capsule of "glass" glides under the hovered menu item, like Apple's menus. It is drawn
+   with gradients and shadows only (no backdrop-filter, the bar behind it is already frosted)
+   and animates only transform, width and opacity, so it adds no work while scrolling.
+   Touch screens never see it; reduced-motion users get it without the glide. */
+.futels-marketing .nav-glass { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .futels-marketing .nav-main { position: relative; isolation: isolate; }
+  .futels-marketing .nav-glass {
+    display: block;
+    position: absolute; left: 0; top: 50%; z-index: -1;
+    width: var(--gw, 0px); height: 36px;
+    transform: translate(var(--gx, 0px), -50%);
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 249, 246, 0.7) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 1px rgba(30, 30, 40, 0.06),
+      0 0 0 1px rgba(20, 20, 30, 0.07),
+      0 1px 2px rgba(20, 20, 30, 0.07),
+      0 8px 20px -10px rgba(20, 20, 30, 0.3);
+    transition:
+      transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.05),
+      width 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.05),
+      opacity 0.22s ease;
+  }
+  /* the light catching the top of the glass */
+  .futels-marketing .nav-glass::after {
+    content: ""; position: absolute; left: 12%; right: 12%; top: 1px; height: 46%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  }
+  .futels-marketing .nav-glass[data-show] { opacity: 1; }
+  .futels-marketing .nav-trigger:hover,
+  .futels-marketing .nav-links a:hover { background: transparent; color: #121212; }
+
+  /* the open Product menu, the language switch and Log in wear the same glass */
+  .futels-marketing .nav-trigger[aria-expanded="true"],
+  .futels-marketing .nav-login,
+  .futels-marketing .nav-lang { position: relative; isolation: isolate; }
+  .futels-marketing .nav-login::before,
+  .futels-marketing .nav-lang::before,
+  .futels-marketing .nav-trigger[aria-expanded="true"]::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 249, 246, 0.7) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 1px rgba(30, 30, 40, 0.06),
+      0 0 0 1px rgba(20, 20, 30, 0.07),
+      0 8px 20px -10px rgba(20, 20, 30, 0.3);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+  .futels-marketing .nav-trigger[aria-expanded="true"] { background: transparent; }
+  .futels-marketing .nav-trigger[aria-expanded="true"]::before,
+  .futels-marketing .nav-login:hover::before,
+  .futels-marketing .nav-lang:hover::before { opacity: 1; }
+  .futels-marketing .nav-login:hover,
+  .futels-marketing .nav-lang:hover { background: transparent; }
+  .futels-marketing .nav-lang { border-color: rgba(0, 0, 0, 0.1); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .futels-marketing .nav-glass { transition: opacity 0.15s ease; }
+}

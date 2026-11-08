@@ -19,7 +19,7 @@ import { isRateLimited } from "./rate-limit";
 import { isDatabaseConfigured } from "./mongodb";
 import { addToWaitlist } from "./waitlist";
 import { saveInquiry } from "./inquiries";
-import { CONTACT_TOPICS, isContactTopic, type ContactTopic } from "./contact-topics";
+import { CONTACT_TOPICS, FORMSPREE_ENDPOINT, isContactTopic, type ContactTopic } from "./contact-topics";
 import { translator } from "./i18n";
 
 const ACTION_LIMIT = 20;
@@ -248,14 +248,15 @@ const contactSchema = z.object({
     .max(5000, "Please keep your message under 5,000 characters."),
 });
 
-// Contact messages also go to Formspree, which emails them and keeps them in its dashboard.
-// The form's address isn't a secret (Formspree forms are meant to be posted to from pages);
-// FORMSPREE_ENDPOINT can point somewhere else, e.g. a fake server in tests.
-const FORMSPREE_ENDPOINT = process.env.FORMSPREE_ENDPOINT ?? "https://formspree.io/f/xaeezvba";
+// Contact messages also go to Formspree. Normally the visitor's browser sends that copy
+// (components/contact-form.tsx), because Formspree files posts from a server as spam; this is
+// only the fallback when the page's JavaScript didn't run. FORMSPREE_ENDPOINT overrides the
+// address, e.g. a fake server in tests.
+const FORMSPREE_URL = process.env.FORMSPREE_ENDPOINT ?? FORMSPREE_ENDPOINT;
 
 async function sendToFormspree(fields: { name: string; email: string; topic: string; organization: string; message: string }) {
   try {
-    const response = await fetch(FORMSPREE_ENDPOINT, {
+    const response = await fetch(FORMSPREE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
@@ -326,7 +327,9 @@ export async function sendContactAction(_previous: ContactState, formData: FormD
   }
   const [emailed, forwarded] = await Promise.all([
     sendNotificationEmail(subject, html, email),
-    sendToFormspree({ name, email, topic: topicLabel, organization, message }),
+    formData.get("formspree") === "browser"
+      ? Promise.resolve(false)
+      : sendToFormspree({ name, email, topic: topicLabel, organization, message }),
   ]);
 
   if (saved || emailed || forwarded) return { status: "sent" };

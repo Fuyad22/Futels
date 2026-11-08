@@ -14,3 +14,7 @@ export type ContactTopic = keyof typeof CONTACT_TOPICS;
 export function isContactTopic(value: unknown): value is ContactTopic {
   return typeof value === "string" && Object.hasOwn(CONTACT_TOPICS, value);
 }
+
+/** Where contact messages go on Formspree. Sent from the visitor's browser (that's how
+ * Formspree expects forms to arrive; posts from a server get filed as spam). */
+export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xaeezvba";

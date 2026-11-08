@@ -1,13 +1,36 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { sendContactAction, type ContactState } from "@/lib/actions";
-import type { ContactTopic } from "@/lib/contact-topics";
+import { CONTACT_TOPICS, FORMSPREE_ENDPOINT, isContactTopic, type ContactTopic } from "@/lib/contact-topics";
 import type { Lang } from "@/lib/i18n-paths";
 
 const INITIAL_STATE: ContactState = { status: "idle" };
 const SUPPORT_EMAIL = "support@futels.tech";
+const noSubscribe = () => () => {};
+
+/** Sends the message to Formspree from the visitor's browser. Fire and forget: the server
+ * action still saves and emails it, so a Formspree hiccup never loses a message. */
+function sendToFormspree(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const get = (key: string) => String(data.get(key) ?? "").trim();
+  if (get("website")) return; // the hidden bot trap was filled in
+  const topic = get("topic");
+  const about = isContactTopic(topic) ? CONTACT_TOPICS[topic] : topic;
+  const name = get("name");
+  // Plain form fields (not JSON) keep this a "simple" request: no CORS preflight, so it
+  // still goes through if the visitor leaves the page right after pressing Send.
+  const body = new FormData();
+  body.set("name", name);
+  body.set("email", get("email"));
+  body.set("about", about);
+  if (get("organization")) body.set("business", get("organization"));
+  body.set("message", get("message"));
+  body.set("page", window.location.href);
+  body.set("_subject", `futels.com: ${about} (${name})`);
+  fetch(FORMSPREE_ENDPOINT, { method: "POST", body, headers: { Accept: "application/json" }, keepalive: true }).catch(() => {});
+}
 
 /** The form's text, translated on the server (see components/pages/contact.tsx). */
 export type ContactFormLabels = {
@@ -31,6 +54,9 @@ export type ContactFormLabels = {
 
 export function ContactForm({ defaultTopic, lang, labels }: { defaultTopic?: ContactTopic; lang: Lang; labels: ContactFormLabels }) {
   const [state, formAction, pending] = useActionState(sendContactAction, INITIAL_STATE);
+  // True once the page's JavaScript runs: the browser then sends the Formspree copy itself and
+  // tells the server not to (without JavaScript, the server sends it instead).
+  const browserSends = useSyncExternalStore(noSubscribe, () => true, () => false);
   const doneRef = useRef<HTMLDivElement>(null);
 
   // Nowhere to deliver the message (e.g. a local preview): open it as a prefilled email.
@@ -61,8 +87,14 @@ export function ContactForm({ defaultTopic, lang, labels }: { defaultTopic?: Con
   const values = state.status === "error" ? state.values : undefined;
 
   return (
-    <form key={state.status === "error" ? state.at : 0} className="contact-form" action={formAction}>
+    <form
+      key={state.status === "error" ? state.at : 0}
+      className="contact-form"
+      action={formAction}
+      onSubmit={(event: FormEvent<HTMLFormElement>) => sendToFormspree(event.currentTarget)}
+    >
       <input type="hidden" name="lang" value={lang} />
+      {browserSends && <input type="hidden" name="formspree" value="browser" />}
       <div className="contact-row">
         <div className="contact-field">
           <label htmlFor="contact-name">{labels.name}</label>

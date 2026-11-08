@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { AI_ORIGIN, EDUCATION_ORIGIN } from "./src/lib/zones";
 
 // Sent with every response. The /trust page describes these, so keep it in sync.
 const securityHeaders = [
@@ -14,12 +15,9 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
 ];
 
-// Futels Education is a separate Next.js app (repo Fuyad22/futels-education) served at
-// www.futels.com/futels-education as a "zone": its basePath is /futels-education, and
-// these rewrites forward that path, pages and assets alike, to its own deployment.
-const EDUCATION_ORIGIN = (process.env.FUTELS_EDUCATION_ORIGIN || "https://futels-education.vercel.app").replace(/\/$/, "");
-// Futels AI (repo Fuyad22/futels-ai) works the same way at www.futels.com/futels-ai.
-const AI_ORIGIN = (process.env.FUTELS_AI_ORIGIN || "https://futels-ai.vercel.app").replace(/\/$/, "");
+// Futels Education and Futels AI are separate Next.js apps ("zones", see src/lib/zones.ts)
+// served at www.futels.com/futels-education and /futels-ai: their basePath is that path, and
+// these rewrites forward it, pages and assets alike, to their own deployments.
 // Futels Agriculture's farmer app is Flutter, built to static files in public/futels-agriculture
 // by futels-agriculture/app/tool/publish_web.sh. Files there are served as they are; the bare
 // path needs its index.html.

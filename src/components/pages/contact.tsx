@@ -16,8 +16,10 @@ const STEPS = [
 ];
 
 /** The contact page, in English (/contact) or Bangla (/bn/contact). */
-export function ContactPage({ lang, defaultTopic }: { lang: Lang; defaultTopic?: ContactTopic }) {
+export function ContactPage({ lang, defaultTopic, services = [] }: { lang: Lang; defaultTopic?: ContactTopic; services?: string[] }) {
   const t = translator(lang);
+  // Services picked on /futels-web arrive as ?services=…: start the message with them.
+  const defaultMessage = services.length ? `${t("I’m interested in:")} ${services.map((s) => t(s)).join(", ")}${lang === "bn" ? "।" : "."}\n\n` : undefined;
   return (
     <div className="futels-marketing" lang={lang}>
       <SiteNav lang={lang} />
@@ -35,6 +37,7 @@ export function ContactPage({ lang, defaultTopic }: { lang: Lang; defaultTopic?:
             <section className="contact-card" aria-label={t("Send us a message")}>
               <ContactForm
                 defaultTopic={defaultTopic}
+                defaultMessage={defaultMessage}
                 lang={lang}
                 labels={{
                   thanks: t("Thanks, your message is on its way."),

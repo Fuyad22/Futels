@@ -442,6 +442,13 @@ export const BN: Record<string, string> = {
   "We design and build websites, web apps and Android apps, bring you customers with SEO and Meta and Google ads, set up SSLCOMMERZ payments and keep it all secure.":
     "ওয়েবসাইট, ওয়েব অ্যাপ আর অ্যান্ড্রয়েড অ্যাপ ডিজাইন করে বানাই, SEO আর Meta ও Google বিজ্ঞাপন দিয়ে গ্রাহক আনি, SSLCOMMERZ পেমেন্ট চালু করি, আর সবকিছু নিরাপদ রাখি।",
 
+  "Tap the services you need, then get a quote.": "যে সেবাগুলো লাগবে চাপুন, তারপর খরচ জেনে নিন।",
+  "Add": "যোগ করুন",
+  "Added": "যোগ হয়েছে",
+  "{n} selected": "{n}টি বেছে নিয়েছেন",
+  "Clear": "মুছুন",
+  "I’m interested in:": "আমার যা দরকার:",
+
   // ---- contact
   "Need a website or an app, want to fix the one you have, or have a question about a Futels product? Write to us below. A real person will reply.":
     "ওয়েবসাইট বা অ্যাপ লাগবে, এখনকারটা ঠিক করাতে চান, নাকি Futels-এর কোনো অ্যাপ নিয়ে প্রশ্ন আছে? নিচে লিখুন। একজন মানুষই আপনাকে উত্তর দেবেন।",

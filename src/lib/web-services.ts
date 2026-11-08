@@ -208,3 +208,10 @@ export const WEB_STEPS: { title: string; body: string }[] = [
   { title: "We do the work", body: "Changes are made and checked on phones and computers before anything goes live." },
   { title: "We show the difference", body: "Speed, search and visitor numbers from before and after, so you can see what changed." },
 ];
+
+/** English names of the services in a "?services=a,b" list (unknown ones are dropped). */
+export function webServiceNames(list: unknown): string[] {
+  if (typeof list !== "string") return [];
+  const all = new Map(WEB_SERVICE_GROUPS.flatMap((g) => g.services).map((s) => [s.slug, s.name]));
+  return [...new Set(list.split(","))].map((slug) => all.get(slug)).filter((n): n is string => Boolean(n)).slice(0, 20);
+}

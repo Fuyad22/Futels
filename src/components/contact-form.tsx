@@ -52,7 +52,7 @@ export type ContactFormLabels = {
   topics: Record<ContactTopic, string>;
 };
 
-export function ContactForm({ defaultTopic, lang, labels }: { defaultTopic?: ContactTopic; lang: Lang; labels: ContactFormLabels }) {
+export function ContactForm({ defaultTopic, defaultMessage, lang, labels }: { defaultTopic?: ContactTopic; defaultMessage?: string; lang: Lang; labels: ContactFormLabels }) {
   const [state, formAction, pending] = useActionState(sendContactAction, INITIAL_STATE);
   // True once the page's JavaScript runs: the browser then sends the Formspree copy itself and
   // tells the server not to (without JavaScript, the server sends it instead).
@@ -129,7 +129,7 @@ export function ContactForm({ defaultTopic, lang, labels }: { defaultTopic?: Con
           required
           minLength={10}
           maxLength={5000}
-          defaultValue={values?.message}
+          defaultValue={values?.message ?? defaultMessage}
           placeholder={labels.messagePlaceholder}
         />
       </div>

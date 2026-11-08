@@ -12,6 +12,25 @@ export type ExplorerGroup = {
   services: { slug: string; name: string; summary: string; includes: string[] }[];
 };
 
+// A simple line icon per service (24×24, drawn with the text colour; no image files).
+const ICONS: Record<string, string> = {
+  "web-development": "M3 5h18v14H3zM3 9h18M6.5 7h.01M9 7h.01",
+  "web-apps": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  android: "M7.5 3h9a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
+  frontend: "M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12",
+  backend: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",
+  "web-design": "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",
+  "ui-ux": "M5 3l14 7-6 2-2 6z",
+  "responsive-design": "M2 5h13v10H2zM6 19h5M18 8h4v12h-4z",
+  seo: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
+  "meta-ads": "M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 9a4 4 0 0 1 0 6",
+  "google-ads": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 11.5v1",
+  analytics: "M3 20h18M7 16v-4M12 16V8M17 16V5",
+  speed: "M13 2L4 14h7l-1 8 9-12h-7z",
+  sslcommerz: "M3 6h18v12H3zM3 10h18M7 15h4",
+  security: "M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM9.5 12l2 2 3.5-4",
+};
+
 export type ExplorerLabels = {
   groups: string;
   hint: string;
@@ -105,7 +124,7 @@ export function WebExplorer({ groups, labels, lang, quoteHref }: { groups: Explo
   const href = picked.length ? `${quoteHref}&services=${picked.join(",")}` : quoteHref;
 
   return (
-    <div ref={rootRef} className="fw-explorer">
+    <div ref={rootRef} className="fw-explorer" data-tone={active}>
       <noscript>
         <style>{`.fw-tabs,.fw-add,.fw-tray{display:none!important}.fw-panel[hidden]{display:block!important}`}</style>
       </noscript>
@@ -131,7 +150,7 @@ export function WebExplorer({ groups, labels, lang, quoteHref }: { groups: Explo
       </div>
 
       {groups.map((g) => (
-        <section key={g.slug} id={g.slug} role="tabpanel" aria-labelledby={`fw-tab-${g.slug}`} hidden={active !== g.slug} className="fw-panel">
+        <section key={g.slug} id={g.slug} role="tabpanel" aria-labelledby={`fw-tab-${g.slug}`} hidden={active !== g.slug} className="fw-panel" data-tone={g.slug}>
           <div className="fw-panel-head">
             <div>
               <h2 className="fw-section-title">{g.title}</h2>
@@ -140,16 +159,19 @@ export function WebExplorer({ groups, labels, lang, quoteHref }: { groups: Explo
             {g.demo}
           </div>
           <div className="work-grid fw-services">
-            {g.services.map((s) => {
+            {g.services.map((s, i) => {
               const on = picked.includes(s.slug);
               return (
-                <article key={s.slug} id={s.slug} className="work-card fw-card" data-picked={on ? "" : undefined}>
+                <article key={s.slug} id={s.slug} className="work-card fw-card" data-picked={on ? "" : undefined} style={{ "--i": i } as React.CSSProperties}>
                   <div className="fw-card-top">
-                    <h3 className="work-name">{s.name}</h3>
+                    <span className="fw-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[s.slug] ?? ICONS["web-development"]} /></svg>
+                    </span>
                     <button type="button" className="fw-add" aria-pressed={on} aria-label={`${on ? labels.added : labels.add}: ${s.name}`} onClick={() => toggle(s.slug)}>
                       <span aria-hidden="true">{on ? "✓" : "+"}</span> {on ? labels.added : labels.add}
                     </button>
                   </div>
+                  <h3 className="work-name">{s.name}</h3>
                   <p className="work-summary">{s.summary}</p>
                   <ul className="work-highlights">
                     {s.includes.map((item) => <li key={item}>{item}</li>)}

@@ -2266,3 +2266,45 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .futels-marketing .fw-tabs-glass { transition: opacity 0.15s ease; }
 }
+
+/* ===== Futels Web cards: a colour per group, icons, hover and picked states =====
+   Each tab has its own accent (the site's orange, blue, sage and teal). Cards cascade in when a
+   tab opens; on computers a hovered card lifts, its icon fills with colour and a thin coloured
+   line draws along its top. All CSS: transform/opacity/colour only. */
+.futels-marketing [data-tone="build"] { --fw-accent: #d9582f; --fw-soft: #fbe9e1; }
+.futels-marketing [data-tone="design"] { --fw-accent: #3d5ba8; --fw-soft: #e5eaf7; }
+.futels-marketing [data-tone="marketing"] { --fw-accent: #4f7a66; --fw-soft: #e2ede7; }
+.futels-marketing [data-tone="run"] { --fw-accent: #1f6f78; --fw-soft: #dcefef; }
+.futels-marketing .fw-tabs[data-glass] button[aria-selected="true"] { color: var(--fw-accent, #121212); }
+.futels-marketing .fw-explorer .fw-tabs-glass { box-shadow:
+  inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -2px 0 color-mix(in srgb, var(--fw-accent, #121212) 55%, transparent),
+  0 0 0 1px rgba(20, 20, 30, 0.07), 0 1px 2px rgba(20, 20, 30, 0.07), 0 8px 20px -10px rgba(20, 20, 30, 0.32); }
+
+.futels-marketing .fw-card { overflow: hidden; animation: fw-card-in 0.5s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes fw-card-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.futels-marketing .fw-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--fw-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out);
+}
+.futels-marketing .fw-card-top { align-items: center; margin-bottom: 16px; }
+.futels-marketing .fw-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  background: var(--fw-soft); color: var(--fw-accent);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.4s var(--ease-out);
+}
+.futels-marketing .fw-card .fw-add[aria-pressed="true"] { background: var(--fw-accent); border-color: var(--fw-accent); }
+.futels-marketing .fw-card[data-picked] {
+  background: linear-gradient(180deg, var(--fw-soft), #ffffff 70%);
+  border-color: color-mix(in srgb, var(--fw-accent) 60%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fw-accent) 60%, transparent), 0 22px 44px -30px color-mix(in srgb, var(--fw-accent) 70%, transparent);
+}
+.futels-marketing .fw-card[data-picked]::before { transform: scaleX(1); }
+.futels-marketing .fw-card[data-picked] .fw-icon { background: var(--fw-accent); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .futels-marketing .fw-card:hover::before { transform: scaleX(1); }
+  .futels-marketing .fw-card:hover .fw-icon { background: var(--fw-accent); color: #fff; transform: translateY(-2px) rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .fw-card { animation: none; }
+  .futels-marketing .fw-card:hover .fw-icon { transform: none; }
+}

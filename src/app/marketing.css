@@ -2249,14 +2249,27 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .fw-tabs[data-glass] .fw-tabs-glass { opacity: 1; }
 .futels-marketing .fw-tabs[data-glass] button[aria-selected="true"] { background: transparent; box-shadow: none; }
 .futels-marketing .fw-tabs button { position: relative; }
-/* a faint glass hint under a tab the mouse is on */
+/* hover (mouse only): a lighter glass capsule follows the pointer between tabs and fades out
+   when it leaves the bar; it hides itself over the selected tab, which has its own capsule */
+.futels-marketing .fw-tabs-hover { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .futels-marketing .fw-tabs button::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(20, 20, 30, 0.04);
-    opacity: 0; transition: opacity 0.22s ease;
+  .futels-marketing .fw-tabs-hover {
+    display: block; position: absolute; left: 0; top: 5px; bottom: 5px; z-index: -1;
+    width: var(--hw, 0px); transform: translateX(var(--hx, 0px));
+    border-radius: 999px; pointer-events: none; opacity: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(250, 249, 246, 0.5) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(20, 20, 30, 0.05), 0 6px 16px -10px rgba(20, 20, 30, 0.25);
+    transition:
+      transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.05),
+      width 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.05),
+      opacity 0.22s ease;
   }
-  .futels-marketing .fw-tabs button:hover:not([aria-selected="true"])::before { opacity: 1; }
+  .futels-marketing .fw-tabs-hover[data-show] { opacity: 1; }
+  .futels-marketing .fw-tabs-hover[data-show][data-on-selected] { opacity: 0; }
+  .futels-marketing .fw-tabs button:hover { color: #121212; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .fw-tabs-hover { transition: opacity 0.15s ease; }
 }
 /* phones: the tab dips a little when pressed */
 @media (hover: none) and (pointer: coarse) {

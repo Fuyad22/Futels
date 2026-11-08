@@ -52,6 +52,27 @@ export function WebExplorer({ groups, labels, lang, quoteHref }: { groups: Explo
   const rootRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const glassRef = useRef<HTMLSpanElement>(null);
+  const hoverRef = useRef<HTMLSpanElement>(null);
+
+  // Mouse only: a second glass capsule follows the pointer from tab to tab (like the top menu)
+  // and fades when it leaves the bar. Moves with transform/width/opacity only.
+  const moveHover = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const glass = hoverRef.current;
+    const tab = (event.target as Element).closest<HTMLButtonElement>("[role=tab]");
+    if (!glass || !tab) return;
+    const first = !glass.hasAttribute("data-show");
+    if (first) glass.style.transition = "none"; // appear in place, then glide between tabs
+    glass.style.setProperty("--hx", `${tab.offsetLeft}px`);
+    glass.style.setProperty("--hw", `${tab.offsetWidth}px`);
+    if (first) {
+      void glass.offsetWidth;
+      glass.style.transition = "";
+    }
+    glass.toggleAttribute("data-show", true);
+    glass.toggleAttribute("data-on-selected", tab.getAttribute("aria-selected") === "true");
+  };
+  const hideHover = () => hoverRef.current?.removeAttribute("data-show");
 
   // Apple-style glass capsule under the selected tab: it glides to the tab you pick. Only its
   // transform and width change, so it's as cheap as an animation gets. Measured before paint.
@@ -129,7 +150,8 @@ export function WebExplorer({ groups, labels, lang, quoteHref }: { groups: Explo
         <style>{`.fw-tabs,.fw-add,.fw-tray{display:none!important}.fw-panel[hidden]{display:block!important}`}</style>
       </noscript>
       <p className="fw-hint">{labels.hint}</p>
-      <div className="fw-tabs" role="tablist" aria-label={labels.groups}>
+      <div className="fw-tabs" role="tablist" aria-label={labels.groups} onPointerOver={moveHover} onPointerLeave={hideHover}>
+        <span ref={hoverRef} className="fw-tabs-hover" aria-hidden="true" />
         <span ref={glassRef} className="fw-tabs-glass" aria-hidden="true" />
         {groups.map((g, i) => (
           <button
@@ -141,7 +163,7 @@ export function WebExplorer({ groups, labels, lang, quoteHref }: { groups: Explo
             aria-selected={active === g.slug}
             aria-controls={g.slug}
             tabIndex={active === g.slug ? 0 : -1}
-            onClick={() => setActive(g.slug)}
+            onClick={() => { setActive(g.slug); hoverRef.current?.toggleAttribute("data-on-selected", true); }}
             onKeyDown={(e) => onTabKey(e, i)}
           >
             {g.title}

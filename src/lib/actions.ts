@@ -248,6 +248,35 @@ const contactSchema = z.object({
     .max(5000, "Please keep your message under 5,000 characters."),
 });
 
+// Contact messages also go to Formspree, which emails them and keeps them in its dashboard.
+// The form's address isn't a secret (Formspree forms are meant to be posted to from pages);
+// FORMSPREE_ENDPOINT can point somewhere else, e.g. a fake server in tests.
+const FORMSPREE_ENDPOINT = process.env.FORMSPREE_ENDPOINT ?? "https://formspree.io/f/xaeezvba";
+
+async function sendToFormspree(fields: { name: string; email: string; topic: string; organization: string; message: string }) {
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: fields.name,
+        email: fields.email,
+        about: fields.topic,
+        business: fields.organization || undefined,
+        message: fields.message,
+        _replyto: fields.email,
+        _subject: `futels.com: ${fields.topic} (${fields.name})`,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) console.error("Formspree refused the contact message", response.status, await response.text().catch(() => ""));
+    return response.ok;
+  } catch (error) {
+    console.error("Sending the contact message to Formspree failed", error);
+    return false;
+  }
+}
+
 export async function sendContactAction(_previous: ContactState, formData: FormData): Promise<ContactState> {
   const field = (key: string) => {
     const value = formData.get(key);
@@ -295,9 +324,12 @@ export async function sendContactAction(_previous: ContactState, formData: FormD
       console.error("Saving contact message failed", error);
     }
   }
-  const emailed = await sendNotificationEmail(subject, html, email);
+  const [emailed, forwarded] = await Promise.all([
+    sendNotificationEmail(subject, html, email),
+    sendToFormspree({ name, email, topic: topicLabel, organization, message }),
+  ]);
 
-  if (saved || emailed) return { status: "sent" };
+  if (saved || emailed || forwarded) return { status: "sent" };
 
   // Nowhere to deliver it (e.g. a local preview, or both services down): hand the
   // visitor a prefilled email instead of losing what they wrote.

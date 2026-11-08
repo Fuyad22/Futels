@@ -5,7 +5,7 @@ export const metadata = pageMetadata({
   path: "/futels-web",
   title: "Futels Web",
   description:
-    "আপনার বর্তমান ওয়েবসাইটের জন্য Futels-এর সেবা: সব স্ক্রিনে ঠিকমতো দেখানো, দ্রুত লোড, গুগলে খুঁজে পাওয়া (SEO) আর ভিজিটরের হিসাব।",
+    "Futels Web: ওয়েবসাইট আর অ্যাপ তৈরি, ওয়েব ডিজাইন ও UI/UX, SEO, Meta আর Google বিজ্ঞাপন, SSLCOMMERZ পেমেন্ট, গতি আর সাইবার নিরাপত্তা।",
   lang: "bn",
 });
 

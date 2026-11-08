@@ -101,11 +101,11 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Web",
     status: "taking-projects",
     href: "/#product-web",
-    summary: "Make your website faster and easier to find.",
+    summary: "Websites, apps, ads and online payments.",
     description:
-      "Already have a website? We make it work on every phone, load faster and show up on Google, and help you see who visits.",
+      "We design and build websites, web apps and Android apps, bring you customers with SEO and Meta and Google ads, set up SSLCOMMERZ payments and keep it all secure.",
     cta: { label: "See Futels Web services", href: "/futels-web" },
-    more: { label: "Ask about your website", href: WEB_INQUIRY_HREF },
+    more: { label: "Get a quote", href: WEB_INQUIRY_HREF },
   },
   {
     key: "agriculture",

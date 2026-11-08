@@ -278,6 +278,170 @@ export const BN: Record<string, string> = {
   "Send us the link and tell us what you’d like to improve. To see what we’ve built, look at": "লিংকটা পাঠান, আর কী ভালো করতে চান বলুন। আমরা কী বানিয়েছি দেখতে চাইলে দেখুন",
   "past work": "আগের কাজ",
 
+  // ---- Futels Web services (2026-11-08)
+  "Websites, apps and online marketing":
+    "ওয়েবসাইট, অ্যাপ আর অনলাইন মার্কেটিং",
+  "Everything your business needs online. We design and build websites and apps, bring you customers with SEO and ads, set up online payments and keep it all secure. Tell us what you need, and we’ll tell you the cost and the time.":
+    "অনলাইনে আপনার ব্যবসার যা যা লাগে, সব এক জায়গায়। ওয়েবসাইট আর অ্যাপ ডিজাইন করে বানাই, SEO আর বিজ্ঞাপন দিয়ে গ্রাহক আনি, অনলাইনে টাকা নেওয়ার ব্যবস্থা করি, আর সবকিছু নিরাপদ রাখি। কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।",
+  "Our services":
+    "আমাদের সেবা",
+  "Websites and apps":
+    "ওয়েবসাইট আর অ্যাপ",
+  "New websites, web apps and Android apps, built from the ground up.":
+    "নতুন ওয়েবসাইট, ওয়েব অ্যাপ আর অ্যান্ড্রয়েড অ্যাপ, একদম শুরু থেকে বানানো।",
+  "Website development":
+    "ওয়েবসাইট তৈরি",
+  "A fast, modern website for your business, built from scratch.":
+    "আপনার ব্যবসার জন্য দ্রুত, আধুনিক ওয়েবসাইট, একদম শুরু থেকে বানানো।",
+  "Business, shop, school and portfolio sites":
+    "ব্যবসা, দোকান, স্কুল আর পোর্টফোলিও সাইট",
+  "Easy for you to update later":
+    "পরে নিজেই সহজে বদলাতে পারবেন",
+  "Domain, hosting and email set up":
+    "ডোমেইন, হোস্টিং আর ইমেইল সেট করে দেওয়া",
+  "Web app development":
+    "ওয়েব অ্যাপ তৈরি",
+  "Software that runs in the browser: dashboards, booking systems, portals and more.":
+    "ব্রাউজারে চলে এমন সফটওয়্যার: ড্যাশবোর্ড, বুকিং সিস্টেম, পোর্টাল আর আরও অনেক কিছু।",
+  "Logins, roles and admin panels":
+    "লগইন, কে কী করতে পারবে তা ঠিক করা, আর অ্যাডমিন প্যানেল",
+  "Works on phones and computers, nothing to install":
+    "ফোন আর কম্পিউটার দুটোতেই চলে, কিছু ইনস্টল করতে হয় না",
+  "Built to keep up as you get more users":
+    "ব্যবহারকারী বাড়লেও যেন ঠিকঠাক চলে, সেভাবে বানানো",
+  "Android app development":
+    "অ্যান্ড্রয়েড অ্যাপ তৈরি",
+  "An Android app for your customers or your team, ready for Google Play.":
+    "আপনার গ্রাহক বা কর্মীদের জন্য অ্যান্ড্রয়েড অ্যাপ, Google Play-তে দেওয়ার মতো করে তৈরি।",
+  "Built with Flutter, so an iPhone version can follow":
+    "Flutter দিয়ে বানানো, তাই পরে আইফোন ভার্সনও করা যায়",
+  "Keeps working on a weak internet connection where it matters":
+    "দরকারি জায়গায় দুর্বল ইন্টারনেটেও চলে",
+  "Published on Google Play for you":
+    "Google Play-তে তুলে দেওয়ার কাজটাও আমরা করি",
+  "Frontend development":
+    "ফ্রন্টএন্ড ডেভেলপমেন্ট",
+  "The part people see and use: fast, clean pages that work in every browser.":
+    "সাইটের যে অংশ মানুষ দেখে আর ব্যবহার করে: দ্রুত, পরিষ্কার পেজ, সব ব্রাউজারে চলে।",
+  "React and Next.js":
+    "React আর Next.js",
+  "Works with a keyboard and with screen readers":
+    "কিবোর্ড আর স্ক্রিন রিডার দিয়েও ব্যবহার করা যায়",
+  "Your design turned into a working site":
+    "আপনার ডিজাইন থেকে চালু সাইট বানানো",
+  "Backend development":
+    "ব্যাকএন্ড ডেভেলপমেন্ট",
+  "The engine behind your site: data, logins, payments and links to other services.":
+    "সাইটের ভেতরের ইঞ্জিন: তথ্য রাখা, লগইন, পেমেন্ট আর অন্য সার্ভিসের সাথে যোগাযোগ।",
+  "APIs and databases (MongoDB, PostgreSQL)":
+    "API আর ডেটাবেস (MongoDB, PostgreSQL)",
+  "Secure sign-in and user accounts":
+    "নিরাপদ লগইন আর ইউজার অ্যাকাউন্ট",
+  "Connections to SMS, email and payment services":
+    "SMS, ইমেইল আর পেমেন্ট সার্ভিসের সাথে সংযোগ",
+  "Design":
+    "ডিজাইন",
+  "How your site looks, and how easy it is to use.":
+    "আপনার সাইট দেখতে কেমন, আর ব্যবহার করা কতটা সহজ।",
+  "Web design":
+    "ওয়েব ডিজাইন",
+  "A clean, modern look that fits your brand and helps people trust you.":
+    "পরিষ্কার, আধুনিক চেহারা, যা আপনার ব্র্যান্ডের সাথে মানায় আর মানুষের আস্থা বাড়ায়।",
+  "Layouts, colours and fonts chosen for your business":
+    "আপনার ব্যবসা অনুযায়ী লেআউট, রং আর ফন্ট",
+  "Bangla and English text that’s easy to read":
+    "বাংলা আর ইংরেজি লেখা, পড়তে সহজ",
+  "Designs you see and approve before we build":
+    "বানানোর আগেই ডিজাইন দেখে অনুমোদন দেবেন",
+  "UI/UX design":
+    "UI/UX ডিজাইন",
+  "Screens that are simple to use, so people find what they need and finish what they started.":
+    "ব্যবহারে সহজ স্ক্রিন, যাতে মানুষ দরকারি জিনিস খুঁজে পায় আর শুরু করা কাজ শেষ করে।",
+  "Clear steps for signing up, ordering and booking":
+    "সাইন-আপ, অর্ডার আর বুকিংয়ের সহজ, পরিষ্কার ধাপ",
+  "Clickable prototypes to try before building":
+    "বানানোর আগে ক্লিক করে চালিয়ে দেখার মতো নমুনা",
+  "Fixes for the places where people get stuck":
+    "যেখানে মানুষ আটকে যায়, সেগুলো ঠিক করা",
+  "Marketing":
+    "মার্কেটিং",
+  "Bring more people to your site, and see what’s working.":
+    "আপনার সাইটে আরও মানুষ আনা, আর কোনটা কাজ করছে তা দেখা।",
+  "SEO: show up on Google":
+    "SEO: গুগলে খুঁজে পাওয়া",
+  "Meta ads: Facebook and Instagram":
+    "Meta বিজ্ঞাপন: Facebook আর Instagram",
+  "Ads that reach the right people on Facebook and Instagram.":
+    "Facebook আর Instagram-এ ঠিক মানুষের কাছে পৌঁছায় এমন বিজ্ঞাপন।",
+  "Campaign set-up and choosing who sees your ads":
+    "ক্যাম্পেইন সেটআপ, আর কারা বিজ্ঞাপন দেখবে তা ঠিক করা",
+  "Ad posts and short video ideas":
+    "বিজ্ঞাপনের পোস্ট আর ছোট ভিডিওর আইডিয়া",
+  "A monthly report: what you spent and what came of it":
+    "প্রতি মাসে রিপোর্ট: কত খরচ হলো, আর কী ফল এলো",
+  "Your ad budget goes to Meta directly; our fee is for the work":
+    "বিজ্ঞাপনের বাজেট সরাসরি Meta-কে দেবেন, আমাদের ফি শুধু কাজের জন্য",
+  "Google Ads":
+    "Google Ads",
+  "Show up at the top of Google when people search for what you sell.":
+    "কেউ আপনার পণ্য বা সেবা খুঁজলে গুগলের একদম ওপরে দেখান।",
+  "Search and YouTube campaigns":
+    "Search আর YouTube ক্যাম্পেইন",
+  "Keywords and ads written with your customers in mind":
+    "আপনার গ্রাহকের কথা ভেবে কিওয়ার্ড আর বিজ্ঞাপন লেখা",
+  "Calls, enquiries and sales from ads tracked":
+    "বিজ্ঞাপন থেকে কত ফোন, জিজ্ঞাসা আর বিক্রি এলো, তার হিসাব",
+  "Your ad budget goes to Google directly; our fee is for the work":
+    "বিজ্ঞাপনের বাজেট সরাসরি Google-কে দেবেন, আমাদের ফি শুধু কাজের জন্য",
+  "Speed, payments and security":
+    "গতি, পেমেন্ট আর নিরাপত্তা",
+  "Keep your site fast, take payments online and keep it safe.":
+    "সাইট দ্রুত রাখা, অনলাইনে টাকা নেওয়া আর নিরাপদ রাখা।",
+  "Speed and efficiency":
+    "গতি আর দক্ষতা",
+  "Leaner code that costs less to host":
+    "হালকা কোড, তাই হোস্টিং খরচও কম",
+  "Online payments with SSLCOMMERZ":
+    "SSLCOMMERZ দিয়ে অনলাইন পেমেন্ট",
+  "Take payments on your site by bKash, Nagad, cards and bank, through SSLCOMMERZ.":
+    "SSLCOMMERZ-এর মাধ্যমে আপনার সাইটে বিকাশ, নগদ, কার্ড আর ব্যাংকে টাকা নিন।",
+  "Checkout added to your site or app":
+    "আপনার সাইট বা অ্যাপে পেমেন্টের ব্যবস্থা যোগ করা",
+  "Payments recorded safely, receipts sent automatically":
+    "পেমেন্টের হিসাব নিরাপদে রাখা, রসিদ নিজে থেকেই চলে যায়",
+  "Tested in SSLCOMMERZ’s test mode before going live":
+    "চালুর আগে SSLCOMMERZ-এর টেস্ট মোডে পুরোটা যাচাই",
+  "You need your own SSLCOMMERZ merchant account; we help you apply":
+    "আপনার নিজের SSLCOMMERZ মার্চেন্ট অ্যাকাউন্ট লাগবে, আবেদনে আমরা সাহায্য করি",
+  "Cyber security":
+    "সাইবার নিরাপত্তা",
+  "Find and fix the weak spots in your website before someone else does.":
+    "অন্য কেউ খুঁজে পাওয়ার আগেই ওয়েবসাইটের দুর্বল জায়গাগুলো খুঁজে ঠিক করা।",
+  "A check of your site, logins and server settings":
+    "সাইট, লগইন আর সার্ভারের সেটিংস পরীক্ষা",
+  "HTTPS, security headers and strong sign-in set up":
+    "HTTPS, সিকিউরিটি হেডার আর শক্ত লগইন সেট করে দেওয়া",
+  "Regular backups and updates, so you can recover fast":
+    "নিয়মিত ব্যাকআপ আর আপডেট, যাতে সমস্যা হলে দ্রুত সামলানো যায়",
+  "A plain-language report of what we found and fixed":
+    "কী পাওয়া গেল আর কী ঠিক হলো, সহজ ভাষায় রিপোর্ট",
+  "Need bigger custom software, like a business system or your own AI? That’s":
+    "বড় কাস্টম সফটওয়্যার, যেমন ব্যবসার পুরো সিস্টেম বা নিজস্ব AI লাগবে? সেটা করে",
+  "Tell us what you need":
+    "কী লাগবে বলুন",
+  "A website, an app, ads, or fixes to the site you have. Send a link if you have one.":
+    "ওয়েবসাইট, অ্যাপ, বিজ্ঞাপন, নাকি এখনকার সাইট ঠিক করা। সাইট থাকলে লিংকটাও পাঠান।",
+  "Tell us about your project":
+    "আপনার কাজের কথা বলুন",
+  "Send us a message about what you need. To see what we’ve built, look at":
+    "কী লাগবে লিখে পাঠান। আমরা আগে কী বানিয়েছি দেখতে চাইলে দেখুন",
+  "Get a quote":
+    "খরচ জেনে নিন",
+  "Websites, apps, ads and online payments.":
+    "ওয়েবসাইট, অ্যাপ, বিজ্ঞাপন আর অনলাইন পেমেন্ট।",
+  "We design and build websites, web apps and Android apps, bring you customers with SEO and Meta and Google ads, set up SSLCOMMERZ payments and keep it all secure.":
+    "ওয়েবসাইট, ওয়েব অ্যাপ আর অ্যান্ড্রয়েড অ্যাপ ডিজাইন করে বানাই, SEO আর Meta ও Google বিজ্ঞাপন দিয়ে গ্রাহক আনি, SSLCOMMERZ পেমেন্ট চালু করি, আর সবকিছু নিরাপদ রাখি।",
+
   // ---- contact
   "Need a website or an app, want to fix the one you have, or have a question about a Futels product? Write to us below. A real person will reply.":
     "ওয়েবসাইট বা অ্যাপ লাগবে, এখনকারটা ঠিক করাতে চান, নাকি Futels-এর কোনো অ্যাপ নিয়ে প্রশ্ন আছে? নিচে লিখুন। একজন মানুষই আপনাকে উত্তর দেবেন।",

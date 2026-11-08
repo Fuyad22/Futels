@@ -1644,7 +1644,18 @@
 
 /* Futels Web page (/futels-web): services reuse the Work cards; numbered steps */
 .futels-marketing .fw-section-title { margin: 0 0 20px; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; }
-.futels-marketing .fw-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.futels-marketing .fw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(40px, 6vw, 64px); }
+.futels-marketing .fw-chips a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.09); border-radius: 999px; background: #fff;
+  color: #2c2b2f; font-size: 14px; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.futels-marketing .fw-chips a:hover { background: var(--soft); border-color: rgba(0, 0, 0, 0.16); color: #121212; }
+.futels-marketing .fw-group + .fw-group { margin-top: clamp(48px, 7vw, 80px); }
+.futels-marketing .fw-group .fw-section-title { margin-bottom: 6px; }
+.futels-marketing .fw-group-intro { margin: 0 0 22px; color: #55545a; font-size: 16px; }
+.futels-marketing .fw-group, .futels-marketing .fw-services .work-card { scroll-margin-top: 96px; }
 .futels-marketing .fw-services .work-name { margin-top: 0; }
 .futels-marketing .fw-build-note {
   margin: 20px 0 0; padding: 18px 22px; border-radius: 16px;

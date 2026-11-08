@@ -5,7 +5,7 @@ export const metadata = pageMetadata({
   path: "/futels-web",
   title: "Futels Web",
   description:
-    "Website services from Futels for the site you already have: responsive design, faster loading, SEO and visitor analytics.",
+    "Futels Web: website and app development, web design and UI/UX, SEO, Meta and Google ads, SSLCOMMERZ payments, speed and cyber security for businesses in Bangladesh.",
 });
 
 export default function Page() {

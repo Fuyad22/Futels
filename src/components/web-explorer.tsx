@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRightIcon } from "@/components/icons";
 
 /** One tab of services, already translated on the server (components/pages/futels-web.tsx). */
@@ -32,6 +32,24 @@ export function WebExplorer({ groups, labels, lang, quoteHref }: { groups: Explo
   const [picked, setPicked] = useState<string[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const glassRef = useRef<HTMLSpanElement>(null);
+
+  // Apple-style glass capsule under the selected tab: it glides to the tab you pick. Only its
+  // transform and width change, so it's as cheap as an animation gets. Measured before paint.
+  useLayoutEffect(() => {
+    const glass = glassRef.current;
+    const place = () => {
+      const tab = tabRefs.current[active];
+      if (!glass || !tab) return;
+      glass.style.setProperty("--tx", `${tab.offsetLeft}px`);
+      glass.style.setProperty("--tw", `${tab.offsetWidth}px`);
+    };
+    place();
+    glass?.parentElement?.setAttribute("data-glass", ""); // now the capsule takes over from the plain pill
+    window.addEventListener("resize", place);
+    document.fonts?.ready.then(place).catch(() => {});
+    return () => window.removeEventListener("resize", place);
+  }, [active]);
 
   // A link to /futels-web#seo (or #marketing) opens the right tab and scrolls to it.
   useEffect(() => {
@@ -93,6 +111,7 @@ export function WebExplorer({ groups, labels, lang, quoteHref }: { groups: Explo
       </noscript>
       <p className="fw-hint">{labels.hint}</p>
       <div className="fw-tabs" role="tablist" aria-label={labels.groups}>
+        <span ref={glassRef} className="fw-tabs-glass" aria-hidden="true" />
         {groups.map((g, i) => (
           <button
             key={g.slug}

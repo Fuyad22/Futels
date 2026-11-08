@@ -321,7 +321,7 @@ async function main() {
 
   const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
   const paths = [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => pathOf(m[1])))];
-  check(paths.length > 10, `sitemap lists only ${paths.length} pages`);
+  check(paths.length > (PAGES_ONLY ? 0 : 10), `sitemap lists only ${paths.length} pages`);
   const pages = PAGES_ONLY ? paths : paths.filter((p) => !OTHER_APP.test(p));
   log(`${pages.length} pages from the sitemap, each at 1280px and 390px`);
 

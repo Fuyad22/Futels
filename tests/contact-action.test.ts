@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // The contact form's Server Action, with everything outside it replaced: no database, no
 // email and no Formspree are touched. Each test gets its own IP so the rate limit doesn't leak.
 let ip = 0;
-const sendNotificationEmail = vi.fn(async (..._args: unknown[]) => true);
-const saveInquiry = vi.fn(async (..._args: unknown[]) => {});
+const sendNotificationEmail = vi.fn<(...args: unknown[]) => Promise<boolean>>(async () => true);
+const saveInquiry = vi.fn<(...args: unknown[]) => Promise<void>>(async () => {});
 const dbConfigured = vi.fn(() => true);
 
 vi.mock("next/headers", () => ({ headers: async () => new Map([["x-forwarded-for", `10.0.0.${ip}`]]) }));
@@ -22,7 +22,7 @@ vi.mock("@/lib/email", async () => ({
   sendNotificationEmail: (...a: unknown[]) => sendNotificationEmail(...a),
 }));
 
-const fetchMock = vi.fn(async (..._args: unknown[]) => new Response('{"ok":true}', { status: 200 }));
+const fetchMock = vi.fn<(...args: unknown[]) => Promise<Response>>(async () => new Response('{"ok":true}', { status: 200 }));
 vi.stubGlobal("fetch", fetchMock);
 
 const { sendContactAction } = await import("@/lib/actions");

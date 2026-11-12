@@ -16,7 +16,7 @@ import type { TLSSocket } from "node:tls";
  */
 
 export type CheckStatus = "pass" | "warn" | "fail" | "info";
-export type CheckGroup = "connection" | "headers" | "cookies" | "email";
+export type CheckGroup = "connection" | "headers" | "content" | "cookies" | "email";
 export type Check = {
   id: string;
   group: CheckGroup;
@@ -113,10 +113,15 @@ type Hop = {
   status: number;
   headers: http.IncomingHttpHeaders;
   cert?: { validTo: Date; issuer: string; subjectAltNames: string; authorized: boolean; authError?: string };
+  /** "TLSv1.3", "TLSv1.2"… on HTTPS. */
+  tls?: string;
+  /** The start of an HTML page (up to MAX_BODY), for the page-content checks. */
+  body?: string;
 };
+const MAX_BODY = 512 * 1024;
 
-/** One GET; reads only the headers, then hangs up. */
-function requestOnce(url: URL): Promise<Hop> {
+/** One GET. Reads the headers, plus the start of the page when it's HTML, then hangs up. */
+function requestOnce(url: URL, readBody = false): Promise<Hop> {
   return new Promise((resolve, reject) => {
     const lib = url.protocol === "https:" ? https : http;
     const req = lib.request(
@@ -131,8 +136,10 @@ function requestOnce(url: URL): Promise<Hop> {
       },
       (res) => {
         let cert: Hop["cert"];
+        let tls: string | undefined;
         if (url.protocol === "https:") {
           const socket = res.socket as TLSSocket;
+          tls = socket.getProtocol?.() ?? undefined;
           const peer = socket.getPeerCertificate?.();
           if (peer && peer.valid_to) {
             cert = {
@@ -144,8 +151,27 @@ function requestOnce(url: URL): Promise<Hop> {
             };
           }
         }
-        resolve({ url, status: res.statusCode ?? 0, headers: res.headers, cert });
-        res.destroy();
+        const hop: Hop = { url, status: res.statusCode ?? 0, headers: res.headers, cert, tls };
+        const html = /text\/html|application\/xhtml/i.test(String(res.headers["content-type"] ?? ""));
+        if (!readBody || !(html || url.pathname.endsWith("/security.txt")) || hop.status >= 300) {
+          resolve(hop);
+          res.destroy();
+          return;
+        }
+        const chunks: Buffer[] = [];
+        let size = 0;
+        const done = () => {
+          hop.body = Buffer.concat(chunks).toString("utf8");
+          resolve(hop);
+          res.destroy();
+        };
+        res.on("data", (chunk: Buffer) => {
+          chunks.push(chunk);
+          size += chunk.length;
+          if (size >= MAX_BODY) done();
+        });
+        res.on("end", done);
+        res.on("error", done);
       },
     );
     req.on("timeout", () => req.destroy(new ScanError("timeout")));
@@ -159,11 +185,11 @@ function requestOnce(url: URL): Promise<Hop> {
 }
 
 /** Follows redirects by hand (each hop re-checked), up to MAX_REDIRECTS. */
-async function follow(start: URL): Promise<Hop[]> {
+async function follow(start: URL, readBody = false): Promise<Hop[]> {
   const hops: Hop[] = [];
   let url = start;
   for (let i = 0; i <= MAX_REDIRECTS; i++) {
-    const hop = await requestOnce(url);
+    const hop = await requestOnce(url, readBody);
     hops.push(hop);
     const location = hop.headers.location;
     if (hop.status < 300 || hop.status >= 400 || !location) return hops;
@@ -199,6 +225,18 @@ async function txtRecords(name: string): Promise<string[]> {
   }
 }
 
+async function caaRecords(name: string): Promise<string[]> {
+  try {
+    const records = await Promise.race([
+      dns.resolveCaa(name),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000)),
+    ]);
+    return [...new Set(records.map((r) => r.issue ?? r.issuewild ?? "").filter(Boolean))];
+  } catch {
+    return [];
+  }
+}
+
 export async function scanWebsite(input: string): Promise<ScanResult> {
   const target = normaliseTarget(input);
   const host = target.hostname;
@@ -214,11 +252,14 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
     throw new ScanError("unreachable");
   }
 
-  const [httpsHops, httpHops, spf, dmarc] = await Promise.all([
-    follow(target).catch((error: unknown) => error as ScanError),
+  const [httpsHops, httpHops, spf, dmarc, securityTxt, caa] = await Promise.all([
+    follow(target, true).catch((error: unknown) => error as ScanError),
     follow(new URL(`http://${host}/`)).catch(() => null),
     txtRecords(siteDomain(host)),
     txtRecords(`_dmarc.${siteDomain(host)}`),
+    // security.txt is a public file meant to be read like this (RFC 9116).
+    follow(new URL(`https://${host}/.well-known/security.txt`), true).then((hops) => hops[hops.length - 1]).catch(() => null),
+    caaRecords(siteDomain(host)),
   ]);
 
   // 1. HTTPS works
@@ -277,6 +318,43 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
       }
     }
   }
+
+  // 2b. TLS version
+  if (!(httpsHops instanceof Error)) {
+    const tls = httpsHops.find((hop) => hop.url.protocol === "https:" && hop.tls)?.tls;
+    if (tls) {
+      const old = /TLSv1(\.[01])?$/.test(tls);
+      checks.push(
+        old
+          ? {
+              id: "tls", group: "connection", status: "fail",
+              title: "The connection uses an old, broken version of TLS ({version})",
+              detail: "TLS 1.0 and 1.1 have known weaknesses and modern browsers refuse them.",
+              fix: "Turn on TLS 1.2 and 1.3 on your server or host, and turn off 1.0 and 1.1.",
+              vars: { version: tls },
+            }
+          : {
+              id: "tls", group: "connection", status: "pass",
+              title: "A modern encryption version is used ({version})",
+              detail: tls === "TLSv1.3" ? "TLS 1.3 is the newest and fastest version." : "TLS 1.2 is still safe; 1.3 is a little faster and stronger.",
+              vars: { version: tls.replace("TLSv", "TLS ") },
+            },
+      );
+    }
+  }
+
+  // 2c. CAA: which certificate authorities may issue certificates for the domain
+  checks.push(
+    caa.length
+      ? { id: "caa", group: "connection", status: "pass", title: "Only chosen authorities may issue certificates", detail: "A CAA record names who can issue certificates for {domain}: {issuers}.", vars: { domain: siteDomain(host), issuers: caa.slice(0, 4).join(", ") } }
+      : {
+          id: "caa", group: "connection", status: "info",
+          title: "Any authority may issue certificates for {domain}",
+          detail: "A CAA record would stop a careless or tricked authority from issuing a certificate for your domain to someone else.",
+          fix: "Add a CAA record, for example: 0 issue \"letsencrypt.org\" (name the authority your host uses).",
+          vars: { domain: siteDomain(host) },
+        },
+  );
 
   // 3. HTTP → HTTPS redirect
   if (httpHops) {
@@ -380,7 +458,10 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
   );
 
   // 9. Version leaks
-  const leaks = [header(h, "server"), header(h, "x-powered-by"), header(h, "x-aspnet-version"), header(h, "x-generator")]
+  const body = page.body ?? "";
+  const generator = body.match(/<meta[^>]+name=["']generator["'][^>]*content=["']([^"']{1,80})["']/i)?.[1]
+    ?? body.match(/<meta[^>]+content=["']([^"']{1,80})["'][^>]*name=["']generator["']/i)?.[1] ?? "";
+  const leaks = [header(h, "server"), header(h, "x-powered-by"), header(h, "x-aspnet-version"), header(h, "x-generator"), generator]
     .filter((v) => /\d/.test(v))
     .join(", ");
   checks.push(
@@ -389,10 +470,98 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
           id: "versions", group: "headers", status: "warn",
           title: "The server shows its software versions",
           detail: "It announces {versions}. Attackers use this to look up known holes in that exact version.",
-          fix: "Hide version numbers (for example server_tokens off in nginx, expose_php = Off in PHP).",
+          fix: "Hide version numbers (for example server_tokens off in nginx, expose_php = Off in PHP, or remove the generator tag in WordPress).",
           vars: { versions: leaks.slice(0, 120) },
         }
       : { id: "versions", group: "headers", status: "pass", title: "No software versions shown", detail: "The server doesn’t announce what it runs or which version." },
+  );
+
+  // 9b. Permissions-Policy
+  const permissions = header(h, "permissions-policy");
+  checks.push(
+    /camera=\(\)|microphone=\(\)|geolocation=\(/.test(permissions)
+      ? { id: "permissions", group: "headers", status: "pass", title: "Camera, microphone and location are switched off unless needed", detail: "A Permissions-Policy stops scripts on the page from asking for them." }
+      : {
+          id: "permissions", group: "headers", status: "info",
+          title: "No Permissions-Policy",
+          detail: "Scripts on the page (including other companies’ scripts) could ask visitors for the camera, microphone or location.",
+          fix: "Send Permissions-Policy: camera=(), microphone=(), geolocation=()",
+        },
+  );
+
+  // 9c. What the page itself loads (only when we could read the page)
+  if (body) {
+    const tags = [...body.matchAll(/<(script|iframe|img|link|source|video|audio|embed)\b[^>]*?\s(?:src|href)=["']([^"']+)["'][^>]*>/gi)];
+    const insecure = onHttps ? tags.filter((t) => /^http:\/\//i.test(t[2]) && !/rel=["'](?:canonical|alternate|preconnect|dns-prefetch)/i.test(t[0])) : [];
+    const active = insecure.filter((t) => /^(script|iframe|embed)$/i.test(t[1]) || (/^link$/i.test(t[1]) && /stylesheet/i.test(t[0])));
+    if (onHttps) {
+      checks.push(
+        active.length
+          ? {
+              id: "mixed", group: "content", status: "fail",
+              title: "{count} script(s) or style(s) load over insecure http://",
+              detail: "Browsers block these, so parts of the page break, and on old browsers an attacker could swap them for their own code. First one: {example}",
+              fix: "Change these addresses to https:// (or remove them).",
+              vars: { count: active.length, example: active[0][2].slice(0, 90) },
+            }
+          : insecure.length
+            ? {
+                id: "mixed", group: "content", status: "warn",
+                title: "{count} image(s) or media load over insecure http://",
+                detail: "Browsers show a warning, and the files can be swapped on the way. First one: {example}",
+                fix: "Change these addresses to https://.",
+                vars: { count: insecure.length, example: insecure[0][2].slice(0, 90) },
+              }
+            : { id: "mixed", group: "content", status: "pass", title: "Everything on the page loads over HTTPS", detail: "No insecure (mixed) content was found." },
+      );
+    }
+
+    const forms = [...body.matchAll(/<form\b[^>]*\saction=["'](http:\/\/[^"']+)["']/gi)];
+    checks.push(
+      forms.length
+        ? {
+            id: "forms", group: "content", status: "fail",
+            title: "A form sends what people type over insecure http://",
+            detail: "Anything typed into it, like names, phone numbers or passwords, can be read on the way. It sends to {target}",
+            fix: "Make the form send to an https:// address.",
+            vars: { target: forms[0][1].slice(0, 90) },
+          }
+        : { id: "forms", group: "content", status: "pass", title: "Forms on the page send securely", detail: "No form sends to an insecure http:// address." },
+    );
+
+    const ownBase = siteDomain(host);
+    const outside = new Set<string>();
+    for (const t of tags) {
+      if (!/^script$/i.test(t[1])) continue;
+      try {
+        const scriptHost = new URL(t[2], page.url).hostname;
+        if (scriptHost && scriptHost !== host && !scriptHost.endsWith(`.${ownBase}`) && scriptHost !== ownBase) outside.add(scriptHost);
+      } catch {}
+    }
+    checks.push(
+      outside.size
+        ? {
+            id: "thirdparty", group: "content", status: outside.size > 8 ? "warn" : "info",
+            title: "The page runs code from {count} other website(s)",
+            detail: "{hosts}. Each one can read and change everything on your page, so if one is hacked, your site is too.",
+            fix: "Remove scripts you don’t need, and load the rest from trusted, well-known services only.",
+            vars: { count: outside.size, hosts: [...outside].slice(0, 6).join(", ") + (outside.size > 6 ? "…" : "") },
+          }
+        : { id: "thirdparty", group: "content", status: "pass", title: "No code from other websites on this page", detail: "Every script comes from the site itself." },
+    );
+  }
+
+  // 9d. security.txt
+  const txt = securityTxt && securityTxt.status === 200 && /^\s*contact:/im.test(securityTxt.body ?? "") ? securityTxt.body ?? "" : "";
+  checks.push(
+    txt
+      ? { id: "securitytxt", group: "content", status: "pass", title: "There’s a contact for reporting security holes", detail: "security.txt lists: {contact}", vars: { contact: (txt.match(/^\s*contact:\s*(\S+)/im)?.[1] ?? "").slice(0, 80) } }
+      : {
+          id: "securitytxt", group: "content", status: "info",
+          title: "No security.txt contact",
+          detail: "People who find a hole in your site don’t know where to tell you, so they may give up or post it publicly.",
+          fix: "Publish /.well-known/security.txt with a line like Contact: mailto:security@yourdomain.com and an Expires: date.",
+        },
   );
 
   // 10. Cookies
@@ -451,7 +620,10 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
   );
 
   // Score: each check is worth points; warnings cost half, failures all of them. Info is free.
-  const weight: Record<string, number> = { https: 25, certificate: 15, redirect: 8, hsts: 8, csp: 10, frames: 6, nosniff: 4, versions: 4, cookies: 6, spf: 7, dmarc: 7 };
+  const weight: Record<string, number> = {
+    https: 25, certificate: 15, tls: 6, redirect: 8, hsts: 8, csp: 10, frames: 6, nosniff: 4, versions: 4,
+    mixed: 8, forms: 8, thirdparty: 2, cookies: 6, spf: 7, dmarc: 7,
+  };
   let possible = 0;
   let earned = 0;
   for (const check of checks) {
@@ -461,7 +633,7 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
     earned += check.status === "pass" ? w : check.status === "warn" ? w / 2 : 0;
   }
   const score = possible ? Math.round((earned / possible) * 100) : 0;
-  const hardFail = checks.some((c) => c.status === "fail" && (c.id === "https" || c.id === "certificate"));
+  const hardFail = checks.some((c) => c.status === "fail" && ["https", "certificate", "tls", "forms"].includes(c.id));
   const grade: ScanResult["grade"] = hardFail ? "F" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : score >= 40 ? "D" : "F";
 
   return { host, finalUrl: page.url.href, scannedAt: new Date().toISOString(), score, grade, checks };

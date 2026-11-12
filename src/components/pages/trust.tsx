@@ -45,6 +45,10 @@ function TrustEn() {
           types, and links don&rsquo;t leak full addresses to other sites.
         </li>
         <li>
+          A Content Security Policy lets pages load scripts and connect only to futels.com and the few services we
+          use (Clerk for sign-in, Formspree for the contact form), so a script planted from elsewhere won&rsquo;t run.
+        </li>
+        <li>
           Camera and microphone access are switched off for the whole site. Location is too, except in the
           ফসলবন্ধু farmer app, which can ask for your approximate location to show the local weather.
         </li>
@@ -125,6 +129,10 @@ function TrustBn() {
         <li>
           আমাদের পেজ অন্য সাইটের ভেতরে বসানো যায় না (ক্লিকজ্যাকিং থেকে সুরক্ষা), ব্রাউজারকে ফাইলের ধরন আন্দাজ করতে দেওয়া হয় না,
           আর লিংক অন্য সাইটে পুরো ঠিকানা ফাঁস করে না।
+        </li>
+        <li>
+          Content Security Policy-র কারণে পেজগুলো শুধু futels.com আর আমাদের ব্যবহার করা কয়েকটা সেবা (লগইনের জন্য Clerk, যোগাযোগ
+          ফর্মের জন্য Formspree) থেকেই স্ক্রিপ্ট চালায় আর যোগাযোগ করে। তাই বাইরে থেকে বসানো কোনো স্ক্রিপ্ট চলবে না।
         </li>
         <li>
           পুরো সাইটে ক্যামেরা ও মাইক্রোফোন বন্ধ। লোকেশনও বন্ধ, শুধু ফসলবন্ধু কৃষক অ্যাপ ছাড়া, যা স্থানীয় আবহাওয়া দেখাতে আপনার

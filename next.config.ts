@@ -15,6 +15,31 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
 ];
 
+// Content Security Policy for futels.com's own pages: scripts, styles, images and connections
+// only from here and the few services the site uses (Clerk for sign-in, with Cloudflare's bot
+// check; Formspree for the contact form). Without nonces, so pages stay static and fast:
+// inline scripts are allowed (Next.js writes its page data that way), scripts from anywhere
+// else are not. Education, AI (their own apps) and Agriculture (Flutter) keep the headers above.
+const clerkDev = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith("pk_test") || process.env.NODE_ENV === "development";
+const clerk = ["https://clerk.futels.com", ...(clerkDev ? ["https://*.clerk.accounts.dev"] : [])].join(" ");
+const dev = process.env.NODE_ENV === "development";
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${clerk} https://cdn.protect.clerk.com https://challenges.cloudflare.com${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://img.clerk.com",
+  "font-src 'self' data:",
+  `connect-src 'self' ${clerk} https://clerk-telemetry.com https://*.protect.clerk.com https://*.protect.clerk.com:* https://formspree.io${dev ? " ws:" : ""}`,
+  "frame-src https://challenges.cloudflare.com",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 // Futels Education and Futels AI are separate Next.js apps ("zones", see src/lib/zones.ts)
 // served at www.futels.com/futels-education and /futels-ai: their basePath is that path, and
 // these rewrites forward it, pages and assets alike, to their own deployments.
@@ -41,6 +66,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Everything except the other apps' paths gets the full policy (it replaces the
+      // frame-ancestors-only one above; later rules win).
+      {
+        source: "/((?!futels-agriculture|futels-education|futels-ai).*)",
+        headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy }],
+      },
       // The farmer app may ask for the phone's location (for the local weather forecast) on its
       // own pages only; everywhere else it stays off. Later rules override earlier ones.
       ...["/futels-agriculture", "/futels-agriculture/:path*"].map((source) => ({

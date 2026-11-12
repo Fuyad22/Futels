@@ -125,11 +125,11 @@ export const PRODUCT_LINES: Product[] = [
     key: "security",
     name: "Futels Security",
     brand: "Security",
-    status: "planned",
-    href: "/#product-security",
+    status: "taking-projects",
+    href: "/futels-security",
     summary: "We find and fix security holes.",
     description:
-      "We check websites and apps for security holes and help you fix them before someone else finds them.",
-    cta: { label: "Get notified", href: "/#contact" },
+      "Check your website for free in about ten seconds. Then we fix the holes we find, before someone else finds them.",
+    cta: { label: "Check your website free", href: "/futels-security" },
   },
 ];

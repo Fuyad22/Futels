@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { SpeedCheck } from "@/components/speed-check";
 import { BuildDemo, DEMO_WORDS, DesignDemo, MarketingDemo, RunDemo } from "@/components/web-demos";
 import { WebExplorer, type ExplorerGroup } from "@/components/web-explorer";
 import { href, translator, type Lang } from "@/lib/i18n";
@@ -11,6 +12,7 @@ import { WEB_SERVICE_GROUPS, WEB_STEPS } from "@/lib/web-services";
 import "@/app/marketing.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
+const speedCheckOn = Boolean(process.env.PAGESPEED_API_KEY);
 
 /** Futels Web services, in English (/futels-web) or Bangla (/bn/futels-web). */
 export function FutelsWebPage({ lang }: { lang: Lang }) {
@@ -43,6 +45,79 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
               {t("Everything your business needs online. We design and build websites and apps, bring you customers with SEO and ads, set up online payments and keep it all secure. Tell us what you need, and we’ll tell you the cost and the time.")}
             </p>
           </header>
+
+          {/* Google's speed test needs an API key (Google allows no tests without one), so the box
+              only appears once PAGESPEED_API_KEY is set in Vercel (and the site rebuilt). */}
+          {speedCheckOn && (
+          <section className="spd-section" aria-labelledby="spd-title" data-reveal style={order(1)}>
+            <div className="spd-head">
+              <h2 id="spd-title" className="fw-section-title">{t("How fast is your website?")}</h2>
+              <p className="fw-group-intro">{t("Type your website’s address. Google opens it the way a real phone would and times it. Free, and it takes about a minute.")}</p>
+            </div>
+            <SpeedCheck
+              lang={lang}
+              labels={{
+                label: t("Website address"),
+                placeholder: "yourshop.com",
+                device: t("Test as"),
+                phone: t("Phone"),
+                computer: t("Computer"),
+                check: t("Check speed"),
+                checking: t("Checking…"),
+                checkingNote: t("This takes up to a minute: Google is opening your site right now."),
+                resultFor: t("Result for"),
+                score: t("Speed score"),
+                onPhone: t("on a phone"),
+                onComputer: t("on a computer"),
+                checkedAt: t("Checked"),
+                verdict: {
+                  good: t("Fast. Visitors won’t be kept waiting."),
+                  ok: t("Not bad, but it could be faster."),
+                  poor: t("Slow. Many visitors leave before a slow page opens."),
+                },
+                ratings: { good: t("Good"), ok: t("Needs work"), poor: t("Slow") },
+                metrics: {
+                  fcp: { name: t("First thing appears"), about: t("When the first text or picture shows up.") },
+                  lcp: { name: t("Main content appears"), about: t("When the biggest part of the page, usually the main picture or heading, is visible.") },
+                  si: { name: t("Page fills in"), about: t("How quickly the whole page fills in.") },
+                  tbt: { name: t("Ready to use"), about: t("How long the page is too busy to respond when someone taps.") },
+                  cls: { name: t("Stays still"), about: t("How much text and pictures jump around while it loads. Lower is better.") },
+                },
+                tipsTitle: t("What would make it faster"),
+                tips: {
+                  "render-blocking-resources": t("Load styles and scripts without holding up the page"),
+                  "uses-optimized-images": t("Compress the images"),
+                  "modern-image-formats": t("Use modern image formats (WebP, AVIF)"),
+                  "uses-responsive-images": t("Send phones smaller images"),
+                  "offscreen-images": t("Load pictures further down only when they’re needed"),
+                  "unused-javascript": t("Remove code the page doesn’t use"),
+                  "unused-css-rules": t("Remove styles the page doesn’t use"),
+                  "unminified-javascript": t("Shrink the JavaScript files"),
+                  "unminified-css": t("Shrink the CSS files"),
+                  "server-response-time": t("Make the server answer faster"),
+                  "uses-text-compression": t("Turn on compression on the server"),
+                  "redirects": t("Avoid extra redirects"),
+                  "efficient-animated-content": t("Use video instead of big GIFs"),
+                  "uses-long-cache-ttl": t("Let browsers keep files for longer (caching)"),
+                  "total-byte-weight": t("Make the whole page lighter"),
+                  "dom-size": t("Simplify the page’s structure"),
+                  "font-display": t("Show text while the fonts are still loading"),
+                  "third-party-summary": t("Cut down outside scripts (chat widgets, trackers)")
+                },
+                saves: t("could save about {s}"),
+                noTips: t("Nothing big to fix. Nice work."),
+                field: t("Real visitors (Chrome, last 28 days): the main content appears in {s}"),
+                source: t("Measured by Google PageSpeed Insights."),
+                seconds: t("s"),
+                ms: t("ms"),
+                fixTitle: t("Want it faster?"),
+                fixBody: t("We fix what slows your site down and show you the speed before and after."),
+                fixCta: t("Make my site faster"),
+                fixHref: to("/contact?topic=web&services=speed"),
+              }}
+            />
+          </section>
+          )}
 
           <div data-reveal style={order(1)}>
             <WebExplorer

@@ -69,7 +69,18 @@ for (const file of htmlFiles(appDir)) {
 
 // If the build output ever changes shape and nothing is found, stop: shipping without the strict policy
 // would quietly bring back the weaker one.
-if (rules.length < 10) throw new Error(`csp-hashes: only ${rules.length} static pages found in ${appDir}; expected dozens`);
+if (rules.length < 10) {
+  // Say what the build produced, so a failure on the build server can be understood from its log alone.
+  const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(path.join(dir, n)).isDirectory() ? walk(path.join(dir, n)) : [path.join(dir, n)]));
+  const files = walk(appDir);
+  const byExtension: Record<string, number> = {};
+  for (const f of files) byExtension[path.extname(f) || "(none)"] = (byExtension[path.extname(f) || "(none)"] ?? 0) + 1;
+  throw new Error(
+    `csp-hashes: only ${rules.length} static pages found in ${appDir}; expected dozens. ` +
+      `cwd=${process.cwd()} files=${files.length} byExtension=${JSON.stringify(byExtension)} ` +
+      `first=${files.slice(0, 8).join(", ")} .next=${readdirSync(".next").join(", ")}`,
+  );
+}
 
 // Added last, so they replace the default policy on these pages.
 manifest.headers = [...manifest.headers, ...rules];

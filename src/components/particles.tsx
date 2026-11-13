@@ -23,6 +23,19 @@ export function Particles({ tone = "light" }: { tone?: "light" | "dark" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    // The dashes are decoration, so they start once the page has loaded and the browser is idle.
+    // Starting at once competes with hydration and delays the first usable screen on phones.
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    let idleHandle = 0;
+    const begin = () => {
+      const run = () => {
+        if (!cancelled) cleanup = setup();
+      };
+      if ("requestIdleCallback" in window) idleHandle = window.requestIdleCallback(run, { timeout: 1500 });
+      else idleHandle = setTimeout(run, 400) as unknown as number;
+    };
+    const setup = (): (() => void) | undefined => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     const host = canvas?.parentElement;
@@ -335,6 +348,17 @@ export function Particles({ tone = "light" }: { tone?: "light" | "dark" }) {
       window.removeEventListener("pointermove", onPointerMove);
       host.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("visibilitychange", onVisibility);
+    };
+    };
+
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", begin);
+      if ("cancelIdleCallback" in window) window.cancelIdleCallback(idleHandle);
+      clearTimeout(idleHandle);
+      cleanup?.();
     };
   }, [tone]);
 

@@ -2613,3 +2613,19 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   .futels-marketing .spd-ring-fill, .futels-marketing .spd-result { animation: none; }
   .futels-marketing .spd-wait-bar::after { animation-duration: 3s; }
 }
+
+/* /news: email signup box */
+.futels-marketing .news-signup { margin: 0 0 clamp(36px, 5vw, 56px); padding: 22px 24px; max-width: 640px; border-radius: 20px; background: var(--soft); border: 1px solid rgba(0, 0, 0, 0.05); }
+.futels-marketing .news-article .news-signup { margin: 48px 0 0; }
+.futels-marketing .news-signup-title { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.futels-marketing .news-signup-hint { margin: 0 0 16px; font-size: 15px; color: #6b6a70; }
+.futels-marketing .news-signup-row { display: flex; flex-wrap: wrap; gap: 10px; position: relative; }
+.futels-marketing .news-signup-input {
+  flex: 1 1 220px; min-width: 0; padding: 12px 18px; border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.14); background: #fff; font: inherit; font-size: 16px; color: #121212;
+}
+.futels-marketing .news-signup-input:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
+.futels-marketing .news-signup-row button { font: inherit; cursor: pointer; border: 0; }
+.futels-marketing .news-signup-row button:disabled { opacity: 0.6; cursor: default; }
+.futels-marketing .news-signup-error { flex-basis: 100%; margin: 2px 0 0; font-size: 14px; color: #b3321b; }
+.futels-marketing .news-signup-done { margin: 0; font-size: 16px; color: #1f5d3d; }

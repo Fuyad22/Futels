@@ -12,7 +12,7 @@ function PrivacyEn() {
       lang="en"
       eyebrow="Legal"
       title="Privacy policy"
-      updated="7 November 2026"
+      updated="13 November 2026"
       intro="What Futels collects, why we collect it, and what you can ask us to do with it. In plain English."
     >
       <h2>Who we are</h2>
@@ -26,6 +26,10 @@ function PrivacyEn() {
       <ul>
         <li>
           <strong>Early-access list.</strong> Your email address and the date you joined.
+        </li>
+        <li>
+          <strong>News email list.</strong> Your email address, the language you chose, and the dates you subscribed and
+          confirmed (or unsubscribed).
         </li>
         <li>
           <strong>Your account.</strong> Your name and the email address or phone number you sign in with, plus your
@@ -93,6 +97,7 @@ function PrivacyEn() {
         </li>
         <li>To keep accounts safe and stop abuse.</li>
         <li>If you joined the early-access list, to tell you when the beta opens.</li>
+        <li>If you subscribed to news by email, to send you Futels news. We only email addresses that confirmed.</li>
       </ul>
       <p>We don&rsquo;t sell your data, and we don&rsquo;t use it for advertising.</p>
 
@@ -101,8 +106,8 @@ function PrivacyEn() {
       <ul>
         <li><strong>Vercel</strong>: hosts the website and app.</li>
         <li><strong>Clerk</strong>: runs sign-in and stores your account.</li>
-        <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form and the early-access list.</li>
-        <li><strong>Resend</strong>: delivers our notification emails.</li>
+        <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form, the early-access list and the news email list.</li>
+        <li><strong>Resend</strong>: delivers our notification and news emails.</li>
         <li><strong>SSLCommerz</strong>: processes payments, once payments are switched on.</li>
         <li><strong>Open-Meteo</strong>: weather forecasts for the ফসলবন্ধু farmer app (receives only a rounded location).</li>
       </ul>
@@ -111,6 +116,7 @@ function PrivacyEn() {
       <ul>
         <li>Account data: until you delete your account (Account and security) or ask us to.</li>
         <li>Early-access emails: until you ask to be removed.</li>
+        <li>News email list: until you unsubscribe (every email has a one-click link). We then keep only a note that you unsubscribed, so we don&rsquo;t email you again.</li>
         <li>Messages and project inquiries: until you ask us to delete them.</li>
       </ul>
 
@@ -147,7 +153,7 @@ function PrivacyBn() {
       lang="bn"
       eyebrow="আইনি"
       title="গোপনীয়তা নীতি"
-      updated="৭ নভেম্বর ২০২৬"
+      updated="১৩ নভেম্বর ২০২৬"
       intro="Futels কী তথ্য নেয়, কেন নেয়, আর সেই তথ্য নিয়ে আপনি আমাদের কী করতে বলতে পারেন। সহজ ভাষায়।"
       translatedFrom="/privacy"
     >
@@ -162,6 +168,9 @@ function PrivacyBn() {
       <ul>
         <li>
           <strong>আর্লি অ্যাক্সেস তালিকা।</strong> আপনার ইমেইল ঠিকানা আর যোগ দেওয়ার তারিখ।
+        </li>
+        <li>
+          <strong>নিউজ ইমেইল তালিকা।</strong> আপনার ইমেইল ঠিকানা, বেছে নেওয়া ভাষা, আর সাবস্ক্রাইব ও নিশ্চিত করার (বা আনসাবস্ক্রাইব করার) তারিখ।
         </li>
         <li>
           <strong>আপনার অ্যাকাউন্ট।</strong> আপনার নাম, সাইন ইনের ইমেইল বা ফোন নম্বর, পাসওয়ার্ড (হ্যাশ করা) আর ব্যবহার করলে
@@ -224,6 +233,7 @@ function PrivacyBn() {
         <li>দরকারি বার্তা পাঠাতে: সাইন-ইন কোড ও নিরাপত্তা সতর্কতা (Clerk পাঠায়), আর আপনার বার্তার উত্তর।</li>
         <li>অ্যাকাউন্ট নিরাপদ রাখতে ও অপব্যবহার ঠেকাতে।</li>
         <li>আর্লি অ্যাক্সেস তালিকায় যোগ দিলে, বেটা চালু হলে জানাতে।</li>
+        <li>ইমেইলে খবরের জন্য সাবস্ক্রাইব করলে, Futels-এর খবর পাঠাতে। আমরা শুধু নিশ্চিত করা ঠিকানায় ইমেইল করি।</li>
       </ul>
       <p>আমরা আপনার তথ্য বিক্রি করি না, বিজ্ঞাপনেও ব্যবহার করি না।</p>
 
@@ -232,8 +242,8 @@ function PrivacyBn() {
       <ul>
         <li><strong>Vercel</strong>: ওয়েবসাইট ও অ্যাপ হোস্ট করে।</li>
         <li><strong>Clerk</strong>: সাইন-ইন চালায় ও আপনার অ্যাকাউন্ট রাখে।</li>
-        <li><strong>MongoDB Atlas</strong>: আপনার অনুরোধ, যোগাযোগ ফর্মের বার্তা আর আর্লি অ্যাক্সেস তালিকা রাখে।</li>
-        <li><strong>Resend</strong>: আমাদের নোটিফিকেশন ইমেইল পৌঁছে দেয়।</li>
+        <li><strong>MongoDB Atlas</strong>: আপনার অনুরোধ, যোগাযোগ ফর্মের বার্তা, আর্লি অ্যাক্সেস তালিকা আর নিউজ ইমেইল তালিকা রাখে।</li>
+        <li><strong>Resend</strong>: আমাদের নোটিফিকেশন ও নিউজ ইমেইল পৌঁছে দেয়।</li>
         <li><strong>SSLCommerz</strong>: পেমেন্ট চালু হলে পেমেন্ট প্রক্রিয়া করে।</li>
         <li><strong>Open-Meteo</strong>: ফসলবন্ধু কৃষক অ্যাপের আবহাওয়ার পূর্বাভাস দেয় (শুধু গোল করা অবস্থান পায়)।</li>
       </ul>
@@ -242,6 +252,7 @@ function PrivacyBn() {
       <ul>
         <li>অ্যাকাউন্টের তথ্য: আপনি অ্যাকাউন্ট মুছে দেওয়া (Account and security) বা আমাদের বলা পর্যন্ত।</li>
         <li>আর্লি অ্যাক্সেসের ইমেইল: আপনি সরিয়ে দিতে বলা পর্যন্ত।</li>
+        <li>নিউজ ইমেইল তালিকা: আপনি আনসাবস্ক্রাইব করা পর্যন্ত (প্রতিটি ইমেইলে এক ক্লিকের লিংক আছে)। এরপর শুধু এটুকু লিখে রাখি যে আপনি আনসাবস্ক্রাইব করেছেন, যাতে আর ইমেইল না যায়।</li>
         <li>বার্তা ও প্রজেক্টের অনুরোধ: আপনি মুছে দিতে বলা পর্যন্ত।</li>
       </ul>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsSignup } from "@/components/news-signup";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { FOUNDER } from "@/lib/founder";
@@ -20,6 +21,8 @@ export function NewsListPage({ lang }: { lang: Lang }) {
             <h1 className="legal-title">{t("What’s new at Futels.")}</h1>
             <p className="legal-intro">{t("Launches, updates and plans from Futels Technology, newest first.")}</p>
           </header>
+
+          <NewsSignup lang={lang} />
 
           <ol className="news-list">
             {NEWS.map((post) => (
@@ -95,6 +98,7 @@ export function NewsPostPage({ post, lang }: { post: NewsPost; lang: Lang }) {
           <p className="news-byline">
             {t("By")} <Link href={href(lang, "/founder")}>{t(FOUNDER.name)}</Link>, {t(FOUNDER.role)}, {FOUNDER.company}
           </p>
+          <NewsSignup lang={lang} />
         </article>
       </main>
       <SiteFooter lang={lang} />

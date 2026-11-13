@@ -80,8 +80,17 @@ if (rules.length < 10) {
   const htmlAnywhere = all.filter((f) => f.endsWith(".html")).slice(0, 6);
   const tree = (d: string) => { try { return readdirSync(d).slice(0, 25).join(","); } catch { return "(none)"; } };
   console.error(`csp-hashes DIAG html-elsewhere=${htmlAnywhere.join(" | ")} output=${tree(".next/output")} adapter=${tree(".next/adapter")} output/static=${tree(".next/output/static")} output/functions=${tree(".next/output/functions")}`);
-  try { console.error("csp-hashes DIAG output/config.json=" + readFileSync(".next/output/config.json", "utf8").slice(0, 900)); } catch { /* none */ }
-  try { console.error("csp-hashes DIAG deterministic-manifest-head=" + readFileSync(".next/routes-manifest-deterministic.json", "utf8").slice(0, 400)); } catch { /* none */ }
+  try {
+    const config = JSON.parse(readFileSync(".next/output/config.json", "utf8"));
+    const routes: Record<string, unknown>[] = config.routes ?? [];
+    const idx = routes.map((r, i) => ({ r, i })).filter(({ r }) => JSON.stringify(r).includes("Content-Security-Policy"));
+    console.error(`csp-hashes DIAG routes=${routes.length} cspRouteIndexes=${idx.map((x) => x.i).join(",")} handles=${routes.map((r, i) => (r.handle ? `${i}:${r.handle}` : "")).filter(Boolean).join(",")}`);
+    for (const { r, i } of idx.slice(0, 3)) console.error(`csp-hashes DIAG route[${i}]=${JSON.stringify(r).slice(0, 700)}`);
+    console.error(`csp-hashes DIAG route[0]=${JSON.stringify(routes[0]).slice(0, 300)}`);
+  } catch (e) { console.error("csp-hashes DIAG no config routes: " + String(e)); }
+  const fb = walk(".next/output/functions").filter((f) => f.endsWith(".prerender-fallback.html")).map((f) => path.relative(".next/output/functions", f));
+  console.error(`csp-hashes DIAG fallbackHtml=${fb.length} names=${fb.slice(0, 70).join(",")}`);
+  try { console.error("csp-hashes DIAG bn.prerender-config=" + readFileSync(".next/output/functions/bn.prerender-config.json", "utf8").slice(0, 500)); } catch { /* none */ }
   throw new Error(
     `csp-hashes: only ${rules.length} static pages found in ${appDir}; expected dozens. ` +
       `cwd=${process.cwd()} files=${files.length} byExtension=${JSON.stringify(byExtension)} ` +

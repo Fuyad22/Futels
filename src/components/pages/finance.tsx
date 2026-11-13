@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { CashFlowChart, FinanceIcon } from "@/components/finance-graphics";
 import { MarketingMotion } from "@/components/marketing-motion";
+import { ProfitCalculator } from "@/components/profit-calculator";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { FINANCE_CONSULTING, FINANCE_INQUIRY_HREF, FINANCE_STEPS, FINANCE_TOOLS } from "@/lib/finance";
@@ -14,18 +16,37 @@ const order = (n: number) => ({ "--d": n }) as CSSProperties;
 export function FinancePage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const to = (path: string) => href(lang, path);
+  const months = lang === "bn" ? ["জানু", "ফেব্রু", "মার্চ", "এপ্রি", "মে", "জুন"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
   return (
     <div className="futels-marketing" lang={lang}>
       <MarketingMotion />
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec fw-page">
         <div className="wrap">
-          <header className="work-head" data-reveal>
-            <p className="eyebrow">Futels Finance</p>
-            <h1 className="legal-title">{t("Money planning and finance tools for small businesses")}</h1>
-            <p className="legal-intro">
-              {t("We help you plan your business’s money: budgets, cash flow, prices and simple bookkeeping. And we’re building software tools that make it easy every day.")}
-            </p>
+          <header className="fin-hero" data-reveal>
+            <div>
+              <p className="eyebrow">Futels Finance</p>
+              <h1 className="legal-title">{t("Money planning and finance tools for small businesses")}</h1>
+              <p className="legal-intro">
+                {t("We help you plan your business’s money: budgets, cash flow, prices and simple bookkeeping. And we’re building software tools that make it easy every day.")}
+              </p>
+              <div className="fin-hero-actions">
+                <a className="pill pill-dark" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about finance planning")}</a>
+                <a className="pill pill-soft" href="#profit-check">{t("Try the profit check")}</a>
+              </div>
+            </div>
+            <CashFlowChart
+              w={{
+                example: t("Example"),
+                title: t("Cash flow, January to June"),
+                moneyIn: t("Money in"),
+                moneyOut: t("Money out"),
+                balance: t("Balance"),
+                months,
+                profit: t("Saved so far"),
+                profitValue: lang === "bn" ? "৳৭৩,০০০" : "৳73,000",
+              }}
+            />
           </header>
 
           <section className="fw-group" aria-labelledby="fin-plan-title" data-reveal style={order(1)}>
@@ -35,7 +56,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
               {FINANCE_CONSULTING.map((item) => (
                 <article key={item.slug} id={item.slug} className="work-card">
                   <div className="work-top">
-                    <p className="work-kind">{t("Planning")}</p>
+                    <FinanceIcon name={item.slug} />
                     <span className="work-status work-status-live">{t("Available now")}</span>
                   </div>
                   <h3 className="work-name">{t(item.name)}</h3>
@@ -48,6 +69,34 @@ export function FinancePage({ lang }: { lang: Lang }) {
             </div>
           </section>
 
+          <section id="profit-check" className="fw-group fin-calc-section" aria-labelledby="fin-calc-title" data-reveal>
+            <h2 id="fin-calc-title" className="fw-section-title">{t("Is your price right?")}</h2>
+            <p className="fw-group-intro">{t("Type your own numbers and see your profit and the sales you need to break even. Nothing you type leaves this page.")}</p>
+            <ProfitCalculator
+              lang={lang}
+              labels={{
+                example: t("Example numbers"),
+                cost: t("Cost of one item"),
+                price: t("Your selling price"),
+                units: t("Items sold in a month"),
+                fixed: t("Fixed costs in a month"),
+                fixedHint: t("Rent, salaries, electricity: costs you pay even if you sell nothing."),
+                perItem: t("Profit on each item"),
+                margin: t("Margin"),
+                monthly: t("Profit in a month"),
+                breakEven: t("Break even at"),
+                breakEvenNever: t("Never, at this price"),
+                itemsPerMonth: t("items a month"),
+                sold: t("Items you sell"),
+                breakEvenMark: t("Break even"),
+                verdictProfit: t("You make a profit each month."),
+                verdictLoss: t("You’re losing money each month. Sell more, cut costs or raise the price."),
+                verdictBelowCost: t("Your price is below your cost, so every sale loses money."),
+                note: t("A quick check, not financial advice. For a full plan, ask us."),
+              }}
+            />
+          </section>
+
           <section className="fw-group" aria-labelledby="fin-tools-title" data-reveal style={order(2)}>
             <h2 id="fin-tools-title" className="fw-section-title">{t("Software tools")}</h2>
             <p className="fw-group-intro">{t("Simple apps for your business’s money. The first ones are being planned now, and custom tools can be built for you today.")}</p>
@@ -55,7 +104,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
               {FINANCE_TOOLS.map((item) => (
                 <article key={item.slug} id={item.slug} className={`work-card${item.soon ? "" : " work-featured"}`}>
                   <div className="work-top">
-                    <p className="work-kind">{t("Software")}</p>
+                    <FinanceIcon name={item.slug} />
                     <span className={`work-status ${item.soon ? "work-status-code" : "work-status-live"}`}>
                       {t(item.soon ? "Coming soon" : "Available now")}
                     </span>

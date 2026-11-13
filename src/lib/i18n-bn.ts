@@ -132,7 +132,7 @@ export const BN: Record<string, string> = {
   "Want to know when a new Futels app opens? Leave your email below. Need custom software for your business, or have a question?":
     "Futels-এর নতুন অ্যাপ এলে জানতে চান? নিচে ইমেইলটা দিয়ে রাখুন। ব্যবসার জন্য নিজস্ব সফটওয়্যার লাগবে, নাকি কিছু জানতে চান?",
   "Send us a message": "আমাদের লিখুন",
-  "We won’t share your email or send spam. You can also write to us at": "আপনার ইমেইল কাউকে দেব না, অপ্রয়োজনীয় মেইলও পাঠাব না। চাইলে সরাসরি লিখতে পারেন",
+  "We won’t share your email or send spam. You can also write to us at": "আপনার ইমেইল কাউকে দেব না, বাজে মেইলও পাঠাব না। চাইলে সরাসরি লিখতে পারেন",
   "Payment": "পেমেন্ট",
   "Processing": "চলছে",
   "Succeeded": "সফল",

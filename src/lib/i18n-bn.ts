@@ -339,7 +339,7 @@ export const BN: Record<string, string> = {
   "APIs and databases (MongoDB, PostgreSQL)":
     "API আর ডেটাবেস (MongoDB, PostgreSQL)",
   "Secure sign-in and user accounts":
-    "নিরাপদ লগইন আর ইউজার অ্যাকাউন্ট",
+    "নিরাপদ লগইন আর সবার আলাদা অ্যাকাউন্ট",
   "Connections to SMS, email and payment services":
     "SMS, ইমেইল আর পেমেন্ট সার্ভিসের সাথে সংযোগ",
   "Design":

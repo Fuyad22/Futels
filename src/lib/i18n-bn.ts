@@ -116,7 +116,7 @@ export const BN: Record<string, string> = {
   "Futels Technology started in Bangladesh, with a plan for the first apps and services.": "বাংলাদেশে Futels Technology-এর যাত্রা শুরু, সাথে প্রথম অ্যাপ আর সেবার পরিকল্পনা।",
   "Products planned": "অ্যাপের পরিকল্পনা",
   "We planned Futels AI, Education, Developer, Agriculture and Security. Futels Developer started taking client projects.":
-    "Futels AI, Education, Developer, Agriculture আর Security-এর পরিকল্পনা হলো। Futels Developer ক্লায়েন্টের কাজ নেওয়া শুরু করল।",
+    "Futels AI, Education, Developer, Agriculture আর Security-এর পরিকল্পনা হলো। Futels Developer ক্লায়েন্টের কাজ নেওয়া শুরু করলো।",
   "First apps online": "প্রথম অ্যাপগুলো চালু",
   "Early versions of Futels Education, Futels AI and the Futels Agriculture farmer app went online. Accounts with email checks and two-step login are ready.":
     "Futels Education, Futels AI আর Futels Agriculture-এর কৃষক অ্যাপের প্রথম সংস্করণ অনলাইনে এলো। ইমেইল যাচাই আর দুই ধাপের লগইনসহ অ্যাকাউন্টও তৈরি।",
@@ -427,7 +427,7 @@ export const BN: Record<string, string> = {
   "Regular backups and updates, so you can recover fast":
     "নিয়মিত ব্যাকআপ আর আপডেট, যাতে সমস্যা হলে দ্রুত সামলানো যায়",
   "A plain-language report of what we found and fixed":
-    "কী পাওয়া গেল আর কী ঠিক হলো, সহজ ভাষায় রিপোর্ট",
+    "কী পাওয়া গেলো আর কী ঠিক হলো, সহজ ভাষায় রিপোর্ট",
   "Need bigger custom software, like a business system or your own AI? That’s":
     "বড় কাস্টম সফটওয়্যার, যেমন ব্যবসার পুরো সিস্টেম বা নিজস্ব AI লাগবে? সেটা করে",
   "Tell us what you need":
@@ -589,7 +589,7 @@ export const BN: Record<string, string> = {
   "ফসলবন্ধু, the Bangla farmer app from Futels Agriculture, can look at a photo of a rice leaf and suggest which common disease it might have.":
     "Futels Agriculture-এর বাংলা অ্যাপ ফসলবন্ধু ধানপাতার ছবি দেখে বলতে পারে পাতায় কোন সাধারণ রোগ হতে পারে।",
   "The first version learned mostly from clean photos taken in a lab, and it did poorly on photos taken by farmers in the field. The new version was trained with real field photos, and it does much better on them in our own tests.":
-    "প্রথম সংস্করণ বেশিরভাগ শিখেছিল ল্যাবে তোলা পরিষ্কার ছবি থেকে, তাই মাঠে কৃষকের তোলা ছবিতে ভালো কাজ করত না। নতুনটা শিখেছে মাঠে তোলা ছবি থেকে, আর আমাদের নিজেদের পরীক্ষায় সেসব ছবিতে অনেক ভালো করছে।",
+    "প্রথম সংস্করণ বেশিরভাগ শিখেছিল ল্যাবে তোলা পরিষ্কার ছবি থেকে, তাই মাঠে কৃষকের তোলা ছবিতে ভালো কাজ করতো না। নতুনটা শিখেছে মাঠে তোলা ছবি থেকে, আর আমাদের নিজেদের পরীক্ষায় সেসব ছবিতে অনেক ভালো করছে।",
   "It is still a test version and it can be wrong. The app says so, and farmers should confirm a disease with a local agriculture officer before spending money on treatment.":
     "এটা এখনো পরীক্ষামূলক, ভুলও হতে পারে। অ্যাপেও সেটা বলা আছে। ওষুধে টাকা খরচের আগে স্থানীয় কৃষি কর্মকর্তার কাছ থেকে রোগটা নিশ্চিত হয়ে নিন।",
   "Open ফসলবন্ধু": "ফসলবন্ধু খুলুন",
@@ -682,7 +682,7 @@ export const BN: Record<string, string> = {
   "Check another site": "আরেকটা সাইট চেক করুন",
   "That doesn’t look like a website address. Try something like yourshop.com.": "এটা ওয়েবসাইটের ঠিকানা মনে হচ্ছে না। yourshop.com-এর মতো করে লিখুন।",
   "We can only check public websites, not private or internal addresses.": "আমরা শুধু সবার জন্য খোলা ওয়েবসাইট চেক করতে পারি, প্রাইভেট বা ভেতরের ঠিকানা নয়।",
-  "We couldn’t reach that website. Check the address and try again.": "ওয়েবসাইটটায় পৌঁছানো গেল না। ঠিকানাটা দেখে আবার চেষ্টা করুন।",
+  "We couldn’t reach that website. Check the address and try again.": "ওয়েবসাইটটায় পৌঁছানো গেলো না। ঠিকানাটা দেখে আবার চেষ্টা করুন।",
   "The website took too long to answer. Try again in a minute.": "ওয়েবসাইটটা উত্তর দিতে অনেক দেরি করছে। এক মিনিট পরে আবার চেষ্টা করুন।",
   "Too many checks. Please wait a minute and try again.": "অনেকবার চেক হয়ে গেছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
   "The site doesn’t open over HTTPS": "সাইটটা HTTPS-এ খোলে না",
@@ -847,9 +847,11 @@ export const BN: Record<string, string> = {
   // ---- finance page
   "Money planning and finance tools for small businesses": "ছোট ব্যবসার টাকার পরিকল্পনা আর হিসাবের সফটওয়্যার",
   "Money planning and finance tools for small businesses.": "ছোট ব্যবসার টাকার পরিকল্পনা আর হিসাবের সফটওয়্যার।",
-  "Budgets, cash flow, pricing and simple bookkeeping, planned with you. Finance software tools, like invoices paid by bKash or Nagad, are on the way.": "বাজেট, ক্যাশ ফ্লো, দাম ঠিক করা আর সহজ হিসাব রাখা, আপনার সাথে বসে পরিকল্পনা করি। বিকাশ বা নগদে টাকা নেওয়ার ইনভয়েসের মতো হিসাবের সফটওয়্যারও আসছে।",
+  "Budgets, cash flow, pricing and simple bookkeeping, planned with you. Finance software tools, like invoices paid by bKash or Nagad, are on the way.":
+    "বাজেট, টাকা আসা-যাওয়া, দাম ঠিক করা আর সহজে হিসাব রাখা, আপনার সাথে বসে পরিকল্পনা করি। বিকাশ বা নগদে টাকা নেওয়ার বিলের মতো হিসাবের সফটওয়্যারও আসছে।",
   "See Futels Finance": "Futels Finance দেখুন",
-  "We help you plan your business’s money: budgets, cash flow, prices and simple bookkeeping. And we’re building software tools that make it easy every day.": "আপনার ব্যবসার টাকার পরিকল্পনায় আমরা সাহায্য করি: বাজেট, ক্যাশ ফ্লো, দাম আর সহজ হিসাব রাখা। আর এমন সফটওয়্যার বানাচ্ছি, যাতে রোজকার হিসাব সহজ হয়।",
+  "We help you plan your business’s money: budgets, cash flow, prices and simple bookkeeping. And we’re building software tools that make it easy every day.":
+    "আপনার ব্যবসার টাকার পরিকল্পনায় আমরা সাহায্য করি: বাজেট, টাকা আসা-যাওয়ার হিসাব, দাম ঠিক করা আর সহজভাবে হিসাব রাখা। সাথে এমন সফটওয়্যার বানাচ্ছি, যাতে রোজকার হিসাব সহজ হয়।",
   "Finance planning": "টাকার পরিকল্পনা",
   "Available now. We sit down with your numbers and give you a clear, written plan.": "এখনই পাওয়া যাচ্ছে। আপনার হিসাব নিয়ে বসে আমরা একটা পরিষ্কার, লেখা পরিকল্পনা দিই।",
   "Planning": "পরিকল্পনা",
@@ -859,9 +861,11 @@ export const BN: Record<string, string> = {
   "Income and cost forecast": "আয় আর খরচের আগাম হিসাব",
   "When you’ll break even": "কবে থেকে লাভ শুরু হবে",
   "Plan for a loan or investment": "ঋণ বা বিনিয়োগের পরিকল্পনা",
-  "Cash flow planning": "ক্যাশ ফ্লো পরিকল্পনা",
+  "Cash flow planning":
+    "টাকা আসা-যাওয়ার পরিকল্পনা",
   "Know weeks ahead when money comes in and when it goes out, so you’re never caught short.": "কবে টাকা আসবে আর কবে যাবে, কয়েক সপ্তাহ আগেই জানুন, যাতে হঠাৎ টাকার টান না পড়ে।",
-  "Month-by-month cash flow sheet": "মাসভিত্তিক ক্যাশ ফ্লো শিট",
+  "Month-by-month cash flow sheet":
+    "প্রতি মাসে টাকা আসা-যাওয়ার হিসাব",
   "A plan for bills and due dates": "বিল আর পরিশোধের তারিখের পরিকল্পনা",
   "Early warning before money runs low": "টাকা কমে যাওয়ার আগেই সতর্কতা",
   "Pricing and costing": "দাম আর খরচের হিসাব",
@@ -871,16 +875,20 @@ export const BN: Record<string, string> = {
   "A review of your price list": "আপনার দামের তালিকা যাচাই",
   "Bookkeeping setup": "হিসাব রাখার ব্যবস্থা",
   "A simple way to record sales, expenses and dues, in a notebook, Excel or software.": "বিক্রি, খরচ আর বাকি লিখে রাখার সহজ ব্যবস্থা, খাতায়, এক্সেলে বা সফটওয়্যারে।",
-  "Clear categories for your money": "টাকার পরিষ্কার খাত",
+  "Clear categories for your money":
+    "কোন টাকা কোন খাতে, পরিষ্কার ভাগ",
   "A monthly report you can read": "সহজে বোঝা যায় এমন মাসিক রিপোর্ট",
   "Training for you and your staff": "আপনার আর কর্মীদের জন্য প্রশিক্ষণ",
   "Software tools": "সফটওয়্যার",
   "Simple apps for your business’s money. The first ones are being planned now, and custom tools can be built for you today.": "ব্যবসার টাকার হিসাবের সহজ অ্যাপ। প্রথমগুলোর পরিকল্পনা চলছে, আর আপনার জন্য নিজস্ব টুল আজই বানিয়ে দেওয়া যায়।",
   "Software": "সফটওয়্যার",
   "Coming soon": "শীঘ্রই আসছে",
-  "Invoices and payments": "ইনভয়েস আর পেমেন্ট",
-  "Send invoices and get paid by card, bKash or Nagad through SSLCommerz. Your money never sits with Futels.": "ইনভয়েস পাঠান, আর SSLCommerz দিয়ে কার্ড, বিকাশ বা নগদে টাকা নিন। আপনার টাকা কখনো Futels-এর কাছে জমা থাকে না।",
-  "Invoice in a minute": "এক মিনিটে ইনভয়েস",
+  "Invoices and payments":
+    "বিল (ইনভয়েস) আর পেমেন্ট",
+  "Send invoices and get paid by card, bKash or Nagad through SSLCommerz. Your money never sits with Futels.":
+    "গ্রাহককে বিল পাঠান, আর SSLCommerz দিয়ে কার্ড, বিকাশ বা নগদে টাকা নিন। আপনার টাকা কখনো Futels-এর কাছে জমা থাকে না।",
+  "Invoice in a minute":
+    "এক মিনিটে বিল তৈরি",
   "Pay by card, bKash or Nagad": "কার্ড, বিকাশ বা নগদে পেমেন্ট",
   "See who has paid": "কে টাকা দিয়েছে দেখুন",
   "Expenses and dues": "খরচ আর বাকি",
@@ -888,8 +896,10 @@ export const BN: Record<string, string> = {
   "Expenses by category": "খাত অনুযায়ী খরচ",
   "Dues list with reminders": "মনে করিয়ে দেওয়াসহ বাকির তালিকা",
   "Monthly summary": "মাসের সারসংক্ষেপ",
-  "Cash flow dashboard": "ক্যাশ ফ্লো ড্যাশবোর্ড",
-  "Money in, money out and what’s left, on one screen, updated as you go.": "কত টাকা এল, কত গেল আর কত রইল, এক স্ক্রিনে, সাথে সাথে আপডেট।",
+  "Cash flow dashboard":
+    "টাকার হিসাব, এক স্ক্রিনে",
+  "Money in, money out and what’s left, on one screen, updated as you go.":
+    "কত টাকা এলো, কত গেলো আর কত রইলো, এক স্ক্রিনে, সাথে সাথে আপডেট হয়।",
   "This month at a glance": "এক নজরে এই মাস",
   "Compare with last month": "গত মাসের সাথে তুলনা",
   "Works on any phone": "যেকোনো ফোনে চলে",
@@ -913,27 +923,36 @@ export const BN: Record<string, string> = {
 
   // ---- finance page: chart and profit check
   "Try the profit check": "লাভের হিসাব করে দেখুন",
-  "Cash flow, January to June": "ক্যাশ ফ্লো, জানুয়ারি থেকে জুন",
-  "Money in": "টাকা এল",
-  "Money out": "টাকা গেল",
-  "Balance": "হাতে রইল",
-  "Saved so far": "এখন পর্যন্ত জমা",
+  "Cash flow, January to June":
+    "টাকার আসা-যাওয়া, জানুয়ারি থেকে জুন",
+  "Money in":
+    "টাকা এলো",
+  "Money out":
+    "টাকা গেলো",
+  "Balance":
+    "হাতে রইলো",
+  "Saved so far":
+    "এ পর্যন্ত জমেছে",
   "Is your price right?": "আপনার দাম কি ঠিক আছে?",
-  "Type your own numbers and see your profit and the sales you need to break even. Nothing you type leaves this page.": "নিজের হিসাব লিখুন, দেখুন লাভ কত আর লোকসান এড়াতে কত বিক্রি লাগবে। যা লিখবেন তা এই পেজের বাইরে যায় না।",
+  "Type your own numbers and see your profit and the sales you need to break even. Nothing you type leaves this page.":
+    "নিজের হিসাবগুলো লিখুন। দেখুন লাভ কত, আর লোকসান না হতে মাসে কয়টা বেচতে হবে। যা লিখবেন, তা এই পেজের বাইরে কোথাও যায় না।",
   "Example numbers": "উদাহরণের সংখ্যা",
   "Cost of one item": "একটা পণ্যের খরচ",
   "Your selling price": "আপনার বিক্রির দাম",
   "Items sold in a month": "মাসে কয়টা বিক্রি হয়",
-  "Fixed costs in a month": "মাসের বাঁধা খরচ",
+  "Fixed costs in a month":
+    "মাসের বাঁধা খরচ",
   "Rent, salaries, electricity: costs you pay even if you sell nothing.": "ভাড়া, বেতন, বিদ্যুৎ: কিছু বিক্রি না হলেও যে খরচ দিতেই হয়।",
   "Profit on each item": "প্রতি পণ্যে লাভ",
   "Margin": "লাভের হার",
   "Profit in a month": "মাসে লাভ",
-  "Break even at": "লোকসান কাটবে",
+  "Break even at":
+    "কয়টা বেচলে লোকসান থাকবে না",
   "Never, at this price": "এই দামে কখনোই না",
-  "items a month": "টি পণ্য, প্রতি মাসে",
+  "{n} items a month": "মাসে {n}টি",
   "Items you sell": "আপনার বিক্রি",
-  "Break even": "সমান-সমান",
+  "Break even":
+    "লাভ-লোকসান সমান",
   "You make a profit each month.": "প্রতি মাসে আপনার লাভ হচ্ছে।",
   "You’re losing money each month. Sell more, cut costs or raise the price.": "প্রতি মাসে লোকসান হচ্ছে। বিক্রি বাড়ান, খরচ কমান বা দাম বাড়ান।",
   "Your price is below your cost, so every sale loses money.": "দাম খরচের চেয়ে কম, তাই প্রতিটা বিক্রিতেই লোকসান।",

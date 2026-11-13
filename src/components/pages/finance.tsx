@@ -86,7 +86,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
                 monthly: t("Profit in a month"),
                 breakEven: t("Break even at"),
                 breakEvenNever: t("Never, at this price"),
-                itemsPerMonth: t("items a month"),
+                itemsPerMonth: t("{n} items a month"),
                 sold: t("Items you sell"),
                 breakEvenMark: t("Break even"),
                 verdictProfit: t("You make a profit each month."),

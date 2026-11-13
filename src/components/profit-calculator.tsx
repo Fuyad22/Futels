@@ -87,7 +87,7 @@ export function ProfitCalculator({ lang, labels }: { lang: Lang; labels: Calcula
           <div className="fin-stat-big"><dt>{labels.monthly}</dt><dd>{taka(monthly)}</dd></div>
           <div>
             <dt>{labels.breakEven}</dt>
-            <dd>{breakEven === null ? labels.breakEvenNever : `${num.format(breakEven)} ${labels.itemsPerMonth}`}</dd>
+            <dd>{breakEven === null ? labels.breakEvenNever : labels.itemsPerMonth.replace("{n}", num.format(breakEven))}</dd>
           </div>
         </dl>
         <div className="fin-track" aria-hidden="true">

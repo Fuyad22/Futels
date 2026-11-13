@@ -322,7 +322,7 @@
 }
 .futels-marketing .sheet-cta.pill { width: 100%; height: 52px; margin-top: 28px; }
 /* Menu items never wrap onto two lines. When the full menu doesn't fit, the bar switches to
-   the menu button instead: English needs about 1000px, Bangla (longer words) about 1120px. */
+   the menu button instead: English needs about 1080px, Bangla (longer words) about 1200px. */
 .futels-marketing .nav-trigger,
 .futels-marketing .nav-links a,
 .futels-marketing .nav-login,
@@ -332,18 +332,18 @@
 .futels-marketing[lang="bn"] .nav-trigger,
 .futels-marketing[lang="bn"] .nav-links a { padding: 0 10px; }
 .futels-marketing[lang="bn"] .nav-actions { gap: 4px; }
-@media (max-width: 1000px) {
+@media (max-width: 1080px) {
   .futels-marketing .nav-main { display: none; }
   .futels-marketing .nav-menu-btn { display: inline-grid; }
 }
-@media (min-width: 1001px) {
+@media (min-width: 1081px) {
   .futels-marketing:not([lang="bn"]) .nav-sheet { display: none; }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .futels-marketing[lang="bn"] .nav-main { display: none; }
   .futels-marketing[lang="bn"] .nav-menu-btn { display: inline-grid; }
 }
-@media (min-width: 1121px) {
+@media (min-width: 1201px) {
   .futels-marketing[lang="bn"] .nav-sheet { display: none; }
 }
 @media (max-width: 480px) {
@@ -2740,4 +2740,86 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .futels-marketing .fin-fill, .futels-marketing .fin-mark, .futels-marketing .fin-icon { transition: none; }
+}
+
+/* ===== /store: Futels Store (src/components/pages/store.tsx) ===== */
+.futels-marketing .store { position: relative; }
+/* The filter radios sit before the cards (siblings), so the stylesheet can hide the cards that don't
+   match, with no JavaScript. They are visually hidden but still reachable with the keyboard. */
+.futels-marketing .store > input[type="radio"] {
+  position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none;
+}
+.futels-marketing .store-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(24px, 4vw, 36px); }
+.futels-marketing .store-filters label {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px;
+  border: 1px solid rgba(0, 0, 0, 0.09); border-radius: 999px; background: #ffffff;
+  color: #2c2b2f; font-size: 15px; cursor: pointer; user-select: none; white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.futels-marketing .store-filters label:hover { background: var(--soft); border-color: rgba(0, 0, 0, 0.16); }
+.futels-marketing .store > #store-f-all:checked ~ .store-filters label[for="store-f-all"],
+.futels-marketing .store > #store-f-free:checked ~ .store-filters label[for="store-f-free"],
+.futels-marketing .store > #store-f-paid:checked ~ .store-filters label[for="store-f-paid"],
+.futels-marketing .store > #store-f-android:checked ~ .store-filters label[for="store-f-android"],
+.futels-marketing .store > #store-f-web:checked ~ .store-filters label[for="store-f-web"] {
+  background: #121212; border-color: #121212; color: #ffffff;
+}
+.futels-marketing .store > #store-f-all:focus-visible ~ .store-filters label[for="store-f-all"],
+.futels-marketing .store > #store-f-free:focus-visible ~ .store-filters label[for="store-f-free"],
+.futels-marketing .store > #store-f-paid:focus-visible ~ .store-filters label[for="store-f-paid"],
+.futels-marketing .store > #store-f-android:focus-visible ~ .store-filters label[for="store-f-android"],
+.futels-marketing .store > #store-f-web:focus-visible ~ .store-filters label[for="store-f-web"] {
+  outline: 2px solid #121212; outline-offset: 3px;
+}
+.futels-marketing .store > #store-f-free:checked ~ .store-grid .store-card:not([data-price="free"]),
+.futels-marketing .store > #store-f-paid:checked ~ .store-grid .store-card:not([data-price="paid"]),
+.futels-marketing .store > #store-f-android:checked ~ .store-grid .store-card:not([data-platforms~="android"]),
+.futels-marketing .store > #store-f-web:checked ~ .store-grid .store-card:not([data-platforms~="web"]) { display: none; }
+.futels-marketing .store-empty {
+  display: none; margin: 0; padding: 28px; border-radius: 22px; background: var(--soft);
+  color: #4a494e; font-size: 16px; text-align: center;
+}
+.futels-marketing .store > #store-f-paid:checked ~ .store-empty { display: block; }
+
+.futels-marketing .store-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.futels-marketing .store-icon {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px;
+  background: var(--soft); color: #121212;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s var(--ease-out);
+}
+.futels-marketing .store-icon svg { width: 28px; height: 28px; }
+.futels-marketing .store-icon[data-tone="ink"] { background: #121212; color: #ffffff; box-shadow: none; }
+.futels-marketing .store-icon[data-tone="sage"] { background: var(--mkt-sage); color: #ffffff; box-shadow: none; }
+.futels-marketing .store-icon[data-tone="brass"] { background: var(--mkt-brass); color: #ffffff; box-shadow: none; }
+.futels-marketing .store-card:hover .store-icon { transform: scale(1.06) rotate(-3deg); }
+.futels-marketing .store-price {
+  flex: none; padding: 4px 12px; border-radius: 999px; background: #121212; color: #ffffff;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+}
+.futels-marketing .store-price-free { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
+.futels-marketing .store-card .work-name { margin-top: 18px; }
+.futels-marketing .store-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  margin: 0 0 12px; color: var(--muted); font-size: 14px;
+}
+.futels-marketing .store-early {
+  padding: 1px 9px; border-radius: 999px; background: rgba(201, 122, 34, 0.14); color: #8a5214;
+  font-size: 12px; font-weight: 600;
+}
+.futels-marketing .store-facts { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.futels-marketing .store-actions { align-items: center; padding-top: 18px; }
+.futels-marketing .store-actions .pill { height: 42px; padding: 0 18px; font-size: 14.5px; }
+
+.futels-marketing .store-info { margin-top: clamp(48px, 7vw, 80px); }
+.futels-marketing .store-info-text { margin: 16px 0 0; max-width: 62ch; color: #55545a; font-size: 16px; line-height: 1.6; }
+.futels-marketing .store-info-text a { color: inherit; text-underline-offset: 4px; }
+.futels-marketing .store-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.futels-marketing .store-steps p { margin-top: 14px; }
+@media (max-width: 980px) { .futels-marketing .store-steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phones: press feedback on the filter chips, like the other buttons (pure CSS) */
+@media (hover: none) and (pointer: coarse) {
+  .futels-marketing .store-filters label { -webkit-tap-highlight-color: transparent; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.05), background-color 0.2s ease, color 0.2s ease; }
+  .futels-marketing .store-filters label:active { transform: scale(0.96); transition-duration: 0.08s; }
 }

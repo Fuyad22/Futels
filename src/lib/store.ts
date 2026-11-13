@@ -1,0 +1,158 @@
+// Futels Store: the apps and software Futels gives away or sells (page: /store, Bangla: /bn/store).
+//
+// To add an app, add one entry to STORE_APPS. Nothing else needs to change.
+//  - priceBdt 0 = free. Any other number = a paid app, priced in Taka (shown as ৳499).
+//  - Only list what really exists. No ratings, review counts or download counts: show real data or nothing.
+//  - An Android file goes in public/downloads; link it in `get` with `download: true` (see shield.ts for the
+//    version, size and SHA-256 of Futels Shield's files, and keep them in step with the files).
+import { SHIELD_APK } from "./shield";
+
+export type Bilingual = { en: string; bn: string };
+
+/** Flip to true once online payment (SSLCOMMERZ checkout) is working. Until then a paid app's button is
+ * "Ask to buy" and goes to the contact form, so nobody is shown a Buy button that can't take money. */
+export const PAYMENTS_LIVE = false;
+
+export type StorePlatform = "android" | "web";
+
+export type StoreApp = {
+  slug: string;
+  name: string;
+  platforms: StorePlatform[];
+  /** 0 = free. Taka otherwise. */
+  priceBdt: number;
+  /** Still being built and tested: shown as "Early access". */
+  early: boolean;
+  icon: "shield" | "leaf" | "sparkle" | "cap" | "lock";
+  tone: "ink" | "sage" | "brass" | "soft";
+  tagline: Bilingual;
+  /** Two or three short points. */
+  points: Bilingual[];
+  /** One small line: version, size, what it needs. */
+  facts: Bilingual;
+  /** The main button. `download` makes the browser save the file instead of opening it. */
+  get: { label: Bilingual; href: string; download?: boolean };
+  /** An optional second link. */
+  more?: { label: Bilingual; href: string };
+};
+
+export const STORE_APPS: StoreApp[] = [
+  {
+    slug: "futels-shield",
+    name: "Futels Shield",
+    platforms: ["android"],
+    priceBdt: 0,
+    early: true,
+    icon: "shield",
+    tone: "ink",
+    tagline: {
+      en: "Tells you if a message or link is a scam, and stops calls from numbers you block.",
+      bn: "কোন মেসেজ বা লিংক প্রতারণা, বলে দেয়। অচেনা নম্বরের কলও আটকায়।",
+    },
+    points: [
+      { en: "Check an SMS or link, in Bangla", bn: "এসএমএস বা লিংক বাংলায় যাচাই করুন" },
+      { en: "Scam calls are hung up before they ring", bn: "প্রতারণার কল বাজার আগেই কেটে যায়" },
+      { en: "Everything stays on your phone, no account", bn: "সব ফোনেই থাকে, অ্যাকাউন্ট লাগে না" },
+    ],
+    facts: {
+      en: `Version ${SHIELD_APK.version} · ${SHIELD_APK.main.size} · Android 7 or newer`,
+      bn: `সংস্করণ ${SHIELD_APK.version} · ${SHIELD_APK.main.size} · অ্যান্ড্রয়েড ৭ বা নতুন`,
+    },
+    get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: SHIELD_APK.main.file, download: true },
+    more: { label: { en: "Install steps and details", bn: "ইনস্টলের নিয়ম" }, href: "/futels-shield" },
+  },
+  {
+    slug: "futels-agriculture",
+    name: "Futels Agriculture",
+    platforms: ["android", "web"],
+    priceBdt: 0,
+    early: true,
+    icon: "leaf",
+    tone: "sage",
+    tagline: {
+      en: "A Bangla app for farmers: local weather, a rice disease guide and a crop price notebook.",
+      bn: "কৃষকের বাংলা অ্যাপ: এলাকার আবহাওয়া, ধানের রোগের গাইড আর ফসলের দামের খাতা।",
+    },
+    points: [
+      { en: "Weather for your union and ward", bn: "ইউনিয়ন আর ওয়ার্ড ধরে আবহাওয়া" },
+      { en: "A guide to common rice diseases", bn: "ধানের সাধারণ রোগের গাইড" },
+      { en: "A notebook for crop prices", bn: "ফসলের দাম লিখে রাখার খাতা" },
+    ],
+    facts: { en: "ফসলবন্ধু · 56 MB · Android, or in your browser", bn: "ফসলবন্ধু · 56 MB · অ্যান্ড্রয়েডে, অথবা ব্রাউজারে" },
+    get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: "/downloads/fosholbondhu.apk", download: true },
+    more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-agriculture" },
+  },
+  {
+    slug: "futels-ai",
+    name: "Futels AI",
+    platforms: ["web"],
+    priceBdt: 0,
+    early: true,
+    icon: "sparkle",
+    tone: "brass",
+    tagline: {
+      en: "Chat, writing help, to-do lists and exam questions, in Bangla and English.",
+      bn: "বাংলা ও ইংরেজিতে চ্যাট, লেখায় সাহায্য, কাজের তালিকা আর পরীক্ষার প্রশ্ন।",
+    },
+    points: [
+      { en: "Chat in Bangla or English", bn: "বাংলা বা ইংরেজিতে চ্যাট" },
+      { en: "Turn a long client chat into a to-do list", bn: "লম্বা ক্লায়েন্ট চ্যাট থেকে কাজের তালিকা" },
+      { en: "Make exam questions", bn: "পরীক্ষার প্রশ্ন বানানো" },
+    ],
+    facts: { en: "Runs in your browser, nothing to install", bn: "ব্রাউজারেই চলে, কিছু ইনস্টল করতে হয় না" },
+    get: { label: { en: "Open Futels AI", bn: "Futels AI খুলুন" }, href: "/futels-ai" },
+  },
+  {
+    slug: "futels-education",
+    name: "Futels Education",
+    platforms: ["web"],
+    priceBdt: 0,
+    early: true,
+    icon: "cap",
+    tone: "soft",
+    tagline: {
+      en: "Attendance, fees, receipts and results for schools and coaching centres.",
+      bn: "স্কুল আর কোচিং সেন্টারের হাজিরা, বেতন, রসিদ আর পরীক্ষার ফল।",
+    },
+    points: [
+      { en: "Take attendance in seconds", bn: "কয়েক সেকেন্ডে হাজিরা নিন" },
+      { en: "Collect fees and print receipts", bn: "বেতন তুলুন, রসিদ প্রিন্ট করুন" },
+      { en: "Guardians see reports in Bangla, no app needed", bn: "অভিভাবক বাংলায় রিপোর্ট দেখেন, অ্যাপ লাগে না" },
+    ],
+    facts: { en: "Runs in your browser, free while in early access", bn: "ব্রাউজারেই চলে, শুরুর সময়ে বিনামূল্যে" },
+    get: { label: { en: "Open Futels Education", bn: "Futels Education খুলুন" }, href: "/futels-education" },
+  },
+  {
+    slug: "futels-security",
+    name: "Futels Security check",
+    platforms: ["web"],
+    priceBdt: 0,
+    early: false,
+    icon: "lock",
+    tone: "soft",
+    tagline: {
+      en: "Check how safe your website is, free, in about ten seconds.",
+      bn: "আপনার ওয়েবসাইট কতটা নিরাপদ, প্রায় দশ সেকেন্ডে বিনামূল্যে দেখে নিন।",
+    },
+    points: [
+      { en: "Connection, browser protection and cookies", bn: "কানেকশন, ব্রাউজার সুরক্ষা আর কুকি" },
+      { en: "Email protection against fake senders", bn: "ভুয়া ইমেইল ঠেকানোর সুরক্ষা" },
+      { en: "Every problem comes with how to fix it", bn: "প্রতিটা সমস্যার সঙ্গে ঠিক করার উপায়" },
+    ],
+    facts: { en: "Runs in your browser, no account", bn: "ব্রাউজারেই চলে, অ্যাকাউন্ট লাগে না" },
+    get: { label: { en: "Check my website", bn: "আমার ওয়েবসাইট দেখুন" }, href: "/futels-security" },
+  },
+];
+
+export const isFree = (app: StoreApp) => app.priceBdt === 0;
+
+/** "৳499" (Bangla digits on the Bangla page). */
+export function taka(amount: number, bn: boolean): string {
+  return `৳${amount.toLocaleString(bn ? "bn-BD" : "en-BD")}`;
+}
+
+/** What a card's main button does. A paid app's button is "Ask to buy" until payments are live. */
+export function getAction(app: StoreApp): { label: Bilingual; href: string; download?: boolean } {
+  if (isFree(app) || PAYMENTS_LIVE) return app.get;
+  return { label: { en: "Ask to buy", bn: "কিনতে জানান" }, href: "/contact?topic=product" };
+}

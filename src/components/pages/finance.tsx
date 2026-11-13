@@ -2,11 +2,12 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { CashFlowChart, FinanceIcon } from "@/components/finance-graphics";
 import { MarketingMotion } from "@/components/marketing-motion";
+import { LoanCalculator } from "@/components/loan-calculator";
 import { ProfitCalculator } from "@/components/profit-calculator";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
-import { FINANCE_CONSULTING, FINANCE_INQUIRY_HREF, FINANCE_STEPS, FINANCE_TOOLS } from "@/lib/finance";
-import { href, translator, type Lang } from "@/lib/i18n";
+import { BB_LINKS, BB_POLICY_RATE, FINANCE_CONSULTING, FINANCE_INQUIRY_HREF, FINANCE_STEPS, FINANCE_TOOLS, LOAN_PAPERS } from "@/lib/finance";
+import { formatDate, href, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import "@/app/marketing.css";
 
@@ -16,6 +17,8 @@ const order = (n: number) => ({ "--d": n }) as CSSProperties;
 export function FinancePage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const to = (path: string) => href(lang, path);
+  const digits = (text: string) => (lang === "bn" ? text.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : text);
+  const outside = { target: "_blank", rel: "noopener noreferrer" } as const;
   const months = lang === "bn" ? ["জানু", "ফেব্রু", "মার্চ", "এপ্রি", "মে", "জুন"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
   return (
     <div className="futels-marketing" lang={lang}>
@@ -97,6 +100,52 @@ export function FinancePage({ lang }: { lang: Lang }) {
             />
           </section>
 
+          <section id="loan" className="fw-group fin-calc-section" aria-labelledby="fin-loan-title" data-reveal>
+            <h2 id="fin-loan-title" className="fw-section-title">{t("Need a loan?")}</h2>
+            <p className="fw-group-intro">{t("See what you’d pay each month before you go to the bank, and which papers to take with you.")}</p>
+            <LoanCalculator
+              lang={lang}
+              labels={{
+                example: t("Example numbers"),
+                amount: t("Loan amount"),
+                rate: t("Interest a year"),
+                rateHint: t("Ask your bank for its rate. Small business loans usually cost more than the policy rate below."),
+                months: t("Months to repay"),
+                monthly: t("Each month"),
+                totalInterest: t("Interest in total"),
+                totalPaid: t("You pay back in total"),
+                loan: t("Loan"),
+                interest: t("Interest"),
+                summary: t("{monthly} a month for {months} months"),
+              }}
+            />
+            <div className="fin-loan-info">
+              <article className="fin-info-card">
+                <p className="fin-info-kicker">{t("Bangladesh Bank policy rate")}</p>
+                <p className="fin-info-big">{digits(BB_POLICY_RATE.percent)}%</p>
+                <p className="fin-info-small">
+                  {t("Set on {date}. Banks lend above this rate, so ask your bank for its own.").replace("{date}", formatDate(BB_POLICY_RATE.asOf, lang))}
+                </p>
+              </article>
+              <article className="fin-info-card">
+                <h3>{t("Papers banks usually ask for")}</h3>
+                <ul className="work-highlights">
+                  {LOAN_PAPERS.map((paper) => <li key={paper}>{t(paper)}</li>)}
+                </ul>
+                <p className="fin-info-small">
+                  {t("Each bank’s list is a little different, so check with yours.")}{" "}
+                  <a href={BB_LINKS.smePortal} {...outside}>{t("Bangladesh Bank SME Portal")} <span aria-hidden="true">↗</span></a>
+                </p>
+              </article>
+              <article className="fin-info-card fin-info-dark">
+                <h3>{t("Need a business plan for the bank?")}</h3>
+                <p>{t("We’ll make one with you: income, costs and how you’ll repay, written the way banks want to see it.")}</p>
+                <a className="pill pill-soft" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about a business plan")}</a>
+              </article>
+            </div>
+            <p className="fin-calc-note">{t("The calculator uses the usual equal monthly instalment (EMI) method. Your bank’s figure may differ a little because of fees.")}</p>
+          </section>
+
           <section className="fw-group" aria-labelledby="fin-tools-title" data-reveal style={order(2)}>
             <h2 id="fin-tools-title" className="fw-section-title">{t("Software tools")}</h2>
             <p className="fw-group-intro">{t("Simple apps for your business’s money. The first ones are being planned now, and custom tools can be built for you today.")}</p>
@@ -122,6 +171,21 @@ export function FinancePage({ lang }: { lang: Lang }) {
                 </article>
               ))}
             </div>
+          </section>
+
+          <section className="fin-help" aria-labelledby="fin-help-title" data-reveal>
+            <div className="fin-help-text">
+              <p className="fin-help-kicker">{t("Free help from Bangladesh Bank")}</p>
+              <h2 id="fin-help-title">{t("Problem with your bank?")}</h2>
+              <p>{t("If your bank won’t sort out a problem with your account, a loan, a card or a fee, you can complain to Bangladesh Bank for free.")}</p>
+              <p className="fin-help-note">{t("This is Bangladesh Bank’s own service. Futels isn’t part of it; we just want you to know about it.")}</p>
+            </div>
+            <ul className="fin-help-list">
+              <li><a href={`tel:${BB_LINKS.hotline}`}><b>{digits(BB_LINKS.hotline)}</b><span>{t("Call the hotline")}</span></a></li>
+              <li><a href={BB_LINKS.complaintForm} {...outside}><b>{t("Complain online")}</b><span>{t("Bangladesh Bank’s complaint form")}</span></a></li>
+              <li><a href={BB_LINKS.complaintApp} {...outside}><b>{t("Complaint app")}</b><span>{t("Bangladesh Bank’s Android app")}</span></a></li>
+              <li><a href={BB_LINKS.unclaimed} {...outside}><b>{t("Money left in an old account?")}</b><span>{t("Find unclaimed bank money")}</span></a></li>
+            </ul>
           </section>
 
           <section className="fw-how" aria-labelledby="fin-how-title" data-reveal style={order(3)}>

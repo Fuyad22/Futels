@@ -70,3 +70,26 @@ export const FINANCE_STEPS = [
   { title: "We look at your numbers", body: "We study your figures and come back with a written plan, and a quote for any extra work." },
   { title: "Put the plan to work", body: "We set up the sheets or software and show your team how to use them." },
 ];
+
+/** Bangladesh Bank's policy (repo) rate, copied by hand from bb.org.bd with the date it was set.
+ * Banks lend above it. Update both lines when Bangladesh Bank changes it. */
+export const BB_POLICY_RATE = { percent: "9.50", asOf: "2026-02-15" };
+
+/** Papers banks in Bangladesh usually ask for with a small business loan (each bank's list differs). */
+export const LOAN_PAPERS = [
+  "Trade licence",
+  "TIN certificate (e-TIN)",
+  "National ID of the owners",
+  "Bank statement for the last 6 to 12 months",
+  "A business plan with income and costs",
+  "Guarantor details, and collateral papers if the bank asks",
+];
+
+/** Bangladesh Bank pages we point people to (checked working on 2026-11-14). */
+export const BB_LINKS = {
+  smePortal: "https://www.bb.org.bd/smespd_portal/index.html",
+  complaintForm: "https://cmsform.bb.org.bd/apps/f?p=107",
+  complaintApp: "https://play.google.com/store/apps/details?id=bd.org.bb.cms",
+  unclaimed: "https://www.bb.org.bd/en/index.php/services/bank_unclaimed_links",
+  hotline: "16236",
+};

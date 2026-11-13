@@ -11,8 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const bangla = new Date("2026-11-07");
   const pages: (Omit<Entry, "url"> & { path: string })[] = [
     { path: "/", lastModified: bangla, changeFrequency: "weekly", priority: 1 },
+    { path: "/store", lastModified: new Date("2026-11-14"), changeFrequency: "weekly", priority: 0.8 },
     { path: "/finance", lastModified: new Date("2026-11-13"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/futels-web", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
+    { path: "/futels-shield", lastModified: new Date("2026-11-13"), changeFrequency: "monthly", priority: 0.7 },
+    { path: "/futels-shield/privacy", lastModified: new Date("2026-11-13"), changeFrequency: "yearly", priority: 0.4 },
     { path: "/futels-security", lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/founder", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
     { path: "/contact", lastModified: bangla, changeFrequency: "yearly", priority: 0.8 },

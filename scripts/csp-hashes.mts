@@ -75,6 +75,13 @@ if (rules.length < 10) {
   const files = walk(appDir);
   const byExtension: Record<string, number> = {};
   for (const f of files) byExtension[path.extname(f) || "(none)"] = (byExtension[path.extname(f) || "(none)"] ?? 0) + 1;
+  // Where else did the build put pages? (Vercel's build uses a different output layout.)
+  const all = walk(".next").filter((f) => !f.includes("node_modules") && !f.includes(`${path.sep}cache${path.sep}`) && !f.includes(`${path.sep}server${path.sep}app${path.sep}`));
+  const htmlAnywhere = all.filter((f) => f.endsWith(".html")).slice(0, 6);
+  const tree = (d: string) => { try { return readdirSync(d).slice(0, 25).join(","); } catch { return "(none)"; } };
+  console.error(`csp-hashes DIAG html-elsewhere=${htmlAnywhere.join(" | ")} output=${tree(".next/output")} adapter=${tree(".next/adapter")} output/static=${tree(".next/output/static")} output/functions=${tree(".next/output/functions")}`);
+  try { console.error("csp-hashes DIAG output/config.json=" + readFileSync(".next/output/config.json", "utf8").slice(0, 900)); } catch { /* none */ }
+  try { console.error("csp-hashes DIAG deterministic-manifest-head=" + readFileSync(".next/routes-manifest-deterministic.json", "utf8").slice(0, 400)); } catch { /* none */ }
   throw new Error(
     `csp-hashes: only ${rules.length} static pages found in ${appDir}; expected dozens. ` +
       `cwd=${process.cwd()} files=${files.length} byExtension=${JSON.stringify(byExtension)} ` +

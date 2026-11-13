@@ -4,7 +4,7 @@ import { PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
 
 // "/#…" so the links also work from the legal and trust pages.
 const LINKS: NavLink[] = [
-  { href: "/#product-finance", label: "Finance" },
+  { href: "/finance", label: "Finance" },
   { href: "/work", label: "Work" },
   { href: "/news", label: "News" },
   { href: "/#approach", label: "Approach" },

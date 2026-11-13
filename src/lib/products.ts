@@ -52,12 +52,12 @@ export const PRODUCT_LINES: Product[] = [
     key: "finance",
     name: "Futels Finance",
     brand: "Finance",
-    status: "planned",
-    href: "/#product-finance",
-    summary: "Invoices and payments for small businesses.",
+    status: "taking-projects",
+    href: "/finance",
+    summary: "Money planning and finance tools for small businesses.",
     description:
-      "Send invoices and get paid by card, bKash or Nagad, through trusted payment gateways like SSLCommerz. Your money never sits with Futels.",
-    cta: { label: "Get notified", href: "/#contact" },
+      "Budgets, cash flow, pricing and simple bookkeeping, planned with you. Finance software tools, like invoices paid by bKash or Nagad, are on the way.",
+    cta: { label: "See Futels Finance", href: "/finance" },
   },
   {
     key: "ai",

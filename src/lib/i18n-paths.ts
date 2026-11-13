@@ -4,7 +4,7 @@
 export type Lang = "en" | "bn";
 
 /** English pages that have a Bangla version under /bn (news posts too, under /news/…). */
-export const BN_PAGES = ["/", "/founder", "/work", "/futels-web", "/futels-security", "/contact", "/news", "/trust", "/privacy", "/terms", "/refund"];
+export const BN_PAGES = ["/", "/founder", "/work", "/futels-web", "/finance", "/futels-security", "/contact", "/news", "/trust", "/privacy", "/terms", "/refund"];
 
 export const hasBangla = (path: string) => BN_PAGES.includes(path) || path.startsWith("/news/");
 

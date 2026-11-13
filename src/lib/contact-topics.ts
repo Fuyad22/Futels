@@ -3,6 +3,7 @@
 export const CONTACT_TOPICS = {
   project: "Custom software for my business",
   web: "Improve my current website",
+  finance: "Finance planning or tools",
   product: "A Futels product",
   security: "A security check",
   support: "Help with my account",

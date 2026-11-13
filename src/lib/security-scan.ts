@@ -160,7 +160,13 @@ function requestOnce(url: URL, readBody = false): Promise<Hop> {
         }
         const chunks: Buffer[] = [];
         let size = 0;
+        let finished = false;
+        // Slow pages: read for a few seconds at most, then check what arrived.
+        const timer = setTimeout(() => done(), 4000);
         const done = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
           hop.body = Buffer.concat(chunks).toString("utf8");
           resolve(hop);
           res.destroy();
@@ -172,6 +178,7 @@ function requestOnce(url: URL, readBody = false): Promise<Hop> {
         });
         res.on("end", done);
         res.on("error", done);
+        res.on("close", done);
       },
     );
     req.on("timeout", () => req.destroy(new ScanError("timeout")));

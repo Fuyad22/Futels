@@ -69,8 +69,8 @@ export default async function DashboardPage() {
                 <CodeIcon className="h-5 w-5" />
               </span>
               <div className="flex-1">
-                <h2 id="build-title" className="font-display text-[1.05rem] font-semibold">Need a website or an app?</h2>
-                <p className="mt-0.5 text-[13.5px] text-muted">Futels builds and improves websites and apps for businesses.</p>
+                <h2 id="build-title" className="font-display text-[1.05rem] font-semibold">Need custom software?</h2>
+                <p className="mt-0.5 text-[13.5px] text-muted">Futels builds software tools made for how your business works.</p>
               </div>
               <a href={PROJECT_INQUIRY_HREF} className={buttonVariants({ variant: "secondary" })}>Start a project</a>
             </section>

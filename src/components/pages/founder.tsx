@@ -101,7 +101,7 @@ export function FounderPage({ lang }: { lang: Lang }) {
 
           <section className="work-cta" aria-labelledby="founder-cta">
             <h2 id="founder-cta">{t("Work with Futels")}</h2>
-            <p>{t("Need a website or an app? Tell us what you need, and we’ll tell you the cost and the time.")}</p>
+            <p>{t("Need a software tool made for your work? Tell us what you need, and we’ll tell you the cost and the time.")}</p>
             <a className="pill pill-dark pill-lg" href={to(PROJECT_INQUIRY_HREF)}>{t("Start a project")}</a>
             <p className="founder-contact">{t("Or write to")} <a href="mailto:support@futels.tech">support@futels.tech</a>.</p>
           </section>

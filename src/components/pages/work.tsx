@@ -64,8 +64,8 @@ export function WorkPage({ lang }: { lang: Lang }) {
           </p>
 
           <section className="work-cta" aria-labelledby="work-cta-title">
-            <h2 id="work-cta-title">{t("Need a website or an app?")}</h2>
-            <p>{t("Futels Developer builds websites, web apps and mobile apps for businesses. Tell us what you need, and we’ll tell you the cost and the time.")}</p>
+            <h2 id="work-cta-title">{t("Need custom software?")}</h2>
+            <p>{t("Futels Developer builds custom software tools for businesses: billing, stock, staff and reports, made to fit how you work. Tell us what you need, and we’ll tell you the cost and the time.")}</p>
             <a className="pill pill-dark pill-lg" href={href(lang, PROJECT_INQUIRY_HREF)}>{t("Start a project")}</a>
           </section>
         </div>

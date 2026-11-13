@@ -60,7 +60,7 @@ describe("contact form", () => {
     expect(fetchMock).toHaveBeenCalledOnce();
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toContain("formspree.io/f/");
-    expect(JSON.parse(String(init.body))).toMatchObject({ email: "rahim@example.com", about: "A new website or app" });
+    expect(JSON.parse(String(init.body))).toMatchObject({ email: "rahim@example.com", about: "Custom software for my business" });
   });
 
   it("leaves the Formspree copy to the browser when the page says it sends it", async () => {

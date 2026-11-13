@@ -29,7 +29,7 @@ export function ContactPage({ lang, defaultTopic, services = [] }: { lang: Lang;
             <p className="eyebrow">{t("Contact")}</p>
             <h1 className="legal-title">{t("Talk to us.")}</h1>
             <p className="legal-intro">
-              {t("Need a website or an app, want to fix the one you have, or have a question about a Futels product? Write to us below. A real person will reply.")}
+              {t("Need custom software for your business, want your website fixed, or have a question about a Futels product? Write to us below. A real person will reply.")}
             </p>
           </header>
 

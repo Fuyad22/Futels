@@ -247,7 +247,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <p className="eyebrow">{t("Get in touch")}</p>
               <h2 className="contact-title">{t("Talk to us.")}</h2>
               <p className="contact-sub">
-                {t("Want to know when a new Futels app opens? Leave your email below. Need a website or an app, or have a question?")}{" "}
+                {t("Want to know when a new Futels app opens? Leave your email below. Need custom software for your business, or have a question?")}{" "}
                 <a href={to("/contact")}>{t("Send us a message")}</a>.
               </p>
               <SignupForm lang={lang} />
@@ -297,7 +297,7 @@ const FAQ = [
     a: "Yes. We build websites, web apps and mobile apps for businesses. Email support@futels.tech and tell us what you need and when you need it.",
   },
   {
-    q: "How much does a website or app cost?",
+    q: "How much does custom software cost?",
     a: "It depends on what it needs to do, so there’s no fixed price. Tell us about your project and we’ll send a written quote with the cost and the time, before any work starts. Asking is free.",
   },
   {

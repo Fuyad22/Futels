@@ -89,9 +89,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Developer",
     status: "taking-projects",
     href: "/#product-developer",
-    summary: "Websites and apps, made for you.",
+    summary: "Custom software tools, made for your work.",
     description:
-      "Need a website or an app? Tell us what you want, and we’ll tell you the cost and the time before we start.",
+      "Need a software tool made just for your business? Billing, stock, staff, reports or anything your team does by hand. Tell us how you work, and we’ll tell you the cost and the time before we start.",
     cta: { label: "Start a project", href: PROJECT_INQUIRY_HREF },
     more: { label: "See past work", href: "/work" },
   },

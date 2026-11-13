@@ -62,9 +62,10 @@ export const BN: Record<string, string> = {
   "Free courses in Bangla, and easy tools for schools, madrasas, tutors and coaching centres: attendance, fees and exam results.":
     "বাংলায় বিনামূল্যের কোর্স, আর স্কুল, মাদ্রাসা, টিউটর ও কোচিং সেন্টারের জন্য সহজ টুল: হাজিরা, বেতন আর পরীক্ষার ফল।",
   "See Futels Education": "Futels Education দেখুন",
-  "Websites and apps, made for you.": "আপনার জন্য ওয়েবসাইট ও অ্যাপ বানাই।",
-  "Need a website or an app? Tell us what you want, and we’ll tell you the cost and the time before we start.":
-    "ওয়েবসাইট বা অ্যাপ লাগবে? কী চান বলুন, কাজ শুরুর আগেই আমরা খরচ আর সময় জানিয়ে দেব।",
+  "Custom software tools, made for your work.":
+    "আপনার কাজের জন্য বানানো নিজস্ব সফটওয়্যার।",
+  "Need a software tool made just for your business? Billing, stock, staff, reports or anything your team does by hand. Tell us how you work, and we’ll tell you the cost and the time before we start.":
+    "শুধু আপনার ব্যবসার জন্য একটা সফটওয়্যার লাগবে? বিল, স্টক, কর্মী, রিপোর্ট বা যে কাজ এখন হাতে করেন। কীভাবে কাজ করেন বলুন, কাজ শুরুর আগেই আমরা খরচ আর সময় জানিয়ে দেব।",
   "Start a project": "কাজ শুরু করুন",
   "See past work": "আগের কাজ দেখুন",
   "Make your website faster and easier to find.": "আপনার ওয়েবসাইটকে আরও দ্রুত আর সহজে খুঁজে পাওয়ার মতো করুন।",
@@ -128,8 +129,8 @@ export const BN: Record<string, string> = {
   "Questions people ask": "যা সবাই জানতে চান",
   "Get in touch": "যোগাযোগ",
   "Talk to us.": "কথা বলুন আমাদের সাথে।",
-  "Want to know when a new Futels app opens? Leave your email below. Need a website or an app, or have a question?":
-    "Futels-এর নতুন অ্যাপ এলে জানতে চান? নিচে ইমেইলটা দিয়ে রাখুন। ওয়েবসাইট বা অ্যাপ লাগবে, নাকি কিছু জানতে চান?",
+  "Want to know when a new Futels app opens? Leave your email below. Need custom software for your business, or have a question?":
+    "Futels-এর নতুন অ্যাপ এলে জানতে চান? নিচে ইমেইলটা দিয়ে রাখুন। ব্যবসার জন্য নিজস্ব সফটওয়্যার লাগবে, নাকি কিছু জানতে চান?",
   "Send us a message": "আমাদের লিখুন",
   "We won’t share your email or send spam. You can also write to us at": "আপনার ইমেইল কাউকে দেব না, অপ্রয়োজনীয় মেইলও পাঠাব না। চাইলে সরাসরি লিখতে পারেন",
   "Payment": "পেমেন্ট",
@@ -160,7 +161,7 @@ export const BN: Record<string, string> = {
   "Can Futels build something just for me?": "Futels কি শুধু আমার জন্য কিছু বানিয়ে দেবে?",
   "Yes. We build websites, web apps and mobile apps for businesses. Email support@futels.tech and tell us what you need and when you need it.":
     "হ্যাঁ। আমরা ব্যবসার জন্য ওয়েবসাইট, ওয়েব অ্যাপ আর মোবাইল অ্যাপ বানাই। কী লাগবে আর কবের মধ্যে লাগবে, লিখে পাঠান support@futels.tech-এ।",
-  "How much does a website or app cost?": "একটা ওয়েবসাইট বা অ্যাপ বানাতে কত খরচ?",
+  "How much does custom software cost?": "নিজস্ব সফটওয়্যার বানাতে কত খরচ?",
   "It depends on what it needs to do, so there’s no fixed price. Tell us about your project and we’ll send a written quote with the cost and the time, before any work starts. Asking is free.":
     "কী কী কাজ করতে হবে তার ওপর নির্ভর করে, তাই কোনো বাঁধা দাম নেই। আপনার কাজটা কী বলুন, কাজ শুরুর আগেই খরচ আর সময় লিখে জানিয়ে দেব। জিজ্ঞেস করতে কোনো টাকা লাগে না।",
   "Do you work with clients outside Bangladesh?": "বাংলাদেশের বাইরের কারো সাথে কাজ করেন?",
@@ -197,7 +198,8 @@ export const BN: Record<string, string> = {
   "See earlier projects, like a campus app and a live bus tracker, on the": "আগের কাজগুলো, যেমন ক্যাম্পাস অ্যাপ আর লাইভ বাস ট্র্যাকার, দেখতে পাবেন",
   "Work page": "আমাদের কাজ পেজে",
   "Work with Futels": "Futels-এর সাথে কাজ করুন",
-  "Need a website or an app? Tell us what you need, and we’ll tell you the cost and the time.": "ওয়েবসাইট বা অ্যাপ লাগবে? কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।",
+  "Need a software tool made for your work? Tell us what you need, and we’ll tell you the cost and the time.":
+    "আপনার কাজের জন্য নিজস্ব সফটওয়্যার লাগবে? কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।",
   "Or write to": "অথবা লিখুন",
 
   // ---- work
@@ -206,9 +208,10 @@ export const BN: Record<string, string> = {
     "Futels নতুন, তাই এখানে আছে এর প্রতিষ্ঠাতা ফুয়াদ হাসানের আগের কাজ: ক্যাম্পাসের কিছু অ্যাপ, যা এখন ব্যবহার হচ্ছে, আর বিশ্ববিদ্যালয়ের মেশিন লার্নিং প্রজেক্ট। ক্লায়েন্টের কাজ চালু হলে, তাঁদের অনুমতি নিয়ে এখানে দেখাব।",
   "More, including earlier coursework, on the": "আরও কাজ, পড়াশোনার প্রজেক্টসহ, আছে",
   "founder’s portfolio": "প্রতিষ্ঠাতার পোর্টফোলিওতে",
-  "Need a website or an app?": "ওয়েবসাইট বা অ্যাপ লাগবে?",
-  "Futels Developer builds websites, web apps and mobile apps for businesses. Tell us what you need, and we’ll tell you the cost and the time.":
-    "Futels Developer ব্যবসার জন্য ওয়েবসাইট, ওয়েব অ্যাপ আর মোবাইল অ্যাপ বানায়। কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।",
+  "Need custom software?":
+    "নিজস্ব সফটওয়্যার লাগবে?",
+  "Futels Developer builds custom software tools for businesses: billing, stock, staff and reports, made to fit how you work. Tell us what you need, and we’ll tell you the cost and the time.":
+    "Futels Developer ব্যবসার জন্য নিজস্ব সফটওয়্যার বানায়: বিল, স্টক, কর্মী আর রিপোর্টের হিসাব, আপনার কাজের ধরন মেনে। কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।",
   "Built with": "যা দিয়ে বানানো",
   "Live": "চালু আছে",
   "Code": "কোড",
@@ -261,7 +264,7 @@ export const BN: Record<string, string> = {
   "Google Analytics 4, or a privacy-friendly alternative": "Google Analytics 4, অথবা গোপনীয়তা রক্ষা করে এমন অন্য কিছু",
   "Track the actions that matter: enquiries, calls, orders": "যে কাজগুলো জরুরি সেগুলোর হিসাব: জিজ্ঞাসা, ফোন, অর্ডার",
   "A simple dashboard you can read without help": "নিজেই বুঝতে পারবেন এমন সহজ ড্যাশবোর্ড",
-  "Need a new website or app built? That’s": "নতুন ওয়েবসাইট বা অ্যাপ বানাতে চান? সেটা করে",
+  "Need custom software made for your business? That’s": "ব্যবসার জন্য নিজস্ব সফটওয়্যার বানাতে চান? সেটা করে",
   ": tell us what you need and we’ll quote the cost and the time.": "। কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।",
   "How it works": "কাজটা যেভাবে হয়",
   "Send us your website": "ওয়েবসাইটটা পাঠান",
@@ -509,8 +512,8 @@ export const BN: Record<string, string> = {
   "Google’s speed test is busy right now. Please try again in a few minutes.": "গুগলের গতি পরীক্ষা এখন ব্যস্ত। কয়েক মিনিট পর আবার চেষ্টা করুন।",
 
   // ---- contact
-  "Need a website or an app, want to fix the one you have, or have a question about a Futels product? Write to us below. A real person will reply.":
-    "ওয়েবসাইট বা অ্যাপ লাগবে, এখনকারটা ঠিক করাতে চান, নাকি Futels-এর কোনো অ্যাপ নিয়ে প্রশ্ন আছে? নিচে লিখুন। একজন মানুষই আপনাকে উত্তর দেবেন।",
+  "Need custom software for your business, want your website fixed, or have a question about a Futels product? Write to us below. A real person will reply.":
+    "ব্যবসার জন্য নিজস্ব সফটওয়্যার লাগবে, ওয়েবসাইট ঠিক করাতে চান, নাকি Futels-এর কোনো অ্যাপ নিয়ে প্রশ্ন আছে? নিচে লিখুন। একজন মানুষই আপনাকে উত্তর দেবেন।",
   "Thanks, your message is on its way.": "ধন্যবাদ, আপনার বার্তা আমাদের কাছে পৌঁছে গেছে।",
   "We read every message ourselves and will reply by email. You can also write to us at": "প্রতিটি বার্তা আমরা নিজেরাই পড়ি, আর ইমেইলে উত্তর দিই। চাইলে সরাসরিও লিখতে পারেন",
   "Your name": "আপনার নাম",
@@ -539,7 +542,8 @@ export const BN: Record<string, string> = {
   "For a project, we may ask a few questions about what it should do and when you need it.": "কাজ হলে, কী কী করতে হবে আর কবে লাগবে, সে নিয়ে কয়েকটা প্রশ্ন করতে পারি।",
   "You get a clear answer": "পরিষ্কার উত্তর পান",
   "For projects, a written quote with the cost and the time it takes, before any work starts.": "কাজের ক্ষেত্রে, শুরুর আগেই খরচ আর সময় লিখে জানিয়ে দিই।",
-  "A new website or app": "নতুন ওয়েবসাইট বা অ্যাপ",
+  "Custom software for my business":
+    "আমার ব্যবসার জন্য নিজস্ব সফটওয়্যার",
   "Improve my current website": "এখনকার ওয়েবসাইট ভালো করা",
   "A Futels product": "Futels-এর কোনো অ্যাপ",
   "A security check": "নিরাপত্তা পরীক্ষা",

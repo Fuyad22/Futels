@@ -1,7 +1,7 @@
 // Topics on the /contact form, shared by the form (client) and the action (server).
 // Links can preselect one with /contact?topic=<key>.
 export const CONTACT_TOPICS = {
-  project: "A new website or app",
+  project: "Custom software for my business",
   web: "Improve my current website",
   product: "A Futels product",
   security: "A security check",

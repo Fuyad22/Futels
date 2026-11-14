@@ -89,7 +89,8 @@ for (const [packageName, release] of Object.entries(releases).sort(([a], [b]) =>
 
 const text = `${JSON.stringify({ schema: 1, apps }, null, 2)}\n`;
 if (process.argv.includes("--check")) {
-  const current = existsSync(output) ? readFileSync(output, "utf8") : "";
+  // Git on Windows may turn line endings into CRLF; the content is what matters
+  const current = existsSync(output) ? readFileSync(output, "utf8").replace(/\r\n/g, "\n") : "";
   if (current !== text) {
     console.error("public/downloads/apps.json is out of date. Run: node scripts/app-manifest.mjs");
     process.exit(1);

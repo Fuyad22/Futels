@@ -155,14 +155,14 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
 
           <section aria-labelledby="sec-plans-title">
             <h2 id="sec-plans-title" className="fw-section-title">{t("Keep watching your website")}</h2>
-            <p className="sec-honest">
+            <p className="sec-honest sec-plans-intro">
               {t("A check shows one day. A monthly plan checks again and again, and emails you when something changes. Early access: tell us you want it and we’ll set it up for you.")}
             </p>
-            <div className="work-grid">
+            <div className="work-grid sec-plans">
               {SECURITY_PLANS.map((plan) => {
                 const action = planAction(plan);
                 return (
-                  <article key={plan.id} className="work-card">
+                  <article key={plan.id} className="work-card sec-plan">
                     <h3 className="work-name">{bn ? plan.name.bn : plan.name.en}</h3>
                     <p className="work-summary">
                       <strong>{taka(plan.priceBdt, bn)}</strong>
@@ -176,7 +176,7 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
                 );
               })}
             </div>
-            <p className="sec-permission">{t("Cancel any time. No contract.")}</p>
+            <p className="sec-plans-note">{t("Cancel any time. No contract.")}</p>
           </section>
 
           <section className="work-cta" aria-labelledby="sec-service-title">

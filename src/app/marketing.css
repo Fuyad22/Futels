@@ -2874,3 +2874,14 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 @media (max-width: 420px) {
   .futels-marketing .fin-help-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Futels Security monthly plans */
+.futels-marketing .sec-plans-intro { margin-bottom: 28px; }
+.futels-marketing .sec-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; align-items: stretch; }
+@media (max-width: 700px) { .futels-marketing .sec-plans { grid-template-columns: minmax(0, 1fr); } }
+.futels-marketing .sec-plan { display: flex; flex-direction: column; }
+.futels-marketing .sec-plan .work-name { margin-top: 0; }
+.futels-marketing .sec-plan .work-highlights { flex: 1; margin-bottom: 28px; }
+.futels-marketing .sec-plan .pill { align-self: stretch; text-align: center; justify-content: center; }
+.futels-marketing .sec-plans-note { margin: 18px 0 0; color: #6b6a70; font-size: 14px; }
+.futels-marketing .sec-plan:hover { translate: none; box-shadow: none; }

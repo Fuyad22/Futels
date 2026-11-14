@@ -13,11 +13,13 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
     ? [
         ["মেসেজ আর লিংক চেক", "সন্দেহজনক এসএমএস বা লিংক পেস্ট করুন, বা যেকোনো অ্যাপ থেকে “শেয়ার” করুন। অ্যাপ বলে দেয় নিরাপদ, সন্দেহজনক নাকি বিপজ্জনক, আর কেন। ভুয়া বিকাশ/নগদ লিংক, পিন বা ওটিপি চাওয়া, “আপনি জিতেছেন” আর “ভুল করে টাকা পাঠিয়েছি”-র গল্প ধরা পড়ে।"],
         ["অচেনা কল আটকান", "যে নম্বর থেকে প্রতারণার ফোন আসে, তালিকায় রাখুন। ওই নম্বরের কল বাজার আগেই কেটে যাবে, বা নীরব হয়ে থাকবে। চাইলে একটা দেশের সব নম্বর একবারে আটকানো যায়।"],
+        ["ফোন চেক করুন", "এক চাপে দেখে নিন স্ক্রিন লক আর নিরাপত্তা আপডেট ঠিক আছে কি না, কোন অ্যাপ আপনার এসএমএস, কন্টাক্ট বা লোকেশন দেখতে পারে, আর কোন অ্যাপ স্ক্রিন পড়ছে বা স্টোরের বাইরে থেকে এসেছে। প্রতিটা সমস্যার সাথে ঠিক করার বোতাম আছে।"],
         ["সব আপনার ফোনেই", "অ্যাপের ইন্টারনেট অনুমতিই নেই, তাই আপনার মেসেজ, লিংক বা নম্বর ফোনের বাইরে যেতে পারে না। অ্যাকাউন্ট লাগে না, বিজ্ঞাপন নেই।"],
       ]
     : [
         ["Check messages and links", "Paste a suspicious SMS or link, or share it from any app. The app says safe, suspicious or dangerous, and why. It catches fake bKash and Nagad links, requests for a PIN or OTP, “you have won” messages and “I sent money by mistake” stories."],
         ["Stop unwanted calls", "Add the numbers scammers call from. Calls from them are hung up before they ring, or silenced. You can also block every number from a country in one go."],
+        ["Check your phone", "One tap checks the phone itself (screen lock, security updates), which apps can read your SMS, contacts or location, and risky apps that read your screen or came from outside a store. Each problem comes with a button to fix it."],
         ["All on your phone", "The app has no internet permission, so your messages, links and numbers cannot leave your phone. No account, no ads."],
       ];
   const steps = bn
@@ -42,8 +44,8 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
             <h1 className="legal-title">{bn ? "প্রতারণা থেকে ফোন বাঁচান" : "Keep your phone safe from scams"}</h1>
             <p className="legal-intro">
               {bn
-                ? "Futels Shield বাংলায় বলে দেয় কোন মেসেজ বা লিংক প্রতারণা হতে পারে, আর অচেনা নম্বরের কল ফোনে বাজার আগেই আটকে দেয়। অ্যান্ড্রয়েডের জন্য, বিনামূল্যে।"
-                : "Futels Shield tells you, in Bangla, which messages and links may be scams, and stops calls from numbers you block before they ring. For Android, free."}
+                ? "Futels Shield বাংলায় বলে দেয় কোন মেসেজ বা লিংক প্রতারণা হতে পারে, ব্লক করা নম্বরের কল বাজার আগেই আটকে দেয়, আর ফোনের সেটিং ও অ্যাপ ঠিক আছে কি না দেখে দেয়। অ্যান্ড্রয়েডের জন্য, বিনামূল্যে।"
+                : "Futels Shield tells you, in Bangla, which messages and links may be scams, stops calls from numbers you block before they ring, and checks your phone's settings and apps. For Android, free."}
             </p>
           </header>
 

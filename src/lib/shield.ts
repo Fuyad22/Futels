@@ -4,7 +4,7 @@
 // Both are signed with the Futels Shield release key (certificate SHA-256 e0c6cd3e…8d8c28): updates only install over
 // an app signed with the same key, so that key (C:\Users\fuyad\.android\shield-release.jks) must never be lost.
 export const SHIELD_APK = {
-  version: "0.2.0",
-  main: { file: "/downloads/futels-shield.apk", size: "16 MB", sha256: "c7b418503076aad182b9eadcdf146fa41e0dd7fccb7a44d9f5d13b2f24a3d73f" },
-  older: { file: "/downloads/futels-shield-32bit.apk", size: "13.6 MB", sha256: "68ed323effbb08f2b2fcbb938e32645ac33ef6fe8ed5724bec77498740a7f5a2" },
+  version: "0.3.1",
+  main: { file: "/downloads/futels-shield.apk", size: "16.2 MB", sha256: "ccc8443a55d4bdaf22d98504dc4fe8166f55c6357b7aa66a92d80e69c0504d91" },
+  older: { file: "/downloads/futels-shield-32bit.apk", size: "13.6 MB", sha256: "dc101231fc27d8a523449151df0739f2571aec141616466abc67e4d8bf6d15b9" },
 };

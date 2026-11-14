@@ -12,7 +12,7 @@ function PrivacyEn() {
       lang="en"
       eyebrow="Futels Shield"
       title="Futels Shield privacy policy"
-      updated="13 November 2026"
+      updated="14 November 2026"
       intro="Futels Shield works on your phone. It does not send your messages, links or phone numbers anywhere. This page says exactly what it handles."
     >
       <h2>1. What the app handles</h2>
@@ -24,6 +24,11 @@ function PrivacyEn() {
         <li>
           <strong>Numbers you block.</strong> The list is kept on your phone, in the app&rsquo;s own private storage. Only
           the app can read it.
+        </li>
+        <li>
+          <strong>The list of apps on your phone.</strong> When you run the phone checkup, the app reads which apps are
+          installed and what each one is allowed to do (for example &ldquo;can read SMS&rdquo;). It does this on your phone to
+          build the report you see. Nothing is saved and nothing is sent anywhere.
         </li>
         <li>
           <strong>A log of calls the app handled.</strong> For each blocked or silenced call, the app keeps the number, the
@@ -39,7 +44,10 @@ function PrivacyEn() {
           <strong>It cannot use the internet.</strong> The app does not have Android&rsquo;s internet permission, so your
           phone itself would stop it from sending anything out.
         </li>
-        <li>It does not read your contacts, your text messages, your call history or your location.</li>
+        <li>
+          It never reads the contents of your contacts, text messages, call history or location. The phone checkup only looks
+          at which apps are allowed to.
+        </li>
         <li>It does not listen to or record calls.</li>
       </ul>
 
@@ -89,7 +97,7 @@ function PrivacyBn() {
       lang="bn"
       eyebrow="Futels Shield"
       title="Futels Shield-এর গোপনীয়তা নীতি"
-      updated="১৩ নভেম্বর ২০২৬"
+      updated="১৪ নভেম্বর ২০২৬"
       intro="Futels Shield আপনার ফোনের ভেতরেই কাজ করে। আপনার মেসেজ, লিংক বা ফোন নম্বর কোথাও পাঠায় না। অ্যাপ ঠিক কী কী নিয়ে কাজ করে, এই পেজে তা খুলে বলা আছে।"
       translatedFrom="/futels-shield/privacy"
     >
@@ -102,6 +110,11 @@ function PrivacyBn() {
         <li>
           <strong>আপনার ব্লক করা নম্বর।</strong> তালিকাটা আপনার ফোনে, অ্যাপের নিজস্ব গোপন জায়গায় থাকে। শুধু অ্যাপ নিজে সেটা পড়তে
           পারে।
+        </li>
+        <li>
+          <strong>আপনার ফোনে থাকা অ্যাপের তালিকা।</strong> ফোন চেক চালালে অ্যাপ দেখে কোন কোন অ্যাপ ইনস্টল করা আছে আর কোনটা কী করার
+          অনুমতি পেয়েছে (যেমন “এসএমএস পড়তে পারে”)। আপনি যে রিপোর্ট দেখেন, সেটা বানাতেই এটা ফোনের ভেতরে করা হয়। কিছু জমানো হয় না,
+          কোথাও পাঠানোও হয় না।
         </li>
         <li>
           <strong>অ্যাপ যে কলগুলো আটকেছে তার তালিকা।</strong> কেটে দেওয়া বা নীরব করা প্রতিটা কলের নম্বর, সময় আর কী করা হয়েছে, শেষ
@@ -117,7 +130,9 @@ function PrivacyBn() {
           <strong>অ্যাপ ইন্টারনেট ব্যবহার করতে পারে না।</strong> অ্যাপটার অ্যান্ড্রয়েডের ইন্টারনেট অনুমতিই নেই, তাই কিছু পাঠাতে চাইলেও
           আপনার ফোন নিজেই তা আটকে দেবে।
         </li>
-        <li>আপনার কন্টাক্ট, এসএমএস, কল হিস্টরি বা লোকেশন পড়ে না।</li>
+        <li>
+          আপনার কন্টাক্ট, এসএমএস, কল হিস্টরি বা লোকেশনের ভেতরের কিছু পড়ে না। ফোন চেক শুধু দেখে কোন অ্যাপ এগুলো পড়ার অনুমতি পেয়েছে।
+        </li>
         <li>কল শোনে না, রেকর্ডও করে না।</li>
       </ul>
 

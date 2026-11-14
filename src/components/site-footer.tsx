@@ -5,6 +5,7 @@ import { LogoMark } from "@/components/logo";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES } from "@/lib/products";
 import { SOCIAL_LINKS } from "@/lib/social";
+import { storeSiteLink } from "@/lib/store-host";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon };
 
@@ -53,9 +54,10 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 ];
 
 /** Site-wide footer for the marketing, legal and trust pages, in English or Bangla. */
-export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
+/** `origin`: set on the store's own address, so links to the rest of the site point back to the main site. */
+export function SiteFooter({ lang = "en", origin }: { lang?: Lang; origin?: string }) {
   const t = translator(lang);
-  const to = (path: string) => href(lang, path);
+  const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const other: Lang = lang === "bn" ? "en" : "bn";
   return (
     <footer className="site-footer">
@@ -83,7 +85,7 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
               <ul>
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    {isAppPage(link.href) ? <Link href={to(link.href)}>{t(link.label)}</Link> : <a href={link.href}>{t(link.label)}</a>}
+                    {isAppPage(link.href) ? <Link href={to(link.href)}>{t(link.label)}</Link> : <a href={storeSiteLink(link.href, origin)}>{t(link.label)}</a>}
                   </li>
                 ))}
               </ul>

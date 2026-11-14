@@ -5,6 +5,7 @@ import { SiteNav } from "@/components/site-nav";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
+import { STORE_ORIGIN, storeSiteLink } from "@/lib/store-host";
 import { getAction, isFree, STORE_APPS, taka, type StoreApp } from "@/lib/store";
 import "@/app/marketing.css";
 
@@ -35,14 +36,14 @@ function platformLabel(app: StoreApp, bn: boolean) {
   return bn ? "ওয়েব অ্যাপ" : "Web app";
 }
 
-function storeJsonLd(lang: Lang) {
+function storeJsonLd(lang: Lang, onStoreHost: boolean) {
   const url = siteUrl();
   const bn = lang === "bn";
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: bn ? "Futels স্টোর" : "Futels Store",
-    url: `${url}${bn ? "/bn/store" : "/store"}`,
+    url: onStoreHost ? `${STORE_ORIGIN}${bn ? "/bn" : ""}` : `${url}${bn ? "/bn/store" : "/store"}`,
     isPartOf: { "@id": `${url}/#website` },
     mainEntity: {
       "@type": "ItemList",
@@ -64,11 +65,11 @@ function storeJsonLd(lang: Lang) {
   };
 }
 
-function AppCard({ app, lang }: { app: StoreApp; lang: Lang }) {
+function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: string }) {
   const bn = lang === "bn";
   const Icon = ICONS[app.icon];
   const action = getAction(app);
-  const to = (path: string) => href(lang, path);
+  const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const free = isFree(app);
   return (
     <article id={app.slug} className="work-card store-card" data-price={free ? "free" : "paid"} data-platforms={app.platforms.join(" ")}>
@@ -101,10 +102,11 @@ function AppCard({ app, lang }: { app: StoreApp; lang: Lang }) {
 }
 
 /** Futels Store: the apps and software Futels gives away or sells, in English (/store) or Bangla (/bn/store). */
-export function StorePage({ lang }: { lang: Lang }) {
+/** `origin`: set only when shown at store.futels.com (see lib/store-host.ts): every link out of the store then points to the main site. */
+export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
   const t = translator(lang);
   const bn = lang === "bn";
-  const to = (path: string) => href(lang, path);
+  const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const hasPaid = STORE_APPS.some((app) => !isFree(app));
   const installSteps = bn
     ? [
@@ -121,9 +123,9 @@ export function StorePage({ lang }: { lang: Lang }) {
     <div className="futels-marketing" lang={lang}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd(lang)).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd(lang, Boolean(origin))).replace(/</g, "\\u003c") }}
       />
-      <SiteNav lang={lang} />
+      <SiteNav lang={lang} origin={origin} />
       <main id="top" className="band band-light legal-sec">
         <div className="wrap">
           <header className="work-head">
@@ -149,7 +151,7 @@ export function StorePage({ lang }: { lang: Lang }) {
             </div>
 
             <div className="work-grid store-grid">
-              {STORE_APPS.map((app) => <AppCard key={app.slug} app={app} lang={lang} />)}
+              {STORE_APPS.map((app) => <AppCard key={app.slug} app={app} lang={lang} origin={origin} />)}
             </div>
 
             {!hasPaid && (
@@ -199,7 +201,7 @@ export function StorePage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} origin={origin} />
     </div>
   );
 }

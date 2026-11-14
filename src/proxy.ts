@@ -1,5 +1,6 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+import { MAIN_ORIGIN, STORE_HOST } from "@/lib/store-host";
 import { zoneOrigin } from "@/lib/zones";
 
 // Clerk reads the session on every request. Each private page and action checks it
@@ -9,7 +10,31 @@ import { zoneOrigin } from "@/lib/zones";
 // Bangla pages (/bn/…) open only from the বাংলা switch or a Bangla link.
 const clerk = clerkMiddleware({ signInUrl: "/login", signUpUrl: "/signup" });
 
+// store.futels.com shows the Futels Store at its root, through the internal pages /store-site and
+// /store-site/bn (the same store, with links back to www.futels.com). Any other page asked for on
+// the store address is sent to the same page on www.futels.com. (Files, like APK downloads, never
+// reach the proxy.)
+function storeHost(request: NextRequest) {
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  if (host !== STORE_HOST) return null;
+  const { pathname, search } = request.nextUrl;
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (path === "/") return NextResponse.rewrite(new URL(`/store-site${search}`, request.url));
+  if (path === "/bn") return NextResponse.rewrite(new URL(`/store-site/bn${search}`, request.url));
+  if (path === "/store" || path === "/store-site") return NextResponse.redirect(new URL(`/${search}`, request.url), 308);
+  if (path === "/bn/store" || path === "/store-site/bn") return NextResponse.redirect(new URL(`/bn${search}`, request.url), 308);
+  return NextResponse.redirect(`${MAIN_ORIGIN}${pathname}${search}`, 307);
+}
+
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  const store = storeHost(request);
+  if (store) return store;
+  // The internal store pages only exist for the store address; anywhere else they are just /store.
+  const { pathname } = request.nextUrl;
+  if (pathname === "/store-site" || pathname === "/store-site/bn") {
+    return NextResponse.redirect(new URL(pathname === "/store-site" ? "/store" : "/bn/store", request.url), 308);
+  }
+
   // Link prefetches inside Futels Education and Futels AI ("segment prefetches", marked by the
   // next-router-segment-prefetch header) came back 404 through the next.config.ts rewrites:
   // Vercel answered them from this app instead of forwarding them. Forwarded from here, the

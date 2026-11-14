@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import { ProductName, Wordmark } from "@/components/logo";
 import { href, switchHref, type Lang } from "@/lib/i18n-paths";
 import type { ProductStatus } from "@/lib/products";
+import { storeSiteLink } from "@/lib/store-host";
 
 // The site's top bar. Its text arrives already translated (see site-nav.tsx), so the
 // Bangla dictionary stays on the server.
@@ -38,7 +39,7 @@ function hasSignInCookie() {
   });
 }
 
-export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: NavLabels; links: NavLink[]; products: NavProduct[] }) {
+export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; labels: NavLabels; links: NavLink[]; products: NavProduct[]; origin?: string }) {
   const [productOpen, setProductOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -49,8 +50,11 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
   const mainRef = useRef<HTMLElement>(null);
   const glassRef = useRef<HTMLSpanElement>(null);
   const other: Lang = lang === "bn" ? "en" : "bn";
-  const switchTo = switchHref(pathname, other);
+  // On the store's own address the language switch stays on the store: its root is the English store, /bn the Bangla one.
+  const switchTo = origin ? (other === "bn" ? "/bn" : "/") : switchHref(pathname, other);
   const switchLabel = other === "bn" ? "বাংলা" : "English";
+  // On the store's own address (see lib/store-host.ts) links to the rest of the site are absolute.
+  const h = (path: string) => storeSiteLink(path, origin);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -130,7 +134,7 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
       data-floating={scrolled && !productOpen && !mobileOpen ? "" : undefined}
     >
       <div className="nav-bar">
-        <Link className="brand" href={href(lang, "/")} aria-label={labels.home} onClick={close}>
+        <Link className="brand" href={h(href(lang, "/"))} aria-label={labels.home} onClick={close}>
           <Wordmark size={19} />
         </Link>
 
@@ -161,11 +165,11 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
             {switchLabel}
           </Link>
           {signedIn ? (
-            <Link className="nav-login" href="/dashboard" onClick={close}>{labels.dashboard}</Link>
+            <Link className="nav-login" href={h("/dashboard")} onClick={close}>{labels.dashboard}</Link>
           ) : (
-            <Link className="nav-login" href="/login" onClick={close}>{labels.logIn}</Link>
+            <Link className="nav-login" href={h("/login")} onClick={close}>{labels.logIn}</Link>
           )}
-          <Link className="pill pill-dark nav-cta" href={href(lang, "/contact")} onClick={close}>
+          <Link className="pill pill-dark nav-cta" href={h(href(lang, "/contact"))} onClick={close}>
             {labels.contactUs}
           </Link>
           <button
@@ -188,7 +192,7 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
         <div className="panel-inner">
           <div className="panel-intro">
             <p className="panel-title">{labels.tagline}</p>
-            <Link className="pill pill-soft" href={href(lang, "/#tools")} onClick={close}>{labels.allProducts}</Link>
+            <Link className="pill pill-soft" href={h(href(lang, "/#tools"))} onClick={close}>{labels.allProducts}</Link>
           </div>
           <div className="panel-list">
             <p className="panel-label">{labels.products}</p>
@@ -228,14 +232,14 @@ export function NavBar({ lang, labels, links, products }: { lang: Lang; labels: 
           {links.map((link) => (
             <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>
           ))}
-          <li><Link href={href(lang, "/contact")} onClick={close}>{labels.contact}</Link></li>
+          <li><Link href={h(href(lang, "/contact"))} onClick={close}>{labels.contact}</Link></li>
           {signedIn ? (
-            <li><Link href="/dashboard" onClick={close}>{labels.dashboard}</Link></li>
+            <li><Link href={h("/dashboard")} onClick={close}>{labels.dashboard}</Link></li>
           ) : (
-            <li><Link href="/login" onClick={close}>{labels.logIn}</Link></li>
+            <li><Link href={h("/login")} onClick={close}>{labels.logIn}</Link></li>
           )}
         </ul>
-        <Link className="pill pill-dark sheet-cta" href={href(lang, "/contact")} onClick={close}>{labels.contactUs}</Link>
+        <Link className="pill pill-dark sheet-cta" href={h(href(lang, "/contact"))} onClick={close}>{labels.contactUs}</Link>
       </div>
     </header>
     </>

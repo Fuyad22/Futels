@@ -1,6 +1,7 @@
 import { NavBar, type NavLabels, type NavLink, type NavProduct } from "@/components/nav-bar";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
+import { storeSiteLink } from "@/lib/store-host";
 
 // "/#…" so the links also work from the legal and trust pages.
 const LINKS: NavLink[] = [
@@ -14,7 +15,8 @@ const LINKS: NavLink[] = [
 ];
 
 /** The site's top bar in English or Bangla: translates here on the server, renders in NavBar. */
-export function SiteNav({ lang = "en" }: { lang?: Lang }) {
+/** `origin`: set on the store's own address, so links to the rest of the site point back to the main site. */
+export function SiteNav({ lang = "en", origin }: { lang?: Lang; origin?: string }) {
   const t = translator(lang);
   const labels: NavLabels = {
     home: t("Futels home"),
@@ -30,7 +32,7 @@ export function SiteNav({ lang = "en" }: { lang?: Lang }) {
     openMenu: t("Open menu"),
     closeMenu: t("Close menu"),
   };
-  const links = LINKS.map((link) => ({ href: href(lang, link.href), label: t(link.label) }));
+  const links = LINKS.map((link) => ({ href: storeSiteLink(href(lang, link.href), origin), label: t(link.label) }));
   const products: NavProduct[] = PRODUCT_LINES.map((product) => ({
     key: product.key,
     name: product.name,
@@ -38,7 +40,7 @@ export function SiteNav({ lang = "en" }: { lang?: Lang }) {
     status: product.status,
     statusLabel: t(STATUS_LABEL[product.status]),
     summary: t(product.summary),
-    href: href(lang, product.href),
+    href: storeSiteLink(href(lang, product.href), origin),
   }));
-  return <NavBar lang={lang} labels={labels} links={links} products={products} />;
+  return <NavBar lang={lang} labels={labels} links={links} products={products} origin={origin} />;
 }

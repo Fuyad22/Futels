@@ -2783,15 +2783,12 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 
 .futels-marketing .store-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .futels-marketing .store-icon {
-  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px;
-  background: var(--soft); color: #121212;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  display: block; width: 56px; height: 56px; border-radius: 15px; overflow: hidden; flex: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 6px 14px -8px rgba(20, 20, 30, 0.35);
   transition: transform 0.4s var(--ease-out);
 }
-.futels-marketing .store-icon svg { width: 28px; height: 28px; }
-.futels-marketing .store-icon[data-tone="ink"] { background: #121212; color: #ffffff; box-shadow: none; }
-.futels-marketing .store-icon[data-tone="sage"] { background: var(--mkt-sage); color: #ffffff; box-shadow: none; }
-.futels-marketing .store-icon[data-tone="brass"] { background: var(--mkt-brass); color: #ffffff; box-shadow: none; }
+.futels-marketing .store-icon img { display: block; width: 100%; height: 100%; }
 .futels-marketing .store-card:hover .store-icon { transform: scale(1.06) rotate(-3deg); }
 .futels-marketing .store-price {
   flex: none; padding: 4px 12px; border-radius: 999px; background: #121212; color: #ffffff;

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F3F5"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2CEE3"/><stop offset="1" stop-color="#AEBDDA"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#748BB0"/><stop offset="1" stop-color="#56719F"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A5674"/><stop offset="1" stop-color="#27365A"/></linearGradient>
+<linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#56719F"/><stop offset="1" stop-color="#27365A"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#27365A" flood-opacity=".38"/></filter>
+
+</defs>
+<rect width="100" height="100" fill="url(#bg)"/>
+<path d="M34 46 V36 C34 26 41 19 50 19 C59 19 66 26 66 36 V46" fill="none" stroke="url(#l)" stroke-width="9" stroke-linecap="round"/><rect x="21" y="43" width="58" height="42" rx="12" fill="url(#md)" filter="url(#sh)"/><rect x="46" y="54" width="8" height="20" rx="4" fill="#fff" />
+</svg>

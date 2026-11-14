@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon, CapIcon, LeafIcon, LockIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { href, translator, type Lang } from "@/lib/i18n";
@@ -9,7 +9,6 @@ import { STORE_ORIGIN, storeSiteLink } from "@/lib/store-host";
 import { getAction, isFree, priceLabel, STORE_APPS, type StoreApp } from "@/lib/store";
 import "@/app/marketing.css";
 
-const ICONS = { shield: ShieldIcon, leaf: LeafIcon, sparkle: SparkleIcon, cap: CapIcon, lock: LockIcon };
 
 // The other Futels apps (Education, AI, Agriculture) are separate apps, so they and files need a
 // plain <a>; this app's own pages use next/link.
@@ -67,7 +66,6 @@ function storeJsonLd(lang: Lang, onStoreHost: boolean) {
 
 function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: string }) {
   const bn = lang === "bn";
-  const Icon = ICONS[app.icon];
   const action = getAction(app);
   const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const free = isFree(app);
@@ -75,7 +73,11 @@ function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: st
   return (
     <article id={app.slug} className="work-card store-card" data-price={free ? "free" : "paid"} data-platforms={app.platforms.join(" ")}>
       <div className="store-card-top">
-        <span className="store-icon" data-tone={app.tone}><Icon /></span>
+        {/* The product's own icon (public/icons/products, drawn in brand/app-icons): the same one the Android app wears. */}
+        <span className="store-icon">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG; next/image adds nothing here */}
+          <img src={`/icons/products/${app.slug}.svg`} alt="" width={56} height={56} loading="lazy" decoding="async" />
+        </span>
         <span className={`store-price${free ? " store-price-free" : ""}`} title={price.yearly}>{free ? (bn ? "ফ্রি" : "Free") : price.main}</span>
       </div>
       <h2 className="work-name">{app.name}</h2>

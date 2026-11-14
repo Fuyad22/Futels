@@ -110,12 +110,12 @@ export function StorePage({ lang }: { lang: Lang }) {
     ? [
         "“নামান” চাপুন। ফাইলটা আপনার ফোনে নেমে যাবে।",
         "ফাইলটা খুলুন। ফোন জানতে চাইলে এই উৎস থেকে ইনস্টলের অনুমতি দিন।",
-        "অ্যাপ খুলে ব্যবহার শুরু করুন। নতুন সংস্করণ এলে নতুন ফাইলটা নামিয়ে আগেরটার ওপর ইনস্টল করুন।",
+        "অ্যাপ খুলে ব্যবহার শুরু করুন। পরে আপডেট করতে অ্যাপের ভেতরে আপডেটের বোতাম থাকলে সেটা চাপুন। না থাকলে নতুন ফাইলটা নামিয়ে আগেরটার ওপর ইনস্টল করুন।",
       ]
     : [
         "Tap Download. The file saves to your phone.",
         "Open the file. If your phone asks, allow installing from this source.",
-        "Open the app and start using it. For a new version, download the new file and install it over the old one.",
+        "Open the app and start using it. To update later, tap the update button inside the app if it has one. If not, download the new file and install it over the old one.",
       ];
   return (
     <div className="futels-marketing" lang={lang}>

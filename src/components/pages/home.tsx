@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { SignupForm } from "@/components/signup-form";
@@ -11,12 +11,42 @@ import { PaymentCard } from "@/components/payment-card";
 import { RiceLeaf } from "@/components/rice-leaf";
 import { ArrowRightIcon, CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
 import { PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
+import { STORE_APPS } from "@/lib/store";
 import { FOUNDER, founderPersonJsonLd } from "@/lib/founder";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
+
+// The home page leads with the two main products, shown with a real screen from each app.
+const MAIN_PRODUCTS = [
+  { key: "ai", screen: "/screens/futels-ai.webp", sample: false },
+  { key: "education", screen: "/screens/futels-education.webp", sample: true },
+] as const;
+const productLine = (key: Product["key"]) => PRODUCT_LINES.find((product) => product.key === key)!;
+
+/** "Futels Education" as on the sub-brand's own logo: Futels in ink, the product name in grey. */
+function Lockup({ name }: { name: string }) {
+  const [first, ...rest] = name.split(" ");
+  return rest.length ? <>{first} <span className="prod-sub">{rest.join(" ")}</span></> : <>{name}</>;
+}
+
+/** A smaller product card: status, name, one line, a link, and a picture on the right. */
+function ProductSmall({ product, lang, delay, children }: { product: Product; lang: Lang; delay: number; children: ReactNode }) {
+  const t = translator(lang);
+  return (
+    <article id={product.href.split("#")[1]} className="prod-card prod-small" data-reveal style={order(delay)}>
+      <div className="prod-text">
+        <span className={`tool-chip chip-${product.status}`}>{t(STATUS_LABEL[product.status])}</span>
+        <h3 className="prod-name"><Lockup name={product.name} /></h3>
+        <p className="prod-desc">{t(product.summary)}</p>
+        <a className="tool-link" href={href(lang, product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
+      </div>
+      {children}
+    </article>
+  );
+}
 
 const INTRO =
   "We’re a software company in Bangladesh, and we do two things. We build our own software products (SaaS), like Futels Education and Futels Finance. And we build and train AI models: Futels AI, which works in Bangla and English, and the rice disease checker for farmers are our own. If a business needs its own AI, we build that too.";
@@ -25,6 +55,8 @@ const INTRO =
 export function HomePage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const to = (path: string) => href(lang, path);
+  const bn = lang === "bn";
+  const shield = STORE_APPS.find((app) => app.slug === "futels-shield");
   return (
     <div className="futels-marketing" lang={lang}>
       <script
@@ -82,24 +114,68 @@ export function HomePage({ lang }: { lang: Lang }) {
               <p className="section-sub">{t("Some are ready to use today. Some are still being built. Each card tells you which.")}</p>
             </div>
 
-            <div className="tools-grid">
-              {PRODUCT_LINES.map((product, i) => (
-                <article key={product.key} id={product.href.split("#")[1]} className="tool-card" data-reveal style={order(i)}>
-                  <div className="tool-media" aria-hidden="true">
-                    <span className={`tool-chip chip-${product.status}`}>{t(STATUS_LABEL[product.status])}</span>
-                    <ProductArt kind={product.key} lang={lang} />
-                  </div>
-                  <div className="tool-body">
-                    <h3 className="tool-name">{product.name}</h3>
-                    <p className="tool-desc">{t(product.description)}</p>
-                    <div className="tool-links">
+            {/* The two main products, each with a real screen from the app */}
+            <div className="prod-main">
+              {MAIN_PRODUCTS.map(({ key, screen, sample }, i) => {
+                const product = productLine(key);
+                return (
+                  <article key={key} id={product.href.split("#")[1]} className="prod-card prod-big" data-reveal style={order(i)}>
+                    <div className="prod-text">
+                      <span className={`tool-chip chip-${product.status}`}>{t(STATUS_LABEL[product.status])}</span>
+                      <h3 className="prod-name"><Lockup name={product.name} /></h3>
+                      <p className="prod-desc">{t(product.description)}</p>
                       <a className="tool-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
-                      {product.more && <a className="tool-link" href={to(product.more.href)}>{t(product.more.label)} <ChevronRightIcon /></a>}
                     </div>
-                  </div>
-                </article>
-              ))}
+                    <div className="prod-phone" aria-hidden="true">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, lazy-loaded */}
+                      <img src={screen} alt="" width={260} height={480} loading="lazy" decoding="async" />
+                    </div>
+                    {sample && <span className="prod-note">{t("Sample data")}</span>}
+                  </article>
+                );
+              })}
             </div>
+
+            {/* Apps and the planning service */}
+            <div className="prod-more">
+              <ProductSmall product={productLine("agriculture")} lang={lang} delay={2}>
+                <div className="prod-phone" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, lazy-loaded */}
+                  <img src="/screens/fosholbondhu.webp" alt="" width={260} height={480} loading="lazy" decoding="async" />
+                </div>
+              </ProductSmall>
+              {shield && (
+                <article className="prod-card prod-small" data-reveal style={order(3)}>
+                  <div className="prod-text">
+                    <span className="tool-chip chip-in-development">{bn ? "ফ্রি অ্যাপ" : "Free app"}</span>
+                    <h3 className="prod-name"><Lockup name={shield.name} /></h3>
+                    <p className="prod-desc">{shield.tagline[lang]}</p>
+                    <Link className="tool-link" href={to("/futels-shield")}>{bn ? "বিস্তারিত দেখুন" : "See the app"} <ChevronRightIcon /></Link>
+                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+                  <img className="prod-icon" src="/icons/products/futels-shield.svg" alt="" width={112} height={112} loading="lazy" />
+                </article>
+              )}
+              <ProductSmall product={productLine("finance")} lang={lang} delay={4}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+                <img className="prod-icon" src="/icons/products/futels-finance.svg" alt="" width={112} height={112} loading="lazy" />
+              </ProductSmall>
+            </div>
+
+            {/* Services: one line each */}
+            <h3 className="prod-services-title" data-reveal>{t("Services")}</h3>
+            <ul className="prod-services" data-reveal>
+              {(["developer", "web", "security"] as const).map((key) => {
+                const product = productLine(key);
+                return (
+                  <li key={key} id={product.href.split("#")[1]}>
+                    <span className="prod-service-name"><Lockup name={product.name} /></span>
+                    <span className="prod-service-desc">{t(product.summary)}</span>
+                    <a className="tool-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 

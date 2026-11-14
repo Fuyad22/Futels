@@ -95,6 +95,8 @@ export const BN: Record<string, string> = {
   "We’re a software company in Bangladesh, and we do two things. We build our own software products (SaaS), like Futels Education and Futels Finance. And we build and train AI models: Futels AI, which works in Bangla and English, and the rice disease checker for farmers are our own. If a business needs its own AI, we build that too.":
     "আমরা বাংলাদেশের একটি সফটওয়্যার কোম্পানি, আমাদের মূল কাজ দুটো। এক, নিজেদের সফটওয়্যার (SaaS) বানানো, যেমন Futels Education আর Futels Finance। দুই, AI মডেল বানানো আর ট্রেনিং দেওয়া: বাংলা-ইংরেজির Futels AI আর কৃষকের জন্য ধানের রোগ চেনার মডেল আমাদের নিজেদের বানানো। কোনো প্রতিষ্ঠানের নিজস্ব AI লাগলে, সেটাও আমরা বানিয়ে দিই।",
   "Our products": "আমাদের অ্যাপ ও সেবা",
+  "Services": "সেবা",
+  "Sample data": "নমুনা তথ্য",
   "Some are ready to use today. Some are still being built. Each card tells you which.":
     "কিছু আজই ব্যবহার করতে পারবেন, কিছু এখনো তৈরি হচ্ছে। কোনটা কোন অবস্থায় আছে, কার্ডেই লেখা আছে।",
   "How we work": "যেভাবে কাজ করি",

@@ -2890,3 +2890,51 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   width: 40px; height: 40px; border-radius: 11px; flex: none;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 6px 14px -8px rgba(20, 20, 30, 0.35);
 }
+
+/* ===== home: products with real app screens (replaces the drawn cards) ===== */
+.futels-marketing .prod-main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.futels-marketing .prod-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+.futels-marketing .prod-card { position: relative; display: flex; gap: 12px; overflow: hidden; border-radius: 30px; background: var(--soft); scroll-margin-top: 96px; }
+.futels-marketing .prod-big { min-height: 430px; padding: 34px 0 0 36px; }
+.futels-marketing .prod-small { min-height: 300px; padding: 28px 0 0 30px; }
+.futels-marketing .prod-text { display: flex; flex-direction: column; align-items: flex-start; flex: 1 1 0; min-width: 0; padding-bottom: 30px; }
+.futels-marketing .prod-text .tool-chip { position: static; }
+.futels-marketing .prod-name { margin: 18px 0 8px; font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-size: 30px; font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; }
+.futels-marketing .prod-small .prod-name { margin-top: 14px; font-size: 24px; }
+.futels-marketing .prod-sub { color: #77767c; font-weight: 400; }
+.futels-marketing .prod-desc { margin: 0 0 18px; color: #55545a; font-size: 16.5px; line-height: 1.5; }
+.futels-marketing .prod-small .prod-desc { font-size: 15px; }
+.futels-marketing .prod-text .tool-link { margin-top: auto; }
+.futels-marketing .prod-phone {
+  flex: none; align-self: flex-end; width: 236px; height: 390px; margin-right: 40px; overflow: hidden;
+  border: 9px solid #151515; border-bottom: 0; border-radius: 38px 38px 0 0; background: #fff;
+  box-shadow: 0 30px 60px -20px rgba(21, 21, 21, 0.4);
+  transition: transform 0.5s var(--ease-out);
+}
+.futels-marketing .prod-phone img { display: block; width: 100%; height: auto; }
+.futels-marketing .prod-small .prod-phone { width: 128px; height: 236px; margin-right: 24px; border-width: 6px; border-radius: 24px 24px 0 0; }
+.futels-marketing .prod-icon { flex: none; align-self: center; width: 112px; height: 112px; margin: 0 28px 28px 0; border-radius: 26px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 18px 34px -16px rgba(20, 20, 30, 0.4); transition: transform 0.5s var(--ease-out); }
+.futels-marketing .prod-note { position: absolute; right: 52px; bottom: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(21, 21, 21, 0.74); color: #fff; font-size: 11.5px; }
+@media (hover: hover) and (pointer: fine) {
+  .futels-marketing .prod-card:hover .prod-phone { transform: translateY(-8px); }
+  .futels-marketing .prod-card:hover .prod-icon { transform: scale(1.05) rotate(-3deg); }
+}
+.futels-marketing .prod-services-title { margin: 56px 0 0; font-family: var(--font-bengali), var(--font-google-sans-flex), sans-serif; font-size: 30px; font-weight: 500; letter-spacing: -0.025em; }
+.futels-marketing .prod-services { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid rgba(0, 0, 0, 0.09); }
+.futels-marketing .prod-services li { display: grid; grid-template-columns: 230px 1fr auto; gap: 24px; align-items: center; padding: 20px 4px; border-bottom: 1px solid rgba(0, 0, 0, 0.09); scroll-margin-top: 96px; }
+.futels-marketing .prod-service-name { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
+.futels-marketing .prod-service-desc { color: #55545a; font-size: 16px; }
+@media (max-width: 1000px) {
+  .futels-marketing .prod-main { grid-template-columns: 1fr; }
+  .futels-marketing .prod-more { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .futels-marketing .prod-more { grid-template-columns: 1fr; }
+  .futels-marketing .prod-big { flex-direction: column; min-height: 0; padding: 26px 24px 0; }
+  .futels-marketing .prod-big .prod-text { padding-bottom: 22px; }
+  .futels-marketing .prod-big .prod-phone { align-self: center; width: 220px; height: 300px; margin: 0; }
+  .futels-marketing .prod-note { right: 16px; }
+  .futels-marketing .prod-small { padding: 24px 0 0 24px; min-height: 260px; }
+  .futels-marketing .prod-services li { grid-template-columns: 1fr; gap: 6px; padding: 18px 2px; }
+}
+.futels-marketing .prod-small .prod-text .tool-link { font-size: 15px; white-space: nowrap; }

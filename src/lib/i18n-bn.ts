@@ -65,8 +65,8 @@ export const BN: Record<string, string> = {
   "See Futels Education": "Futels Education দেখুন",
   "Custom software tools, made for your work.":
     "আপনার কাজের জন্য বানানো নিজস্ব সফটওয়্যার।",
-  "Need a software tool made just for your business? Billing, stock, staff, reports or anything your team does by hand. Tell us how you work, and we’ll tell you the cost and the time before we start.":
-    "শুধু আপনার ব্যবসার জন্য একটা সফটওয়্যার লাগবে? বিল, স্টক, কর্মী, রিপোর্ট বা যে কাজ এখন হাতে করেন। কীভাবে কাজ করেন বলুন, কাজ শুরুর আগেই আমরা খরচ আর সময় জানিয়ে দেব।",
+  "Need a software tool made just for your business? Billing, stock, staff, reports or anything your team does by hand. Tell us how you work, and we’ll tell you the cost and the time before we start. After it’s live, an optional monthly care plan covers hosting and fixes.":
+    "শুধু আপনার ব্যবসার জন্য একটা সফটওয়্যার লাগবে? বিল, স্টক, কর্মী, রিপোর্ট বা যে কাজ এখন হাতে করেন। কীভাবে কাজ করেন বলুন, কাজ শুরুর আগেই আমরা খরচ আর সময় জানিয়ে দেব। চালু হওয়ার পর চাইলে মাসিক কেয়ার প্ল্যানে হোস্টিং আর সমস্যা ঠিক করার কাজ আমরা দেখব।",
   "Start a project": "কাজ শুরু করুন",
   "See past work": "আগের কাজ দেখুন",
   "Make your website faster and easier to find.": "আপনার ওয়েবসাইটকে আরও দ্রুত আর সহজে খুঁজে পাওয়ার মতো করুন।",
@@ -163,8 +163,8 @@ export const BN: Record<string, string> = {
   "Yes. We build websites, web apps and mobile apps for businesses. Email support@futels.tech and tell us what you need and when you need it.":
     "হ্যাঁ। আমরা ব্যবসার জন্য ওয়েবসাইট, ওয়েব অ্যাপ আর মোবাইল অ্যাপ বানাই। কী লাগবে আর কবের মধ্যে লাগবে, লিখে পাঠান support@futels.tech-এ।",
   "How much does custom software cost?": "নিজস্ব সফটওয়্যার বানাতে কত খরচ?",
-  "It depends on what it needs to do, so there’s no fixed price. Tell us about your project and we’ll send a written quote with the cost and the time, before any work starts. Asking is free.":
-    "কী কী কাজ করতে হবে তার ওপর নির্ভর করে, তাই কোনো বাঁধা দাম নেই। আপনার কাজটা কী বলুন, কাজ শুরুর আগেই খরচ আর সময় লিখে জানিয়ে দেব। জিজ্ঞেস করতে কোনো টাকা লাগে না।",
+  "It depends on what it needs to do, so there’s no fixed price. Tell us about your project and we’ll send a written quote with the cost and the time, before any work starts. Asking is free. After it’s live, you can add a monthly care plan for hosting and fixes.":
+    "কী কী কাজ করতে হবে তার ওপর নির্ভর করে, তাই কোনো বাঁধা দাম নেই। আপনার কাজটা কী বলুন, কাজ শুরুর আগেই খরচ আর সময় লিখে জানিয়ে দেব। জিজ্ঞেস করতে কোনো টাকা লাগে না। চালু হওয়ার পর চাইলে হোস্টিং আর সমস্যা ঠিক করার জন্য মাসিক কেয়ার প্ল্যান নিতে পারেন।",
   "Do you work with clients outside Bangladesh?": "বাংলাদেশের বাইরের কারো সাথে কাজ করেন?",
   "Yes. We work online, so we can work with you from anywhere. We speak English and Bangla.":
     "হ্যাঁ। আমরা অনলাইনে কাজ করি, তাই যেখানেই থাকুন একসাথে কাজ করা যায়। আমরা বাংলা আর ইংরেজি দুটোতেই কথা বলি।",
@@ -172,8 +172,8 @@ export const BN: Record<string, string> = {
   "Yes, that’s Futels Web. We make websites work on phones, load faster and show up on Google. Send us the link and tell us what you’d like to fix.":
     "হ্যাঁ, সেটাই Futels Web-এর কাজ। আমরা ওয়েবসাইট ফোনে ঠিকমতো চালাই, দ্রুত খোলাই আর গুগলে খুঁজে পাওয়ার মতো করি। লিংকটা পাঠান, আর কী ঠিক করতে চান বলুন।",
   "Is Futels AI free?": "Futels AI কি ফ্রি?",
-  "Yes, it’s free to try while it’s in early access. AI can make mistakes, so please check important answers.":
-    "হ্যাঁ, শুরুর এই সময়টায় বিনামূল্যে ব্যবহার করা যাচ্ছে। তবে AI ভুল করতে পারে, তাই জরুরি উত্তর একবার মিলিয়ে নেবেন।",
+  "Yes, it’s free to try while it’s in early access. When paid plans start, they’ll be monthly subscriptions you can cancel any time. AI can make mistakes, so please check important answers.":
+    "হ্যাঁ, শুরুর এই সময়টায় বিনামূল্যে ব্যবহার করা যাচ্ছে। টাকার প্ল্যান চালু হলে সেগুলো হবে মাসিক সাবস্ক্রিপশন, যেকোনো সময় বাতিল করা যাবে। তবে AI ভুল করতে পারে, তাই জরুরি উত্তর একবার মিলিয়ে নেবেন।",
   "How do I get help with my account?": "অ্যাকাউন্ট নিয়ে সমস্যা হলে কী করব?",
   "Use the contact page and choose “Help with my account”, or email support@futels.tech from the email you signed up with.":
     "যোগাযোগ পেজে গিয়ে “অ্যাকাউন্ট নিয়ে সাহায্য” বেছে নিন, অথবা যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছেন সেখান থেকে support@futels.tech-এ লিখুন।",

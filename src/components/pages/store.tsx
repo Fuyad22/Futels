@@ -6,7 +6,7 @@ import { href, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
 import { STORE_ORIGIN, storeSiteLink } from "@/lib/store-host";
-import { getAction, isFree, STORE_APPS, taka, type StoreApp } from "@/lib/store";
+import { getAction, isFree, priceLabel, STORE_APPS, type StoreApp } from "@/lib/store";
 import "@/app/marketing.css";
 
 const ICONS = { shield: ShieldIcon, leaf: LeafIcon, sparkle: SparkleIcon, cap: CapIcon, lock: LockIcon };
@@ -23,7 +23,7 @@ function ActionLink({ to, download, className, children }: { to: string; downloa
 const FILTERS = [
   { id: "all", en: "All", bn: "সব" },
   { id: "free", en: "Free", bn: "ফ্রি" },
-  { id: "paid", en: "Paid", bn: "টাকার" },
+  { id: "paid", en: "Subscription", bn: "সাবস্ক্রিপশন" },
   { id: "android", en: "Android", bn: "অ্যান্ড্রয়েড" },
   { id: "web", en: "Web", bn: "ওয়েব" },
 ] as const;
@@ -71,11 +71,12 @@ function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: st
   const action = getAction(app);
   const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const free = isFree(app);
+  const price = priceLabel(app, bn);
   return (
     <article id={app.slug} className="work-card store-card" data-price={free ? "free" : "paid"} data-platforms={app.platforms.join(" ")}>
       <div className="store-card-top">
         <span className="store-icon" data-tone={app.tone}><Icon /></span>
-        <span className={`store-price${free ? " store-price-free" : ""}`}>{free ? (bn ? "ফ্রি" : "Free") : taka(app.priceBdt, bn)}</span>
+        <span className={`store-price${free ? " store-price-free" : ""}`} title={price.yearly}>{free ? (bn ? "ফ্রি" : "Free") : price.main}</span>
       </div>
       <h2 className="work-name">{app.name}</h2>
       <p className="store-meta">
@@ -133,8 +134,8 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
             <h1 className="legal-title">{bn ? "Futels-এর অ্যাপ আর সফটওয়্যার" : "Apps and software from Futels"}</h1>
             <p className="legal-intro">
               {bn
-                ? "আমাদের অ্যাপ নামান, টুল ব্যবহার করুন। ফ্রি অ্যাপে কোনো টাকা লাগে না। টাকার অ্যাপের দাম কেনার আগেই দেখানো থাকে।"
-                : "Download our apps and open our tools. Free ones cost nothing. Paid ones show their price before you buy anything."}
+                ? "আমাদের অ্যাপ নামান, টুল ব্যবহার করুন। ফ্রি অ্যাপে কোনো টাকা লাগে না। টাকার অ্যাপ মাসিক সাবস্ক্রিপশনে চলে, সাবস্ক্রাইব করার আগেই দাম দেখানো থাকে।"
+                : "Download our apps and open our tools. Free ones cost nothing. Paid ones are monthly subscriptions, and show their price before you subscribe."}
             </p>
           </header>
 
@@ -156,17 +157,17 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
 
             {!hasPaid && (
               <p className="store-empty" role="status">
-                {bn ? "টাকার অ্যাপ এখনো নেই। যোগ হলে এখানেই দেখতে পাবেন।" : "No paid apps yet. When we add one, you’ll see it here."}
+                {bn ? "সাবস্ক্রিপশনের অ্যাপ এখনো নেই। যোগ হলে এখানেই দেখতে পাবেন।" : "No subscription apps yet. When we add one, you’ll see it here."}
               </p>
             )}
           </div>
 
           <section className="store-info" aria-labelledby="store-paid">
-            <h2 id="store-paid" className="fw-section-title">{bn ? "টাকার অ্যাপ" : "Paid apps"}</h2>
+            <h2 id="store-paid" className="fw-section-title">{bn ? "সাবস্ক্রিপশন" : "Subscriptions"}</h2>
             <p className="store-info-text">
               {bn
-                ? "অনলাইনে টাকা নেওয়ার ব্যবস্থা তৈরি হলে টাকার অ্যাপ এখানে যোগ হবে। প্রতিটার দাম আগেই লেখা থাকবে, সঙ্গে টাকা ফেরতের নিয়ম।"
-                : "Paid apps will be added here once online payment is ready. Each one will show its price up front, along with how refunds work."}{" "}
+                ? "আমাদের টাকার অ্যাপ চলবে সাবস্ক্রিপশনে, মাসিক বা বার্ষিক। যেকোনো সময় বাতিল করা যাবে, আর যে মেয়াদের টাকা দিয়েছেন তার শেষ পর্যন্ত ব্যবহার করতে পারবেন। প্রতিটার দাম আগেই লেখা থাকবে, সঙ্গে টাকা ফেরতের নিয়ম। অনলাইনে টাকা নেওয়ার ব্যবস্থা এখনো চালু হয়নি। ততদিন “সাবস্ক্রাইব করুন” চাপলে আমরা আপনার অনুরোধ পাই, আর নিজে থেকে যোগাযোগ করি।"
+                : "Our paid apps are subscriptions, monthly or yearly. You can cancel any time and keep using the app until the end of the period you’ve paid for. Each one shows its price up front, along with how refunds work. Online payment isn’t switched on yet: until then, “Subscribe” sends us a request and we get in touch."}{" "}
               <Link href={to("/refund")}>{t("Refund policy")}</Link>
             </p>
           </section>

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { getAction, isFree, PAYMENTS_LIVE, STORE_APPS, taka, type StoreApp } from "@/lib/store";
+import { getAction, isFree, PAYMENTS_LIVE, priceLabel, STORE_APPS, taka, type StoreApp } from "@/lib/store";
 
 describe("Futels Store listings", () => {
   it("lists each app once, with text in both languages", () => {
@@ -40,7 +40,15 @@ describe("Futels Store listings", () => {
     expect(isFree(paid)).toBe(false);
     expect(PAYMENTS_LIVE).toBe(false); // flip it, and update this test, only when SSLCOMMERZ checkout works
     expect(getAction(paid).href).toBe("/contact?topic=product");
+    expect(getAction(paid).label.en).toBe("Subscribe"); // paid apps are subscriptions: a request, not a purchase
     expect(getAction(STORE_APPS[0])).toBe(STORE_APPS[0].get);
+  });
+
+  it("shows a paid app's price per month, and per year when there is one", () => {
+    const monthly: StoreApp = { ...STORE_APPS[0], priceBdt: 499 };
+    expect(priceLabel(monthly, false)).toEqual({ main: "৳499 / month", yearly: undefined });
+    expect(priceLabel({ ...monthly, yearlyBdt: 4990 }, false)).toEqual({ main: "৳499 / month", yearly: "or ৳4,990 / year" });
+    expect(priceLabel({ ...monthly, yearlyBdt: 4990 }, true)).toEqual({ main: "৳৪৯৯ / মাস", yearly: "অথবা ৳৪,৯৯০ / বছর" });
   });
 
   it("shows prices in Taka, with Bangla digits on the Bangla page", () => {

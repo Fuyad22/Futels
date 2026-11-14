@@ -50,17 +50,20 @@ function TermsEn() {
         service.
       </p>
 
-      <h2>5. Payments</h2>
+      <h2>5. Payments and subscriptions</h2>
       <p>
-        Futels is free during the beta. When payments are switched on, they&rsquo;re processed by SSLCommerz under
-        its terms, and prices are always shown before you pay. Refunds and cancellations follow our{" "}
-        <a href="/refund">refund policy</a>.
+        Futels is free during the beta. Our software products are sold as subscriptions, paid monthly or yearly. A
+        subscription covers one period (a month or a year) at a time. You can cancel at any time and keep using it until
+        the end of the period you&rsquo;ve paid for. The price, the period and the date it ends or renews are shown
+        before you pay. When payments are switched on, they&rsquo;re processed by SSLCommerz under its terms. Refunds
+        and cancellations follow our <a href="/refund">refund policy</a>.
       </p>
 
       <h2>6. Custom work</h2>
       <p>
         Projects through Futels Developer are agreed separately in writing (a quote or contract), which covers scope,
-        price and ownership for that project.
+        price and ownership for that project. An optional monthly care plan (hosting, fixes and updates) can be agreed in
+        the same quote.
       </p>
 
       <h2>7. No guarantees during the beta</h2>
@@ -139,16 +142,18 @@ function TermsBn() {
         করতে ও দেখাতে পারবে।
       </p>
 
-      <h2>৫. পেমেন্ট</h2>
+      <h2>৫. পেমেন্ট ও সাবস্ক্রিপশন</h2>
       <p>
-        বেটা চলাকালে Futels বিনামূল্যে। পেমেন্ট চালু হলে তা SSLCommerz তাদের শর্ত অনুযায়ী প্রক্রিয়া করবে, আর পেমেন্টের আগে
-        সবসময় দাম দেখানো হবে। টাকা ফেরত ও বাতিলের নিয়ম লেখা আছে <a href="/bn/refund">এখানে</a>।
+        বেটা চলাকালে Futels বিনামূল্যে। আমাদের সফটওয়্যারের টাকার প্ল্যান হবে সাবস্ক্রিপশন, মাসিক বা বার্ষিক। এক সাবস্ক্রিপশন
+        একবারে এক মেয়াদের জন্য, অর্থাৎ এক মাস বা এক বছর। যেকোনো সময় বাতিল করতে পারবেন, আর যে মেয়াদের টাকা দিয়েছেন তার শেষ
+        পর্যন্ত ব্যবহার করতে পারবেন। পেমেন্টের আগে দাম, মেয়াদ আর মেয়াদ শেষের তারিখ দেখানো হবে। পেমেন্ট চালু হলে তা
+        SSLCommerz তাদের শর্ত অনুযায়ী প্রক্রিয়া করবে। টাকা ফেরত ও বাতিলের নিয়ম লেখা আছে <a href="/bn/refund">এখানে</a>।
       </p>
 
       <h2>৬. কাস্টম কাজ</h2>
       <p>
         Futels Developer-এর প্রজেক্টের শর্ত আলাদাভাবে লিখিতভাবে (কোটেশন বা চুক্তি) ঠিক হয়, যেখানে সেই প্রজেক্টের কাজের পরিধি,
-        দাম ও মালিকানা লেখা থাকে।
+        দাম ও মালিকানা লেখা থাকে। একই কোটেশনে চাইলে মাসিক কেয়ার প্ল্যানও (হোস্টিং, সমস্যা ঠিক করা আর আপডেট) ঠিক করা যায়।
       </p>
 
       <h2>৭. বেটা চলাকালে কোনো নিশ্চয়তা নেই</h2>

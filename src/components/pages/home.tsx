@@ -298,7 +298,7 @@ const FAQ = [
   },
   {
     q: "How much does custom software cost?",
-    a: "It depends on what it needs to do, so there’s no fixed price. Tell us about your project and we’ll send a written quote with the cost and the time, before any work starts. Asking is free.",
+    a: "It depends on what it needs to do, so there’s no fixed price. Tell us about your project and we’ll send a written quote with the cost and the time, before any work starts. Asking is free. After it’s live, you can add a monthly care plan for hosting and fixes.",
   },
   {
     q: "Do you work with clients outside Bangladesh?",
@@ -310,7 +310,7 @@ const FAQ = [
   },
   {
     q: "Is Futels AI free?",
-    a: "Yes, it’s free to try while it’s in early access. AI can make mistakes, so please check important answers.",
+    a: "Yes, it’s free to try while it’s in early access. When paid plans start, they’ll be monthly subscriptions you can cancel any time. AI can make mistakes, so please check important answers.",
   },
   {
     q: "How do I get help with my account?",

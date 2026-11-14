@@ -91,7 +91,7 @@ export const PRODUCT_LINES: Product[] = [
     href: "/#product-developer",
     summary: "Custom software tools, made for your work.",
     description:
-      "Need a software tool made just for your business? Billing, stock, staff, reports or anything your team does by hand. Tell us how you work, and we’ll tell you the cost and the time before we start.",
+      "Need a software tool made just for your business? Billing, stock, staff, reports or anything your team does by hand. Tell us how you work, and we’ll tell you the cost and the time before we start. After it’s live, an optional monthly care plan covers hosting and fixes.",
     cta: { label: "Start a project", href: PROJECT_INQUIRY_HREF },
     more: { label: "See past work", href: "/work" },
   },

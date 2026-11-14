@@ -1,7 +1,8 @@
 // Futels Store: the apps and software Futels gives away or sells (page: /store, Bangla: /bn/store).
 //
 // To add an app, add one entry to STORE_APPS. Nothing else needs to change.
-//  - priceBdt 0 = free. Any other number = a paid app, priced in Taka (shown as ৳499).
+//  - priceBdt 0 = free. Any other number = a paid app, sold as a SUBSCRIPTION: priceBdt is the price per month in
+//    Taka (shown as ৳499 / month). Add yearlyBdt too if there is a yearly price (shown as "or ৳4,990 / year").
 //  - Only list what really exists. No ratings, review counts or download counts: show real data or nothing.
 //  - An Android file goes in public/downloads; link it in `get` with `download: true` (see shield.ts for the
 //    version, size and SHA-256 of Futels Shield's files, and keep them in step with the files).
@@ -10,7 +11,7 @@ import { SHIELD_APK } from "./shield";
 export type Bilingual = { en: string; bn: string };
 
 /** Flip to true once online payment (SSLCOMMERZ checkout) is working. Until then a paid app's button is
- * "Ask to buy" and goes to the contact form, so nobody is shown a Buy button that can't take money. */
+ * "Subscribe" and sends us a request through the contact form, so nobody is shown a button that can't take money. */
 export const PAYMENTS_LIVE = false;
 
 export type StorePlatform = "android" | "web";
@@ -19,8 +20,10 @@ export type StoreApp = {
   slug: string;
   name: string;
   platforms: StorePlatform[];
-  /** 0 = free. Taka otherwise. */
+  /** 0 = free. Otherwise the price per month, in Taka (paid apps are subscriptions). */
   priceBdt: number;
+  /** The price for a year, in Taka, if there is one. */
+  yearlyBdt?: number;
   /** Still being built and tested: shown as "Early access". */
   early: boolean;
   icon: "shield" | "leaf" | "sparkle" | "cap" | "lock";
@@ -151,8 +154,15 @@ export function taka(amount: number, bn: boolean): string {
   return `৳${amount.toLocaleString(bn ? "bn-BD" : "en-BD")}`;
 }
 
-/** What a card's main button does. A paid app's button is "Ask to buy" until payments are live. */
+/** "৳499 / month" (and "or ৳4,990 / year" when there is a yearly price). */
+export function priceLabel(app: StoreApp, bn: boolean): { main: string; yearly?: string } {
+  const main = `${taka(app.priceBdt, bn)} ${bn ? "/ মাস" : "/ month"}`;
+  const yearly = app.yearlyBdt ? `${bn ? "অথবা" : "or"} ${taka(app.yearlyBdt, bn)} ${bn ? "/ বছর" : "/ year"}` : undefined;
+  return { main, yearly };
+}
+
+/** What a card's main button does. A paid app's button is "Subscribe" (a request to us) until payments are live. */
 export function getAction(app: StoreApp): { label: Bilingual; href: string; download?: boolean } {
   if (isFree(app) || PAYMENTS_LIVE) return app.get;
-  return { label: { en: "Ask to buy", bn: "কিনতে জানান" }, href: "/contact?topic=product" };
+  return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: "/contact?topic=product" };
 }

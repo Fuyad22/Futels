@@ -3,11 +3,22 @@
 //   node scripts/send-news.mjs <slug>            shows who would get it (sends nothing)
 //   node scripts/send-news.mjs <slug> --send     sends it
 //
-// Needs MONGODB_URI, RESEND_API_KEY and EMAIL_FROM in the environment (for example after
-// `npx vercel env pull .env.production.local`, then run with `node --env-file=.env.production.local ...`).
+// Needs MONGODB_URI (and, to send, RESEND_API_KEY and EMAIL_FROM). They are read from the environment
+// or from .env.production.local / .env.local / .env, e.g. after
+// `npx vercel env pull .env.production.local --environment production`.
 // EMAIL_FROM must be on a domain verified in Resend. Each email carries its own unsubscribe link.
+import { existsSync } from "node:fs";
 import { MongoClient } from "mongodb";
 import { Resend } from "resend";
+
+// Settings come from the environment, or from the first of these files that exists.
+for (const file of [".env.production.local", ".env.local", ".env"]) {
+  if (existsSync(file)) {
+    process.loadEnvFile(file);
+    console.log(`Settings read from ${file}`);
+    break;
+  }
+}
 
 const SITE = "https://www.futels.com";
 const [slug, flag] = process.argv.slice(2);
@@ -23,6 +34,15 @@ const title = html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]?.replace(/&amp;/g, "&").
 const summary = html.match(/<meta name="description" content="([^"]*)"/)?.[1]?.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'");
 if (!title || !summary) {
   console.error(`Could not read ${SITE}/news/${slug}. Is the post published and the slug right?`);
+  process.exit(1);
+}
+
+const missing = ["MONGODB_URI", ...(send ? ["RESEND_API_KEY", "EMAIL_FROM"] : [])].filter((name) => !process.env[name]);
+if (missing.length) {
+  console.error(`Missing ${missing.join(", ")}.`);
+  console.error("Save your live settings to a file first (nothing is printed), then run this again:");
+  console.error("  npx vercel env pull .env.production.local --environment production");
+  console.error("If RESEND_API_KEY or EMAIL_FROM are still missing there, add them in Vercel first.");
   process.exit(1);
 }
 

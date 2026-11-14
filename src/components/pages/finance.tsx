@@ -21,14 +21,18 @@ export function FinancePage({ lang }: { lang: Lang }) {
   const outside = { target: "_blank", rel: "noopener noreferrer" } as const;
   const months = lang === "bn" ? ["জানু", "ফেব্রু", "মার্চ", "এপ্রি", "মে", "জুন"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
   return (
-    <div className="futels-marketing" lang={lang}>
+    <div className="futels-marketing" lang={lang} data-product="finance">
       <MarketingMotion />
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec fw-page">
         <div className="wrap">
           <header className="fin-hero" data-reveal>
             <div>
-              <p className="eyebrow">Futels Finance</p>
+              <p className="eyebrow eyebrow-product">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+              <img src="/icons/products/futels-finance.svg" alt="" width={40} height={40} />
+              Futels Finance
+            </p>
               <h1 className="legal-title">{t("Money planning and finance tools for small businesses")}</h1>
               <p className="legal-intro">
                 {t("We help you plan your business’s money: budgets, cash flow, prices and simple bookkeeping. And we’re building software tools that make it easy every day.")}

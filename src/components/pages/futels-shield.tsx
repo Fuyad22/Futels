@@ -35,12 +35,16 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
       ];
 
   return (
-    <div className="futels-marketing" lang={lang}>
+    <div className="futels-marketing" lang={lang} data-product="shield">
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec">
         <div className="wrap">
           <header className="work-head">
-            <p className="eyebrow">Futels Shield</p>
+            <p className="eyebrow eyebrow-product">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+              <img src="/icons/products/futels-shield.svg" alt="" width={40} height={40} />
+              Futels Shield
+            </p>
             <h1 className="legal-title">{bn ? "প্রতারণা থেকে ফোন বাঁচান" : "Keep your phone safe from scams"}</h1>
             <p className="legal-intro">
               {bn

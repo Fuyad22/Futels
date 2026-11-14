@@ -88,13 +88,17 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
   };
 
   return (
-    <div className="futels-marketing" lang={lang}>
+    <div className="futels-marketing" lang={lang} data-product="security">
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec sec-page">
         <div className="wrap">
           <header className="sec-hero">
             <div className="sec-hero-text">
-              <p className="eyebrow">Futels Security</p>
+              <p className="eyebrow eyebrow-product">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+              <img src="/icons/products/futels-security.svg" alt="" width={40} height={40} />
+              Futels Security
+            </p>
               <h1 className="legal-title">{t("Is your website safe?")}</h1>
               <p className="legal-intro">
                 {t("Type your website’s address. In about ten seconds we check its HTTPS, security settings, page, cookies and email protection, and tell you what to fix in plain words. Free, no sign-up.")}

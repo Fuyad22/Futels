@@ -2882,3 +2882,16 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .sec-plan .pill { align-self: stretch; text-align: center; justify-content: center; }
 .futels-marketing .sec-plans-note { margin: 18px 0 0; color: #6b6a70; font-size: 14px; }
 .futels-marketing .sec-plan:hover { translate: none; box-shadow: none; }
+
+/* Each product page wears its own colour, the same one as its icon (brand/app-icons): the small
+   label, links and highlights. The home page and company pages keep the brass. The values are
+   the icons' dark shades, chosen to stay readable as text on white. */
+.futels-marketing[data-product="shield"] .band-light { --accent: #12685a; }
+.futels-marketing[data-product="security"] .band-light { --accent: #2f4270; }
+.futels-marketing[data-product="web"] .band-light { --accent: #c23a18; }
+.futels-marketing[data-product="finance"] .band-light { --accent: #a8610a; }
+.futels-marketing .eyebrow-product { display: flex; align-items: center; gap: 12px; }
+.futels-marketing .eyebrow-product img {
+  width: 40px; height: 40px; border-radius: 11px; flex: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 6px 14px -8px rgba(20, 20, 30, 0.35);
+}

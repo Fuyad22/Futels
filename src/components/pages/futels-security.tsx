@@ -2,6 +2,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { SecurityCheck, type SecurityCheckLabels } from "@/components/security-check";
 import { href, translator, type Lang } from "@/lib/i18n";
+import { SECURITY_PLANS, planAction } from "@/lib/security-plans";
+import { taka } from "@/lib/store";
 import "@/app/marketing.css";
 
 const EXAMPLES = ["futels.com", "google.com", "github.com"];
@@ -51,7 +53,8 @@ const FAQ = [
 /** Futels Security: a free website check, and the paid "we fix it" service. */
 export function FutelsSecurityPage({ lang }: { lang: Lang }) {
   const t = translator(lang);
-  const to = (path: string) => href(lang, path);
+  const bn = lang === "bn";
+  const to =(path: string) => href(lang, path);
   const fixHref = to("/contact?topic=security");
   const labels: SecurityCheckLabels = {
     label: t("Website address"),
@@ -148,6 +151,32 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
                 </article>
               ))}
             </div>
+          </section>
+
+          <section aria-labelledby="sec-plans-title">
+            <h2 id="sec-plans-title" className="fw-section-title">{t("Keep watching your website")}</h2>
+            <p className="sec-honest">
+              {t("A check shows one day. A monthly plan checks again and again, and emails you when something changes. Early access: tell us you want it and we’ll set it up for you.")}
+            </p>
+            <div className="work-grid">
+              {SECURITY_PLANS.map((plan) => {
+                const action = planAction(plan);
+                return (
+                  <article key={plan.id} className="work-card">
+                    <h3 className="work-name">{bn ? plan.name.bn : plan.name.en}</h3>
+                    <p className="work-summary">
+                      <strong>{taka(plan.priceBdt, bn)}</strong>
+                      {bn ? " প্রতি মাসে" : " per month"} · {bn ? `${plan.sites.toLocaleString("bn-BD")}টা ওয়েবসাইট` : `${plan.sites} ${plan.sites === 1 ? "website" : "websites"}`}
+                    </p>
+                    <ul className="work-highlights">
+                      {plan.points.map((p) => <li key={p.en}>{bn ? p.bn : p.en}</li>)}
+                    </ul>
+                    <a className="pill pill-dark" href={to(action.href)}>{bn ? action.label.bn : action.label.en}</a>
+                  </article>
+                );
+              })}
+            </div>
+            <p className="sec-permission">{t("Cancel any time. No contract.")}</p>
           </section>
 
           <section className="work-cta" aria-labelledby="sec-service-title">

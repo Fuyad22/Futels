@@ -33,17 +33,13 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
     services: g.services.map((s) => ({ slug: s.slug, name: t(s.name), summary: t(s.summary), includes: s.includes.map((i) => t(i)) })),
   }));
   return (
-    <div className="futels-marketing" lang={lang} data-product="web">
+    <div className="futels-marketing" lang={lang}>
       <MarketingMotion />
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec fw-page">
         <div className="wrap">
           <header className="work-head" data-reveal>
-            <p className="eyebrow eyebrow-product">
-              {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
-              <img src="/icons/products/futels-web.svg" alt="" width={40} height={40} />
-              Futels Web
-            </p>
+            <p className="eyebrow">Futels Web</p>
             <h1 className="legal-title">{t("Websites, apps and online marketing")}</h1>
             <p className="legal-intro">
               {t("Everything your business needs online. We design and build websites and apps, bring you customers with SEO and ads, set up online payments and keep it all secure. Tell us what you need, and we’ll tell you the cost and the time.")}

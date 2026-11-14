@@ -35,7 +35,7 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
       ];
 
   return (
-    <div className="futels-marketing" lang={lang} data-product="shield">
+    <div className="futels-marketing" lang={lang}>
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec">
         <div className="wrap">

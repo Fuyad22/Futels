@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "apps": {
+    "com.futels.krishi": {
+      "name": "Futels Agriculture",
+      "versionName": "0.1.0",
+      "minSdk": 24,
+      "page": "/futels-agriculture",
+      "apks": [
+        {
+          "file": "/downloads/fosholbondhu.apk",
+          "versionCode": 1,
+          "size": 58284169,
+          "sha256": "a6855782df3a6569f820e9c3c7fb6b54e16b91b2a0dcc48f87ce7e5c58625153",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ]
+        }
+      ]
+    }
+  }
+}

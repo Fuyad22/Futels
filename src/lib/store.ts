@@ -6,6 +6,7 @@
 //  - Only list what really exists. No ratings, review counts or download counts: show real data or nothing.
 //  - An Android file goes in apk/ (served at /downloads, which needs a login); link it in `get` with `download: true` (see shield.ts for the
 //    version, size and SHA-256 of Futels Shield's files, and keep them in step with the files).
+import { manualPaymentsOn } from "./payments-config";
 import { SHIELD_APK } from "./shield";
 
 export type Bilingual = { en: string; bn: string };
@@ -162,7 +163,11 @@ export function priceLabel(app: StoreApp, bn: boolean): { main: string; yearly?:
 }
 
 /** What a card's main button does. A paid app's button is "Subscribe" (a request to us) until payments are live. */
-export function getAction(app: StoreApp): { label: Bilingual; href: string; download?: boolean } {
+export function getAction(app: StoreApp, lang: "en" | "bn" = "en"): { label: Bilingual; href: string; download?: boolean } {
   if (isFree(app) || PAYMENTS_LIVE) return app.get;
+  // Manual bKash payments (payments-config.ts): Subscribe opens the pay page.
+  if (manualPaymentsOn()) {
+    return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: `/pay?item=store-${app.slug}${lang === "bn" ? "&lang=bn" : ""}` };
+  }
   return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: "/contact?topic=product" };
 }

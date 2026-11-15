@@ -7,7 +7,6 @@ import { storeSiteLink } from "@/lib/store-host";
 // Kept short on purpose: Finance is under Product, and Approach, Founder and FAQ are in the footer.
 const LINKS: NavLink[] = [
   { href: "/store", label: "Store" },
-  { href: "/work", label: "Work" },
   { href: "/news", label: "News" },
 ];
 

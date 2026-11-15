@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/contact",
-  title: "Contact",
+  title: "Contact Futels: start a project or get help",
   description:
     "Contact Futels Technology: start a website or app project, ask about a Futels product, or get help with your account.",
 });

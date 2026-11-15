@@ -1,4 +1,5 @@
 import { SignIn } from "@clerk/nextjs";
+import { AuthSkeleton } from "@/components/auth/auth-skeleton";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { safeNext } from "@/lib/auth/session";
 import { pageMetadata } from "@/lib/seo";
@@ -15,6 +16,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login/[[..
   const { next } = await searchParams;
   return (
     <AuthShell>
+      <AuthSkeleton fields={2} />
       <SignIn path="/login" signUpUrl="/signup" fallbackRedirectUrl={safeNext(next)} />
     </AuthShell>
   );

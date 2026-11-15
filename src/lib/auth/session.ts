@@ -33,9 +33,13 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
 /** For pages and actions that need a signed-in user; others are sent to /login and back. */
 export async function requireUser(): Promise<CurrentUser> {
+  // Timing only (no personal data), to find out where a slow dashboard spends its time.
+  const t0 = Date.now();
   const { userId, redirectToSignIn } = await auth();
+  const t1 = Date.now();
   if (!userId) return redirectToSignIn();
   const user = await getCurrentUser();
+  console.log(`[auth-timing] auth=${t1 - t0}ms currentUser=${Date.now() - t1}ms`);
   if (!user) return redirectToSignIn();
   return user;
 }

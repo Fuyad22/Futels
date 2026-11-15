@@ -37,7 +37,9 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
   const { signUp } = useSignUp();
   const ready = clerk.loaded;
 
-  const [step, setStep] = useState<Step>("choose");
+  const [stepState, setStep] = useState<Step>("choose");
+  // Back from Google with an account that also asks for an authenticator code: continue at that step.
+  const step: Step = stepState === "choose" && ready && signIn.status === "needs_second_factor" ? "second" : stepState;
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [useBackup, setUseBackup] = useState(false);

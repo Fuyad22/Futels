@@ -9,6 +9,8 @@ import { clerkAppearance } from "@/lib/clerk-appearance";
 export function ClerkRoot({ children }: { children: ReactNode }) {
   return (
     <ClerkProvider signInUrl="/login" signUpUrl="/signup" appearance={clerkAppearance}>
+      {/* Open the connection to Clerk while the page is still arriving, so its scripts start sooner. */}
+      <link rel="preconnect" href="https://clerk.futels.com" crossOrigin="" />
       {children}
     </ClerkProvider>
   );

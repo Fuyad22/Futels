@@ -48,3 +48,6 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* The sign-in outline goes the moment Clerk's real form is on the page (see components/auth/auth-skeleton.tsx). */
+.auth-skel:has(~ [data-clerk-component]) { display: none; }

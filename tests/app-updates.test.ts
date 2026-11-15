@@ -32,8 +32,8 @@ describe("apps.json (the in-app updater's list)", () => {
   it("matches the APK files that are actually on the site", () => {
     for (const [packageName, app] of Object.entries<any>(manifest.apps)) {
       for (const apk of app.apks) {
-        expect(apk.file, packageName).toMatch(/^\/downloads\/[A-Za-z0-9._-]+\.apk$/);
-        const path = join("public", apk.file);
+        expect(apk.file, packageName).toMatch(/^\/updates\/[A-Za-z0-9._-]+\.apk$/);
+        const path = join("apk", apk.file.replace("/updates/", ""));
         expect(existsSync(path), `${apk.file} is missing`).toBe(true);
         expect(statSync(path).size, `${apk.file}: size changed, rerun scripts/app-manifest.mjs`).toBe(apk.size);
         const sha = createHash("sha256").update(readFileSync(path)).digest("hex");

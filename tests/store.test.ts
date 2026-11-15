@@ -29,7 +29,7 @@ describe("Futels Store listings", () => {
     for (const app of STORE_APPS) {
       for (const link of [app.get, ...(app.more ? [app.more] : [])]) {
         expect(link.href).toMatch(/^(\/|https:\/\/)/);
-        if (link.href.startsWith("/downloads/")) expect(existsSync(join("public", link.href)), link.href).toBe(true);
+        if (link.href.startsWith("/downloads/")) expect(existsSync(join("apk", link.href.replace("/downloads/", ""))), link.href).toBe(true);
       }
       if (app.get.download) expect(app.get.href).toMatch(/\.apk$/);
     }

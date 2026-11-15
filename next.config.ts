@@ -32,7 +32,12 @@ const contentSecurityPolicy = contentSecurityPolicyFor();
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The union / ward boundaries are read from disk by /api/places (src/lib/places.ts).
-  outputFileTracingIncludes: { "/api/places": ["./src/data/bd-places.json"] },
+  outputFileTracingIncludes: {
+    "/api/places": ["./src/data/bd-places.json"],
+    // The Android app files are read from disk by these two routes (src/lib/apk.ts).
+    "/downloads/[file]": ["./apk/**"],
+    "/updates/[file]": ["./apk/**"],
+  },
   async redirects() {
     return [{ source: "/index", destination: "/", permanent: true }];
   },
@@ -60,14 +65,6 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), browsing-topics=()" }],
       })),
-      // The ফসলবন্ধু Android app (public/downloads), so phones save it as an installable app.
-      {
-        source: "/downloads/:file*.apk",
-        headers: [
-          { key: "Content-Type", value: "application/vnd.android.package-archive" },
-          { key: "Content-Disposition", value: "attachment" },
-        ],
-      },
     ];
   },
 };

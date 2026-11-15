@@ -118,7 +118,7 @@ export const PRODUCT_LINES: Product[] = [
       "A free Bangla app for farmers: local weather, a guide to rice diseases and a notebook for crop prices. Checking a leaf for disease from a photo is being tested.",
     // The Flutter web build in public/futels-agriculture (a plain <a> on the card, not next/link).
     cta: { label: "See Futels Agriculture", href: "/futels-agriculture" },
-    // Built by futels-agriculture/app/tool/publish_apk.sh into public/downloads.
+    // Built by futels-agriculture/app/tool/publish_apk.sh into apk/ (served at /downloads).
     more: { label: "Download the Android app (APK)", href: "/downloads/fosholbondhu.apk" },
   },
   {

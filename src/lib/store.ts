@@ -4,7 +4,7 @@
 //  - priceBdt 0 = free. Any other number = a paid app, sold as a SUBSCRIPTION: priceBdt is the price per month in
 //    Taka (shown as ৳499 / month). Add yearlyBdt too if there is a yearly price (shown as "or ৳4,990 / year").
 //  - Only list what really exists. No ratings, review counts or download counts: show real data or nothing.
-//  - An Android file goes in public/downloads; link it in `get` with `download: true` (see shield.ts for the
+//  - An Android file goes in apk/ (served at /downloads, which needs a login); link it in `get` with `download: true` (see shield.ts for the
 //    version, size and SHA-256 of Futels Shield's files, and keep them in step with the files).
 import { SHIELD_APK } from "./shield";
 

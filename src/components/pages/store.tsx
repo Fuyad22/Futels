@@ -15,9 +15,9 @@ import "@/app/marketing.css";
 // plain <a>; this app's own pages use next/link.
 const isAppPage = (to: string) => to.startsWith("/") && !/^\/(futels-(education|ai|agriculture)|downloads)/.test(to);
 
-function ActionLink({ to, download, className, children }: { to: string; download?: boolean; className?: string; children: React.ReactNode }) {
+function ActionLink({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) {
   if (isAppPage(to)) return <Link className={className} href={to}>{children}</Link>;
-  return <a className={className} href={to} {...(download ? { download: true } : {})}>{children}</a>;
+  return <a className={className} href={to}>{children}</a>;
 }
 
 const FILTERS = [
@@ -92,7 +92,7 @@ function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: st
       </ul>
       <p className="store-facts">{app.facts[lang]}</p>
       <div className="work-links store-actions">
-        <ActionLink className="pill pill-dark" to={to(action.href)} download={action.download}>
+        <ActionLink className="pill pill-dark" to={to(action.href)}>
           {action.label[lang]}
         </ActionLink>
         {app.more && (

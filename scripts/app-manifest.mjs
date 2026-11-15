@@ -10,7 +10,7 @@
 //   node scripts/app-manifest.mjs --check   fail if the file on disk is out of date (no writing)
 //
 // Needs aapt2 from the Android SDK (build-tools). It looks in $AAPT2, then $ANDROID_HOME, then the
-// usual Windows location. Run it, and commit apps.json, every time an APK in public/downloads changes.
+// usual Windows location. Run it, and commit apps.json, every time an APK in apk/ changes.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -18,7 +18,10 @@ import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 // The two environment variables are only for tests (a fake website folder); normally leave them unset.
+// The APK files live in /apk (not public: they are served through /downloads, which needs a login, and /updates,
+// which only the apps' own Update button uses). apps.json stays in public/downloads.
 const downloads = process.env.APP_DOWNLOADS_DIR ?? join(root, "public", "downloads");
+const apkDir = process.env.APP_APK_DIR ?? process.env.APP_DOWNLOADS_DIR ?? join(root, "apk");
 const output = join(downloads, "apps.json");
 const releases = JSON.parse(readFileSync(process.env.APP_RELEASES_FILE ?? join(root, "scripts", "app-releases.json"), "utf8"));
 
@@ -61,8 +64,8 @@ for (const [packageName, release] of Object.entries(releases).sort(([a], [b]) =>
   let versionName;
   let minSdk = 1;
   for (const file of release.files) {
-    const path = join(downloads, file);
-    if (!existsSync(path)) throw new Error(`${packageName}: ${file} is not in public/downloads`);
+    const path = join(apkDir, file);
+    if (!existsSync(path)) throw new Error(`${packageName}: ${file} is not in apk/`);
     const info = badging(path);
     if (info.packageName !== packageName) throw new Error(`${file} is ${info.packageName}, not ${packageName}`);
     if (versionName && versionName !== info.versionName) throw new Error(`${packageName}: its files are different versions (${versionName} and ${info.versionName})`);
@@ -70,7 +73,7 @@ for (const [packageName, release] of Object.entries(releases).sort(([a], [b]) =>
     minSdk = Math.max(minSdk, info.minSdk);
     const bytes = readFileSync(path);
     apks.push({
-      file: `/downloads/${file}`,
+      file: `/updates/${file}`,
       versionCode: info.versionCode,
       size: statSync(path).size,
       sha256: createHash("sha256").update(bytes).digest("hex"),

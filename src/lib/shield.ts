@@ -1,4 +1,4 @@
-// The Futels Shield Android app files on this site (public/downloads). Update this whenever the files are replaced:
+// The Futels Shield Android app files on this site (the apk folder, served through /downloads, which needs a login). Update this whenever the files are replaced:
 // version, size and the SHA-256 of each file (Get-FileHash <file> -Algorithm SHA256).
 // `main` is the 64-bit build that almost every phone made since about 2017 needs; `older` is for 32-bit phones.
 // Both are signed with the Futels Shield release key (certificate SHA-256 e0c6cd3e…8d8c28): updates only install over

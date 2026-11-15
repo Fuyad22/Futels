@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       disallow: [
-        "/dashboard", "/approvals", "/new", "/r/", "/api/",
+        "/dashboard", "/approvals", "/new", "/r/", "/api/", "/downloads/", "/updates/",
         "/futels-education/app", "/futels-education/courses/my", "/futels-ai/api/",
       ],
     },

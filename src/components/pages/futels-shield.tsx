@@ -82,7 +82,7 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
               ))}
             </ol>
             <div className="dl-action">
-              <a className="pill pill-dark pill-lg" href={SHIELD_APK.main.file} download>
+              <a className="pill pill-dark pill-lg" href={SHIELD_APK.main.file}>
                 {bn ? "Futels Shield নামান (APK)" : "Download Futels Shield (APK)"}
               </a>
               <span className="dl-meta">
@@ -102,7 +102,7 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
                 <p className="dl-hash"><span>{bn ? "মূল সংস্করণ" : "Main version"}</span>{SHIELD_APK.main.sha256}</p>
                 <p>
                   {bn ? "খুব পুরোনো ফোনে “মিলছে না” দেখালে: " : "If your phone says it isn’t compatible: "}
-                  <a href={SHIELD_APK.older.file} download>{bn ? `পুরোনো ফোনের সংস্করণ (${SHIELD_APK.older.size})` : `Version for older phones (${SHIELD_APK.older.size})`}</a>
+                  <a href={SHIELD_APK.older.file}>{bn ? `পুরোনো ফোনের সংস্করণ (${SHIELD_APK.older.size})` : `Version for older phones (${SHIELD_APK.older.size})`}</a>
                 </p>
                 <p className="dl-hash"><span>{bn ? "পুরোনো ফোনের সংস্করণ" : "Older-phone version"}</span>{SHIELD_APK.older.sha256}</p>
               </div>

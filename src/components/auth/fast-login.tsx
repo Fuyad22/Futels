@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 // one). An email with no account yet becomes a new account (the same emailed code confirms it).
 
 type Step = "choose" | "code" | "second" | "device";
-type Pending = { kind: "email"; email: string } | { kind: "google" } | null;
+type Job = { kind: "email"; email: string } | { kind: "google" };
 type Err = { code?: string; longMessage?: string; message?: string } | null;
 
 const input =
@@ -44,8 +44,7 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [isNew, setIsNew] = useState(false);
-  const [pending, setPending] = useState<Pending>(null);
-  const running = useRef(false);
+  const queued = useRef<Job | null>(null);
 
   const fail = (e: Err) => {
     setError(e?.longMessage || e?.message || "Something went wrong. Please try again.");
@@ -83,7 +82,6 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
   }
 
   async function startEmail(address: string) {
-    setError(null);
     const created = await signIn.create({ identifier: address });
     if (created.error) {
       // No account with this email: start a new one (the emailed code confirms the address).
@@ -109,44 +107,46 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
   }
 
   async function startGoogle() {
-    setError(null);
     const base = window.location.origin;
     const { error: e } = await signIn.sso({
       strategy: "oauth_google",
       redirectUrl: destination,
-      redirectCallbackUrl: `${base}/fast-login/sso-callback?next=${encodeURIComponent(destination)}`,
+      redirectCallbackUrl: `${base}/login/sso-callback?next=${encodeURIComponent(destination)}`,
     });
     if (e) fail(e as Err);
   }
 
-  // Run what was asked once Clerk has loaded (it usually has, by the time someone finishes typing).
+  function run(job: Job) {
+    (job.kind === "email" ? startEmail(job.email) : startGoogle()).catch(() => fail(null));
+  }
+
+  // If Clerk was still loading when the button was pressed, run the request as soon as it is ready.
   useEffect(() => {
-    if (!ready || !pending || running.current) return;
-    running.current = true;
-    const job = pending;
-    setPending(null);
-    (job.kind === "email" ? startEmail(job.email) : startGoogle())
-      .catch(() => fail(null))
-      .finally(() => {
-        running.current = false;
-      });
+    if (!ready || !queued.current) return;
+    const job = queued.current;
+    queued.current = null;
+    run(job);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, pending]);
+  }, [ready]);
+
+  /** Run now if Clerk is ready, otherwise wait for it (the button shows "Connecting…"). */
+  function request(job: Job) {
+    setError(null);
+    setBusy(true);
+    if (ready) run(job);
+    else queued.current = job;
+  }
 
   function submitEmail(e: FormEvent) {
     e.preventDefault();
     const address = email.trim();
     if (!address || busy) return;
-    setError(null);
-    setBusy(true);
-    setPending({ kind: "email", email: address });
+    request({ kind: "email", email: address });
   }
 
   function chooseGoogle() {
     if (busy) return;
-    setError(null);
-    setBusy(true);
-    setPending({ kind: "google" });
+    request({ kind: "google" });
   }
 
   async function submitCode(e: FormEvent) {
@@ -197,7 +197,7 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
     setCode("");
     setError(null);
     setBusy(false);
-    setPending(null);
+    queued.current = null;
     void signIn.reset();
   }
 
@@ -298,6 +298,18 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
           </div>
         </form>
       )}
+
+      {step === "choose" ? (
+        <p className="mt-6 text-center text-[13.5px] text-muted">
+          {mode === "signup" ? "Already have an account? " : "New to Futels? "}
+          <a
+            href={`${mode === "signup" ? "/login" : "/signup"}${destination === "/dashboard" ? "" : `?next=${encodeURIComponent(destination)}`}`}
+            className="font-medium text-ink underline-offset-4 hover:underline"
+          >
+            {mode === "signup" ? "Log in" : "Create an account"}
+          </a>
+        </p>
+      ) : null}
 
       {error ? (
         <p role="alert" className="mt-4 rounded-xl border border-line bg-paper px-3.5 py-2.5 text-[13.5px] leading-relaxed text-ink">

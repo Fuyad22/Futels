@@ -10,8 +10,8 @@ export function SsoCallback({ destination }: { destination: string }) {
       Signing you in…
       <HandleSSOCallback
         navigateToApp={({ decorateUrl }) => go(decorateUrl(destination))}
-        navigateToSignIn={() => go("/fast-login")}
-        navigateToSignUp={() => go("/fast-login")}
+        navigateToSignIn={() => go("/login")}
+        navigateToSignUp={() => go("/login")}
       />
     </div>
   );

@@ -180,7 +180,10 @@ export function HomePage({ lang }: { lang: Lang }) {
                   <li key={key} id={product.href.split("#")[1]}>
                     <span className="prod-service-name"><Lockup name={product.name} /></span>
                     <span className="prod-service-desc">{t(product.summary)}</span>
-                    <a className="tool-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
+                    <span className="prod-service-links">
+                      <a className="tool-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
+                      {product.more && <a className="tool-link" href={to(product.more.href)}>{t(product.more.label)} <ChevronRightIcon /></a>}
+                    </span>
                   </li>
                 );
               })}

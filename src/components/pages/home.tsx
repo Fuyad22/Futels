@@ -32,25 +32,27 @@ function Lockup({ name }: { name: string }) {
   return rest.length ? <>{first} <span className="prod-sub">{rest.join(" ")}</span></> : <>{name}</>;
 }
 
-/** A smaller product card: the app's own icon, a status chip, the name, one line and a link. The same for every card. */
+/** A smaller product card: status on top, the name on one line, then the text and link beside the app's big icon. */
 function ProductSmall({ id, icon, name, chip, chipClass, text, link, delay }: {
   id?: string; icon: string; name: string; chip: string; chipClass: string; text: string;
   link: { href: string; label: string; internal?: boolean }; delay: number;
 }) {
   return (
     <article id={id} className="prod-card prod-small" data-reveal style={order(delay)}>
-      <div className="prod-small-top">
-        {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
-        <img className="prod-icon" src={`/icons/products/${icon}.svg`} alt="" width={64} height={64} loading="lazy" />
-        <span className={`tool-chip ${chipClass}`}>{chip}</span>
-      </div>
+      <span className={`tool-chip ${chipClass}`}>{chip}</span>
       <h3 className="prod-name"><Lockup name={name} /></h3>
-      <p className="prod-desc">{text}</p>
-      {link.internal ? (
-        <Link className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></Link>
-      ) : (
-        <a className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></a>
-      )}
+      <div className="prod-small-body">
+        <div className="prod-small-text">
+          <p className="prod-desc">{text}</p>
+          {link.internal ? (
+            <Link className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></Link>
+          ) : (
+            <a className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></a>
+          )}
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+        <img className="prod-icon" src={`/icons/products/${icon}.svg`} alt="" width={112} height={112} loading="lazy" />
+      </div>
     </article>
   );
 }
@@ -64,6 +66,7 @@ export function HomePage({ lang }: { lang: Lang }) {
   const to = (path: string) => href(lang, path);
   const bn = lang === "bn";
   const shield = STORE_APPS.find((app) => app.slug === "futels-shield");
+  const more = bn ? "বিস্তারিত দেখুন" : "Learn more";
   return (
     <div className="futels-marketing" lang={lang}>
       <script
@@ -150,14 +153,14 @@ export function HomePage({ lang }: { lang: Lang }) {
                 name={productLine("agriculture").name}
                 chip={t(STATUS_LABEL[productLine("agriculture").status])} chipClass="chip-in-development"
                 text={t(productLine("agriculture").summary)}
-                link={{ href: to(productLine("agriculture").cta.href), label: t(productLine("agriculture").cta.label) }}
+                link={{ href: to(productLine("agriculture").cta.href), label: more }}
               />
               {shield && (
                 <ProductSmall
                   icon="futels-shield" delay={3} name={shield.name}
                   chip={bn ? "ফ্রি অ্যাপ" : "Free app"} chipClass="chip-in-development"
                   text={shield.tagline[lang]}
-                  link={{ href: to("/futels-shield"), label: bn ? "বিস্তারিত দেখুন" : "See the app", internal: true }}
+                  link={{ href: to("/futels-shield"), label: more, internal: true }}
                 />
               )}
               <ProductSmall
@@ -165,7 +168,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 name={productLine("finance").name}
                 chip={t(STATUS_LABEL[productLine("finance").status])} chipClass={`chip-${productLine("finance").status}`}
                 text={t(productLine("finance").summary)}
-                link={{ href: to(productLine("finance").cta.href), label: t(productLine("finance").cta.label) }}
+                link={{ href: to(productLine("finance").cta.href), label: more }}
               />
             </div>
 

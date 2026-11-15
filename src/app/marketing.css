@@ -2940,14 +2940,16 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 }
 .futels-marketing .prod-small .prod-text .tool-link { font-size: 15px; white-space: nowrap; }
 
-/* The three small home cards share one layout: icon and status on top, then name, text and link. */
-.futels-marketing .prod-small { flex-direction: column; gap: 0; min-height: 0; padding: 26px 28px 28px; }
-.futels-marketing .prod-small-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-.futels-marketing .prod-small .prod-icon { width: 64px; height: 64px; margin: 0; border-radius: 16px; }
-.futels-marketing .prod-small .prod-name { margin: 0 0 8px; font-size: 24px; }
-.futels-marketing .prod-small .prod-desc { flex: 1 1 auto; margin-bottom: 18px; }
-.futels-marketing .prod-small .tool-link { margin-top: auto; align-self: flex-start; }
+/* The three small home cards share one layout: status, the name on one line, then the text and link beside the app's big icon. */
+.futels-marketing .prod-small { flex-direction: column; align-items: flex-start; gap: 0; min-height: 0; padding: 26px 28px 28px; }
 .futels-marketing .prod-small .tool-chip { position: static; }
+.futels-marketing .prod-small .prod-name { margin: 16px 0 14px; font-size: 24px; white-space: nowrap; }
+.futels-marketing .prod-small-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; width: 100%; flex: 1 1 auto; }
+.futels-marketing .prod-small-text { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; align-self: stretch; }
+.futels-marketing .prod-small .prod-desc { flex: 1 1 auto; margin: 0 0 18px; }
+.futels-marketing .prod-small .tool-link { margin-top: auto; align-self: flex-start; }
+.futels-marketing .prod-small .prod-icon { flex: none; align-self: flex-end; width: 112px; height: 112px; margin: 0; border-radius: 26px; }
 @media (max-width: 640px) {
   .futels-marketing .prod-small { padding: 22px 22px 24px; }
+  .futels-marketing .prod-small .prod-icon { width: 96px; height: 96px; border-radius: 22px; }
 }

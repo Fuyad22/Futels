@@ -2490,6 +2490,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   .futels-marketing .sec-what-card:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -28px rgba(10, 10, 10, 0.35); }
 }
 .futels-marketing .sec-service { max-width: 640px; margin: 0 0 20px; }
+.futels-marketing .work-cta .work-highlights li { color: #e6e5e8; }
 .futels-marketing .work-cta .sec-service li { color: #e6e5e8; }
 .futels-marketing .work-cta .sec-permission { margin: 0 0 22px; color: #9d9ba0; font-size: 14px; }
 .futels-marketing .sec-faq { margin-top: 64px; max-width: 760px; }

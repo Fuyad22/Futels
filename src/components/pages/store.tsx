@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
@@ -131,7 +132,8 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
       <SiteNav lang={lang} origin={origin} />
       <main id="top" className="band band-light legal-sec">
         <div className="wrap">
-          <header className="work-head">
+          <header className="work-head app-hero store-hero">
+            <div className="app-hero-text">
             <p className="eyebrow">{bn ? "Futels স্টোর" : "Futels Store"}</p>
             <h1 className="legal-title">{bn ? "Futels-এর অ্যাপ আর সফটওয়্যার" : "Apps and software from Futels"}</h1>
             <p className="legal-intro">
@@ -139,6 +141,14 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
                 ? "আমাদের অ্যাপ নামান, টুল ব্যবহার করুন। ফ্রি অ্যাপে কোনো টাকা লাগে না। টাকার অ্যাপ মাসিক সাবস্ক্রিপশনে চলে, সাবস্ক্রাইব করার আগেই দাম দেখানো থাকে।"
                 : "Download our apps and open our tools. Free ones cost nothing. Paid ones are monthly subscriptions, and show their price before you subscribe."}
             </p>
+            </div>
+            {/* The real app icons, arranged like a phone's home screen (decoration only). */}
+            <div className="store-icons" aria-hidden="true">
+              {STORE_APPS.map((app, i) => (
+                // eslint-disable-next-line @next/next/no-img-element -- small static SVGs
+                <img key={app.slug} src={`/icons/products/${app.slug}.svg`} alt="" width={96} height={96} style={{ "--n": i } as CSSProperties} />
+              ))}
+            </div>
           </header>
 
           {/* The filter works without JavaScript: the radio buttons sit before the cards, and the

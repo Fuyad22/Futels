@@ -57,8 +57,10 @@ function ProductSmall({ id, icon, name, chip, chipClass, text, link, delay }: {
   );
 }
 
-const INTRO =
-  "We’re a software company in Bangladesh, and we do two things. We build our own software products (SaaS), like Futels Education and Futels Finance. And we build and train AI models: Futels AI, which works in Bangla and English, and the rice disease checker for farmers are our own. If a business needs its own AI, we build that too.";
+// The intro: one short line at display size, the detail underneath in normal text.
+const INTRO = "Software products and AI, made in Bangladesh.";
+const INTRO_MORE =
+  "We build our own software, like Futels Education and Futels Finance, and train AI that understands Bangla. If your business needs its own software or AI, we build that too.";
 
 /** The homepage, in English (/) or Bangla (/bn). */
 export function HomePage({ lang }: { lang: Lang }) {
@@ -105,13 +107,16 @@ export function HomePage({ lang }: { lang: Lang }) {
         {/* what Futels does */}
         <section className="band band-light intro-sec" aria-label={t("What Futels does")}>
           <div className="wrap">
-            <p className="big-statement">
-              {t(INTRO).split(" ").map((word, i) => (
-                <span key={i} className="word" style={{ "--i": i } as CSSProperties}>
-                  {word}{" "}
-                </span>
-              ))}
-            </p>
+            <p className="big-statement" data-reveal>{t(INTRO)}</p>
+            <p className="intro-more" data-reveal style={order(1)}>{t(INTRO_MORE)}</p>
+            {/* Something to try right here: the free website check opens with this address checked. */}
+            <form className="try-check" action={to("/futels-security")} method="get" data-reveal style={order(2)}>
+              <label htmlFor="try-url" className="try-label">{t("Try it: is your website safe?")}</label>
+              <div className="try-row">
+                <input id="try-url" name="url" type="text" inputMode="url" autoComplete="url" placeholder="yourshop.com" required maxLength={200} />
+                <button type="submit" className="pill pill-dark">{t("Check free")}</button>
+              </div>
+            </form>
           </div>
         </section>
 
@@ -277,22 +282,22 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
             <div className="log">
               <div className="log-entry" data-reveal style={order(0)}>
-                <div className="log-date mono">{t("2026–09")}</div>
+                <div className="log-date">{t("September 2026")}</div>
                 <div className="log-title">{t("Company founded")}</div>
                 <div className="log-body">{t("Futels Technology started in Bangladesh, with a plan for the first apps and services.")}</div>
               </div>
               <div className="log-entry" data-reveal style={order(1)}>
-                <div className="log-date mono">{t("2026–10")}</div>
-                <div className="log-title">{t("Products planned")}</div>
-                <div className="log-body">{t("We planned Futels AI, Education, Developer, Agriculture and Security. Futels Developer started taking client projects.")}</div>
-              </div>
-              <div className="log-entry current" data-reveal style={order(2)}>
-                <div className="log-date mono">{t("2026–10")}</div>
+                <div className="log-date">{t("October 2026")}</div>
                 <div className="log-title">{t("First apps online")}</div>
                 <div className="log-body">{t("Early versions of Futels Education, Futels AI and the Futels Agriculture farmer app went online. Accounts with email checks and two-step login are ready.")}</div>
               </div>
+              <div className="log-entry current" data-reveal style={order(2)}>
+                <div className="log-date">{t("November 2026")}</div>
+                <div className="log-title">{t("Futels Shield and the Store")}</div>
+                <div className="log-body">{t("Futels Shield, our scam-protection app, came out, and the Futels Store opened with all our apps in one place.")}</div>
+              </div>
               <div className="log-entry upcoming" data-reveal style={order(3)}>
-                <div className="log-date mono">{t("Next")}</div>
+                <div className="log-date">{t("Next")}</div>
                 <div className="log-title">{t("More features")}</div>
                 <div className="log-body">{t("More features are coming to Futels AI, Education and Agriculture, and we’re fixing what early users tell us.")}</div>
               </div>

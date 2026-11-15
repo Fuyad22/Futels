@@ -4,14 +4,11 @@ import { PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
 import { storeSiteLink } from "@/lib/store-host";
 
 // "/#…" so the links also work from the legal and trust pages.
+// Kept short on purpose: Finance is under Product, and Approach, Founder and FAQ are in the footer.
 const LINKS: NavLink[] = [
-  { href: "/finance", label: "Finance" },
   { href: "/store", label: "Store" },
   { href: "/work", label: "Work" },
   { href: "/news", label: "News" },
-  { href: "/#approach", label: "Approach" },
-  { href: "/#about", label: "Team" },
-  { href: "/#faq", label: "FAQ" },
 ];
 
 /** The site's top bar in English or Bangla: translates here on the server, renders in NavBar. */

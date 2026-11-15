@@ -113,6 +113,18 @@ export const BN: Record<string, string> = {
   "Futels is run by its founder, here in Bangladesh.": "Futels চালান এর প্রতিষ্ঠাতা, এই বাংলাদেশ থেকেই।",
   "Progress": "অগ্রগতি",
   "Our progress so far": "এ পর্যন্ত যা করেছি",
+  // ---- home redesign (Fable design path)
+  "Software products and AI, made in Bangladesh.": "বাংলাদেশে বানানো সফটওয়্যার আর AI।",
+  "We build our own software, like Futels Education and Futels Finance, and train AI that understands Bangla. If your business needs its own software or AI, we build that too.":
+    "আমরা নিজেদের সফটওয়্যার বানাই, যেমন Futels Education আর Futels Finance, আর বাংলা বোঝে এমন AI তৈরি করি। আপনার ব্যবসার জন্য আলাদা সফটওয়্যার বা AI লাগলে, সেটাও বানিয়ে দিই।",
+  "Try it: is your website safe?": "একবার দেখুন: আপনার ওয়েবসাইট কি নিরাপদ?",
+  "Check free": "ফ্রিতে দেখুন",
+  "September 2026": "সেপ্টেম্বর ২০২৬",
+  "October 2026": "অক্টোবর ২০২৬",
+  "November 2026": "নভেম্বর ২০২৬",
+  "Futels Shield and the Store": "Futels Shield আর স্টোর",
+  "Futels Shield, our scam-protection app, came out, and the Futels Store opened with all our apps in one place.":
+    "প্রতারণা থেকে বাঁচার অ্যাপ Futels Shield এলো, আর Futels স্টোর খুললো, যেখানে আমাদের সব অ্যাপ এক জায়গায়।",
   "2026–09": "সেপ্টেম্বর ২০২৬",
   "2026–10": "অক্টোবর ২০২৬",
   "Company founded": "যাত্রা শুরু",

@@ -29,32 +29,33 @@ function Lockup({ name }: { name: string }) {
   return rest.length ? <>{first} <span className="prod-sub">{rest.join(" ")}</span></> : <>{name}</>;
 }
 
-/** A smaller product card: status on top, the name on one line, then the text and link beside the app's big icon. */
-function ProductSmall({ id, icon, name, chip, chipClass, text, link, delay }: {
+/** A smaller product card: status on top, the name on one line, the text beside the app's big icon, then the links. */
+function ProductSmall({ id, icon, name, chip, chipClass, text, links, delay }: {
   id?: string; icon: string; name: string; chip: string; chipClass: string; text: string;
-  link: { href: string; label: string; internal?: boolean }; delay: number;
+  links: { href: string; label: string; internal?: boolean }[]; delay: number;
 }) {
   return (
     <article id={id} className="prod-card prod-small" data-reveal style={order(delay)}>
       <span className={`tool-chip ${chipClass}`}>{chip}</span>
       <h3 className="prod-name"><Lockup name={name} /></h3>
       <div className="prod-small-body">
-        <div className="prod-small-text">
-          <p className="prod-desc">{text}</p>
-          {link.internal ? (
-            <Link className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></Link>
-          ) : (
-            <a className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></a>
-          )}
-        </div>
+        <p className="prod-desc">{text}</p>
         {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
         <img className="prod-icon" src={`/icons/products/${icon}.svg`} alt="" width={112} height={112} loading="lazy" />
+      </div>
+      <div className="prod-small-links">
+        {links.map((link) =>
+          link.internal ? (
+            <Link key={link.href} className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></Link>
+          ) : (
+            <a key={link.href} className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></a>
+          ),
+        )}
       </div>
     </article>
   );
 }
 
-// The intro: one short line at display size, the detail underneath in normal text.
 const INTRO = "Software products and AI, made in Bangladesh.";
 const INTRO_MORE =
   "We build our own software, like Futels Education and Futels Finance, and train AI that understands Bangla. If your business needs its own software or AI, we build that too.";
@@ -152,14 +153,14 @@ export function HomePage({ lang }: { lang: Lang }) {
                 name={productLine("agriculture").name}
                 chip={t(STATUS_LABEL[productLine("agriculture").status])} chipClass="chip-in-development"
                 text={t(productLine("agriculture").summary)}
-                link={{ href: to(productLine("agriculture").cta.href), label: more }}
+                links={[{ href: to(productLine("agriculture").cta.href), label: more }]}
               />
               {shield && (
                 <ProductSmall
                   icon="futels-shield" delay={3} name={shield.name}
                   chip={bn ? "ফ্রি অ্যাপ" : "Free app"} chipClass="chip-in-development"
                   text={shield.tagline[lang]}
-                  link={{ href: to("/futels-shield"), label: more, internal: true }}
+                  links={[{ href: to("/futels-shield"), label: more, internal: true }]}
                 />
               )}
               <ProductSmall
@@ -167,27 +168,29 @@ export function HomePage({ lang }: { lang: Lang }) {
                 name={productLine("finance").name}
                 chip={t(STATUS_LABEL[productLine("finance").status])} chipClass={`chip-${productLine("finance").status}`}
                 text={t(productLine("finance").summary)}
-                link={{ href: to(productLine("finance").cta.href), label: more }}
+                links={[{ href: to(productLine("finance").cta.href), label: more }]}
               />
             </div>
 
-            {/* Services: one line each */}
+            {/* Services: the same cards, with their own icons */}
             <h3 className="prod-services-title" data-reveal>{t("Services")}</h3>
-            <ul className="prod-services" data-reveal>
-              {(["developer", "web", "security"] as const).map((key) => {
+            <div className="prod-more prod-services-cards">
+              {(["developer", "web", "security"] as const).map((key, i) => {
                 const product = productLine(key);
                 return (
-                  <li key={key} id={product.href.split("#")[1]}>
-                    <span className="prod-service-name"><Lockup name={product.name} /></span>
-                    <span className="prod-service-desc">{t(product.summary)}</span>
-                    <span className="prod-service-links">
-                      <a className="tool-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
-                      {product.more && <a className="tool-link" href={to(product.more.href)}>{t(product.more.label)} <ChevronRightIcon /></a>}
-                    </span>
-                  </li>
+                  <ProductSmall
+                    key={key} id={product.href.split("#")[1]} icon={`futels-${key}`} delay={i + 5}
+                    name={product.name}
+                    chip={t(STATUS_LABEL[product.status])} chipClass={`chip-${product.status}`}
+                    text={t(product.summary)}
+                    links={[
+                      { href: to(product.cta.href), label: t(product.cta.label) },
+                      ...(product.more ? [{ href: to(product.more.href), label: t(product.more.label) }] : []),
+                    ]}
+                  />
                 );
               })}
-            </ul>
+            </div>
           </div>
         </section>
 

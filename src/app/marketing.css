@@ -3044,3 +3044,10 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 @media (max-width: 640px) {
   .futels-marketing .prod-service-links { justify-content: flex-start; }
 }
+
+/* Small cards: the text beside the big icon, the links underneath (they can wrap). Services reuse the same cards. */
+.futels-marketing .prod-small-body { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
+.futels-marketing .prod-small-body .prod-desc { flex: 1 1 0; min-width: 0; margin: 0; }
+.futels-marketing .prod-small-body .prod-icon { align-self: center; }
+.futels-marketing .prod-small-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; }
+.futels-marketing .prod-services-cards { margin-top: 18px; }

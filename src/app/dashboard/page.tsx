@@ -105,9 +105,6 @@ export default async function DashboardPage() {
                 </Link>
               </div>
             )}
-            <Link href="/dashboard/payments" className="text-[14px] font-semibold underline underline-offset-4">
-              Your payments
-            </Link>
             <p className="mt-auto text-[13px] text-muted">
               Questions? Write to <a href="mailto:support@futels.tech" className="font-semibold text-ink underline underline-offset-4">support@futels.tech</a>.
             </p>

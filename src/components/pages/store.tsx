@@ -67,7 +67,7 @@ function storeJsonLd(lang: Lang, onStoreHost: boolean) {
 
 function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: string }) {
   const bn = lang === "bn";
-  const action = getAction(app, lang);
+  const action = getAction(app);
   const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const free = isFree(app);
   const price = priceLabel(app, bn);

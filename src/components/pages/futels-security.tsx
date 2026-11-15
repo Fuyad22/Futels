@@ -160,7 +160,7 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
             </p>
             <div className="work-grid sec-plans">
               {SECURITY_PLANS.map((plan) => {
-                const action = planAction(plan, bn ? "bn" : "en");
+                const action = planAction(plan);
                 return (
                   <article key={plan.id} className="work-card sec-plan">
                     <h3 className="work-name">{bn ? plan.name.bn : plan.name.en}</h3>

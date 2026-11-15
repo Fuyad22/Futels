@@ -4,7 +4,6 @@
 // Checkout stays off (same switch as the Store, see PAYMENTS_LIVE in store.ts): until online payment works, a plan's
 // button is "Ask to start" and goes to the contact form, so nobody is shown a Subscribe button that can't take money.
 // The monitoring itself is not built yet, so the page says "Early access" and promises only what is listed here.
-import { manualPaymentsOn } from "./payments-config";
 import { PAYMENTS_LIVE, type Bilingual } from "./store";
 
 export type SecurityPlan = {
@@ -42,11 +41,7 @@ export const SECURITY_PLANS: SecurityPlan[] = [
 ];
 
 /** What a plan's button does. Until payments are live it asks, rather than sells. */
-export function planAction(plan: SecurityPlan, lang: "en" | "bn" = "bn"): { label: Bilingual; href: string } {
-  // Manual bKash payments (payments-config.ts): Subscribe opens the pay page.
-  if (manualPaymentsOn()) {
-    return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: `/pay?item=security-${plan.id}${lang === "en" ? "&lang=en" : ""}` };
-  }
+export function planAction(plan: SecurityPlan): { label: Bilingual; href: string } {
   if (PAYMENTS_LIVE) return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: `/contact?topic=security&plan=${plan.id}` };
   return { label: { en: "Ask to start", bn: "শুরু করতে জানান" }, href: `/contact?topic=security&plan=${plan.id}` };
 }

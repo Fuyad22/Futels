@@ -17,7 +17,7 @@ export function SiteNav({ lang = "en", origin }: { lang?: Lang; origin?: string 
   const labels: NavLabels = {
     home: t("Futels home"),
     primary: t("Primary"),
-    product: t("Product"),
+    product: t("Products"),
     products: t("Products"),
     allProducts: t("All products"),
     tagline: t("Software for everyday work."),

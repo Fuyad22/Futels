@@ -2939,3 +2939,15 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   .futels-marketing .prod-services li { grid-template-columns: 1fr; gap: 6px; padding: 18px 2px; }
 }
 .futels-marketing .prod-small .prod-text .tool-link { font-size: 15px; white-space: nowrap; }
+
+/* The three small home cards share one layout: icon and status on top, then name, text and link. */
+.futels-marketing .prod-small { flex-direction: column; gap: 0; min-height: 0; padding: 26px 28px 28px; }
+.futels-marketing .prod-small-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.futels-marketing .prod-small .prod-icon { width: 64px; height: 64px; margin: 0; border-radius: 16px; }
+.futels-marketing .prod-small .prod-name { margin: 0 0 8px; font-size: 24px; }
+.futels-marketing .prod-small .prod-desc { flex: 1 1 auto; margin-bottom: 18px; }
+.futels-marketing .prod-small .tool-link { margin-top: auto; align-self: flex-start; }
+.futels-marketing .prod-small .tool-chip { position: static; }
+@media (max-width: 640px) {
+  .futels-marketing .prod-small { padding: 22px 22px 24px; }
+}

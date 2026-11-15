@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { SignupForm } from "@/components/signup-form";
@@ -32,18 +32,25 @@ function Lockup({ name }: { name: string }) {
   return rest.length ? <>{first} <span className="prod-sub">{rest.join(" ")}</span></> : <>{name}</>;
 }
 
-/** A smaller product card: status, name, one line, a link, and a picture on the right. */
-function ProductSmall({ product, lang, delay, children }: { product: Product; lang: Lang; delay: number; children: ReactNode }) {
-  const t = translator(lang);
+/** A smaller product card: the app's own icon, a status chip, the name, one line and a link. The same for every card. */
+function ProductSmall({ id, icon, name, chip, chipClass, text, link, delay }: {
+  id?: string; icon: string; name: string; chip: string; chipClass: string; text: string;
+  link: { href: string; label: string; internal?: boolean }; delay: number;
+}) {
   return (
-    <article id={product.href.split("#")[1]} className="prod-card prod-small" data-reveal style={order(delay)}>
-      <div className="prod-text">
-        <span className={`tool-chip chip-${product.status}`}>{t(STATUS_LABEL[product.status])}</span>
-        <h3 className="prod-name"><Lockup name={product.name} /></h3>
-        <p className="prod-desc">{t(product.summary)}</p>
-        <a className="tool-link" href={href(lang, product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
+    <article id={id} className="prod-card prod-small" data-reveal style={order(delay)}>
+      <div className="prod-small-top">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+        <img className="prod-icon" src={`/icons/products/${icon}.svg`} alt="" width={64} height={64} loading="lazy" />
+        <span className={`tool-chip ${chipClass}`}>{chip}</span>
       </div>
-      {children}
+      <h3 className="prod-name"><Lockup name={name} /></h3>
+      <p className="prod-desc">{text}</p>
+      {link.internal ? (
+        <Link className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></Link>
+      ) : (
+        <a className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></a>
+      )}
     </article>
   );
 }
@@ -136,30 +143,30 @@ export function HomePage({ lang }: { lang: Lang }) {
               })}
             </div>
 
-            {/* Apps and the planning service */}
+            {/* Apps and the planning service: three identical cards */}
             <div className="prod-more">
-              <ProductSmall product={productLine("agriculture")} lang={lang} delay={2}>
-                <div className="prod-phone" aria-hidden="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, lazy-loaded */}
-                  <img src="/screens/fosholbondhu.webp" alt="" width={260} height={480} loading="lazy" decoding="async" />
-                </div>
-              </ProductSmall>
+              <ProductSmall
+                id="product-agriculture" icon="futels-agriculture" delay={2}
+                name={productLine("agriculture").name}
+                chip={t(STATUS_LABEL[productLine("agriculture").status])} chipClass="chip-in-development"
+                text={t(productLine("agriculture").summary)}
+                link={{ href: to(productLine("agriculture").cta.href), label: t(productLine("agriculture").cta.label) }}
+              />
               {shield && (
-                <article className="prod-card prod-small" data-reveal style={order(3)}>
-                  <div className="prod-text">
-                    <span className="tool-chip chip-in-development">{bn ? "ফ্রি অ্যাপ" : "Free app"}</span>
-                    <h3 className="prod-name"><Lockup name={shield.name} /></h3>
-                    <p className="prod-desc">{shield.tagline[lang]}</p>
-                    <Link className="tool-link" href={to("/futels-shield")}>{bn ? "বিস্তারিত দেখুন" : "See the app"} <ChevronRightIcon /></Link>
-                  </div>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
-                  <img className="prod-icon" src="/icons/products/futels-shield.svg" alt="" width={112} height={112} loading="lazy" />
-                </article>
+                <ProductSmall
+                  icon="futels-shield" delay={3} name={shield.name}
+                  chip={bn ? "ফ্রি অ্যাপ" : "Free app"} chipClass="chip-in-development"
+                  text={shield.tagline[lang]}
+                  link={{ href: to("/futels-shield"), label: bn ? "বিস্তারিত দেখুন" : "See the app", internal: true }}
+                />
               )}
-              <ProductSmall product={productLine("finance")} lang={lang} delay={4}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
-                <img className="prod-icon" src="/icons/products/futels-finance.svg" alt="" width={112} height={112} loading="lazy" />
-              </ProductSmall>
+              <ProductSmall
+                id="product-finance" icon="futels-finance" delay={4}
+                name={productLine("finance").name}
+                chip={t(STATUS_LABEL[productLine("finance").status])} chipClass={`chip-${productLine("finance").status}`}
+                text={t(productLine("finance").summary)}
+                link={{ href: to(productLine("finance").cta.href), label: t(productLine("finance").cta.label) }}
+              />
             </div>
 
             {/* Services: one line each */}

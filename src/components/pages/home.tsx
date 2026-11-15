@@ -19,11 +19,8 @@ import "@/app/marketing.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 
-// The home page leads with the two main products, shown with a real screen from each app.
-const MAIN_PRODUCTS = [
-  { key: "ai", screen: "/screens/futels-ai.webp", sample: false },
-  { key: "education", screen: "/screens/futels-education.webp", sample: true },
-] as const;
+// The home page leads with the two main products, each shown with its app icon.
+const MAIN_PRODUCTS = [{ key: "ai" }, { key: "education" }] as const;
 const productLine = (key: Product["key"]) => PRODUCT_LINES.find((product) => product.key === key)!;
 
 /** "Futels Education" as on the sub-brand's own logo: Futels in ink, the product name in grey. */
@@ -129,9 +126,9 @@ export function HomePage({ lang }: { lang: Lang }) {
               <p className="section-sub">{t("Some are ready to use today. Some are still being built. Each card tells you which.")}</p>
             </div>
 
-            {/* The two main products, each with a real screen from the app */}
+            {/* The two main products, each with its app icon */}
             <div className="prod-main">
-              {MAIN_PRODUCTS.map(({ key, screen, sample }, i) => {
+              {MAIN_PRODUCTS.map(({ key }, i) => {
                 const product = productLine(key);
                 return (
                   <article key={key} id={product.href.split("#")[1]} className="prod-card prod-big" data-reveal style={order(i)}>
@@ -141,11 +138,8 @@ export function HomePage({ lang }: { lang: Lang }) {
                       <p className="prod-desc">{t(product.description)}</p>
                       <a className="tool-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
                     </div>
-                    <div className="prod-phone" aria-hidden="true">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, lazy-loaded */}
-                      <img src={screen} alt="" width={260} height={480} loading="lazy" decoding="async" />
-                    </div>
-                    {sample && <span className="prod-note">{t("Sample data")}</span>}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG (the product's app icon) */}
+                    <img className="prod-icon prod-icon-big" src={`/icons/products/futels-${key}.svg`} alt="" width={160} height={160} />
                   </article>
                 );
               })}

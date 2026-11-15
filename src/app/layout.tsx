@@ -84,6 +84,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         {/* Clerk is added only where sign-in UI is shown (components/clerk-root.tsx). */}
         {children}
+        {/* Warns visitors if the site is shown on someone else's domain (a copy). See public/domain-guard.js. */}
+        <script src="/domain-guard.js" defer />
       </body>
     </html>
   );

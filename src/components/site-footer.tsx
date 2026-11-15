@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { FacebookIcon, InstagramIcon } from "@/components/icons";
+import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES } from "@/lib/products";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { storeSiteLink } from "@/lib/store-host";
 
-const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon };
+const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon, linkedin: LinkedinIcon };
 
 type FooterLink = { href: string; label: string };
 

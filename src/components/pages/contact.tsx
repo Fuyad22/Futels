@@ -1,5 +1,5 @@
 import { ContactForm } from "@/components/contact-form";
-import { FacebookIcon, InstagramIcon } from "@/components/icons";
+import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { CONTACT_TOPICS, type ContactTopic } from "@/lib/contact-topics";
@@ -7,7 +7,7 @@ import { href, translator, type Lang } from "@/lib/i18n";
 import { SOCIAL_LINKS } from "@/lib/social";
 import "@/app/marketing.css";
 
-const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon };
+const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon, linkedin: LinkedinIcon };
 
 const STEPS = [
   { title: "We read it", body: "A person at Futels reads every message. No bots, no ticket queue." },

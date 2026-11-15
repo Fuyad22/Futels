@@ -3,4 +3,5 @@
 export const SOCIAL_LINKS = [
   { network: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61595570368796" },
   { network: "instagram", label: "Instagram", href: "https://www.instagram.com/futelstech" },
+  { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/futels-technology/" },
 ] as const;

@@ -218,3 +218,14 @@ export function FacebookIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function LinkedinIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M4.2 7.6h2.5V16H4.2V7.6zM5.45 3.6a1.45 1.45 0 110 2.9 1.45 1.45 0 010-2.9zM8.4 7.6h2.4v1.15h.04c.33-.63 1.15-1.3 2.36-1.3 2.52 0 2.99 1.66 2.99 3.8V16h-2.5v-4.4c0-1.05-.02-2.4-1.46-2.4-1.46 0-1.68 1.14-1.68 2.32V16H8.4V7.6z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

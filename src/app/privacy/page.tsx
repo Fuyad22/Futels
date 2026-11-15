@@ -3,11 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/privacy",
-  title: "Privacy policy",
+  title: "গোপনীয়তা নীতি",
   description:
-    "What Futels collects, why, who processes it, how long we keep it, and how to ask for a copy or deletion.",
+    "Futels কী তথ্য নেয়, কেন, কারা তা প্রক্রিয়া করে, কতদিন রাখি, আর কপি বা মুছে ফেলার অনুরোধ কীভাবে করবেন।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <PrivacyPage lang="en" />;
+  return <PrivacyPage lang="bn" />;
 }

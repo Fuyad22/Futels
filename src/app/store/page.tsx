@@ -3,11 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/store",
-  title: "Futels Store: free and paid apps",
+  title: "Futels স্টোর: ফ্রি আর পেইড অ্যাপ",
   description:
-    "Download Futels apps and open our tools: a scam-protection app, a farmer app, AI helpers, school software and a free website security check. Free ones cost nothing; paid ones show their price first.",
+    "Futels-এর অ্যাপ নামান আর টুল ব্যবহার করুন: প্রতারণা থেকে বাঁচার অ্যাপ, কৃষকের অ্যাপ, AI সহকারী, স্কুলের সফটওয়্যার আর বিনামূল্যে ওয়েবসাইট নিরাপত্তা পরীক্ষা। ফ্রি অ্যাপে টাকা লাগে না, টাকার অ্যাপের দাম আগেই দেখানো থাকে।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <StorePage lang="en" />;
+  return <StorePage lang="bn" />;
 }

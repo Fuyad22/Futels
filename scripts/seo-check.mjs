@@ -80,7 +80,7 @@ try {
   // so "/new" would block "/news"). "$" at the end means the address must end there.
   const rules = robots.text.split(/\r?\n/).filter((l) => /^Disallow:/i.test(l)).map((l) => l.replace(/^Disallow:\s*/i, "").trim()).filter(Boolean);
   const blocks = (rule, path) => (rule.endsWith("$") ? path === rule.slice(0, -1) : path.startsWith(rule));
-  const extra = ["/news/futels-ai-early-access", "/bn", "/bn/news", "/store", "/futels-ai", "/futels-education", "/futels-agriculture", "/futels-security"];
+  const extra = ["/news/futels-ai-early-access", "/en", "/en/news", "/store", "/futels-ai", "/futels-education", "/futels-agriculture", "/futels-security"];
   for (const path of [...PAGES, ...extra]) {
     const rule = rules.find((r) => blocks(r, path));
     check(`robots.txt does not block ${path}`, !rule, rule ? `blocked by Disallow: ${rule}` : "");

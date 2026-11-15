@@ -43,7 +43,7 @@ function storeJsonLd(lang: Lang, onStoreHost: boolean) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: bn ? "Futels স্টোর" : "Futels Store",
-    url: onStoreHost ? `${STORE_ORIGIN}${bn ? "/bn" : ""}` : `${url}${bn ? "/bn/store" : "/store"}`,
+    url: onStoreHost ? `${STORE_ORIGIN}${bn ? "" : "/en"}` : `${url}${bn ? "/store" : "/en/store"}`,
     isPartOf: { "@id": `${url}/#website` },
     mainEntity: {
       "@type": "ItemList",
@@ -105,7 +105,7 @@ function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: st
   );
 }
 
-/** Futels Store: the apps and software Futels gives away or sells, in English (/store) or Bangla (/bn/store). */
+/** Futels Store: the apps and software Futels gives away or sells, in Bangla (/store) or English (/en/store). */
 /** `origin`: set only when shown at store.futels.com (see lib/store-host.ts): every link out of the store then points to the main site. */
 export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
   const t = translator(lang);

@@ -4,20 +4,20 @@ import { DEFAULT_TITLE_BN, pageMetadata } from "@/lib/seo";
 describe("page metadata for search engines", () => {
   it("gives each page its own canonical address and both languages", () => {
     const meta = pageMetadata({ path: "/founder", title: "Founder" });
-    expect(meta.alternates?.canonical).toBe("/founder");
-    expect(meta.alternates?.languages).toEqual({ en: "/founder", bn: "/bn/founder", "x-default": "/founder" });
-    expect(meta.openGraph).toMatchObject({ url: "/founder", locale: "en_US", title: "Founder | Futels" });
+    expect(meta.alternates?.canonical).toBe("/en/founder");
+    expect(meta.alternates?.languages).toEqual({ en: "/en/founder", bn: "/founder", "x-default": "/founder" });
+    expect(meta.openGraph).toMatchObject({ url: "/en/founder", locale: "en_US", title: "Founder | Futels" });
   });
 
-  it("points Bangla pages at their /bn address", () => {
+  it("points Bangla pages at their plain address", () => {
     const meta = pageMetadata({ path: "/founder", title: "প্রতিষ্ঠাতা", lang: "bn" });
-    expect(meta.alternates?.canonical).toBe("/bn/founder");
+    expect(meta.alternates?.canonical).toBe("/founder");
     expect(meta.openGraph).toMatchObject({ locale: "bn_BD", alternateLocale: ["en_US"] });
   });
 
   it("uses the Bangla site title on the Bangla home page", () => {
     const meta = pageMetadata({ path: "/", lang: "bn" });
-    expect(meta.alternates?.canonical).toBe("/bn");
+    expect(meta.alternates?.canonical).toBe("/");
     expect(meta.title).toEqual({ absolute: DEFAULT_TITLE_BN });
   });
 

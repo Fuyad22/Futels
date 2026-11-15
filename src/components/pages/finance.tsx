@@ -13,7 +13,7 @@ import "@/app/marketing.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 
-/** Futels Finance: money planning and software tools, in English (/finance) or Bangla (/bn/finance). */
+/** Futels Finance: money planning and software tools, in Bangla (/finance) or English (/en/finance). */
 export function FinancePage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const to = (path: string) => href(lang, path);

@@ -50,8 +50,8 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
   const mainRef = useRef<HTMLElement>(null);
   const glassRef = useRef<HTMLSpanElement>(null);
   const other: Lang = lang === "bn" ? "en" : "bn";
-  // On the store's own address the language switch stays on the store: its root is the English store, /bn the Bangla one.
-  const switchTo = origin ? (other === "bn" ? "/bn" : "/") : switchHref(pathname, other);
+  // On the store's own address the language switch stays on the store: its root is the Bangla store, /en the English one.
+  const switchTo = origin ? (other === "en" ? "/en" : "/") : switchHref(pathname, other);
   const switchLabel = other === "bn" ? "বাংলা" : "English";
   // On the store's own address (see lib/store-host.ts) links to the rest of the site are absolute.
   const h = (path: string) => storeSiteLink(path, origin);
@@ -126,7 +126,6 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
 
   return (
     <>
-    {lang === "en" && switchTo.startsWith("/bn") && <BanglaHint href={switchTo} />}
     <header
       ref={headerRef}
       className="site-nav"
@@ -249,31 +248,6 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
 // "Read in Bangla" line above the bar on English pages that have a Bangla version. Closing it
 // is remembered in this browser; the inline script hides it before the first paint, so a
 // closed line never flashes. It's plain HTML and CSS, so it costs nothing while scrolling.
-const HINT_KEY = "futels-bn-hint";
-const HINT_SCRIPT = `try{if(localStorage.getItem("${HINT_KEY}")==="off")document.documentElement.setAttribute("data-bn-hint","off")}catch(e){}`;
-
-function BanglaHint({ href }: { href: string }) {
-  const close = () => {
-    document.documentElement.setAttribute("data-bn-hint", "off");
-    try {
-      localStorage.setItem(HINT_KEY, "off");
-    } catch {}
-  };
-  return (
-    <div className="bn-hint" lang="bn">
-      <script dangerouslySetInnerHTML={{ __html: HINT_SCRIPT }} />
-      <Link href={href} hrefLang="bn" className="bn-hint-link">
-        বাংলায় পড়ুন <span aria-hidden="true">→</span>
-      </Link>
-      <button type="button" className="bn-hint-close" onClick={close} aria-label="বন্ধ করুন" title="বন্ধ করুন">
-        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-      </button>
-    </div>
-  );
-}
-
 function ChevronDown() {
   return (
     <svg className="nav-chevron" viewBox="0 0 20 20" fill="none" width="14" height="14" aria-hidden="true">

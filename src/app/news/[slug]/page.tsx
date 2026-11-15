@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NewsPostPage } from "@/components/pages/news";
+import { translator } from "@/lib/i18n";
 import { NEWS, getNewsPost } from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,7 +15,8 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">): P
   const { slug } = await params;
   const post = getNewsPost(slug);
   if (!post) return {};
-  const base = pageMetadata({ path: `/news/${post.slug}`, title: post.title, description: post.summary });
+  const t = translator("bn");
+  const base = pageMetadata({ path: `/news/${post.slug}`, title: t(post.title), description: t(post.summary), lang: "bn" });
   return { ...base, openGraph: { ...base.openGraph, type: "article", publishedTime: post.date } };
 }
 
@@ -22,5 +24,5 @@ export default async function Page({ params }: PageProps<"/news/[slug]">) {
   const { slug } = await params;
   const post = getNewsPost(slug);
   if (!post) notFound();
-  return <NewsPostPage post={post} lang="en" />;
+  return <NewsPostPage post={post} lang="bn" />;
 }

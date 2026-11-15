@@ -11,13 +11,13 @@ import { CONTACT_TOPICS, isContactTopic } from "@/lib/contact-topics";
 const page = (path: string) => join("src", "app", ...path.split("/").filter(Boolean), "page.tsx");
 
 describe("pages", () => {
-  it("has an English and a Bangla page for every page listed as bilingual", () => {
+  it("has a Bangla (plain address) and an English (/en) page for every page listed as bilingual", () => {
     for (const path of BN_PAGES) {
       expect(existsSync(page(path)), page(path)).toBe(true);
-      expect(existsSync(page(`/bn${path === "/" ? "" : path}`)), `bn ${path}`).toBe(true);
+      expect(existsSync(page(`/en${path === "/" ? "" : path}`)), `en ${path}`).toBe(true);
     }
     expect(existsSync(page("/news/[slug]"))).toBe(true);
-    expect(existsSync(page("/bn/news/[slug]"))).toBe(true);
+    expect(existsSync(page("/en/news/[slug]"))).toBe(true);
   });
 });
 

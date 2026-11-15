@@ -1,7 +1,7 @@
 import { LegalPage } from "@/components/legal-page";
 import type { Lang } from "@/lib/i18n";
 
-/** Refund and cancellation policy, in English (/refund) or Bangla (/bn/refund). Keep both in step. */
+/** Refund and cancellation policy, in Bangla (/refund) or English (/en/refund). Keep both in step. */
 export function RefundPage({ lang }: { lang: Lang }) {
   return lang === "bn" ? <RefundBn /> : <RefundEn />;
 }

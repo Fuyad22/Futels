@@ -1,30 +1,30 @@
 // Language helpers that are safe in the browser (no dictionary): which pages have a Bangla
-// version and how links change between /… and /bn/…. Translation itself is in i18n.ts.
+// version and how links change between /… (Bangla) and /en/… (English). Translation itself is in i18n.ts.
 
 export type Lang = "en" | "bn";
 
-/** English pages that have a Bangla version under /bn (news posts too, under /news/…). */
+/** Pages that exist in both languages. Bangla is the default: it sits at the plain address ("/founder"), English under /en ("/en/founder"). News posts too, under /news/…. */
 export const BN_PAGES = ["/", "/founder", "/work", "/futels-web", "/finance", "/store", "/futels-security", "/futels-shield", "/futels-shield/privacy", "/contact", "/news", "/trust", "/privacy", "/terms", "/refund"];
 
 export const hasBangla = (path: string) => BN_PAGES.includes(path) || path.startsWith("/news/");
 
-/** A link in the given language: "/founder" → "/bn/founder". Other apps, files and outside links stay as they are. */
+/** A link in the given language: Bangla stays "/founder", English becomes "/en/founder". Other apps, files and outside links stay as they are. */
 export function href(lang: Lang, path: string): string {
-  if (lang === "en" || !path.startsWith("/") || path.startsWith("//")) return path;
+  if (lang === "bn" || !path.startsWith("/") || path.startsWith("//")) return path;
   const [base, rest] = splitSuffix(path);
   if (!hasBangla(base)) return path;
-  return base === "/" ? `/bn${rest}` : `/bn${base}${rest}`;
+  return base === "/" ? `/en${rest}` : `/en${base}${rest}`;
 }
 
-/** The English path of any page: "/bn/founder" → "/founder", "/bn" → "/". */
-export function englishPath(pathname: string): string {
-  return pathname === "/bn" ? "/" : pathname.startsWith("/bn/") ? pathname.slice(3) : pathname;
+/** The plain (Bangla) path of any page: "/en/founder" → "/founder", "/en" → "/". */
+export function plainPath(pathname: string): string {
+  return pathname === "/en" ? "/" : pathname.startsWith("/en/") ? pathname.slice(3) : pathname;
 }
 
 /** The current page in the other language, for the language switch. */
 export function switchHref(pathname: string, to: Lang): string {
-  const en = englishPath(pathname);
-  return to === "bn" ? href("bn", en) : en;
+  const plain = plainPath(pathname);
+  return to === "en" ? href("en", plain) : plain;
 }
 
 /** "21 October 2026" in English, "২১ অক্টোবর ২০২৬" in Bangla. */

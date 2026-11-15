@@ -17,15 +17,15 @@ export default function NotFound() {
             The link may be old or mistyped, or the page may have moved. Try one of these instead.
           </p>
           <div className="oops-actions">
-            <Link className="pill pill-dark pill-lg" href="/">Go to the homepage</Link>
-            <Link className="pill pill-soft pill-lg" href="/contact">Contact us</Link>
+            <Link className="pill pill-dark pill-lg" href="/en">Go to the homepage</Link>
+            <Link className="pill pill-soft pill-lg" href="/en/contact">Contact us</Link>
           </div>
           <ul className="oops-links" aria-label="Popular pages">
-            <li><Link href="/#tools">Products</Link></li>
-            <li><Link href="/futels-web">Futels Web</Link></li>
-            <li><Link href="/work">Work</Link></li>
-            <li><Link href="/founder">Founder</Link></li>
-            <li><Link href="/trust">Trust &amp; security</Link></li>
+            <li><Link href="/en#tools">Products</Link></li>
+            <li><Link href="/en/futels-web">Futels Web</Link></li>
+            <li><Link href="/en/work">Work</Link></li>
+            <li><Link href="/en/founder">Founder</Link></li>
+            <li><Link href="/en/trust">Trust &amp; security</Link></li>
           </ul>
         </div>
       </main>

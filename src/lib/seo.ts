@@ -28,7 +28,7 @@ export function pageMetadata({
   description,
   lang = "en",
 }: {
-  /** The page's English path, e.g. "/trust" (Bangla pages pass the same path with lang "bn"). Resolved against metadataBase (www.futels.com). */
+  /** The page's plain path, e.g. "/trust" (English pages pass the same path with lang "en", and it becomes /en/trust). Resolved against metadataBase (www.futels.com). */
   path: string;
   /** Page title without the brand; omit for the homepage. */
   title?: string;
@@ -40,7 +40,7 @@ export function pageMetadata({
   const desc = description ?? (bn ? DEFAULT_DESCRIPTION_BN : DEFAULT_DESCRIPTION);
   const fullTitle = title ? `${title} | Futels` : bn ? DEFAULT_TITLE_BN : DEFAULT_TITLE;
   // Pages in both languages point search engines at each other (hreflang).
-  const languages = hasBangla(path) ? { en: path, bn: href("bn", path), "x-default": path } : undefined;
+  const languages = hasBangla(path) ? { en: href("en", path), bn: path, "x-default": path } : undefined;
   return {
     ...(title ? { title } : bn ? { title: { absolute: DEFAULT_TITLE_BN } } : {}),
     description: desc,

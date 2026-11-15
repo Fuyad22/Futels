@@ -8,7 +8,7 @@ import { NEWS, type NewsPost } from "@/lib/news";
 import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
 
-/** The news list, in English (/news) or Bangla (/bn/news). Posts without a translation show in English. */
+/** The news list, in Bangla (/news) or English (/en/news). Posts without a translation show in English. */
 export function NewsListPage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   return (
@@ -64,7 +64,7 @@ function articleJsonLd(post: NewsPost, lang: Lang) {
   };
 }
 
-/** One news post, in English (/news/…) or Bangla (/bn/news/…). */
+/** One news post, in Bangla (/news/…) or English (/en/news/…). */
 export function NewsPostPage({ post, lang }: { post: NewsPost; lang: Lang }) {
   const t = translator(lang);
   return (

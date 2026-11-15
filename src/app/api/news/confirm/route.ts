@@ -11,6 +11,6 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error("News confirmation failed", error);
   }
-  const page = `${siteUrl()}${lang === "bn" ? "/bn" : ""}/news/subscribed`;
+  const page = `${siteUrl()}${lang === "en" ? "/en" : ""}/news/subscribed`;
   return NextResponse.redirect(`${page}?status=${lang ? "confirmed" : "invalid"}`);
 }

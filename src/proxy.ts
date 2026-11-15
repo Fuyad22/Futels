@@ -6,12 +6,12 @@ import { zoneOrigin } from "@/lib/zones";
 // Clerk reads the session on every request. Each private page and action checks it
 // itself with requireUser() (src/lib/auth/session.ts), which sends signed-out
 // visitors to our own /login (not Clerk's hosted page) and back afterwards.
-// English is the default everywhere: an address opens exactly as written, and the
-// Bangla pages (/bn/…) open only from the বাংলা switch or a Bangla link.
+// Bangla is the default everywhere: a page opens in Bangla at its plain address (/founder), and its
+// English version is under /en (/en/founder). Old Bangla addresses (/bn/…) are sent to the plain address.
 const clerk = clerkMiddleware({ signInUrl: "/login", signUpUrl: "/signup" });
 
-// store.futels.com shows the Futels Store at its root, through the internal pages /store-site and
-// /store-site/bn (the same store, with links back to www.futels.com). Any other page asked for on
+// store.futels.com shows the Futels Store at its root (Bangla) and at /en (English), through the internal pages
+// /store-site/bn and /store-site (the same store, with links back to www.futels.com). Any other page asked for on
 // the store address is sent to the same page on www.futels.com. (Files, like APK downloads, never
 // reach the proxy.)
 function storeHost(request: NextRequest) {
@@ -19,10 +19,10 @@ function storeHost(request: NextRequest) {
   if (host !== STORE_HOST) return null;
   const { pathname, search } = request.nextUrl;
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  if (path === "/") return NextResponse.rewrite(new URL(`/store-site${search}`, request.url));
-  if (path === "/bn") return NextResponse.rewrite(new URL(`/store-site/bn${search}`, request.url));
-  if (path === "/store" || path === "/store-site") return NextResponse.redirect(new URL(`/${search}`, request.url), 308);
-  if (path === "/bn/store" || path === "/store-site/bn") return NextResponse.redirect(new URL(`/bn${search}`, request.url), 308);
+  if (path === "/") return NextResponse.rewrite(new URL(`/store-site/bn${search}`, request.url));
+  if (path === "/en") return NextResponse.rewrite(new URL(`/store-site${search}`, request.url));
+  if (path === "/store" || path === "/bn" || path === "/bn/store" || path === "/store-site/bn") return NextResponse.redirect(new URL(`/${search}`, request.url), 308);
+  if (path === "/en/store" || path === "/store-site") return NextResponse.redirect(new URL(`/en${search}`, request.url), 308);
   return NextResponse.redirect(`${MAIN_ORIGIN}${pathname}${search}`, 307);
 }
 
@@ -30,9 +30,13 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   const store = storeHost(request);
   if (store) return store;
   // The internal store pages only exist for the store address; anywhere else they are just /store.
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
   if (pathname === "/store-site" || pathname === "/store-site/bn") {
-    return NextResponse.redirect(new URL(pathname === "/store-site" ? "/store" : "/bn/store", request.url), 308);
+    return NextResponse.redirect(new URL(pathname === "/store-site" ? "/en/store" : "/store", request.url), 308);
+  }
+  // The old Bangla addresses (/bn, /bn/founder) now are the plain ones (/, /founder).
+  if (pathname === "/bn" || pathname.startsWith("/bn/")) {
+    return NextResponse.redirect(new URL(`${pathname === "/bn" ? "/" : pathname.slice(3)}${search}`, request.url), 308);
   }
 
   // Link prefetches inside Futels Education and Futels AI ("segment prefetches", marked by the

@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/i18n";
 import { href } from "@/lib/i18n";
 import "@/app/marketing.css";
 
-/** Futels Shield: what the Android app does and where to get it, in English (/futels-shield) or Bangla (/bn/futels-shield). */
+/** Futels Shield: what the Android app does and where to get it, in Bangla (/futels-shield) or English (/en/futels-shield). */
 export function FutelsShieldPage({ lang }: { lang: Lang }) {
   const bn = lang === "bn";
   const to = (path: string) => href(lang, path);

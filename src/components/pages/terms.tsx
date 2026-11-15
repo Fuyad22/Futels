@@ -1,7 +1,7 @@
 import { LegalPage } from "@/components/legal-page";
 import type { Lang } from "@/lib/i18n";
 
-/** Terms of service, in English (/terms) or Bangla (/bn/terms). */
+/** Terms of service, in Bangla (/terms) or English (/en/terms). */
 export function TermsPage({ lang }: { lang: Lang }) {
   return lang === "bn" ? <TermsBn /> : <TermsEn />;
 }
@@ -41,7 +41,7 @@ function TermsEn() {
       </ul>
       <p>
         Security research is welcome when it follows our{" "}
-        <a href="/trust#disclosure">responsible disclosure guidelines</a>.
+        <a href="/en/trust#disclosure">responsible disclosure guidelines</a>.
       </p>
 
       <h2>4. Your content, and ours</h2>
@@ -62,7 +62,7 @@ function TermsEn() {
         subscription covers one period (a month or a year) at a time. You can cancel at any time and keep using it until
         the end of the period you&rsquo;ve paid for. The price, the period and the date it ends or renews are shown
         before you pay. When payments are switched on, they&rsquo;re processed by SSLCommerz under its terms. Refunds
-        and cancellations follow our <a href="/refund">refund policy</a>.
+        and cancellations follow our <a href="/en/refund">refund policy</a>.
       </p>
 
       <h2>6. Custom work</h2>
@@ -139,7 +139,7 @@ function TermsBn() {
         <li>সেবা ভাঙার, অতিরিক্ত চাপ দেওয়ার বা নিরাপত্তা এড়ানোর চেষ্টা, বা অন্যের তথ্যে ঢোকা।</li>
       </ul>
       <p>
-        আমাদের <a href="/bn/trust#disclosure">দায়িত্বশীল প্রকাশের নির্দেশিকা</a> মেনে নিরাপত্তা গবেষণাকে আমরা স্বাগত জানাই।
+        আমাদের <a href="/trust#disclosure">দায়িত্বশীল প্রকাশের নির্দেশিকা</a> মেনে নিরাপত্তা গবেষণাকে আমরা স্বাগত জানাই।
       </p>
 
       <h2>৪. আপনার কনটেন্ট আর আমাদের কনটেন্ট</h2>
@@ -159,7 +159,7 @@ function TermsBn() {
         বেটা চলাকালে Futels বিনামূল্যে। আমাদের সফটওয়্যারের টাকার প্ল্যান হবে সাবস্ক্রিপশন, মাসিক বা বার্ষিক। এক সাবস্ক্রিপশন
         একবারে এক মেয়াদের জন্য, অর্থাৎ এক মাস বা এক বছর। যেকোনো সময় বাতিল করতে পারবেন, আর যে মেয়াদের টাকা দিয়েছেন তার শেষ
         পর্যন্ত ব্যবহার করতে পারবেন। পেমেন্টের আগে দাম, মেয়াদ আর মেয়াদ শেষের তারিখ দেখানো হবে। পেমেন্ট চালু হলে তা
-        SSLCommerz তাদের শর্ত অনুযায়ী প্রক্রিয়া করবে। টাকা ফেরত ও বাতিলের নিয়ম লেখা আছে <a href="/bn/refund">এখানে</a>।
+        SSLCommerz তাদের শর্ত অনুযায়ী প্রক্রিয়া করবে। টাকা ফেরত ও বাতিলের নিয়ম লেখা আছে <a href="/refund">এখানে</a>।
       </p>
 
       <h2>৬. কাস্টম কাজ</h2>

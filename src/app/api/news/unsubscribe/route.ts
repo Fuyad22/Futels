@@ -15,7 +15,7 @@ async function unsubscribe(request: Request) {
 // The unsubscribe link in every news email.
 export async function GET(request: Request) {
   const lang = await unsubscribe(request);
-  const page = `${siteUrl()}${lang === "bn" ? "/bn" : ""}/news/subscribed`;
+  const page = `${siteUrl()}${lang === "en" ? "/en" : ""}/news/subscribed`;
   return NextResponse.redirect(`${page}?status=${lang ? "unsubscribed" : "invalid"}`);
 }
 

@@ -3,11 +3,11 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/refund",
-  title: "Refund and cancellation policy",
-  description:
-    "When Futels refunds a payment, how to cancel a subscription or a project, and how long a refund takes.",
+  title: "টাকা ফেরত ও বাতিলের নিয়ম",
+  description: "কখন Futels টাকা ফেরত দেয়, মাসিক প্ল্যান বা প্রজেক্ট কীভাবে বাতিল করবেন, আর টাকা ফেরত পেতে কতদিন লাগে।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <RefundPage lang="en" />;
+  return <RefundPage lang="bn" />;
 }

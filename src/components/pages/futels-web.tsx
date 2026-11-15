@@ -14,7 +14,7 @@ import "@/app/marketing.css";
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 const speedCheckOn = Boolean(process.env.PAGESPEED_API_KEY);
 
-/** Futels Web services, in English (/futels-web) or Bangla (/bn/futels-web). */
+/** Futels Web services, in Bangla (/futels-web) or English (/en/futels-web). */
 export function FutelsWebPage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const to = (path: string) => href(lang, path);

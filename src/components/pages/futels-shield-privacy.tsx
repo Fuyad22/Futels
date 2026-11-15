@@ -1,7 +1,7 @@
 import { LegalPage } from "@/components/legal-page";
 import type { Lang } from "@/lib/i18n";
 
-/** Futels Shield's privacy policy, in English (/futels-shield/privacy) or Bangla (/bn/futels-shield/privacy). Keep both in step. */
+/** Futels Shield's privacy policy, in Bangla (/futels-shield/privacy) or English (/en/futels-shield/privacy). Keep both in step. */
 export function FutelsShieldPrivacyPage({ lang }: { lang: Lang }) {
   return lang === "bn" ? <PrivacyBn /> : <PrivacyEn />;
 }

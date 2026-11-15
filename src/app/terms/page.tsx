@@ -3,11 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/terms",
-  title: "Terms of service",
+  title: "ব্যবহারের শর্ত",
   description:
-    "The rules for using Futels: accounts, acceptable use, your content, payments and the beta.",
+    "Futels ব্যবহারের নিয়ম: অ্যাকাউন্ট, কীভাবে ব্যবহার করবেন, আপনার কনটেন্ট, পেমেন্ট আর বেটা।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <TermsPage lang="en" />;
+  return <TermsPage lang="bn" />;
 }

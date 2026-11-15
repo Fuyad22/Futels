@@ -1,5 +1,5 @@
 // store.futels.com: the Futels Store on its own address. The store pages live in this app
-// (/store and /bn/store); the proxy (src/proxy.ts) shows them at the root of the store address.
+// (/store and /en/store); the proxy (src/proxy.ts) shows them at the root of the store address.
 
 export const STORE_HOST = "store.futels.com";
 export const STORE_ORIGIN = `https://${STORE_HOST}`;
@@ -13,7 +13,7 @@ export const MAIN_ORIGIN = "https://www.futels.com";
 export function storeSiteLink(path: string, origin?: string): string {
   if (!origin) return path;
   if (path === "/store") return "/";
-  if (path === "/bn/store") return "/bn";
+  if (path === "/en/store") return "/en";
   if (!path.startsWith("/") || path.startsWith("/downloads")) return path;
   return origin + path;
 }

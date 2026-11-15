@@ -14,7 +14,7 @@ const taka = (n: number, bn: boolean) => `৳${n.toLocaleString(bn ? "bn-BD" : "
 // email (see src/lib/payments-config.ts). Needs a login, so the payment belongs to an account.
 export default async function PayPage({ searchParams }: PageProps<"/pay">) {
   const params = await searchParams;
-  const bn = params.lang === "bn";
+  const bn = params.lang !== "en"; // Bangla unless English is asked for
   const L = (en: string, b: string) => (bn ? b : en);
   await requireUser();
 
@@ -26,7 +26,7 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
     const q = new URLSearchParams();
     if (item) q.set("item", item.id);
     if (period === "year") q.set("period", "year");
-    if (lang === "bn") q.set("lang", "bn");
+    if (lang === "en") q.set("lang", "en");
     return `/pay?${q}`;
   };
 
@@ -47,7 +47,7 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
             <h1 className="text-[22px] font-semibold tracking-tight">{L("Payments aren't open yet", "পেমেন্ট এখনো চালু হয়নি")}</h1>
             <p className="mt-2 text-[14.5px] text-muted">
               {L("Write to us and we'll set you up by hand.", "আমাদের লিখুন, আমরা নিজেরাই চালু করে দেবো।")}{" "}
-              <Link href="/contact?topic=product" className="font-medium text-ink underline underline-offset-4">
+              <Link href={bn ? "/contact?topic=product" : "/en/contact?topic=product"} className="font-medium text-ink underline underline-offset-4">
                 {L("Contact us", "যোগাযোগ")}
               </Link>
             </p>
@@ -56,7 +56,7 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
           <Card>
             <h1 className="text-[22px] font-semibold tracking-tight">{L("Choose a plan first", "আগে একটা প্ল্যান বেছে নিন")}</h1>
             <p className="mt-2 text-[14.5px] text-muted">
-              <Link href="/store" className="font-medium text-ink underline underline-offset-4">
+              <Link href={bn ? "/store" : "/en/store"} className="font-medium text-ink underline underline-offset-4">
                 {L("Go to the Store", "স্টোরে যান")}
               </Link>
             </p>
@@ -110,7 +110,7 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
                 "We check every payment by hand and confirm by email. Never share your bKash PIN or an OTP with anyone, including us.",
                 "প্রতিটা পেমেন্ট আমরা নিজে মিলিয়ে দেখি আর ইমেইলে জানাই। বিকাশের পিন বা ওটিপি কাউকে বলবেন না, আমাদেরও না।",
               )}{" "}
-              <Link href="/refund" className="underline underline-offset-4">
+              <Link href={bn ? "/refund" : "/en/refund"} className="underline underline-offset-4">
                 {L("Refund policy", "রিফান্ড নীতি")}
               </Link>
             </p>

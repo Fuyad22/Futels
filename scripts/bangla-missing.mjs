@@ -1,4 +1,4 @@
-// Lists every English sentence the Bangla pages (/bn) look up, and which ones have no
+// Lists every English sentence the Bangla pages (the plain addresses) look up, and which ones have no
 // Bangla in src/lib/i18n-bn.ts yet (those show in English until added).
 // Usage, from the repo root:  node scripts/bangla-missing.mjs . --missing
 import { readFileSync } from "node:fs";

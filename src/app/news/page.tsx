@@ -3,11 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/news",
-  title: "Futels news and product updates",
+  title: "Futels-এর খবর আর পণ্যের হালনাগাদ",
   description:
-    "News from Futels Technology: product launches and updates for Futels AI, Futels Education and Futels Agriculture.",
+    "Futels Technology-এর খবর: Futels AI, Futels Education ও Futels Agriculture-এর নতুন পণ্য ও হালনাগাদ।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <NewsListPage lang="en" />;
+  return <NewsListPage lang="bn" />;
 }

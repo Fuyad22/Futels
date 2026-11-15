@@ -5,12 +5,13 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/contact",
-  title: "Contact Futels: start a project or get help",
+  title: "Futels-এর সাথে যোগাযোগ: প্রজেক্ট শুরু বা সাহায্য",
   description:
-    "Contact Futels Technology: start a website or app project, ask about a Futels product, or get help with your account.",
+    "Futels Technology-এর সাথে যোগাযোগ করুন: ওয়েবসাইট বা অ্যাপ প্রজেক্ট শুরু করুন, Futels-এর কোনো পণ্য নিয়ে জানুন, বা অ্যাকাউন্টে সাহায্য নিন।",
+  lang: "bn",
 });
 
 export default async function Page({ searchParams }: PageProps<"/contact">) {
   const { topic, services } = await searchParams;
-  return <ContactPage lang="en" defaultTopic={isContactTopic(topic) ? topic : undefined} services={webServiceNames(services)} />;
+  return <ContactPage lang="bn" defaultTopic={isContactTopic(topic) ? topic : undefined} services={webServiceNames(services)} />;
 }

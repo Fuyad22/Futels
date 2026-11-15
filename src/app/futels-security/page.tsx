@@ -3,11 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/futels-security",
-  title: "Free website security check",
+  title: "ফ্রি ওয়েবসাইট নিরাপত্তা চেক",
   description:
-    "Futels Security: check your website's HTTPS, certificate, security headers, cookies and email protection (SPF, DMARC) for free in about ten seconds, then let us fix what it finds.",
+    "Futels Security: আপনার ওয়েবসাইটের HTTPS, সার্টিফিকেট, নিরাপত্তা সেটিং, কুকি আর ইমেইল সুরক্ষা (SPF, DMARC) মাত্র দশ সেকেন্ডে বিনামূল্যে দেখে নিন। যা পাওয়া যাবে, আমরা ঠিক করে দিতে পারি।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <FutelsSecurityPage lang="en" />;
+  return <FutelsSecurityPage lang="bn" />;
 }

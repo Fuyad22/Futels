@@ -3,11 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/trust",
-  title: "Trust and security at Futels",
+  title: "Futels-এ আস্থা ও নিরাপত্তা",
   description:
-    "How Futels protects accounts, sessions and payments, what is still in progress, and how to report a vulnerability.",
+    "Futels কীভাবে অ্যাকাউন্ট, সেশন ও পেমেন্ট সুরক্ষিত রাখে, কী এখনো বাকি, আর নিরাপত্তা ত্রুটি কীভাবে জানাবেন।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <TrustPage lang="en" />;
+  return <TrustPage lang="bn" />;
 }

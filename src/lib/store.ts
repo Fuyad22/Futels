@@ -1,4 +1,4 @@
-// Futels Store: the apps and software Futels gives away or sells (page: /store, Bangla: /bn/store).
+// Futels Store: the apps and software Futels gives away or sells (page: /store, English: /en/store).
 //
 // To add an app, add one entry to STORE_APPS. Nothing else needs to change.
 //  - priceBdt 0 = free. Any other number = a paid app, sold as a SUBSCRIPTION: priceBdt is the price per month in

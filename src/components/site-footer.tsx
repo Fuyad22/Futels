@@ -110,7 +110,7 @@ export function SiteFooter({ lang = "en", origin }: { lang?: Lang; origin?: stri
             <Link href={to("/privacy")}>{t("Privacy")}</Link>
             <Link href={to("/terms")}>{t("Terms")}</Link>
             <Link href={to("/refund")}>{t("Refunds")}</Link>
-            <a href={other === "bn" ? "/bn" : "/"} hrefLang={other} lang={other}>{other === "bn" ? "বাংলা" : "English"}</a>
+            <a href={other === "en" ? "/en" : "/"} hrefLang={other} lang={other}>{other === "bn" ? "বাংলা" : "English"}</a>
             <a href="mailto:support@futels.tech">support@futels.tech</a>
           </span>
         </div>

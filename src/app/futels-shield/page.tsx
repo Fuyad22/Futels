@@ -3,11 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/futels-shield",
-  title: "Futels Shield: scam protection for Android",
+  title: "Futels Shield: প্রতারণা থেকে ফোন বাঁচান",
   description:
-    "Futels Shield tells you in Bangla which messages and links may be scams and stops calls from numbers you block. Free for Android, and nothing leaves your phone.",
+    "Futels Shield বাংলায় বলে দেয় কোন মেসেজ বা লিংক প্রতারণা হতে পারে, আর আপনার ব্লক করা নম্বরের কল আটকে দেয়। অ্যান্ড্রয়েডের জন্য বিনামূল্যে, আর কিছুই ফোনের বাইরে যায় না।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <FutelsShieldPage lang="en" />;
+  return <FutelsShieldPage lang="bn" />;
 }

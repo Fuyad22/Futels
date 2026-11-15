@@ -36,10 +36,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Each page with a Bangla version is listed in both languages, each naming the other (hreflang).
   return pages.flatMap(({ path, ...entry }) => {
     if (!hasBangla(path)) return [{ ...entry, url: url(path) }];
-    const languages = { en: url(path), bn: url(href("bn", path)) };
+    const languages = { en: url(href("en", path)), bn: url(path) };
     return [
       { ...entry, url: url(path), alternates: { languages } },
-      { ...entry, url: url(href("bn", path)), alternates: { languages } },
+      { ...entry, url: url(href("en", path)), alternates: { languages } },
     ];
   });
 }

@@ -4,7 +4,7 @@ import type { Lang } from "@/lib/i18n";
 // Every statement here must stay true to the code. Update this page (both languages)
 // when the security setup changes.
 
-/** Trust & security, in English (/trust) or Bangla (/bn/trust). */
+/** Trust & security, in Bangla (/trust) or English (/en/trust). */
 export function TrustPage({ lang }: { lang: Lang }) {
   return lang === "bn" ? <TrustBn /> : <TrustEn />;
 }
@@ -67,7 +67,7 @@ function TrustEn() {
       <p>
         We use Vercel for hosting, Clerk for sign-in, MongoDB Atlas for the database, Resend for email and, once payments are switched on, SSLCommerz for payments. We
         don&rsquo;t sell data and don&rsquo;t use advertising or tracking cookies. Full details are in the{" "}
-        <a href="/privacy">privacy policy</a>.
+        <a href="/en/privacy">privacy policy</a>.
       </p>
 
       <h2>Still in progress</h2>
@@ -153,7 +153,7 @@ function TrustBn() {
       <p>
         আমরা হোস্টিংয়ে Vercel, সাইন-ইনে Clerk, ডেটাবেসে MongoDB Atlas, ইমেইলে Resend, আর পেমেন্ট চালু হলে SSLCommerz ব্যবহার
         করি। আমরা তথ্য বিক্রি করি না, বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না। বিস্তারিত আছে{" "}
-        <a href="/bn/privacy">গোপনীয়তা নীতিতে</a>।
+        <a href="/privacy">গোপনীয়তা নীতিতে</a>।
       </p>
 
       <h2>যা এখনো বাকি</h2>

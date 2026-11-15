@@ -224,19 +224,12 @@ async function journeys(tab) {
   await tab.ev(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
   await sleep(300);
   check(await tab.ev(`document.querySelector('.nav-trigger').getAttribute('aria-expanded') !== 'true'`), "desktop: Escape doesn't close the Product menu");
-  check((await tab.ev(`document.querySelector('.nav-lang')?.getAttribute('href')`)) === "/bn", "desktop: language switch doesn't point at /bn");
+  check((await tab.ev(`document.querySelector('.nav-lang')?.getAttribute('href')`)) === "/en", "desktop: Bangla page's language switch doesn't point at /en");
+  await tab.go(`${BASE}/en/work`);
+  check((await tab.ev(`document.querySelector('.nav-lang')?.getAttribute('href')`)) === "/work", "desktop: English page's switch doesn't point back at /work");
+  check((await tab.ev(`document.querySelector('.futels-marketing')?.lang`)) === "en", "/en/work isn't marked as English");
   await tab.go(`${BASE}/bn/work`);
-  check((await tab.ev(`document.querySelector('.nav-lang')?.getAttribute('href')`)) === "/work", "desktop: Bangla page's switch doesn't point back at /work");
-  check((await tab.ev(`document.querySelector('.futels-marketing')?.lang`)) === "bn", "/bn/work isn't marked as Bangla");
-
-  // The "বাংলায় পড়ুন" line: shown on English pages, links to the Bangla page, stays closed.
-  await tab.go(`${BASE}/work`);
-  await tab.ev(`(() => { try { localStorage.clear() } catch {} })()`);
-  await tab.go(`${BASE}/work`);
-  check((await tab.ev(`document.querySelector('.bn-hint-link')?.getAttribute('href')`)) === "/bn/work", "Bangla hint line missing or pointing elsewhere");
-  await tab.ev(`document.querySelector('.bn-hint-close').click()`);
-  await tab.go(`${BASE}/news`);
-  check(await tab.ev(`getComputedStyle(document.querySelector('.bn-hint')).display === 'none'`), "Bangla hint line comes back after closing it");
+  check((await tab.ev(`location.pathname`)) === "/work", "old /bn/work address doesn't go to /work");
   await tab.ev(`localStorage.clear()`);
 
   // Phone: the menu button opens the sheet right under the bar, and a link closes it.
@@ -279,7 +272,7 @@ async function journeys(tab) {
         Object.getOwnPropertyDescriptor(proto.prototype, 'value').set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
       set('name', ${JSON.stringify(name)}); set('email', ${JSON.stringify(email)}); set('topic', 'project'); set('message', ${JSON.stringify(message)}); f.requestSubmit(); })()`;
 
-    await tab.go(`${BASE}/bn/contact`, 2000);
+    await tab.go(`${BASE}/contact`, 2000);
     await tab.ev(fill("   ", "e2e@example.com", "এটা একটা স্বয়ংক্রিয় পরীক্ষা, এটা মুছে ফেলুন।"));
     await sleep(2500);
     const error = await tab.ev(`document.querySelector('.contact-error')?.textContent ?? ''`);

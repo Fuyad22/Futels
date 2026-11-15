@@ -34,7 +34,7 @@ function ProjectCard({ project, lang }: { project: WorkProject; lang: Lang }) {
   );
 }
 
-/** Past work, in English (/work) or Bangla (/bn/work). */
+/** Past work, in Bangla (/work) or English (/en/work). */
 export function WorkPage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const featured = WORK.filter((p) => p.featured);

@@ -34,7 +34,7 @@ function profileJsonLd() {
   };
 }
 
-/** The founder page, in English (/founder) or Bangla (/bn/founder). */
+/** The founder page, in Bangla (/founder) or English (/en/founder). */
 export function FounderPage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const to = (path: string) => href(lang, path);

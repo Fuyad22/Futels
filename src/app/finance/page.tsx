@@ -3,10 +3,11 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/finance",
-  title: "Futels Finance: budgets, bookkeeping and money tools",
-  description: "Futels Finance: budgets, cash flow planning, pricing and bookkeeping setup for small businesses in Bangladesh, plus finance software tools.",
+  title: "Futels Finance: বাজেট, হিসাব আর টাকার টুল",
+  description: "Futels Finance: ছোট ব্যবসার বাজেট, ক্যাশ ফ্লো পরিকল্পনা, দাম ঠিক করা আর হিসাব রাখার ব্যবস্থা, সাথে টাকার হিসাবের সফটওয়্যার।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <FinancePage lang="en" />;
+  return <FinancePage lang="bn" />;
 }

@@ -6,11 +6,12 @@ export const maxDuration = 60;
 
 export const metadata = pageMetadata({
   path: "/futels-web",
-  title: "Futels Web: websites and apps for your business",
+  title: "Futels Web: আপনার ব্যবসার ওয়েবসাইট আর অ্যাপ",
   description:
-    "Futels Web: website and app development, web design and UI/UX, SEO, Meta and Google ads, SSLCOMMERZ payments, speed and cyber security for businesses in Bangladesh.",
+    "Futels Web: ওয়েবসাইট আর অ্যাপ তৈরি, ওয়েব ডিজাইন ও UI/UX, SEO, Meta আর Google বিজ্ঞাপন, SSLCOMMERZ পেমেন্ট, গতি আর সাইবার নিরাপত্তা।",
+  lang: "bn",
 });
 
 export default function Page() {
-  return <FutelsWebPage lang="en" />;
+  return <FutelsWebPage lang="bn" />;
 }

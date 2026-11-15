@@ -60,7 +60,7 @@ const INTRO = "Software products and AI, made in Bangladesh.";
 const INTRO_MORE =
   "We build our own software, like Futels Education and Futels Finance, and train AI that understands Bangla. If your business needs its own software or AI, we build that too.";
 
-/** The homepage, in English (/) or Bangla (/bn). */
+/** The homepage, in Bangla (/) or English (/en). */
 export function HomePage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const to = (path: string) => href(lang, path);
@@ -575,7 +575,7 @@ function organizationJsonLd(lang: Lang) {
       },
       {
         "@type": "FAQPage",
-        "@id": `${url}${lang === "bn" ? "/bn" : ""}/#faq`,
+        "@id": `${url}${lang === "en" ? "/en" : ""}/#faq`,
         inLanguage: lang,
         mainEntity: FAQ.map((item) => ({
           "@type": "Question",

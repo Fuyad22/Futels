@@ -15,7 +15,7 @@ const STEPS = [
   { title: "You get a clear answer", body: "For projects, a written quote with the cost and the time it takes, before any work starts." },
 ];
 
-/** The contact page, in English (/contact) or Bangla (/bn/contact). */
+/** The contact page, in Bangla (/contact) or English (/en/contact). */
 export function ContactPage({ lang, defaultTopic, services = [] }: { lang: Lang; defaultTopic?: ContactTopic; services?: string[] }) {
   const t = translator(lang);
   // Services picked on /futels-web arrive as ?services=…: start the message with them.

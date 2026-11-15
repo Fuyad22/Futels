@@ -42,10 +42,10 @@ export const SECURITY_PLANS: SecurityPlan[] = [
 ];
 
 /** What a plan's button does. Until payments are live it asks, rather than sells. */
-export function planAction(plan: SecurityPlan, lang: "en" | "bn" = "en"): { label: Bilingual; href: string } {
+export function planAction(plan: SecurityPlan, lang: "en" | "bn" = "bn"): { label: Bilingual; href: string } {
   // Manual bKash payments (payments-config.ts): Subscribe opens the pay page.
   if (manualPaymentsOn()) {
-    return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: `/pay?item=security-${plan.id}${lang === "bn" ? "&lang=bn" : ""}` };
+    return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: `/pay?item=security-${plan.id}${lang === "en" ? "&lang=en" : ""}` };
   }
   if (PAYMENTS_LIVE) return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: `/contact?topic=security&plan=${plan.id}` };
   return { label: { en: "Ask to start", bn: "শুরু করতে জানান" }, href: `/contact?topic=security&plan=${plan.id}` };

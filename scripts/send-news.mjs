@@ -62,7 +62,7 @@ if (send) {
   let ok = 0;
   for (const p of people) {
     const bn = p.lang === "bn";
-    const post = `${SITE}${bn ? "/bn" : ""}/news/${slug}`;
+    const post = `${SITE}${bn ? "" : "/en"}/news/${slug}`;
     const unsub = `${SITE}/api/news/unsubscribe?token=${p.unsubscribeToken}`;
     const read = bn ? "পুরো পোস্ট পড়ুন" : "Read the post";
     const off = bn ? "আর ইমেইল না চাইলে আনসাবস্ক্রাইব করুন" : "Unsubscribe";

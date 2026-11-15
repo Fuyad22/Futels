@@ -1,7 +1,7 @@
 import { LegalPage } from "@/components/legal-page";
 import type { Lang } from "@/lib/i18n";
 
-/** Privacy policy, in English (/privacy) or Bangla (/bn/privacy). */
+/** Privacy policy, in Bangla (/privacy) or English (/en/privacy). */
 export function PrivacyPage({ lang }: { lang: Lang }) {
   return lang === "bn" ? <PrivacyBn /> : <PrivacyEn />;
 }
@@ -132,7 +132,7 @@ function PrivacyEn() {
       <h2>Security</h2>
       <p>
         How we protect your account and your data is described on our{" "}
-        <a href="/trust">Trust &amp; security</a> page.
+        <a href="/en/trust">Trust &amp; security</a> page.
       </p>
 
       <h2>Children</h2>
@@ -267,7 +267,7 @@ function PrivacyBn() {
       <h2>নিরাপত্তা</h2>
       <p>
         আমরা আপনার অ্যাকাউন্ট ও তথ্য কীভাবে সুরক্ষিত রাখি তা লেখা আছে আমাদের{" "}
-        <a href="/bn/trust">আস্থা ও নিরাপত্তা</a> পেজে।
+        <a href="/trust">আস্থা ও নিরাপত্তা</a> পেজে।
       </p>
 
       <h2>শিশু</h2>

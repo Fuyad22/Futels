@@ -1,44 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { BN_PAGES, englishPath, formatDate, hasBangla, href, switchHref } from "@/lib/i18n-paths";
+import { BN_PAGES, formatDate, hasBangla, href, plainPath, switchHref } from "@/lib/i18n-paths";
 import { translator } from "@/lib/i18n";
 
 describe("links between English and Bangla", () => {
-  it("knows which pages have a Bangla version", () => {
+  it("knows which pages exist in both languages", () => {
     for (const page of BN_PAGES) expect(hasBangla(page)).toBe(true);
     expect(hasBangla("/news/any-post")).toBe(true);
     expect(hasBangla("/dashboard")).toBe(false);
     expect(hasBangla("/login")).toBe(false);
   });
 
-  it("turns English links into Bangla ones", () => {
-    expect(href("bn", "/")).toBe("/bn");
-    expect(href("bn", "/founder")).toBe("/bn/founder");
-    expect(href("bn", "/news/some-post")).toBe("/bn/news/some-post");
-    expect(href("bn", "/#faq")).toBe("/bn#faq");
-    expect(href("bn", "/contact?topic=web")).toBe("/bn/contact?topic=web");
+  it("turns Bangla (plain) links into English ones under /en", () => {
+    expect(href("en", "/")).toBe("/en");
+    expect(href("en", "/founder")).toBe("/en/founder");
+    expect(href("en", "/news/some-post")).toBe("/en/news/some-post");
+    expect(href("en", "/#faq")).toBe("/en#faq");
+    expect(href("en", "/contact?topic=web")).toBe("/en/contact?topic=web");
   });
 
-  it("leaves pages without Bangla, other apps and outside links alone", () => {
-    expect(href("bn", "/dashboard")).toBe("/dashboard");
-    expect(href("bn", "/futels-education")).toBe("/futels-education");
-    expect(href("bn", "https://example.com")).toBe("https://example.com");
-    expect(href("bn", "//cdn.example.com/x.js")).toBe("//cdn.example.com/x.js");
-    expect(href("bn", "mailto:support@futels.tech")).toBe("mailto:support@futels.tech");
-    expect(href("en", "/founder")).toBe("/founder");
+  it("leaves pages without English, other apps and outside links alone", () => {
+    expect(href("en", "/dashboard")).toBe("/dashboard");
+    expect(href("en", "/futels-education")).toBe("/futels-education");
+    expect(href("en", "https://example.com")).toBe("https://example.com");
+    expect(href("en", "//cdn.example.com/x.js")).toBe("//cdn.example.com/x.js");
+    expect(href("en", "mailto:support@futels.tech")).toBe("mailto:support@futels.tech");
+    expect(href("bn", "/founder")).toBe("/founder");
   });
 
-  it("finds the English page behind a Bangla one", () => {
-    expect(englishPath("/bn")).toBe("/");
-    expect(englishPath("/bn/work")).toBe("/work");
-    expect(englishPath("/work")).toBe("/work");
-    expect(englishPath("/bnx")).toBe("/bnx");
+  it("finds the plain page behind an English one", () => {
+    expect(plainPath("/en")).toBe("/");
+    expect(plainPath("/en/work")).toBe("/work");
+    expect(plainPath("/work")).toBe("/work");
+    expect(plainPath("/ens")).toBe("/ens");
   });
 
   it("points the language switch at the same page in the other language", () => {
-    expect(switchHref("/work", "bn")).toBe("/bn/work");
-    expect(switchHref("/bn/work", "en")).toBe("/work");
-    expect(switchHref("/bn", "en")).toBe("/");
-    expect(switchHref("/dashboard", "bn")).toBe("/dashboard"); // no Bangla version: stay
+    expect(switchHref("/work", "en")).toBe("/en/work");
+    expect(switchHref("/en/work", "bn")).toBe("/work");
+    expect(switchHref("/en", "bn")).toBe("/");
+    expect(switchHref("/dashboard", "en")).toBe("/dashboard"); // no English version: stay
   });
 
   it("writes dates in each language", () => {

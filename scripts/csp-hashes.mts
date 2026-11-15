@@ -30,7 +30,7 @@ function* files(dir: string): Generator<string> {
   }
 }
 
-/** "/", "/bn", "/news/some-post" from "bn.prerender-fallback.html" or "news/some-post.html". */
+/** "/", "/en", "/news/some-post" from "en.prerender-fallback.html" or "news/some-post.html". */
 function routeOf(file: string): string | null {
   const relative = path.relative(pagesDir, file).split(path.sep).join("/").slice(0, -pageSuffix.length);
   if (relative.split("/").some((part) => part.startsWith("_"))) return null; // _not-found, _global-error

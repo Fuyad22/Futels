@@ -3,19 +3,19 @@
   "apps": {
     "com.futels.krishi": {
       "name": "Futels Agriculture",
-      "versionName": "0.1.3",
+      "versionName": "0.1.4",
       "minSdk": 24,
       "page": "/futels-agriculture",
       "notes": {
-        "en": "A fresh green look, with the new icon at the top.",
-        "bn": "নতুন সবুজ চেহারা, উপরে অ্যাপের নতুন আইকন।"
+        "en": "The sapling at the top now sits on a clear background, with a soft shadow.",
+        "bn": "উপরের চারাগাছের ছবিটা এখন স্বচ্ছ পটভূমিতে, হালকা ছায়াসহ।"
       },
       "apks": [
         {
           "file": "/updates/fosholbondhu.apk",
-          "versionCode": 4,
-          "size": 58783760,
-          "sha256": "9b9a5dfdce5e2a2eb418762bb44d266ddba01be457fd2fe908523a7e93f32814",
+          "versionCode": 5,
+          "size": 59103355,
+          "sha256": "7bf50858f5bb4ddaca8ff12e44a8d855bf6a33649c4125d563541eb0dc78847b",
           "abis": [
             "arm64-v8a",
             "armeabi-v7a",

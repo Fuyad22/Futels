@@ -12,7 +12,7 @@ function TermsEn() {
       lang="en"
       eyebrow="Legal"
       title="Terms of service"
-      updated="19 October 2026"
+      updated="14 November 2026"
       intro="The rules for using Futels. By creating an account or using the service, you agree to them."
     >
       <h2>1. Futels is in beta</h2>
@@ -44,10 +44,16 @@ function TermsEn() {
         <a href="/trust#disclosure">responsible disclosure guidelines</a>.
       </p>
 
-      <h2>4. Your content</h2>
+      <h2>4. Your content, and ours</h2>
       <p>
         What you write and upload stays yours. You let Futels store, process and show it only as needed to run the
         service.
+      </p>
+      <p>
+        The Futels website, its design, text, logo, name, software and apps belong to Futels Technology and are protected
+        by copyright and other laws. You may not copy, republish, sell or pass off our content, design or code as your
+        own, or use the Futels name or logo in a way that suggests we are connected to you, without our written
+        permission. Looking at the site, linking to it and quoting a short part with credit are fine.
       </p>
 
       <h2>5. Payments and subscriptions</h2>
@@ -104,7 +110,7 @@ function TermsBn() {
       lang="bn"
       eyebrow="আইনি"
       title="ব্যবহারের শর্ত"
-      updated="১৯ অক্টোবর ২০২৬"
+      updated="১৪ নভেম্বর ২০২৬"
       intro="Futels ব্যবহারের নিয়ম। অ্যাকাউন্ট খুললে বা সেবা ব্যবহার করলে আপনি এগুলোতে সম্মত হন।"
       translatedFrom="/terms"
     >
@@ -136,10 +142,16 @@ function TermsBn() {
         আমাদের <a href="/bn/trust#disclosure">দায়িত্বশীল প্রকাশের নির্দেশিকা</a> মেনে নিরাপত্তা গবেষণাকে আমরা স্বাগত জানাই।
       </p>
 
-      <h2>৪. আপনার কনটেন্ট</h2>
+      <h2>৪. আপনার কনটেন্ট আর আমাদের কনটেন্ট</h2>
       <p>
         আপনি যা লেখেন ও আপলোড করেন তা আপনারই থাকে। সেবা চালানোর জন্য যতটুকু দরকার, শুধু ততটুকুই Futels তা রাখতে, প্রক্রিয়া
         করতে ও দেখাতে পারবে।
+      </p>
+      <p>
+        Futels-এর ওয়েবসাইট, এর ডিজাইন, লেখা, লোগো, নাম, সফটওয়্যার আর অ্যাপ Futels Technology-র নিজস্ব, আর কপিরাইট ও অন্যান্য
+        আইনে সুরক্ষিত। আমাদের লিখিত অনুমতি ছাড়া আমাদের কনটেন্ট, ডিজাইন বা কোড কপি করা, আবার প্রকাশ করা, বিক্রি করা বা নিজের বলে
+        চালানো যাবে না। Futels-এর নাম বা লোগো এমনভাবেও ব্যবহার করা যাবে না, যাতে মনে হয় আমাদের সাথে আপনার সম্পর্ক আছে।
+        সাইট দেখা, লিংক দেওয়া আর কৃতিত্ব দিয়ে ছোট একটা অংশ উদ্ধৃত করা ঠিক আছে।
       </p>
 
       <h2>৫. পেমেন্ট ও সাবস্ক্রিপশন</h2>

@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/auth/session";
 import { formatDate, formatTime } from "@/lib/format";
 import { isDatabaseConfigured } from "@/lib/mongodb";
 import { decidePaymentAction } from "@/lib/payment-actions";
+import { findBkashSms } from "@/lib/bkash-sms";
 import { paymentsForAdmin } from "@/lib/payments";
 import { adminEmails, bkashNumber } from "@/lib/payments-config";
 import { PRIVATE_PAGE } from "@/lib/seo";
@@ -20,6 +21,8 @@ export default async function AdminPaymentsPage() {
   const payments = isDatabaseConfigured() ? await paymentsForAdmin() : [];
   const pending = payments.filter((p) => p.status === "pending");
   const decided = payments.filter((p) => p.status !== "pending");
+  // What the forwarded bKash SMS says for each waiting TrxID (none yet, or a mismatch).
+  const smsFor = new Map(await Promise.all(pending.map(async (p) => [p.id, await findBkashSms(p.trxId).catch(() => null)] as const)));
 
   return (
     <div className="min-h-screen bg-paper">
@@ -28,8 +31,8 @@ export default async function AdminPaymentsPage() {
         <div>
           <h1 className="font-display text-[2rem] font-semibold tracking-tight">Payments to check</h1>
           <p className="mt-1 text-[14.5px] text-muted">
-            Open bKash on the phone for {bkashNumber() || "(BKASH_NUMBER not set)"} and find each TrxID. Approve only when the TrxID,
-            amount and sender all match.
+            Payments whose bKash SMS matched are approved automatically. These are the rest: open bKash on the phone for{" "}
+            {bkashNumber() || "(BKASH_NUMBER not set)"} and find each TrxID. Approve only when the TrxID, amount and sender all match.
           </p>
         </div>
 
@@ -50,6 +53,14 @@ export default async function AdminPaymentsPage() {
                 <dd className="break-all">{p.userEmail || p.userId}</dd>
                 <dt className="text-muted">Sent</dt>
                 <dd>{when(p.createdAt)}</dd>
+                <dt className="text-muted">bKash SMS</dt>
+                <dd>
+                  {(() => {
+                    const sms = smsFor.get(p.id);
+                    if (!sms) return "Not received (yet)";
+                    return `৳${sms.amountBdt} from ${sms.from}${sms.usedBy ? ", already used by another payment" : ""}: does not match`;
+                  })()}
+                </dd>
               </dl>
               <div className="mt-4 flex flex-wrap items-end gap-3">
                 <form action={decidePaymentAction}>
@@ -84,7 +95,9 @@ export default async function AdminPaymentsPage() {
                   ৳{p.amountBdt} · {p.itemName} · <span className="font-mono">{p.trxId}</span> · {p.userEmail}
                 </span>
                 <span className={p.status === "approved" ? "text-sage-text" : "text-[#a5320f]"}>
-                  {p.status === "approved" ? `Approved, until ${p.paidUntil ? formatDate(p.paidUntil.toISOString()) : "?"}` : "Rejected"}
+                  {p.status === "approved"
+                    ? `Approved${p.decidedBy === "auto" ? " automatically" : ""}, until ${p.paidUntil ? formatDate(p.paidUntil.toISOString()) : "?"}`
+                    : "Rejected"}
                 </span>
               </li>
             ))}

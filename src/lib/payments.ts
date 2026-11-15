@@ -1,5 +1,6 @@
 import "server-only";
 import { ObjectId } from "mongodb";
+import { claimBkashSms, findBkashSms, smsMatches } from "./bkash-sms";
 import { getDb } from "./mongodb";
 import { SECURITY_PLANS } from "./security-plans";
 import { STORE_APPS, type Bilingual } from "./store";
@@ -62,6 +63,8 @@ export type PaymentDoc = {
   createdAt: Date;
   decidedAt?: Date;
   paidUntil?: Date;
+  /** "auto" when the bKash SMS matched; otherwise the email of the person who decided. */
+  decidedBy?: string;
 };
 
 export type Payment = Omit<PaymentDoc, "_id"> & { id: string };
@@ -133,7 +136,7 @@ function addPeriod(from: Date, period: Period): Date {
 }
 
 /** Approves or rejects a pending payment. Returns the updated payment, or null if it wasn't pending. */
-export async function decidePayment(id: string, approve: boolean, note?: string): Promise<Payment | null> {
+export async function decidePayment(id: string, approve: boolean, note?: string, decidedBy?: string): Promise<Payment | null> {
   if (!ObjectId.isValid(id)) return null;
   const col = await collection();
   const now = new Date();
@@ -149,8 +152,26 @@ export async function decidePayment(id: string, approve: boolean, note?: string)
     if (active?.paidUntil) start = active.paidUntil;
   }
   const update = approve
-    ? { status: "approved" as const, decidedAt: now, paidUntil: addPeriod(start, current.period) }
-    : { status: "rejected" as const, decidedAt: now, note: note?.slice(0, 300) || undefined };
+    ? { status: "approved" as const, decidedAt: now, decidedBy, paidUntil: addPeriod(start, current.period) }
+    : { status: "rejected" as const, decidedAt: now, decidedBy, note: note?.slice(0, 300) || undefined };
   const updated = await col.findOneAndUpdate({ _id: current._id, status: "pending" }, { $set: update }, { returnDocument: "after" });
   return updated ? toPayment(updated) : null;
+}
+
+/** The pending payment with this TrxID, if any. */
+export async function pendingPaymentByTrx(trxId: string): Promise<Payment | null> {
+  const doc = await (await collection()).findOne({ trxId, status: "pending" });
+  return doc ? toPayment(doc) : null;
+}
+
+/**
+ * Approves a pending payment by itself when the forwarded bKash SMS proves it (see bkash-sms.ts).
+ * Returns the approved payment, or null when there is no matching SMS yet (it then waits for a person).
+ */
+export async function autoConfirm(payment: Payment): Promise<Payment | null> {
+  if (payment.status !== "pending") return null;
+  const sms = await findBkashSms(payment.trxId);
+  if (!sms || sms.usedBy || !smsMatches(sms, payment)) return null;
+  if (!(await claimBkashSms(sms.trxId, payment.id))) return null;
+  return decidePayment(payment.id, true, undefined, "auto");
 }

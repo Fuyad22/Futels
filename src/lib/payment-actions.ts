@@ -2,16 +2,19 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "./auth/session";
-import { canSendEmail, escapeHtml, sendEmail, sendNotificationEmail } from "./email";
+import { escapeHtml, sendNotificationEmail } from "./email";
 import { isDatabaseConfigured } from "./mongodb";
 import { adminEmails, manualPaymentsOn } from "./payments-config";
-import { createPayment, decidePayment, findPayItem, normaliseMobile, normaliseTrxId, priceFor, type Period } from "./payments";
+import { emailCustomerDecision } from "./payment-notify";
+import { autoConfirm, createPayment, decidePayment, findPayItem, normaliseMobile, normaliseTrxId, priceFor, type Period } from "./payments";
 import { isRateLimited } from "./rate-limit";
 
 export type PayState =
   | { status: "idle" }
   | { status: "error"; message: { en: string; bn: string } }
-  | { status: "sent"; amountBdt: number; trxId: string };
+  | { status: "sent"; amountBdt: number; trxId: string }
+  /** The bKash SMS had already arrived and matched, so it is confirmed straight away. */
+  | { status: "confirmed"; amountBdt: number; trxId: string; paidUntil: string };
 
 const err = (en: string, bn: string): PayState => ({ status: "error", message: { en, bn } });
 
@@ -47,11 +50,23 @@ export async function submitPaymentAction(_prev: PayState, formData: FormData): 
   });
   if (saved === "duplicate") return err("This TrxID has already been sent. If that wasn't you, write to us.", "এই TrxID আগেই জমা হয়েছে। আপনি না হলে আমাদের জানান।");
 
+  // The bKash SMS usually arrives before the customer finishes typing: if it matches, confirm at once.
+  const confirmed = await autoConfirm(saved).catch(() => null);
+  if (confirmed?.paidUntil) {
+    await emailCustomerDecision(confirmed);
+    await sendNotificationEmail(
+      `bKash payment confirmed automatically: ৳${amountBdt} (${trxId})`,
+      `<p>${escapeHtml(user.email || user.name)} paid <b>৳${amountBdt}</b> for <b>${escapeHtml(item.name.en)}</b> (${period}). The bKash SMS matched (TrxID ${escapeHtml(trxId)}, from ${escapeHtml(senderNumber)}), so it was approved automatically.</p>`,
+    );
+    revalidatePath("/dashboard/payments");
+    return { status: "confirmed", amountBdt, trxId, paidUntil: confirmed.paidUntil.toISOString() };
+  }
+
   await sendNotificationEmail(
     `New bKash payment to check: ৳${amountBdt} (${trxId})`,
     `<p>${escapeHtml(user.email || user.name)} says they paid <b>৳${amountBdt}</b> for <b>${escapeHtml(item.name.en)}</b> (${period}).</p>
      <p>From: ${escapeHtml(senderNumber)}<br>TrxID: <b>${escapeHtml(trxId)}</b></p>
-     <p>Check it against the bKash SMS, then approve or reject it at https://www.futels.com/admin/payments</p>`,
+     <p>No matching bKash SMS yet. If one arrives it is approved automatically; otherwise check it at https://www.futels.com/admin/payments</p>`,
   );
   revalidatePath("/dashboard/payments");
   return { status: "sent", amountBdt, trxId };
@@ -64,17 +79,9 @@ export async function decidePaymentAction(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   const approve = formData.get("decision") === "approve";
   const note = String(formData.get("note") ?? "").trim();
-  const payment = await decidePayment(id, approve, note);
+  const payment = await decidePayment(id, approve, note, user.email);
   if (!payment) return;
-
-  if (payment.userEmail && canSendEmail()) {
-    const until = payment.paidUntil?.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
-    const subject = approve ? `Payment confirmed: ${payment.itemName}` : `We couldn't confirm your payment`;
-    const html = approve
-      ? `<p>We received your bKash payment of <b>৳${payment.amountBdt}</b> (TrxID ${escapeHtml(payment.trxId)}) for <b>${escapeHtml(payment.itemName)}</b>.</p><p>It is active until <b>${until}</b>. Thank you!</p><p>Futels</p>`
-      : `<p>We couldn't match your bKash payment (TrxID ${escapeHtml(payment.trxId)}, ৳${payment.amountBdt}) to a payment we received.</p>${payment.note ? `<p>Reason: ${escapeHtml(payment.note)}</p>` : ""}<p>If you did pay, reply to this email with a screenshot of the bKash message and we'll sort it out.</p><p>Futels</p>`;
-    await sendEmail({ to: payment.userEmail, subject, html, text: subject });
-  }
+  await emailCustomerDecision(payment);
   revalidatePath("/admin/payments");
   revalidatePath("/dashboard/payments");
 }

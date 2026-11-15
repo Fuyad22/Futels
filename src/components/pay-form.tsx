@@ -36,14 +36,29 @@ export function PayForm({ item, period, bn }: { item: string; period: "month" | 
   const [state, action] = useActionState(submitPaymentAction, INITIAL);
   const L = (en: string, b: string) => (bn ? b : en);
 
+  if (state.status === "confirmed") {
+    const until = new Date(state.paidUntil).toLocaleDateString(bn ? "bn-BD" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
+    return (
+      <div role="status" className="rounded-2xl border border-sage-bg bg-sage-bg/50 p-5 text-[14.5px] leading-relaxed text-sage-text">
+        <p className="font-semibold">{L("Payment confirmed. Thank you!", "পেমেন্ট নিশ্চিত হয়েছে। ধন্যবাদ!")}</p>
+        <p className="mt-1.5">
+          {L(`We found TrxID ${state.trxId} (৳${state.amountBdt}). It's active until ${until}.`, `TrxID ${state.trxId} (৳${state.amountBdt}) পেয়েছি। ${until} পর্যন্ত চালু থাকবে।`)}
+        </p>
+        <a href="/dashboard/payments" className="mt-3 inline-block font-semibold underline underline-offset-4">
+          {L("See your payments", "আপনার পেমেন্টগুলো দেখুন")}
+        </a>
+      </div>
+    );
+  }
+
   if (state.status === "sent") {
     return (
       <div role="status" className="rounded-2xl border border-sage-bg bg-sage-bg/50 p-5 text-[14.5px] leading-relaxed text-sage-text">
         <p className="font-semibold">{L("Thank you! We've got your payment details.", "ধন্যবাদ! আপনার পেমেন্টের তথ্য পেয়েছি।")}</p>
         <p className="mt-1.5">
           {L(
-            `We'll match TrxID ${state.trxId} (৳${state.amountBdt}) with our bKash account and confirm by email, usually within a few hours.`,
-            `TrxID ${state.trxId} (৳${state.amountBdt}) আমাদের বিকাশে মিলিয়ে দেখে ইমেইলে জানাবো, সাধারণত কয়েক ঘণ্টার মধ্যে।`,
+            `We'll match TrxID ${state.trxId} (৳${state.amountBdt}) with our bKash account and confirm by email, usually within minutes, at most a few hours.`,
+            `TrxID ${state.trxId} (৳${state.amountBdt}) আমাদের বিকাশে মিলিয়ে দেখে ইমেইলে জানাবো, সাধারণত কয়েক মিনিটে, বড়জোর কয়েক ঘণ্টায়।`,
           )}
         </p>
         <a href="/dashboard/payments" className="mt-3 inline-block font-semibold underline underline-offset-4">

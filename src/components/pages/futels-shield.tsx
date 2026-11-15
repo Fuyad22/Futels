@@ -23,23 +23,16 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
         ["All on your phone", "The app has no internet permission, so your messages, links and numbers cannot leave your phone. No account, no ads."],
       ];
   const steps = bn
-    ? [
-        "নিচের বোতাম চেপে ফাইলটা নামান।",
-        "ফাইলটা খুলুন। ফোন জানতে চাইবে এই উৎস থেকে অ্যাপ ইনস্টলের অনুমতি দেবেন কি না। “অনুমতি দিন” বেছে ইনস্টল করুন।",
-        "অ্যাপ খুলে কল সুরক্ষা চালু করতে “কল সুরক্ষা” ট্যাবে গিয়ে “চালু করুন” চাপুন।",
-      ]
-    : [
-        "Tap the button below to download the file.",
-        "Open it. Your phone will ask whether to allow installing apps from this source. Allow it, then install.",
-        "Open the app. To turn on call protection, go to the Call protection tab and tap Turn on.",
-      ];
+    ? ["ফাইলটা নামান", "খুলে ইনস্টল করুন (ফোন অনুমতি চাইলে “অনুমতি দিন”)", "“কল সুরক্ষা” ট্যাবে গিয়ে “চালু করুন” চাপুন"]
+    : ["Download the file", "Open it and install (allow it if your phone asks)", "Go to Call protection and tap Turn on"];
 
   return (
     <div className="futels-marketing" lang={lang}>
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec">
         <div className="wrap">
-          <header className="work-head">
+          <header className="work-head app-hero">
+            <div className="app-hero-text">
             <p className="eyebrow eyebrow-product">
               {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
               <img src="/icons/products/futels-shield.svg" alt="" width={40} height={40} />
@@ -51,6 +44,25 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
                 ? "Futels Shield বাংলায় বলে দেয় কোন মেসেজ বা লিংক প্রতারণা হতে পারে, ব্লক করা নম্বরের কল বাজার আগেই আটকে দেয়, আর ফোনের সেটিং ও অ্যাপ ঠিক আছে কি না দেখে দেয়। অ্যান্ড্রয়েডের জন্য, বিনামূল্যে।"
                 : "Futels Shield tells you, in Bangla, which messages and links may be scams, stops calls from numbers you block before they ring, and checks your phone's settings and apps. For Android, free."}
             </p>
+            <p className="app-hero-actions">
+              <a className="pill pill-dark pill-lg" href="#shield-get">{bn ? "অ্যাপ নামান" : "Get the app"}</a>
+              <span className="app-hero-note">{bn ? "ফ্রি · অ্যান্ড্রয়েড" : "Free · Android"}</span>
+            </p>
+            </div>
+            {/* A real screen from the app (emulator, Shield 0.4.0): a sample scam SMS checked as dangerous. */}
+            <figure className="app-hero-phone">
+              <div className="prod-phone app-phone">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a small static screenshot */}
+                <img
+                  src="/screens/futels-shield.webp"
+                  alt={bn ? "Futels Shield একটা ভুয়া বিকাশ মেসেজকে বিপজ্জনক বলছে" : "Futels Shield marking a fake bKash message as dangerous"}
+                  width={520}
+                  height={903}
+                  fetchPriority="high"
+                />
+              </div>
+              <figcaption>{bn ? "আসল অ্যাপের স্ক্রিন, নমুনা মেসেজ দিয়ে" : "A real app screen, with a sample message"}</figcaption>
+            </figure>
           </header>
 
           <div className="work-grid">
@@ -62,33 +74,39 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
             ))}
           </div>
 
-          <section className="work-cta" aria-labelledby="shield-get">
+          <section className="work-cta dl-panel" aria-labelledby="shield-get">
             <h2 id="shield-get">{bn ? "অ্যাপ নামান" : "Get the app"}</h2>
-            <ol className="work-highlights">
+            <ol className="dl-steps">
               {steps.map((step) => (
                 <li key={step}>{step}</li>
               ))}
             </ol>
-            <p>
-              {bn
-                ? `সংস্করণ ${SHIELD_APK.version} · ${SHIELD_APK.main.size} · অ্যান্ড্রয়েড ৭ বা তার নতুন (কল সুরক্ষার জন্য অ্যান্ড্রয়েড ১০ বা নতুন)`
-                : `Version ${SHIELD_APK.version} · ${SHIELD_APK.main.size} · Android 7 or newer (call protection needs Android 10 or newer)`}
-            </p>
-            <a className="pill pill-dark pill-lg" href={SHIELD_APK.main.file} download>
-              {bn ? "Futels Shield নামান (APK)" : "Download Futels Shield (APK)"}
-            </a>
-            <p className="sec-permission">
-              {bn
-                ? "এটা প্লে স্টোরের বাইরের সরাসরি ফাইল, তাই ফোন ইনস্টলের আগে সতর্ক করতে পারে। ফাইলটা ঠিক আছে কি না মিলিয়ে দেখতে চাইলে এর SHA-256:"
-                : "This is a direct file, not from the Play Store, so your phone may warn you before installing. To check the file is the real one, its SHA-256 is:"}
-            </p>
-            <p className="mono sec-permission" style={{ overflowWrap: "anywhere" }}>{SHIELD_APK.main.sha256}</p>
-            <p className="sec-permission">
-              {bn ? "ইনস্টল করার সময় “এই অ্যাপ আপনার ফোনের সাথে মিলছে না” দেখালে (খুব পুরোনো ফোন), এই ফাইলটা নামান: " : "If the install says the app isn’t compatible (a very old phone), get this file instead: "}
-              <a href={SHIELD_APK.older.file} download>{bn ? `পুরোনো ফোনের সংস্করণ (${SHIELD_APK.older.size})` : `Version for older phones (${SHIELD_APK.older.size})`}</a>
-              <br />
-              <span className="mono" style={{ overflowWrap: "anywhere" }}>SHA-256: {SHIELD_APK.older.sha256}</span>
-            </p>
+            <div className="dl-action">
+              <a className="pill pill-dark pill-lg" href={SHIELD_APK.main.file} download>
+                {bn ? "Futels Shield নামান (APK)" : "Download Futels Shield (APK)"}
+              </a>
+              <span className="dl-meta">
+                {bn
+                  ? `সংস্করণ ${SHIELD_APK.version} · ${SHIELD_APK.main.size} · অ্যান্ড্রয়েড ৭+ (কল সুরক্ষায় ১০+)`
+                  : `Version ${SHIELD_APK.version} · ${SHIELD_APK.main.size} · Android 7+ (call protection: Android 10+)`}
+              </span>
+            </div>
+            <details className="dl-more">
+              <summary>{bn ? "ফাইল যাচাই আর পুরোনো ফোনের সংস্করণ" : "Verify the file, and a version for older phones"}</summary>
+              <div className="dl-more-body">
+                <p>
+                  {bn
+                    ? "এটা প্লে স্টোরের বাইরের সরাসরি ফাইল, তাই ফোন সতর্ক করতে পারে। নামানো ফাইলের SHA-256 নিচেরটার সাথে মিললে ফাইলটা ঠিক আছে।"
+                    : "This file comes directly from us, not the Play Store, so your phone may warn you. If your downloaded file's SHA-256 matches the one below, it is the real file."}
+                </p>
+                <p className="dl-hash"><span>{bn ? "মূল সংস্করণ" : "Main version"}</span>{SHIELD_APK.main.sha256}</p>
+                <p>
+                  {bn ? "খুব পুরোনো ফোনে “মিলছে না” দেখালে: " : "If your phone says it isn’t compatible: "}
+                  <a href={SHIELD_APK.older.file} download>{bn ? `পুরোনো ফোনের সংস্করণ (${SHIELD_APK.older.size})` : `Version for older phones (${SHIELD_APK.older.size})`}</a>
+                </p>
+                <p className="dl-hash"><span>{bn ? "পুরোনো ফোনের সংস্করণ" : "Older-phone version"}</span>{SHIELD_APK.older.sha256}</p>
+              </div>
+            </details>
           </section>
 
           <section className="legal-body" aria-labelledby="shield-limits">

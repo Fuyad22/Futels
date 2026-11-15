@@ -2953,3 +2953,82 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   .futels-marketing .prod-small { padding: 22px 22px 24px; }
   .futels-marketing .prod-small .prod-icon { width: 96px; height: 96px; border-radius: 22px; }
 }
+
+/* ===== home, Fable design pass: short intro, a try-it check, compact principles, softer progress ===== */
+.futels-marketing .intro-sec { padding-block: clamp(90px, 10vw, 140px) clamp(60px, 7vw, 100px); }
+.futels-marketing .intro-sec .big-statement { max-width: 16em; font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.12; letter-spacing: -0.025em; }
+.futels-marketing .intro-more { margin: 22px 0 0; max-width: 40em; color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; }
+.futels-marketing .try-check { margin-top: 36px; max-width: 560px; }
+.futels-marketing .try-label { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 600; color: #2b2a2f; }
+.futels-marketing .try-row { display: flex; gap: 10px; }
+.futels-marketing .try-row input {
+  flex: 1; min-width: 0; height: 48px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12); background: #fff; font: inherit; font-size: 16px; color: #121212;
+}
+.futels-marketing .try-row input:focus { outline: 2px solid #121212; outline-offset: 2px; }
+.futels-marketing .try-row .pill { height: 48px; flex: none; }
+.futels-marketing .principles-list {
+  list-style: none; margin: 36px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px;
+}
+.futels-marketing .principles-list li { padding-top: 18px; border-top: 2px solid #121212; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.futels-marketing .principles-list strong { display: block; margin-bottom: 6px; color: #121212; font-size: 20px; font-weight: 500; }
+@media (max-width: 760px) { .futels-marketing .principles-list { grid-template-columns: 1fr; gap: 20px; } }
+.futels-marketing .log-date { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
+/* status chips: easier to read */
+.futels-marketing .chip-in-development { background: #dfeae4; color: #2f4d40; }
+.futels-marketing .chip-planned { background: #ececee; color: #45444a; }
+.futels-marketing .chip-taking-projects { background: #f6e3cb; color: #7a4710; }
+/* home sections sit closer together (the page was about 14 phone screens long) */
+.futels-marketing #approach.pad, .futels-marketing .about-sec.pad, .futels-marketing .log-sec.pad, .futels-marketing .faq-sec.pad { padding-block: clamp(56px, 6vw, 88px); }
+
+/* ===== app pages: text on the left, a real phone screen on the right (Fable design pass) ===== */
+.futels-marketing .app-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: end; }
+.futels-marketing .app-hero-actions { display: flex; align-items: center; gap: 16px; margin: 30px 0 0; flex-wrap: wrap; }
+.futels-marketing .app-hero-note { color: var(--muted); font-size: 15px; }
+.futels-marketing .app-hero-phone { margin: 0; text-align: center; }
+.futels-marketing .app-hero-phone .app-phone { width: 270px; height: 470px; margin: 0; border-radius: 40px 40px 0 0; }
+.futels-marketing .app-hero-phone figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; }
+@media (max-width: 860px) {
+  .futels-marketing .app-hero { grid-template-columns: 1fr; gap: 36px; }
+  .futels-marketing .app-hero-phone .app-phone { width: 240px; height: 400px; margin: 0 auto; }
+}
+.futels-marketing .work-head.app-hero { max-width: none; }
+.futels-marketing .app-hero-text { max-width: 620px; }
+
+/* Store: the real app icons in a loose grid at the top right, like a phone's home screen */
+.futels-marketing .store-hero { align-items: center; }
+.futels-marketing .store-icons { display: grid; grid-template-columns: repeat(3, 96px); gap: 22px; padding: 8px; }
+.futels-marketing .store-icons img {
+  width: 96px; height: 96px; border-radius: 24px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 18px 34px -18px rgba(20, 20, 30, 0.45);
+  transition: transform 0.5s var(--ease-out);
+}
+.futels-marketing .store-icons img:nth-child(even) { transform: translateY(26px); }
+@media (max-width: 860px) {
+  .futels-marketing .store-icons { grid-template-columns: repeat(5, 56px); gap: 12px; padding: 0; }
+  .futels-marketing .store-icons img { width: 56px; height: 56px; border-radius: 15px; }
+  .futels-marketing .store-icons img:nth-child(even) { transform: translateY(10px); }
+}
+@media (min-width: 861px) { .futels-marketing .store-icons { display: flex; flex-wrap: wrap; justify-content: center; width: 352px; box-sizing: border-box; } }
+
+/* ===== Futels Shield download panel: short steps, one button, details tucked away ===== */
+.futels-marketing .dl-steps { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: dl; }
+.futels-marketing .dl-steps li { counter-increment: dl; display: flex; align-items: center; gap: 12px; color: #e6e5e8; font-size: 16px; line-height: 1.4; }
+.futels-marketing .dl-steps li::before {
+  content: counter(dl); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 13px; font-weight: 600;
+}
+@media (min-width: 900px) { .futels-marketing .dl-steps { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.futels-marketing .dl-action { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.futels-marketing .dl-meta { color: #9d9ba0; font-size: 14px; }
+.futels-marketing .dl-more { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.futels-marketing .dl-more summary { cursor: pointer; color: #b9b7bb; font-size: 14px; list-style: none; }
+.futels-marketing .dl-more summary::-webkit-details-marker { display: none; }
+.futels-marketing .dl-more summary::after { content: " +"; }
+.futels-marketing .dl-more[open] summary::after { content: " −"; }
+.futels-marketing .dl-more summary:hover { color: #ffffff; }
+.futels-marketing .dl-more-body { margin-top: 14px; }
+.futels-marketing .work-cta .dl-more-body p { margin: 0 0 12px; max-width: 62ch; color: #9d9ba0; font-size: 14px; line-height: 1.55; }
+.futels-marketing .work-cta .dl-more-body p.dl-hash { margin-bottom: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #d6d5d8; overflow-wrap: anywhere; }
+.futels-marketing .dl-hash span { display: block; margin-bottom: 2px; font-family: inherit; font-size: 12px; color: #9d9ba0; }

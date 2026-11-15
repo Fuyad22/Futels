@@ -13,9 +13,10 @@ export const dynamic = "force-dynamic";
 // Anything not from bKash, or not a "money received" message, is ignored and not stored.
 
 function authorised(request: Request): boolean {
-  const secret = process.env.BKASH_SMS_SECRET ?? "";
+  // Trimmed on both sides: a key copied from a text file easily picks up a stray space or line break.
+  const secret = (process.env.BKASH_SMS_SECRET ?? "").trim();
   if (secret.length < 24) return false;
-  const header = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? request.headers.get("x-futels-key") ?? "";
+  const header = (request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? request.headers.get("x-futels-key") ?? "").trim();
   const a = Buffer.from(header);
   const b = Buffer.from(secret);
   return a.length === b.length && timingSafeEqual(a, b);

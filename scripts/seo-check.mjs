@@ -76,6 +76,15 @@ try {
   check("robots.txt live", robots.status === 200, `HTTP ${robots.status}`);
   check("robots.txt allows the site", /Allow: \/\s/.test(robots.text) && !/Disallow: \/\s*$/m.test(robots.text), "");
   check("robots.txt points to the sitemap", robots.text.includes(`${SITE}/sitemap.xml`), "");
+  // No public page may match a Disallow rule (a rule matches every address that starts with it,
+  // so "/new" would block "/news"). "$" at the end means the address must end there.
+  const rules = robots.text.split(/\r?\n/).filter((l) => /^Disallow:/i.test(l)).map((l) => l.replace(/^Disallow:\s*/i, "").trim()).filter(Boolean);
+  const blocks = (rule, path) => (rule.endsWith("$") ? path === rule.slice(0, -1) : path.startsWith(rule));
+  const extra = ["/news/futels-ai-early-access", "/bn", "/bn/news", "/store", "/futels-ai", "/futels-education", "/futels-agriculture", "/futels-security"];
+  for (const path of [...PAGES, ...extra]) {
+    const rule = rules.find((r) => blocks(r, path));
+    check(`robots.txt does not block ${path}`, !rule, rule ? `blocked by Disallow: ${rule}` : "");
+  }
   for (const path of ["/favicon.ico", "/icons/futels-512.png", "/BingSiteAuth.xml"]) {
     const res = await fetch(SITE + path, { method: "HEAD" });
     check(`${path} live`, res.ok, `HTTP ${res.status}`);

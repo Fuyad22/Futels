@@ -654,6 +654,15 @@ export const BN: Record<string, string> = {
   "Futels was founded by Fuyad Hassan, a software engineering student and full-stack and machine-learning developer.":
     "Futels প্রতিষ্ঠা করেছেন ফুয়াদ হাসান, সফটওয়্যার ইঞ্জিনিয়ারিংয়ের শিক্ষার্থী এবং ফুল-স্ট্যাক ও মেশিন লার্নিং ডেভেলপার।",
   "About the founder": "প্রতিষ্ঠাতার কথা",
+  "Meet the founder: Fuyad Hassan": "পরিচয় করিয়ে দিই: প্রতিষ্ঠাতা ফুয়াদ হাসান",
+  "Futels now has a page about its founder and CEO, Fuyad Hassan, with his background and the profiles that show who is behind the company.":
+    "Futels-এর প্রতিষ্ঠাতা ও সিইও ফুয়াদ হাসানকে নিয়ে এখন একটা আলাদা পাতা আছে: তাঁর পরিচয় আর যেসব প্রোফাইলে দেখা যায় কোম্পানির পেছনে কে আছেন।",
+  "Futels now has a page about its founder and CEO, Fuyad Hassan, at futels.com/founder. It says who he is, what he does at Futels and what he has built.":
+    "Futels-এর প্রতিষ্ঠাতা ও সিইও ফুয়াদ হাসানকে নিয়ে futels.com/founder-এ এখন একটা পাতা আছে। সেখানে লেখা আছে তিনি কে, Futels-এ কী করেন আর কী কী বানিয়েছেন।",
+  "The page links to his profiles on LinkedIn, GitHub and Instagram, and to his portfolio, so anyone can check that a real person is behind Futels.":
+    "পাতাটিতে তাঁর LinkedIn, GitHub আর Instagram প্রোফাইল এবং পোর্টফোলিওর লিংক আছে, যাতে যে কেউ দেখে নিতে পারেন Futels-এর পেছনে সত্যিই একজন মানুষ আছেন।",
+  "Fuyad is a software engineering student and a full-stack and machine-learning developer. He designs, builds and launches every Futels product himself.":
+    "ফুয়াদ সফটওয়্যার ইঞ্জিনিয়ারিংয়ের শিক্ষার্থী এবং ফুল-স্ট্যাক ও মেশিন লার্নিং ডেভেলপার। Futels-এর প্রতিটি অ্যাপ তিনি নিজেই ডিজাইন করেন, বানান আর চালু করেন।",
 
   // ---- Futels Security (free website check)
   "Is your website safe?": "আপনার ওয়েবসাইট কি নিরাপদ?",

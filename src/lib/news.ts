@@ -19,6 +19,20 @@ export type NewsPost = {
 
 export const NEWS: NewsPost[] = [
   {
+    slug: "meet-the-founder-fuyad-hassan",
+    date: "2026-11-15",
+    title: "Meet the founder: Fuyad Hassan",
+    summary:
+      "Futels now has a page about its founder and CEO, Fuyad Hassan, with his background and the profiles that show who is behind the company.",
+    body: [
+      "Futels now has a page about its founder and CEO, Fuyad Hassan, at futels.com/founder. It says who he is, what he does at Futels and what he has built.",
+      "The page links to his profiles on LinkedIn, GitHub and Instagram, and to his portfolio, so anyone can check that a real person is behind Futels.",
+      "Fuyad is a software engineering student and a full-stack and machine-learning developer. He designs, builds and launches every Futels product himself.",
+    ],
+    topic: "Company",
+    link: { label: "About the founder", href: "/founder" },
+  },
+  {
     slug: "futels-finance-licensed-payment-gateways",
     date: "2026-11-06",
     title: "Futels Finance will use licensed payment gateways",

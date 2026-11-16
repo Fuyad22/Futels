@@ -8,10 +8,10 @@ import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
 
 const BUILDS = [
-  { name: "Futels AI", href: "/futels-ai", note: "Chat, writing help, to-do lists and exam questions, in Bangla and English." },
-  { name: "Futels Education", href: "/futels-education", note: "Attendance, fees and results for schools and coaching centres." },
-  { name: "Futels Agriculture", href: "/futels-agriculture", note: "A farmer app that can check a rice leaf for disease from a photo." },
-  { name: "Futels Web", href: "/futels-web", note: "Websites and apps built for other businesses." },
+  { name: "Futels AI", icon: "futels-ai", href: "/futels-ai", note: "Chat, writing help, to-do lists and exam questions, in Bangla and English." },
+  { name: "Futels Education", icon: "futels-education", href: "/futels-education", note: "Attendance, fees and results for schools and coaching centres." },
+  { name: "Futels Agriculture", icon: "futels-agriculture", href: "/futels-agriculture", note: "A farmer app that can check a rice leaf for disease from a photo." },
+  { name: "Futels Web", icon: "futels-web", href: "/futels-web", note: "Websites and apps built for other businesses." },
 ];
 
 function profileJsonLd() {
@@ -89,8 +89,12 @@ export function FounderPage({ lang }: { lang: Lang }) {
             <ul className="founder-builds">
               {BUILDS.map((b) => (
                 <li key={b.href}>
-                  <a href={to(b.href)}>{b.name}</a>
-                  <span>{t(b.note)}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+                  <img src={`/icons/products/${b.icon}.svg`} alt="" width={56} height={56} loading="lazy" />
+                  <div>
+                    <a href={to(b.href)}>{b.name}</a>
+                    <span>{t(b.note)}</span>
+                  </div>
                 </li>
               ))}
             </ul>

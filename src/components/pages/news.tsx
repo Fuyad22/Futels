@@ -22,8 +22,8 @@ export function NewsListPage({ lang }: { lang: Lang }) {
             <p className="legal-intro">{t("Launches, updates and plans from Futels Technology, newest first.")}</p>
           </header>
 
-          <NewsSignup lang={lang} />
-
+          <div className="news-layout">
+          <aside className="news-side"><NewsSignup lang={lang} /></aside>
           <ol className="news-list">
             {NEWS.map((post) => (
               <li key={post.slug} className="news-item">
@@ -39,6 +39,7 @@ export function NewsListPage({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </main>
       <SiteFooter lang={lang} />

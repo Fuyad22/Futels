@@ -3201,3 +3201,121 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   .futels-marketing .fin-page .fin-calc-inputs, .futels-marketing .fin-page .fin-calc-result { padding: 22px; border-radius: 22px; }
   .futels-marketing .fin-jump { margin-inline: -20px; padding-inline: 20px; }
 }
+
+/* ===== one family: the older page tops (Store, Shield, Work, Contact, News, Founder) wear the same soft panel
+   as components/product-hero.tsx, and cards lose their outline for the soft surface used on the home page. ===== */
+.futels-marketing .legal-sec .wrap > :is(.work-head, .founder-hero) {
+  position: relative; max-width: none; overflow: hidden;
+  margin-bottom: clamp(36px, 5vw, 56px); padding: clamp(28px, 4.4vw, 56px);
+  border-radius: 34px; background: var(--soft);
+}
+.futels-marketing .legal-sec .wrap > :is(.work-head, .founder-hero)::before {
+  content: ""; position: absolute; right: -120px; top: -140px; width: 520px; height: 520px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(201, 122, 34, 0.12), transparent);
+}
+.futels-marketing .legal-sec .wrap > :is(.work-head, .founder-hero) > * { position: relative; }
+.futels-marketing .legal-sec .wrap > .work-head .legal-title, .futels-marketing .founder-hero .legal-title { font-size: clamp(2.1rem, 4.4vw, 3.3rem); text-wrap: balance; }
+.futels-marketing .legal-sec .wrap > .work-head .legal-intro { max-width: 36em; font-size: 18px; }
+.futels-marketing .legal-sec:has(.wrap > :is(.work-head, .founder-hero)) { padding-top: clamp(28px, 4vw, 44px); }
+/* Shield: the phone stands on the panel's bottom edge */
+.futels-marketing .legal-sec .wrap > .work-head.app-hero:not(.store-hero) { padding-bottom: 0; align-items: end; }
+.futels-marketing .work-head.app-hero:not(.store-hero) .app-hero-text { padding-bottom: clamp(28px, 4.4vw, 56px); align-self: center; }
+.futels-marketing .work-head.app-hero:not(.store-hero) .app-hero-phone figcaption { display: none; }
+.futels-marketing .founder-hero .founder-portrait { border-radius: 26px; box-shadow: 0 30px 50px -30px rgba(10, 10, 10, 0.45); }
+@media (max-width: 640px) {
+  .futels-marketing .legal-sec .wrap > :is(.work-head, .founder-hero) { margin-inline: -6px; padding: 26px 22px 28px; border-radius: 28px; }
+  .futels-marketing .legal-sec .wrap > .work-head.app-hero:not(.store-hero) { padding-bottom: 0; }
+}
+
+/* cards: soft surface, no outline */
+.futels-marketing .work-card { border: 0; background: var(--soft); box-shadow: none; border-radius: 30px; }
+.futels-marketing .work-card:hover { background: #efede8; }
+.futels-marketing .work-card .work-status-code, .futels-marketing .work-card .work-tags span, .futels-marketing .work-card .store-price { background: #ffffff; }
+.futels-marketing .sec-what-card { border: 0; background: var(--soft); box-shadow: none; }
+.futels-marketing .contact-card, .futels-marketing .contact-form-card { border-color: transparent; }
+
+/* ===== home: real app screens under the headline ===== */
+.futels-marketing .hero-stage {
+  position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 3vw, 36px);
+  width: min(100%, 980px); height: clamp(250px, 34vw, 400px); margin: clamp(44px, 6vw, 72px) auto 0; overflow: hidden;
+  border-radius: 40px 40px 0 0;
+  background: radial-gradient(60% 90% at 50% 100%, rgba(201, 122, 34, 0.14), transparent 70%), linear-gradient(180deg, var(--soft) 0%, #ffffff 100%);
+}
+.futels-marketing .hero-phone {
+  flex: none; width: clamp(150px, 21vw, 236px); height: 84%; overflow: hidden; margin-bottom: -2px;
+  border: 8px solid #151515; border-bottom: 0; border-radius: 34px 34px 0 0; background: #ffffff;
+  box-shadow: 0 30px 60px -20px rgba(21, 21, 21, 0.45);
+  animation: hero-phone-in 0.9s var(--ease-out) both;
+}
+.futels-marketing .hero-phone:nth-child(1) { height: 68%; animation-delay: 0.15s; }
+.futels-marketing .hero-phone:nth-child(2) { animation-delay: 0.05s; }
+.futels-marketing .hero-phone:nth-child(3) { height: 68%; animation-delay: 0.25s; }
+.futels-marketing .hero-phone img { display: block; width: 100%; height: auto; }
+@keyframes hero-phone-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .futels-marketing .hero-stage { border-radius: 28px 28px 0 0; gap: 10px; }
+  .futels-marketing .hero-phone { width: 34%; border-width: 5px; border-radius: 22px 22px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .futels-marketing .hero-phone { animation: none; } }
+.futels-marketing .hero-sec:has(.hero-stage) { padding-bottom: 0; min-height: 0; }
+
+/* ===== home: sections use the full width ===== */
+/* heading on the left, its one-line explanation on the right */
+@media (min-width: 901px) {
+  .futels-marketing .tools-sec .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .futels-marketing .tools-sec .section-head .eyebrow { grid-column: 1 / -1; }
+  .futels-marketing .tools-sec .section-head .section-sub { margin: 0 0 8px; justify-self: end; max-width: 30em; }
+}
+/* team: heading left, the founder's card right (the same split as the questions section) */
+.futels-marketing .split-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.futels-marketing .split-grid .section-head { margin-bottom: 0; }
+.futels-marketing .split-grid .founders.is-solo { max-width: none; }
+.futels-marketing .split-grid .founders.is-solo .founder-card { grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) {
+  .futels-marketing .split-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .futels-marketing .split-grid .section-head { margin-bottom: 40px; }
+}
+@media (max-width: 640px) { .futels-marketing .split-grid .founders.is-solo .founder-card { grid-template-columns: minmax(0, 1fr); } }
+/* progress: the timeline runs across the page */
+@media (min-width: 901px) {
+  .futels-marketing .log { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; max-width: none; padding: 34px 0 0; }
+  .futels-marketing .log::before, .futels-marketing .log::after { left: 0; right: 0; top: 6px; bottom: auto; width: auto; height: 1.5px; }
+  .futels-marketing .log::after { right: 30%; background: linear-gradient(to right, var(--mkt-sage) 0%, var(--mkt-sage) 70%, rgba(92, 124, 110, 0) 100%); transform-origin: left center; }
+  .futels-marketing .log-entry { padding: 0; }
+  .futels-marketing .log-entry::before, .futels-marketing .log-entry.current::after { left: 0; top: -34px; }
+  .futels-marketing .log-body { font-size: 15.5px; }
+}
+
+/* ===== News: the list on the left, the email sign-up beside it ===== */
+.futels-marketing .news-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.futels-marketing .news-layout .news-list { grid-column: 1; grid-row: 1; max-width: none; border-top: 0; }
+.futels-marketing .news-layout .news-item:first-child { padding-top: 0; }
+.futels-marketing .news-side { grid-column: 2; grid-row: 1; position: sticky; top: 104px; }
+.futels-marketing .news-side .news-signup { margin: 0; max-width: none; padding: 26px; border: 0; border-radius: 28px; }
+.futels-marketing .news-side .news-signup-row { flex-wrap: wrap; }
+.futels-marketing .news-side .news-signup-row input { flex: 1 1 100%; }
+.futels-marketing .news-side .news-signup-row button { flex: 1 1 100%; justify-content: center; }
+.futels-marketing .news-layout .news-title { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.02em; }
+@media (max-width: 900px) {
+  .futels-marketing .news-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .futels-marketing .news-layout .news-list { grid-row: 2; }
+  .futels-marketing .news-side { grid-column: 1; position: static; }
+}
+
+/* ===== Founder: text sections use the width; products as icon cards ===== */
+.futels-marketing .founder-section { max-width: none; }
+.futels-marketing .founder-section > p { max-width: 46em; }
+.futels-marketing .founder-builds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 22px; }
+.futels-marketing .founder-builds li { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 26px; background: var(--soft); }
+.futels-marketing .founder-builds li img { flex: none; width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 20px -12px rgba(20, 20, 30, 0.4); }
+.futels-marketing .founder-builds li div { display: grid; gap: 2px; min-width: 0; }
+.futels-marketing .founder-builds a { font-size: 18px; text-decoration: none; }
+.futels-marketing .founder-builds a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) { .futels-marketing .founder-builds { grid-template-columns: minmax(0, 1fr); } }
+/* With the app screens under it, the home headline sits a little higher and tighter, so the screens show without scrolling. */
+.futels-marketing .hero-center:has(.hero-stage) { padding-block: clamp(40px, 5vw, 64px) 0; }
+.futels-marketing .hero-center:has(.hero-stage) .hero-chip { margin-bottom: 22px; }
+.futels-marketing .hero-center:has(.hero-stage) .hero-title { font-size: clamp(2.6rem, 6.6vw, 5.4rem); }
+.futels-marketing .hero-center:has(.hero-stage) .hero-stage { margin-top: clamp(36px, 4.5vw, 56px); }
+.futels-marketing .legal-body .founder-builds { padding-left: 0; list-style: none; }
+.futels-marketing .legal-body .founder-builds li { margin: 0; }

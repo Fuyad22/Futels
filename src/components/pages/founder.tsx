@@ -92,7 +92,8 @@ export function FounderPage({ lang }: { lang: Lang }) {
                   {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
                   <img src={`/icons/products/${b.icon}.svg`} alt="" width={56} height={56} loading="lazy" />
                   <div>
-                    <a href={to(b.href)}>{b.name}</a>
+                    {/* card-link covers the whole card, so a click anywhere on it opens the product */}
+                    <a className="card-link" href={to(b.href)}>{b.name}</a>
                     <span>{t(b.note)}</span>
                   </div>
                 </li>

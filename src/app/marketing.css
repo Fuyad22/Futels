@@ -3318,6 +3318,15 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 @media (max-width: 720px) { .futels-marketing .founder-builds { grid-template-columns: minmax(0, 1fr); } }
 .futels-marketing .legal-body .founder-builds { padding-left: 0; list-style: none; }
 .futels-marketing .legal-body .founder-builds li { margin: 0; }
+/* Whole-card click: the product name's link stretches over its card. */
+.futels-marketing .founder-builds li { position: relative; cursor: pointer; transition: background-color 0.2s ease; }
+.futels-marketing .founder-builds .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.futels-marketing .founder-builds li:hover .card-link { text-decoration: underline; text-underline-offset: 4px; }
+.futels-marketing .founder-builds .card-link:focus-visible { outline: none; }
+.futels-marketing .founder-builds li:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: none) {
+  .futels-marketing .founder-builds li:active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
+}
 
 /* ===== home "how we work": a real icon on each card (replaces the grey drawings) ===== */
 .futels-marketing .principle-icon {

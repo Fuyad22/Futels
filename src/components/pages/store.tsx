@@ -275,7 +275,7 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
           )}
         </div>
       </main>
-      <SiteFooter lang={lang} origin={origin} />
+      <SiteFooter lang={lang} origin={origin} product="Store" />
     </div>
   );
 }

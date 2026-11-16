@@ -376,7 +376,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} big />
     </div>
   );
 }

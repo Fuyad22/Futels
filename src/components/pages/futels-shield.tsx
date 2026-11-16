@@ -134,7 +134,7 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} product="Shield" />
     </div>
   );
 }

@@ -151,7 +151,7 @@ export function FutelsDeveloperPage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} product="Developer" />
     </div>
   );
 }

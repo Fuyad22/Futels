@@ -55,7 +55,15 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 /** Site-wide footer for the marketing, legal and trust pages, in English or Bangla. */
 /** `origin`: set on the store's own address, so links to the rest of the site point back to the main site. */
-export function SiteFooter({ lang = "en", origin }: { lang?: Lang; origin?: string }) {
+/**
+ * The footer of every public page. The logo at the bottom is giant on the home page (`big`); on other pages it is
+ * small, with the same animation, and names the page's product when there is one (`product="Web"` shows "Futels Web").
+ */
+export function SiteFooter({ lang = "en", origin, big = false, product }: { lang?: Lang; origin?: string; big?: boolean; product?: string }) {
+  const letters: { letter: string; sub: boolean }[] = [
+    ..."Futels".split("").map((letter) => ({ letter, sub: false })),
+    ...(product && !big ? [{ letter: " ", sub: true }, ...product.split("").map((letter) => ({ letter, sub: true }))] : []),
+  ];
   const t = translator(lang);
   const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const other: Lang = lang === "bn" ? "en" : "bn";
@@ -94,13 +102,17 @@ export function SiteFooter({ lang = "en", origin }: { lang?: Lang; origin?: stri
         </nav>
       </div>
       <div className="wrap">
-        <div className="giant" aria-hidden="true" data-reveal>
+        <div className={big ? "giant" : "giant giant-small"} aria-hidden="true" data-reveal>
           <LogoMark className="giant-mark" />
-          {"Futels".split("").map((letter, i) => (
-            <span key={i} className="giant-letter" style={{ "--i": i + 2 } as CSSProperties}>
-              {letter}
-            </span>
-          ))}
+          {letters.map(({ letter, sub }, i) =>
+            letter === " " ? (
+              <span key={i} className="giant-gap" />
+            ) : (
+              <span key={i} className={sub ? "giant-letter giant-sub" : "giant-letter"} style={{ "--i": i + 2 } as CSSProperties}>
+                {letter}
+              </span>
+            ),
+          )}
         </div>
       </div>
       <div className="foot-bottom">

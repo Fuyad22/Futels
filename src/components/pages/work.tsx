@@ -24,8 +24,9 @@ function ProjectCard({ project, lang }: { project: WorkProject; lang: Lang }) {
         {project.stack.map((s) => <li key={s}>{t(s)}</li>)}
       </ul>
       <div className="work-links">
-        {project.links.map((link) => (
-          <a key={link.href} className="tool-link" href={link.href} target="_blank" rel="noopener noreferrer">
+        {/* The first link covers the whole card (card-link), so a click anywhere on the card opens it. */}
+        {project.links.map((link, i) => (
+          <a key={link.href} className={i === 0 ? "tool-link card-link" : "tool-link"} href={link.href} target="_blank" rel="noopener noreferrer">
             {t(link.label)} <span aria-hidden="true">↗</span>
           </a>
         ))}

@@ -1610,6 +1610,16 @@
 }
 .futels-marketing .work-card:hover { translate: 0 -2px; box-shadow: 0 22px 44px -28px rgba(10, 10, 10, 0.3); }
 .futels-marketing .work-featured { background: var(--soft); border-color: transparent; }
+/* Whole-card click (Work page, Store): the card's link stretches over the card; other links sit above it. */
+.futels-marketing .work-card:has(.card-link) { position: relative; cursor: pointer; }
+.futels-marketing .work-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.futels-marketing .work-card .work-links > :not(.card-link) { position: relative; z-index: 2; }
+.futels-marketing .work-card:hover .tool-link.card-link { text-decoration: underline; }
+.futels-marketing .work-card .card-link:focus-visible { outline: none; }
+.futels-marketing .work-card:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: none) {
+  .futels-marketing .work-card:has(.card-link):active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
+}
 .futels-marketing .work-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .futels-marketing .work-kind { margin: 0; color: var(--muted); font-size: 14px; }
 .futels-marketing .work-status {

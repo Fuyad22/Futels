@@ -164,7 +164,8 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
             {switchLabel}
           </Link>
           {signedIn ? (
-            <Link className="nav-login" href={h("/dashboard")} onClick={close}>{labels.dashboard}</Link>
+            /* A plain link (a full page load): only that lets Clerk renew a login token that has run out. */
+            <a className="nav-login" href={h("/dashboard")} onClick={close}>{labels.dashboard}</a>
           ) : (
             <Link className="nav-login" href={h("/login")} onClick={close}>{labels.logIn}</Link>
           )}
@@ -233,7 +234,7 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
           ))}
           <li><Link href={h(href(lang, "/contact"))} onClick={close}>{labels.contact}</Link></li>
           {signedIn ? (
-            <li><Link href={h("/dashboard")} onClick={close}>{labels.dashboard}</Link></li>
+            <li><a href={h("/dashboard")} onClick={close}>{labels.dashboard}</a></li>
           ) : (
             <li><Link href={h("/login")} onClick={close}>{labels.logIn}</Link></li>
           )}

@@ -58,6 +58,31 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
 
   const go = (url: string) => window.location.assign(url);
 
+  // Already signed in (the server could not tell, because the short-lived login token had run out and only
+  // Clerk in the browser can renew it): no form, just open where the person was going. Once per visit to
+  // this address at most, so a real problem can never turn into an endless loop.
+  const already = ready && Boolean(clerk.session);
+  useEffect(() => {
+    if (!ready || !clerk.session) return;
+    const key = `futels-resume:${destination}`;
+    let last = 0;
+    try {
+      last = Number(window.sessionStorage.getItem(key) ?? 0);
+      if (Date.now() - last < 15000) return;
+      window.sessionStorage.setItem(key, String(Date.now()));
+    } catch {
+      // no storage (private window): carry on once
+    }
+    // Renew the token first, so the page we open sees the login.
+    clerk.session
+      .getToken({ skipCache: true })
+      .catch(() => null)
+      .then(() => {
+        if (isFileDestination(destination)) setDownloading(true);
+        go(destination);
+      });
+  }, [ready, clerk.session, destination]);
+
   /** Signed in: make the session active, then open where the person was going. */
   async function finish(kind: "in" | "up") {
     const navigate = ({ decorateUrl }: { decorateUrl: (u: string) => string }) => {
@@ -223,6 +248,17 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
         : `We sent a 6-digit code to ${email.trim()}.`;
 
   if (downloading) return <DownloadStarted file={destination} />;
+  if (already) {
+    return (
+      <div className="w-full max-w-[25rem] rounded-2xl border border-line bg-white p-8 text-center shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+        <h1 className="text-[22px] font-semibold tracking-tight text-ink">You’re signed in</h1>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-muted">Opening your page…</p>
+        <a href={destination} className="mt-6 flex h-11 w-full items-center justify-center rounded-xl bg-ink px-4 text-[15px] font-medium text-white transition hover:opacity-90">
+          Continue
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-[25rem] rounded-2xl border border-line bg-white p-8 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">

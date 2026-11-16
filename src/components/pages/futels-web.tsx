@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { MarketingMotion } from "@/components/marketing-motion";
+import { ProductHero } from "@/components/product-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { SpeedCheck } from "@/components/speed-check";
@@ -38,13 +39,15 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec fw-page">
         <div className="wrap">
-          <header className="work-head" data-reveal>
-            <p className="eyebrow">Futels Web</p>
-            <h1 className="legal-title">{t("Websites, apps and online marketing")}</h1>
-            <p className="legal-intro">
-              {t("Everything your business needs online. We design and build websites and apps, bring you customers with SEO and ads, set up online payments and keep it all secure. Tell us what you need, and we’ll tell you the cost and the time.")}
-            </p>
-          </header>
+          <ProductHero
+            icon="futels-web" name="Futels Web" color="#d9431e"
+            chip={t("Taking projects")} chipClass="chip-taking-projects"
+            title={t("Websites, apps and online marketing")}
+            intro={t("Everything your business needs online. We design and build websites and apps, bring you customers with SEO and ads, set up online payments and keep it all secure. Tell us what you need, and we’ll tell you the cost and the time.")}
+          >
+            <a className="pill pill-dark pill-lg" href={to(WEB_INQUIRY_HREF)}>{t("Get a quote")}</a>
+            <Link className="pill pill-soft pill-lg" href={to("/work")}>{t("See past work")}</Link>
+          </ProductHero>
 
           {/* Google's speed test needs an API key (Google allows no tests without one), so the box
               only appears once PAGESPEED_API_KEY is set in Vercel (and the site rebuilt). */}
@@ -137,7 +140,7 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
           </div>
 
           <p className="fw-build-note" data-reveal>
-            {t("Need bigger custom software, like a business system or your own AI? That’s")} <Link href={to("/#product-developer")}>Futels Developer</Link>
+            {t("Need bigger custom software, like a business system or your own AI? That’s")} <Link href={to("/futels-developer")}>Futels Developer</Link>
             {t(": tell us what you need and we’ll quote the cost and the time.")}
           </p>
 

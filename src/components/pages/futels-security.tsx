@@ -1,3 +1,4 @@
+import { ProductHero } from "@/components/product-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { SecurityCheck, type SecurityCheckLabels } from "@/components/security-check";
@@ -92,32 +93,12 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
       <SiteNav lang={lang} />
       <main id="top" className="band band-light legal-sec sec-page">
         <div className="wrap">
-          <header className="sec-hero">
-            <div className="sec-hero-text">
-              <p className="eyebrow">Futels Security</p>
-              <h1 className="legal-title">{t("Is your website safe?")}</h1>
-              <p className="legal-intro">
-                {t("Type your website’s address. In about ten seconds we check its HTTPS, security settings, page, cookies and email protection, and tell you what to fix in plain words. Free, no sign-up.")}
-              </p>
-            </div>
-            <div className="sec-hero-art" aria-hidden="true">
-              <div className="sec-orbit sec-orbit-1" />
-              <div className="sec-orbit sec-orbit-2" />
-              <svg className="sec-hero-shield" viewBox="0 0 120 136">
-                <defs>
-                  <linearGradient id="sec-shield-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#ffffff" />
-                    <stop offset="1" stopColor="#efece6" />
-                  </linearGradient>
-                </defs>
-                <path d="M60 6 12 24v34c0 32 20 56 48 70 28-14 48-38 48-70V24L60 6Z" fill="url(#sec-shield-fill)" stroke="#121212" strokeWidth="3" />
-                <path className="sec-hero-tick" d="M40 70l14 14 28-30" fill="none" stroke="#2f7d5b" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span className="sec-dot sec-dot-1" />
-              <span className="sec-dot sec-dot-2" />
-              <span className="sec-dot sec-dot-3" />
-            </div>
-          </header>
+          <ProductHero
+            icon="futels-security" name="Futels Security" color="#27365a"
+            chip={bn ? "ফ্রি চেক" : "Free check"} chipClass="chip-in-development"
+            title={t("Is your website safe?")}
+            intro={t("Type your website’s address. In about ten seconds we check its HTTPS, security settings, page, cookies and email protection, and tell you what to fix in plain words. Free, no sign-up.")}
+          />
 
           <SecurityCheck lang={lang} labels={labels} examples={EXAMPLES} />
 

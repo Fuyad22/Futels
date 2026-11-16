@@ -877,6 +877,7 @@ export const BN: Record<string, string> = {
   "Budgets, cash flow, pricing and simple bookkeeping, planned with you. Finance software tools, like invoices paid by bKash or Nagad, are on the way.":
     "বাজেট, টাকা আসা-যাওয়া, দাম ঠিক করা আর সহজে হিসাব রাখা, আপনার সাথে বসে পরিকল্পনা করি। বিকাশ বা নগদে টাকা নেওয়ার বিলের মতো হিসাবের সফটওয়্যারও আসছে।",
   "See Futels Finance": "Futels Finance দেখুন",
+  "See Futels Developer": "Futels Developer দেখুন",
   "We help you plan your business’s money: budgets, cash flow, prices and simple bookkeeping. And we’re building software tools that make it easy every day.":
     "আপনার ব্যবসার টাকার পরিকল্পনায় আমরা সাহায্য করি: বাজেট, টাকা আসা-যাওয়ার হিসাব, দাম ঠিক করা আর সহজভাবে হিসাব রাখা। সাথে এমন সফটওয়্যার বানাচ্ছি, যাতে রোজকার হিসাব সহজ হয়।",
   "Finance planning": "টাকার পরিকল্পনা",

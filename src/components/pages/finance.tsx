@@ -4,6 +4,7 @@ import { CashFlowChart, FinanceIcon } from "@/components/finance-graphics";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { LoanCalculator } from "@/components/loan-calculator";
 import { ProfitCalculator } from "@/components/profit-calculator";
+import { ProductHero } from "@/components/product-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { BB_LINKS, BB_POLICY_RATE, FINANCE_CONSULTING, FINANCE_INQUIRY_HREF, FINANCE_STEPS, FINANCE_TOOLS, LOAN_PAPERS } from "@/lib/finance";
@@ -19,40 +20,48 @@ export function FinancePage({ lang }: { lang: Lang }) {
   const to = (path: string) => href(lang, path);
   const digits = (text: string) => (lang === "bn" ? text.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : text);
   const outside = { target: "_blank", rel: "noopener noreferrer" } as const;
+  const bn = lang === "bn";
   const months = lang === "bn" ? ["জানু", "ফেব্রু", "মার্চ", "এপ্রি", "মে", "জুন"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
   return (
     <div className="futels-marketing" lang={lang}>
       <MarketingMotion />
       <SiteNav lang={lang} />
-      <main id="top" className="band band-light legal-sec fw-page">
+      <main id="top" className="band band-light legal-sec fw-page fin-page">
         <div className="wrap">
-          <header className="fin-hero" data-reveal>
-            <div>
-              <p className="eyebrow">Futels Finance</p>
-              <h1 className="legal-title">{t("Money planning and finance tools for small businesses")}</h1>
-              <p className="legal-intro">
-                {t("We help you plan your business’s money: budgets, cash flow, prices and simple bookkeeping. And we’re building software tools that make it easy every day.")}
-              </p>
-              <div className="fin-hero-actions">
-                <a className="pill pill-dark" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about finance planning")}</a>
-                <a className="pill pill-soft" href="#profit-check">{t("Try the profit check")}</a>
-              </div>
-            </div>
-            <CashFlowChart
-              w={{
-                example: t("Example"),
-                title: t("Cash flow, January to June"),
-                moneyIn: t("Money in"),
-                moneyOut: t("Money out"),
-                balance: t("Balance"),
-                months,
-                profit: t("Saved so far"),
-                profitValue: lang === "bn" ? "৳৭৩,০০০" : "৳73,000",
-              }}
-            />
-          </header>
+          <ProductHero
+            icon="futels-finance" name="Futels Finance" color="#d17f12"
+            chip={t("Available now")} chipClass="chip-in-development"
+            title={t("Money planning and finance tools for small businesses")}
+            intro={t("We help you plan your business’s money: budgets, cash flow, prices and simple bookkeeping. And we’re building software tools that make it easy every day.")}
+            art={
+                <CashFlowChart
+                  w={{
+                    example: t("Example"),
+                    title: t("Cash flow, January to June"),
+                    moneyIn: t("Money in"),
+                    moneyOut: t("Money out"),
+                    balance: t("Balance"),
+                    months,
+                    profit: t("Saved so far"),
+                    profitValue: lang === "bn" ? "৳৭৩,০০০" : "৳73,000",
+                  }}
+                />
+            }
+          >
+            <a className="pill pill-dark pill-lg" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about finance planning")}</a>
+            <a className="pill pill-soft pill-lg" href="#profit-check">{t("Try the profit check")}</a>
+          </ProductHero>
 
-          <section className="fw-group" aria-labelledby="fin-plan-title" data-reveal style={order(1)}>
+          <nav className="fin-jump" aria-label={bn ? "এই পাতায়" : "On this page"} data-reveal>
+            <a href="#planning">{bn ? "পরিকল্পনা" : "Planning"}</a>
+            <a href="#profit-check">{bn ? "লাভের হিসাব" : "Profit check"}</a>
+            <a href="#loan">{bn ? "লোনের কিস্তি" : "Loan calculator"}</a>
+            <a href="#tools">{bn ? "সফটওয়্যার টুল" : "Software tools"}</a>
+            <a href="#bank-help">{bn ? "ব্যাংক নিয়ে সমস্যা" : "Bank problems"}</a>
+          </nav>
+
+          <section id="planning" className="fw-group" aria-labelledby="fin-plan-title" data-reveal style={order(1)}>
+            <p className="fin-kicker">{bn ? "সেবা" : "Service"}</p>
             <h2 id="fin-plan-title" className="fw-section-title">{t("Finance planning")}</h2>
             <p className="fw-group-intro">{t("Available now. We sit down with your numbers and give you a clear, written plan.")}</p>
             <div className="work-grid work-grid-featured">
@@ -60,7 +69,6 @@ export function FinancePage({ lang }: { lang: Lang }) {
                 <article key={item.slug} id={item.slug} className="work-card">
                   <div className="work-top">
                     <FinanceIcon name={item.slug} />
-                    <span className="work-status work-status-live">{t("Available now")}</span>
                   </div>
                   <h3 className="work-name">{t(item.name)}</h3>
                   <p className="work-summary">{t(item.summary)}</p>
@@ -73,6 +81,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
           </section>
 
           <section id="profit-check" className="fw-group fin-calc-section" aria-labelledby="fin-calc-title" data-reveal>
+            <p className="fin-kicker">{bn ? "ফ্রি ক্যালকুলেটর" : "Free calculator"}</p>
             <h2 id="fin-calc-title" className="fw-section-title">{t("Is your price right?")}</h2>
             <p className="fw-group-intro">{t("Type your own numbers and see your profit and the sales you need to break even. Nothing you type leaves this page.")}</p>
             <ProfitCalculator
@@ -101,6 +110,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
           </section>
 
           <section id="loan" className="fw-group fin-calc-section" aria-labelledby="fin-loan-title" data-reveal>
+            <p className="fin-kicker">{bn ? "ফ্রি ক্যালকুলেটর" : "Free calculator"}</p>
             <h2 id="fin-loan-title" className="fw-section-title">{t("Need a loan?")}</h2>
             <p className="fw-group-intro">{t("See what you’d pay each month before you go to the bank, and which papers to take with you.")}</p>
             <LoanCalculator
@@ -146,7 +156,8 @@ export function FinancePage({ lang }: { lang: Lang }) {
             <p className="fin-calc-note">{t("The calculator uses the usual equal monthly instalment (EMI) method. Your bank’s figure may differ a little because of fees.")}</p>
           </section>
 
-          <section className="fw-group" aria-labelledby="fin-tools-title" data-reveal style={order(2)}>
+          <section id="tools" className="fw-group" aria-labelledby="fin-tools-title" data-reveal style={order(2)}>
+            <p className="fin-kicker">{bn ? "সফটওয়্যার" : "Software"}</p>
             <h2 id="fin-tools-title" className="fw-section-title">{t("Software tools")}</h2>
             <p className="fw-group-intro">{t("Simple apps for your business’s money. The first ones are being planned now, and custom tools can be built for you today.")}</p>
             <div className="work-grid work-grid-featured">
@@ -173,7 +184,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section className="fin-help" aria-labelledby="fin-help-title" data-reveal>
+          <section id="bank-help" className="fin-help" aria-labelledby="fin-help-title" data-reveal>
             <div className="fin-help-text">
               <p className="fin-help-kicker">{t("Free help from Bangladesh Bank")}</p>
               <h2 id="fin-help-title">{t("Problem with your bank?")}</h2>

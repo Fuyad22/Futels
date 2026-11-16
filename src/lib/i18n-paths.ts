@@ -4,7 +4,7 @@
 export type Lang = "en" | "bn";
 
 /** Pages that exist in both languages. Bangla is the default: it sits at the plain address ("/founder"), English under /en ("/en/founder"). News posts too, under /news/…. */
-export const BN_PAGES = ["/", "/founder", "/work", "/futels-web", "/finance", "/store", "/futels-security", "/futels-shield", "/futels-shield/privacy", "/contact", "/news", "/trust", "/privacy", "/terms", "/refund"];
+export const BN_PAGES = ["/", "/founder", "/work", "/futels-web", "/futels-developer", "/finance", "/store", "/futels-security", "/futels-shield", "/futels-shield/privacy", "/contact", "/news", "/trust", "/privacy", "/terms", "/refund"];
 
 export const hasBangla = (path: string) => BN_PAGES.includes(path) || path.startsWith("/news/");
 

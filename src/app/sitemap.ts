@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/store", lastModified: new Date("2026-11-14"), changeFrequency: "weekly", priority: 0.8 },
     { path: "/finance", lastModified: new Date("2026-11-13"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/futels-web", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
+    { path: "/futels-developer", lastModified: new Date("2026-11-16"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/futels-shield", lastModified: new Date("2026-11-13"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/futels-shield/privacy", lastModified: new Date("2026-11-13"), changeFrequency: "yearly", priority: 0.4 },
     { path: "/futels-security", lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.7 },

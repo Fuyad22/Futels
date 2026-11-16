@@ -15,6 +15,8 @@ export type NewsPost = {
   /** The product it is about, shown as a tag. */
   topic: "Company" | "Futels AI" | "Futels Education" | "Futels Agriculture" | "Futels Finance" | "Accounts";
   link?: { label: string; href: string };
+  /** The post's own picture (a path in /public): shown in the list and on the post, and used when the post is shared. Without one, the list shows the product's icon. */
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export const NEWS: NewsPost[] = [
@@ -31,6 +33,7 @@ export const NEWS: NewsPost[] = [
     ],
     topic: "Company",
     link: { label: "About the founder", href: "/founder" },
+    image: { src: "/team/fuyad-hassan.jpg", alt: "Fuyad Hassan, Founder & CEO of Futels Technology", width: 800, height: 800 },
   },
   {
     slug: "futels-finance-licensed-payment-gateways",

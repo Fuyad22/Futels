@@ -17,7 +17,13 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">): P
   if (!post) return {};
   const t = translator("bn");
   const base = pageMetadata({ path: `/news/${post.slug}`, title: t(post.title), description: t(post.summary), lang: "bn" });
-  return { ...base, openGraph: { ...base.openGraph, type: "article", publishedTime: post.date } };
+  // A post with its own picture is shared (and indexed) with that picture, not the general Futels card.
+  const images = post.image ? [{ url: post.image.src, width: post.image.width, height: post.image.height, alt: t(post.image.alt) }] : undefined;
+  return {
+    ...base,
+    openGraph: { ...base.openGraph, type: "article", publishedTime: post.date, ...(images ? { images } : {}) },
+    ...(images ? { twitter: { ...base.twitter, card: "summary", images } } : {}),
+  };
 }
 
 export default async function Page({ params }: PageProps<"/news/[slug]">) {

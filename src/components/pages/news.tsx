@@ -36,7 +36,14 @@ export function NewsListPage({ lang }: { lang: Lang }) {
             {NEWS.map((post) => (
               <li key={post.slug} className="news-item">
                 {/* eslint-disable-next-line @next/next/no-img-element -- a small static icon */}
-                <img className="news-icon" src={TOPIC_ICON[post.topic] ?? "/icons/futels-192.png"} alt="" width={52} height={52} loading="lazy" />
+                <img
+                  className={post.image ? "news-icon news-photo" : "news-icon"}
+                  src={post.image?.src ?? TOPIC_ICON[post.topic] ?? "/icons/futels-192.png"}
+                  alt={post.image ? t(post.image.alt) : ""}
+                  width={post.image?.width ?? 52}
+                  height={post.image?.height ?? 52}
+                  loading="lazy"
+                />
                 <div>
                 <p className="news-meta">
                   <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
@@ -71,7 +78,7 @@ function articleJsonLd(post: NewsPost, lang: Lang) {
     datePublished: post.date,
     dateModified: post.date,
     mainEntityOfPage: `${url}${href(lang, `/news/${post.slug}`)}`,
-    image: [`${url}/opengraph-image.png`],
+    image: [`${url}${post.image?.src ?? "/opengraph-image.png"}`],
     author: { "@type": "Person", "@id": `${url}/founder#person`, name: FOUNDER.name, url: `${url}/founder` },
     publisher: { "@type": "Organization", "@id": `${url}/#organization`, name: "Futels", logo: { "@type": "ImageObject", url: `${url}/icons/futels-512.png` } },
   };
@@ -98,6 +105,13 @@ export function NewsPostPage({ post, lang }: { post: NewsPost; lang: Lang }) {
             <span>{t(post.topic)}</span>
           </p>
           <h1 className="legal-title">{t(post.title)}</h1>
+          {post.image && (
+            <figure className="news-figure">
+              {/* eslint-disable-next-line @next/next/no-img-element -- one static photo, already sized */}
+              <img src={post.image.src} alt={t(post.image.alt)} width={post.image.width} height={post.image.height} />
+              <figcaption>{t(post.image.alt)}</figcaption>
+            </figure>
+          )}
           <div className="legal-body news-body">
             {post.body.map((paragraph, i) => (
               <p key={i}>{t(paragraph)}</p>

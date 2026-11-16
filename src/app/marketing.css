@@ -3350,3 +3350,14 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 /* ===== Futels Web below the top ===== */
 .futels-marketing .fw-page .fw-steps li { padding: 28px; border-radius: 26px; }
 .futels-marketing .fw-build-note { border-radius: 22px; }
+
+/* News: a post's own photo (the founder's) instead of an icon, and on the post itself */
+.futels-marketing .news-layout .news-item:has(.news-photo) { grid-template-columns: 84px minmax(0, 1fr); }
+.futels-marketing .news-icon.news-photo { width: 84px; height: 84px; border-radius: 20px; object-fit: cover; object-position: center 20%; }
+.futels-marketing .news-figure { margin: 28px 0 8px; max-width: 320px; }
+.futels-marketing .news-figure img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 30px 50px -30px rgba(10, 10, 10, 0.45); }
+.futels-marketing .news-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) {
+  .futels-marketing .news-layout .news-item:has(.news-photo) { grid-template-columns: 64px minmax(0, 1fr); }
+  .futels-marketing .news-icon.news-photo { width: 64px; height: 64px; border-radius: 16px; }
+}

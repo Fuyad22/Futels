@@ -3361,3 +3361,77 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   .futels-marketing .news-layout .news-item:has(.news-photo) { grid-template-columns: 64px minmax(0, 1fr); }
   .futels-marketing .news-icon.news-photo { width: 64px; height: 64px; border-radius: 16px; }
 }
+
+/* ===== home: the "what Futels does" block uses both halves (the free website check sits in a panel on the right) ===== */
+.futels-marketing .try-card { max-width: none; margin-top: 36px; padding: clamp(24px, 3vw, 36px); border-radius: 30px; background: var(--soft); }
+.futels-marketing .try-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
+.futels-marketing .try-brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 8px 18px -12px rgba(10, 10, 10, 0.4); }
+.futels-marketing .try-brand .tool-chip { position: static; margin-left: auto; }
+.futels-marketing .try-card .try-label { margin-bottom: 14px; font-size: clamp(20px, 2vw, 24px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: #121212; }
+.futels-marketing .try-card .try-row input { border-color: transparent; background: #ffffff; }
+.futels-marketing .try-note { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+@media (min-width: 901px) {
+  .futels-marketing .intro-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .futels-marketing .try-card { margin-top: 0; }
+}
+@media (max-width: 480px) {
+  .futels-marketing .try-card .try-row { flex-direction: column; }
+  .futels-marketing .try-card .try-row .pill { justify-content: center; }
+}
+
+/* ===== Futels Web services: the heading and its example share one panel; the last row of cards fills the width ===== */
+.futels-marketing .fw-explorer .fw-panel-head { padding: clamp(22px, 3vw, 36px); border-radius: 30px; background: var(--soft); margin-bottom: 20px; }
+.futels-marketing .fw-explorer .fw-panel-head .fw-group-intro { margin-bottom: 0; font-size: 17px; }
+.futels-marketing .fw-explorer .fw-demo-stage { background: #ffffff; border-color: transparent; }
+@media (min-width: 981px) {
+  .futels-marketing .fw-services { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .futels-marketing .fw-services > * { grid-column: span 2; }
+  /* five cards: three, then two wide ones */
+  .futels-marketing .fw-services > :nth-last-child(2):nth-child(3n + 1),
+  .futels-marketing .fw-services > :nth-last-child(2):nth-child(3n + 1) + * { grid-column: span 3; }
+  /* four cards: two rows of two */
+  .futels-marketing .fw-services:has(> :nth-child(4):last-child) > * { grid-column: span 3; }
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  .futels-marketing .fw-services > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ===== home on a phone: the six smaller product cards sit two per row ===== */
+@media (max-width: 640px) {
+  .futels-marketing .prod-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .futels-marketing .prod-small { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; align-content: start; padding: 18px 16px 18px; border-radius: 24px; }
+  .futels-marketing .prod-small .tool-chip { grid-row: 2; justify-self: start; margin-top: 14px; font-size: 12px; }
+  .futels-marketing .prod-small .prod-name { grid-row: 3; margin: 10px 0 8px; font-size: 19px; line-height: 1.2; white-space: normal; }
+  .futels-marketing .prod-small .prod-name .prod-sub { display: block; }
+  .futels-marketing .prod-small-body { display: contents; }
+  .futels-marketing .prod-small .prod-icon { grid-row: 1; justify-self: start; align-self: start; width: 52px; height: 52px; border-radius: 14px; }
+  .futels-marketing .prod-small-body .prod-desc { grid-row: 4; font-size: 14px; line-height: 1.5; }
+  .futels-marketing .prod-small-links { grid-row: 5; flex-direction: column; gap: 6px; margin-top: 14px; }
+  .futels-marketing .prod-small .tool-link { font-size: 14px; white-space: normal; }
+  .futels-marketing .prod-services-title { margin-top: 40px; font-size: 26px; }
+}
+@media (max-width: 340px) {
+  .futels-marketing .prod-more { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Contact: the form card joins the soft family ===== */
+.futels-marketing .contact-card { border: 0; border-radius: 30px; background: var(--soft); box-shadow: none; }
+.futels-marketing .contact-card .contact-field :is(input, select, textarea) { border-color: transparent; }
+.futels-marketing .contact-card .contact-field :is(input, select, textarea):hover { border-color: rgba(0, 0, 0, 0.18); }
+.futels-marketing .contact-block { background: transparent; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09); }
+@media (max-width: 640px) {
+  /* the third card of each row of three takes the full width, with its icon on the right */
+  .futels-marketing .prod-more > .prod-small:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; grid-template-rows: auto auto 1fr auto; }
+  .futels-marketing .prod-more > .prod-small:last-child:nth-child(odd) .tool-chip { grid-row: 1; grid-column: 1; margin-top: 0; }
+  .futels-marketing .prod-more > .prod-small:last-child:nth-child(odd) .prod-name { grid-row: 2; grid-column: 1; }
+  .futels-marketing .prod-more > .prod-small:last-child:nth-child(odd) .prod-name .prod-sub { display: inline; }
+  .futels-marketing .prod-more > .prod-small:last-child:nth-child(odd) .prod-desc { grid-row: 3; grid-column: 1; }
+  .futels-marketing .prod-more > .prod-small:last-child:nth-child(odd) .prod-small-links { grid-row: 4; grid-column: 1; }
+  .futels-marketing .prod-more > .prod-small:last-child:nth-child(odd) .prod-icon { grid-row: 1 / span 4; grid-column: 2; align-self: center; width: 76px; height: 76px; border-radius: 20px; }
+  /* the two main cards: a smaller icon above the text, so each fits on one screen */
+  .futels-marketing .prod-main { gap: 12px; }
+  .futels-marketing .prod-big { padding: 22px 20px 24px; border-radius: 26px; }
+  .futels-marketing .prod-big .prod-text { padding-bottom: 0; }
+  .futels-marketing .prod-big .prod-icon-big { order: -1; width: 72px; height: 72px; border-radius: 19px; margin: 0 0 18px; }
+}
+@media (max-width: 480px) { .futels-marketing .try-card .try-row input { flex: none; height: 48px; } }

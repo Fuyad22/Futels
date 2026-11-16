@@ -104,16 +104,25 @@ export function HomePage({ lang }: { lang: Lang }) {
 
         {/* what Futels does */}
         <section className="band band-light intro-sec" aria-label={t("What Futels does")}>
-          <div className="wrap">
-            <p className="big-statement" data-reveal>{t(INTRO)}</p>
-            <p className="intro-more" data-reveal style={order(1)}>{t(INTRO_MORE)}</p>
+          <div className="wrap intro-grid">
+            <div>
+              <p className="big-statement" data-reveal>{t(INTRO)}</p>
+              <p className="intro-more" data-reveal style={order(1)}>{t(INTRO_MORE)}</p>
+            </div>
             {/* Something to try right here: the free website check opens with this address checked. */}
-            <form className="try-check" action={to("/futels-security")} method="get" data-reveal style={order(2)}>
+            <form className="try-check try-card" action={to("/futels-security")} method="get" data-reveal style={order(2)}>
+              <p className="try-brand">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+                <img src="/icons/products/futels-security.svg" alt="" width={44} height={44} loading="lazy" />
+                <span>Futels <span className="prod-sub">Security</span></span>
+                <span className="tool-chip chip-in-development">{bn ? "ফ্রি চেক" : "Free check"}</span>
+              </p>
               <label htmlFor="try-url" className="try-label">{t("Try it: is your website safe?")}</label>
               <div className="try-row">
                 <input id="try-url" name="url" type="text" inputMode="url" autoComplete="url" placeholder="yourshop.com" required maxLength={200} />
                 <button type="submit" className="pill pill-dark">{t("Check free")}</button>
               </div>
+              <p className="try-note">{bn ? "দশ সেকেন্ডের মতো লাগে। কোনো অ্যাকাউন্ট লাগবে না।" : "Takes about ten seconds. No sign-up."}</p>
             </form>
           </div>
         </section>

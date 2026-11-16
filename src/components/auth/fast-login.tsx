@@ -2,6 +2,7 @@
 
 import { useClerk, useSignIn, useSignUp } from "@clerk/nextjs";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { DownloadStarted, isFileDestination } from "@/components/auth/download-started";
 
 // Futels' own login form. Unlike Clerk's ready-made card, it is plain HTML that is on screen the moment the
 // page opens, so people can start typing while Clerk's scripts load in the background; the Clerk call
@@ -47,6 +48,8 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
   const [busy, setBusy] = useState(false);
   const [isNew, setIsNew] = useState(false);
   const queued = useRef<Job | null>(null);
+  // Signed in and the place to open is an app file: the download starts, and this screen says so.
+  const [downloading, setDownloading] = useState(false);
 
   const fail = (e: Err) => {
     setError(e?.longMessage || e?.message || "Something went wrong. Please try again.");
@@ -57,7 +60,10 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
 
   /** Signed in: make the session active, then open where the person was going. */
   async function finish(kind: "in" | "up") {
-    const navigate = ({ decorateUrl }: { decorateUrl: (u: string) => string }) => go(decorateUrl(destination));
+    const navigate = ({ decorateUrl }: { decorateUrl: (u: string) => string }) => {
+      if (isFileDestination(destination)) setDownloading(true);
+      go(decorateUrl(destination));
+    };
     const { error: e } = kind === "in" ? await signIn.finalize({ navigate }) : await signUp.finalize({ navigate });
     if (e) fail(e as Err);
   }
@@ -215,6 +221,8 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
           ? "Enter one of your backup codes."
           : "Enter the code from your authenticator app."
         : `We sent a 6-digit code to ${email.trim()}.`;
+
+  if (downloading) return <DownloadStarted file={destination} />;
 
   return (
     <div className="w-full max-w-[25rem] rounded-2xl border border-line bg-white p-8 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">

@@ -3,6 +3,7 @@
 import { useClerk } from "@clerk/nextjs";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { DownloadStarted, isFileDestination } from "@/components/auth/download-started";
 
 /**
  * Where Google sends people back to: finish the sign-in, then open where they were going.
@@ -13,7 +14,8 @@ export function SsoCallback({ destination }: { destination: string }) {
   const clerk = useClerk();
   const started = useRef(false);
   const [slow, setSlow] = useState(false);
-  const isFile = destination.startsWith("/downloads/");
+  // The login is finished and the file has been asked for: say so (a download never replaces this page).
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 10000);
@@ -24,6 +26,7 @@ export function SsoCallback({ destination }: { destination: string }) {
     if (!clerk.loaded || started.current) return;
     started.current = true;
     const go = async (to: string) => {
+      if (isFileDestination(to)) setDownloading(true);
       window.location.assign(to);
     };
     clerk
@@ -40,19 +43,18 @@ export function SsoCallback({ destination }: { destination: string }) {
       .catch(() => go("/login"));
   }, [clerk, clerk.loaded, destination]);
 
+  if (downloading) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-4">
+        <DownloadStarted file={destination} />
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-paper px-4 text-center text-[15px] text-muted">
-      <p>{isFile ? "Signed in. Your download is starting…" : "Signing you in…"}</p>
-      {isFile ? (
-        <p className="text-[13.5px]">
-          When it has started you can{" "}
-          <Link href="/dashboard" className="font-medium text-ink underline underline-offset-4">
-            go to your dashboard
-          </Link>
-          .
-        </p>
-      ) : null}
-      {slow && !isFile ? (
+      <p>Signing you in…</p>
+      {slow ? (
         <p className="text-[13.5px]">
           Taking longer than it should?{" "}
           <a href={destination} className="font-medium text-ink underline underline-offset-4">

@@ -1,6 +1,6 @@
 import { UserProfile } from "@clerk/nextjs";
 import { AppHeader } from "@/components/app-header";
-import { requireUser } from "@/lib/auth/session";
+import { forgetCurrentUser, requireUser } from "@/lib/auth/session";
 import { PRIVATE_PAGE } from "@/lib/seo";
 
 export const metadata = {
@@ -13,6 +13,8 @@ export const metadata = {
 // the person's approval requests, through the webhook in api/webhooks/clerk).
 export default async function SecurityPage() {
   const user = await requireUser();
+  // Two-step login can change on this page: the dashboard reads the account fresh afterwards.
+  forgetCurrentUser(user.id);
   return (
     <div className="min-h-screen">
       <AppHeader user={user} current="security" />

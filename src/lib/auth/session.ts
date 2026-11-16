@@ -25,10 +25,29 @@ function toCurrentUser(user: User): CurrentUser {
   return { id: user.id, email, name, mfaEnabled: user.twoFactorEnabled, createdAt: new Date(user.createdAt) };
 }
 
+// currentUser() asks Clerk's servers for the account on every page, which is the slow part of opening the
+// dashboard. The answer is kept for a short while (per server instance), so moving between signed-in pages
+// doesn't wait for Clerk each time. The session itself is still checked on every request by auth().
+const RECENT_MS = 60_000;
+const recent = new Map<string, { user: CurrentUser; at: number }>();
+
+/** After a change to the account (two-step login turned on or off), read it fresh next time. */
+export function forgetCurrentUser(userId: string) {
+  recent.delete(userId);
+}
+
 /** The signed-in user, or null. Memoised per request. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  const { userId } = await auth();
+  if (!userId) return null;
+  const hit = recent.get(userId);
+  if (hit && Date.now() - hit.at < RECENT_MS) return hit.user;
   const user = await currentUser();
-  return user ? toCurrentUser(user) : null;
+  if (!user) return null;
+  const current = toCurrentUser(user);
+  if (recent.size > 500) recent.clear();
+  recent.set(userId, { user: current, at: Date.now() });
+  return current;
 });
 
 /** For pages and actions that need a signed-in user; others are sent to /login and back. */

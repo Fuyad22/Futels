@@ -56,9 +56,6 @@ function ProductSmall({ id, icon, name, chip, chipClass, text, links, delay }: {
   );
 }
 
-/** Screens in the picture at the top of the page: left, middle (biggest), right. */
-const HERO_SCREENS = ["futels-shield", "futels-education", "fosholbondhu"];
-
 const INTRO = "Software products and AI, made in Bangladesh.";
 const INTRO_MORE =
   "We build our own software, like Futels Education and Futels Finance, and train AI that understands Bangla. If your business needs its own software or AI, we build that too.";
@@ -101,15 +98,6 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <ArrowRightIcon />
               </a>
               <a className="pill pill-soft pill-lg" href={to("/contact")} data-magnetic>{t("Contact us")}</a>
-            </div>
-            {/* Real screens from three of the apps (the same pictures their own pages use). */}
-            <div className="hero-stage" aria-hidden="true">
-              {HERO_SCREENS.map((screen) => (
-                <div key={screen} className="hero-phone">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- small static screenshots */}
-                  <img src={`/screens/${screen}.webp`} alt="" width={520} height={903} />
-                </div>
-              ))}
             </div>
           </div>
         </section>

@@ -4,8 +4,9 @@
 //  - priceBdt 0 = free. Any other number = a paid app, sold as a SUBSCRIPTION: priceBdt is the price per month in
 //    Taka (shown as ৳499 / month). Add yearlyBdt too if there is a yearly price (shown as "or ৳4,990 / year").
 //  - Only list what really exists. No ratings, review counts or download counts: show real data or nothing.
-//  - An Android file goes in apk/ (served at /downloads, which needs a login); link it in `get` with `download: true` (see shield.ts for the
-//    version, size and SHA-256 of Futels Shield's files, and keep them in step with the files).
+//  - An Android file (APK) or a Windows installer (.exe or .msi) goes in apk/ (served at /downloads, which needs a login);
+//    link it in `get` with `download: true` (see shield.ts for the version, size and SHA-256 of Futels Shield's files,
+//    and keep them in step with the files). A desktop app uses platforms: ["windows"], and `facts` names the Windows version.
 import { SHIELD_APK } from "./shield";
 
 export type Bilingual = { en: string; bn: string };
@@ -14,7 +15,7 @@ export type Bilingual = { en: string; bn: string };
  * "Subscribe" and sends us a request through the contact form, so nobody is shown a button that can't take money. */
 export const PAYMENTS_LIVE = false;
 
-export type StorePlatform = "android" | "web";
+export type StorePlatform = "android" | "windows" | "web";
 
 export type StoreApp = {
   slug: string;

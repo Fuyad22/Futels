@@ -2762,6 +2762,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .store > #store-f-free:checked ~ .store-filters label[for="store-f-free"],
 .futels-marketing .store > #store-f-paid:checked ~ .store-filters label[for="store-f-paid"],
 .futels-marketing .store > #store-f-android:checked ~ .store-filters label[for="store-f-android"],
+.futels-marketing .store > #store-f-windows:checked ~ .store-filters label[for="store-f-windows"],
 .futels-marketing .store > #store-f-web:checked ~ .store-filters label[for="store-f-web"] {
   background: #121212; border-color: #121212; color: #ffffff;
 }
@@ -2769,12 +2770,14 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .store > #store-f-free:focus-visible ~ .store-filters label[for="store-f-free"],
 .futels-marketing .store > #store-f-paid:focus-visible ~ .store-filters label[for="store-f-paid"],
 .futels-marketing .store > #store-f-android:focus-visible ~ .store-filters label[for="store-f-android"],
+.futels-marketing .store > #store-f-windows:focus-visible ~ .store-filters label[for="store-f-windows"],
 .futels-marketing .store > #store-f-web:focus-visible ~ .store-filters label[for="store-f-web"] {
   outline: 2px solid #121212; outline-offset: 3px;
 }
 .futels-marketing .store > #store-f-free:checked ~ .store-grid .store-card:not([data-price="free"]),
 .futels-marketing .store > #store-f-paid:checked ~ .store-grid .store-card:not([data-price="paid"]),
 .futels-marketing .store > #store-f-android:checked ~ .store-grid .store-card:not([data-platforms~="android"]),
+.futels-marketing .store > #store-f-windows:checked ~ .store-grid .store-card:not([data-platforms~="windows"]),
 .futels-marketing .store > #store-f-web:checked ~ .store-grid .store-card:not([data-platforms~="web"]) { display: none; }
 .futels-marketing .store-empty {
   display: none; margin: 0; padding: 28px; border-radius: 22px; background: var(--soft);

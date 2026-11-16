@@ -7,7 +7,7 @@ import { href, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
 import { STORE_ORIGIN, storeSiteLink } from "@/lib/store-host";
-import { getAction, isFree, priceLabel, STORE_APPS, type StoreApp } from "@/lib/store";
+import { getAction, isFree, priceLabel, STORE_APPS, type StoreApp, type StorePlatform } from "@/lib/store";
 import "@/app/marketing.css";
 
 
@@ -25,15 +25,23 @@ const FILTERS = [
   { id: "free", en: "Free", bn: "ফ্রি" },
   { id: "paid", en: "Subscription", bn: "সাবস্ক্রিপশন" },
   { id: "android", en: "Android", bn: "অ্যান্ড্রয়েড" },
+  { id: "windows", en: "Windows", bn: "উইন্ডোজ" },
   { id: "web", en: "Web", bn: "ওয়েব" },
 ] as const;
 
+const PLATFORM_NAMES: Record<StorePlatform, { en: string; bn: string }> = {
+  android: { en: "Android", bn: "অ্যান্ড্রয়েড" },
+  windows: { en: "Windows", bn: "উইন্ডোজ" },
+  web: { en: "web", bn: "ওয়েব" },
+};
+
+/** "Android app", "Windows app", "Android and web app", "Android, Windows and web app". */
 function platformLabel(app: StoreApp, bn: boolean) {
-  const android = app.platforms.includes("android");
-  const web = app.platforms.includes("web");
-  if (android && web) return bn ? "অ্যান্ড্রয়েড আর ওয়েব অ্যাপ" : "Android and web app";
-  if (android) return bn ? "অ্যান্ড্রয়েড অ্যাপ" : "Android app";
-  return bn ? "ওয়েব অ্যাপ" : "Web app";
+  const names = app.platforms.map((platform) => PLATFORM_NAMES[platform][bn ? "bn" : "en"]);
+  if (names.length === 1) return bn ? `${names[0]} অ্যাপ` : `${names[0][0].toUpperCase()}${names[0].slice(1)} app`;
+  const last = names[names.length - 1];
+  const rest = names.slice(0, -1).join(bn ? ", " : ", ");
+  return bn ? `${rest} আর ${last} অ্যাপ` : `${rest} and ${last} app`;
 }
 
 function storeJsonLd(lang: Lang, onStoreHost: boolean) {
@@ -55,7 +63,7 @@ function storeJsonLd(lang: Lang, onStoreHost: boolean) {
           name: app.name,
           description: app.tagline[lang],
           applicationCategory: "UtilitiesApplication",
-          operatingSystem: app.platforms.includes("android") ? "Android" : "Web",
+          operatingSystem: app.platforms.map((platform) => PLATFORM_NAMES[platform].en[0].toUpperCase() + PLATFORM_NAMES[platform].en.slice(1)).join(", "),
           inLanguage: ["bn", "en"],
           offers: { "@type": "Offer", price: String(app.priceBdt), priceCurrency: "BDT" },
           publisher: { "@type": "Organization", name: "Futels", url },
@@ -112,6 +120,20 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
   const bn = lang === "bn";
   const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const hasPaid = STORE_APPS.some((app) => !isFree(app));
+  // The Windows filter and install notes appear once there is a Windows app in the store.
+  const hasWindows = STORE_APPS.some((app) => app.platforms.includes("windows"));
+  const filters = FILTERS.filter((filter) => filter.id !== "windows" || hasWindows);
+  const windowsSteps = bn
+    ? [
+        "“নামান” চাপুন। ইনস্টলার ফাইলটা কম্পিউটারে নেমে যাবে।",
+        "ফাইলটা দুবার ক্লিক করে চালান। উইন্ডোজ “Windows protected your PC” দেখালে “More info” চেপে “Run anyway” বেছে নিন।",
+        "ইনস্টল শেষ হলে স্টার্ট মেনু থেকে অ্যাপটা খুলুন।",
+      ]
+    : [
+        "Press Download. The installer file is saved to your computer.",
+        "Double-click it to run. If Windows shows “Windows protected your PC”, choose “More info”, then “Run anyway”.",
+        "When it finishes, open the app from the Start menu.",
+      ];
   const installSteps = bn
     ? [
         "“নামান” চাপুন। ফাইলটা আপনার ফোনে নেমে যাবে।",
@@ -154,11 +176,11 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
           {/* The filter works without JavaScript: the radio buttons sit before the cards, and the
               stylesheet hides the cards that don't match the chosen one. */}
           <div className="store">
-            {FILTERS.map((filter, i) => (
+            {filters.map((filter, i) => (
               <input key={filter.id} type="radio" name="store-filter" id={`store-f-${filter.id}`} defaultChecked={i === 0} />
             ))}
             <div className="store-filters" role="group" aria-label={bn ? "ফিল্টার" : "Filter"}>
-              {FILTERS.map((filter) => (
+              {filters.map((filter) => (
                 <label key={filter.id} htmlFor={`store-f-${filter.id}`}>{filter[lang]}</label>
               ))}
             </div>
@@ -202,6 +224,27 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
                 : "These are direct files, not from the Play Store, so your phone may show a warning before installing. That’s normal for apps outside the Play Store."}
             </p>
           </section>
+
+          {hasWindows && (
+            <section className="store-info" aria-labelledby="store-windows">
+              <h2 id="store-windows" className="fw-section-title">
+                {bn ? "উইন্ডোজ অ্যাপ ইনস্টল করার নিয়ম" : "Installing a Windows app"}
+              </h2>
+              <ol className="fw-steps store-steps">
+                {windowsSteps.map((step, i) => (
+                  <li key={step}>
+                    <span className="fw-step-num" aria-hidden="true">{t(String(i + 1))}</span>
+                    <p>{step}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="store-info-text">
+                {bn
+                  ? "নতুন অ্যাপে উইন্ডোজ এই সতর্কতা দেখাতে পারে। ফাইলটা ঠিক আছে কি না মিলিয়ে দেখতে চাইলে অ্যাপের পাতায় দেওয়া SHA-256 কোডের সাথে মিলিয়ে নিন।"
+                  : "Windows can show this warning for newer apps. To check a file is the real one, compare it with the SHA-256 code on the app’s page."}
+              </p>
+            </section>
+          )}
 
           <section className="work-cta" aria-labelledby="store-cta">
             <h2 id="store-cta">{t("Need custom software?")}</h2>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/logo";
 import { PlusIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
-import { UserButton } from "@clerk/nextjs";
+import { ClerkLoading, UserButton } from "@clerk/nextjs";
 import type { CurrentUser } from "@/lib/auth/session";
 import { cn } from "@/lib/cn";
 import { APPROVALS_LIVE } from "@/lib/products";
@@ -46,7 +46,15 @@ export function AppHeader({ user, current }: { user: CurrentUser; current: AppSe
             </Link>
           )}
           <span className="sr-only">Signed in as {user.email || user.name}</span>
-          <UserButton userProfileUrl="/dashboard/security" afterSwitchSessionUrl="/dashboard" />
+          {/* The account menu is Clerk's and arrives a moment after the page: until then the person's initial holds its place. */}
+          <span className="flex h-7 w-7 flex-none items-center justify-center">
+            <ClerkLoading>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white" aria-hidden="true">
+                {(user.name || user.email || "F").trim().charAt(0).toUpperCase()}
+              </span>
+            </ClerkLoading>
+            <UserButton userProfileUrl="/dashboard/security" afterSwitchSessionUrl="/dashboard" />
+          </span>
         </div>
       </div>
     </header>

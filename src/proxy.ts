@@ -1,4 +1,4 @@
-import { clerkMiddleware } from "@clerk/nextjs/server";
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { MAIN_ORIGIN, STORE_HOST } from "@/lib/store-host";
 import { zoneOrigin } from "@/lib/zones";
@@ -8,7 +8,18 @@ import { zoneOrigin } from "@/lib/zones";
 // visitors to our own /login (not Clerk's hosted page) and back afterwards.
 // Bangla is the default everywhere: a page opens in Bangla at its plain address (/founder), and its
 // English version is under /en (/en/founder). Old Bangla addresses (/bn/…) are sent to the plain address.
-const clerk = clerkMiddleware({ signInUrl: "/login", signUpUrl: "/signup" });
+// The signed-in pages show a loading outline while they are prepared (dashboard/loading.tsx). A signed-out
+// visitor is sent to /login from here, at once, so they never see that outline first.
+const isPrivatePage = createRouteMatcher(["/dashboard(.*)", "/approvals(.*)", "/new(.*)"]);
+const clerk = clerkMiddleware(
+  async (auth, request) => {
+    if (!isPrivatePage(request)) return;
+    // Always a redirect to /login (auth.protect() answers some in-page requests with "not found" instead).
+    const { userId, redirectToSignIn } = await auth();
+    if (!userId) return redirectToSignIn();
+  },
+  { signInUrl: "/login", signUpUrl: "/signup" },
+);
 
 // store.futels.com shows the Futels Store at its root (Bangla) and at /en (English), through the internal pages
 // /store-site/bn and /store-site (the same store, with links back to www.futels.com). Any other page asked for on

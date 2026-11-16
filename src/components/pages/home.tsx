@@ -198,29 +198,29 @@ export function HomePage({ lang }: { lang: Lang }) {
         <section id="approach" className="band band-light pad">
           <div className="wrap">
             <div className="section-head" data-reveal>
-              <p className="eyebrow">{t("How we work")}</p>
-              <h2>{t("Simple apps,")} <span className="accent">{t("easy to use.")}</span></h2>
+              <p className="eyebrow">{t("Why Futels")}</p>
+              <h2>{t("Made for how")} <span className="accent">{t("Bangladesh works.")}</span></h2>
             </div>
             <div className="principles">
               <div data-reveal style={order(0)}>
                 <div className="principle-card">
-                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM12 12h.01" /></svg></span>
-                  <div className="principle-word">{t("One job each.")}</div>
-                  <p className="principle-copy">{t("Each app does one job well, so you can learn it in a few minutes.")}</p>
+                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12.5h5" /></svg></span>
+                  <div className="principle-word">{t("Bangla first.")}</div>
+                  <p className="principle-copy">{t("Guardians, farmers and learners see everything in Bangla, in plain everyday words.")}</p>
                 </div>
               </div>
               <div data-reveal style={order(1)}>
                 <div className="principle-card">
-                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M19 15a6 6 0 0 1 3 6" /></svg></span>
-                  <div className="principle-word">{t("Built with you.")}</div>
-                  <p className="principle-copy">{t("We share early versions, listen to the people who use them and improve what they ask for.")}</p>
+                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2" /></svg></span>
+                  <div className="principle-word">{t("Works on any phone.")}</div>
+                  <p className="principle-copy">{t("Futels Education and Futels AI open in your browser, with nothing to install.")}</p>
                 </div>
               </div>
               <div data-reveal style={order(2)}>
                 <div className="principle-card">
-                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.1 8.1 20 20M20 4 8.1 15.9M14.5 9.5 20 4" /></svg></span>
-                  <div className="principle-word">{t("Nothing extra.")}</div>
-                  <p className="principle-copy">{t("If nobody uses a feature, we remove it. The apps stay fast and clear.")}</p>
+                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3ZM9 12l2.2 2.2L15.2 10" /></svg></span>
+                  <div className="principle-word">{t("Your data stays yours.")}</div>
+                  <p className="principle-copy">{t("Futels Shield keeps everything on your phone, and Futels Education lets you download your data any time.")}</p>
                 </div>
               </div>
             </div>

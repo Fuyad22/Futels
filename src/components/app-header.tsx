@@ -20,7 +20,7 @@ export function AppHeader({ user, current }: { user: CurrentUser; current: AppSe
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3.5 sm:px-10">
-        <Link href="/dashboard" className="flex items-center transition-opacity hover:opacity-80" aria-label="Futels dashboard">
+        <Link href="/" className="flex items-center transition-opacity hover:opacity-80" aria-label="Futels home">
           <Wordmark size={19} />
         </Link>
         <nav aria-label="Account" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">

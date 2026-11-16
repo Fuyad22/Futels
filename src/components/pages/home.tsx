@@ -89,10 +89,10 @@ export function HomePage({ lang }: { lang: Lang }) {
               {t("Made in Bangladesh")}
             </p>
             <h1 className="hero-title">
-              {/* One phrase is set apart (a soft pill; italic serif in English): "everyday" / "দৈনন্দিন". */}
+              {/* In English one word is set apart (italic serif in a soft pill). Bangla has no real italic, so its headline stays plain. */}
               {bn ? (
                 <>
-                  <span className="line"><span><em className="hero-accent">দৈনন্দিন</em> কাজের</span></span>{" "}
+                  <span className="line"><span>দৈনন্দিন কাজের</span></span>{" "}
                   <span className="line"><span>জন্য সফটওয়্যার।</span></span>
                 </>
               ) : (

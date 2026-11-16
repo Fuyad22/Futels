@@ -2811,6 +2811,16 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .store-facts { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 .futels-marketing .store-actions { align-items: center; padding-top: 18px; }
 .futels-marketing .store-actions .pill { height: 42px; padding: 0 18px; font-size: 14.5px; }
+/* Whole-card click (see AppCard): the card's link stretches over the card; the other button and the price tip sit above it. */
+.futels-marketing .store-card { position: relative; cursor: pointer; }
+.futels-marketing .store-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.futels-marketing .store-card .store-actions > :not(.card-link), .futels-marketing .store-card .store-price { position: relative; z-index: 2; }
+.futels-marketing .store-card:has(.tool-link.card-link):hover .card-link { text-decoration: underline; }
+.futels-marketing .store-card .card-link:focus-visible { outline: none; }
+.futels-marketing .store-card:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: none) {
+  .futels-marketing .store-card:active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
+}
 
 .futels-marketing .store-info { margin-top: clamp(48px, 7vw, 80px); }
 .futels-marketing .store-info-text { margin: 16px 0 0; max-width: 62ch; color: #55545a; font-size: 16px; line-height: 1.6; }

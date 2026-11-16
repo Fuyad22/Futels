@@ -79,6 +79,10 @@ function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: st
   const to = (path: string) => storeSiteLink(href(lang, path), origin);
   const free = isFree(app);
   const price = priceLabel(app, bn);
+  // A click anywhere on the card opens the app. When the main button downloads a file, the card opens the
+  // details or web page instead, so a stray click never starts a download.
+  const cardOnMore = Boolean(action.download && app.more);
+  const cardOnMain = !action.download;
   return (
     <article id={app.slug} className="work-card store-card" data-price={free ? "free" : "paid"} data-platforms={app.platforms.join(" ")}>
       <div className="store-card-top">
@@ -100,11 +104,11 @@ function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: st
       </ul>
       <p className="store-facts">{app.facts[lang]}</p>
       <div className="work-links store-actions">
-        <ActionLink className="pill pill-dark" to={to(action.href)}>
+        <ActionLink className={cardOnMain ? "pill pill-dark card-link" : "pill pill-dark"} to={to(action.href)}>
           {action.label[lang]}
         </ActionLink>
         {app.more && (
-          <ActionLink className="tool-link" to={to(app.more.href)}>
+          <ActionLink className={cardOnMore ? "tool-link card-link" : "tool-link"} to={to(app.more.href)}>
             {app.more.label[lang]} <ArrowRightIcon width="14" height="14" aria-hidden="true" />
           </ActionLink>
         )}

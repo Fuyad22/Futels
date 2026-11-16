@@ -62,7 +62,7 @@ export function NewsListPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} product="News" />
     </div>
   );
 }
@@ -129,7 +129,7 @@ export function NewsPostPage({ post, lang }: { post: NewsPost; lang: Lang }) {
           <NewsSignup lang={lang} />
         </article>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} product="News" />
     </div>
   );
 }

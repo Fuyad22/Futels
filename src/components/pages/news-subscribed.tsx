@@ -37,7 +37,7 @@ export function NewsSubscribedPage({ lang, status }: { lang: Lang; status?: stri
           </header>
         </div>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} product="News" />
     </div>
   );
 }

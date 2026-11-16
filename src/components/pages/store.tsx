@@ -205,6 +205,11 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
                     ? "এখানে যা দরকার তা নেই? Futels Developer আপনার কাজের ধরন মেনে সফটওয়্যার বানায়। কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।"
                     : "Can’t find what you need here? Futels Developer builds software made to fit how you work. Tell us what you need, and we’ll tell you the cost and the time."}
                 </p>
+                <ul className="work-highlights">
+                  <li>{bn ? "বিল, স্টক আর কর্মীর হিসাব" : "Billing, stock and staff records"}</li>
+                  <li>{bn ? "আপনার কাজের রিপোর্ট" : "Reports on your own work"}</li>
+                  <li>{bn ? "আপনার ব্যবসার জন্য নিজস্ব AI টুল" : "An AI tool of your own"}</li>
+                </ul>
                 <div className="store-custom-actions">
                   <Link className="pill pill-dark" href={to(PROJECT_INQUIRY_HREF)}>{t("Start a project")}</Link>
                   <Link className="tool-link" href={to("/futels-developer")}>{t("See Futels Developer")} <span aria-hidden="true">→</span></Link>

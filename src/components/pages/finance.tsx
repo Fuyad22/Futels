@@ -150,7 +150,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
               <article className="fin-info-card fin-info-dark">
                 <h3>{t("Need a business plan for the bank?")}</h3>
                 <p>{t("We’ll make one with you: income, costs and how you’ll repay, written the way banks want to see it.")}</p>
-                <a className="pill pill-soft" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about a business plan")}</a>
+                <a className="pill pill-soft card-link" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about a business plan")}</a>
               </article>
             </div>
             <p className="fin-calc-note">{t("The calculator uses the usual equal monthly instalment (EMI) method. Your bank’s figure may differ a little because of fees.")}</p>
@@ -176,7 +176,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
                   </ul>
                   {!item.soon && (
                     <div className="work-links">
-                      <Link className="tool-link" href={to(PROJECT_INQUIRY_HREF)}>{t("Ask for a custom tool")} <span aria-hidden="true">→</span></Link>
+                      <Link className="tool-link card-link" href={to(PROJECT_INQUIRY_HREF)}>{t("Ask for a custom tool")} <span aria-hidden="true">→</span></Link>
                     </div>
                   )}
                 </article>

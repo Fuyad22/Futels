@@ -212,7 +212,7 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
                 </ul>
                 <div className="store-custom-actions">
                   <Link className="pill pill-dark" href={to(PROJECT_INQUIRY_HREF)}>{t("Start a project")}</Link>
-                  <Link className="tool-link" href={to("/futels-developer")}>{t("See Futels Developer")} <span aria-hidden="true">→</span></Link>
+                  <Link className="tool-link card-link" href={to("/futels-developer")}>{t("See Futels Developer")} <span aria-hidden="true">→</span></Link>
                 </div>
               </article>
             </div>

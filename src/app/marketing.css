@@ -1612,7 +1612,7 @@
 .futels-marketing .work-featured { background: var(--soft); border-color: transparent; }
 /* Whole-card click (Work page, Store): the card's link stretches over the card; other links sit above it. */
 .futels-marketing .work-card:has(.card-link) { position: relative; cursor: pointer; }
-.futels-marketing .work-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.futels-marketing .work-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .futels-marketing .work-card .work-links > :not(.card-link) { position: relative; z-index: 2; }
 .futels-marketing .work-card:hover .tool-link.card-link { text-decoration: underline; }
 .futels-marketing .work-card .card-link:focus-visible { outline: none; }
@@ -2832,7 +2832,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .store-actions .pill { height: 42px; padding: 0 18px; font-size: 14.5px; }
 /* Whole-card click (see AppCard): the card's link stretches over the card; the other button and the price tip sit above it. */
 .futels-marketing .store-card { position: relative; cursor: pointer; }
-.futels-marketing .store-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.futels-marketing .store-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .futels-marketing .store-card .store-actions > :not(.card-link), .futels-marketing .store-card .store-price { position: relative; z-index: 2; }
 .futels-marketing .store-card:has(.tool-link.card-link):hover .card-link { text-decoration: underline; }
 .futels-marketing .store-card .card-link:focus-visible { outline: none; }
@@ -3467,7 +3467,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 /* Whole-card click: the card's main link stretches over the card; any second link sits above it. */
 .futels-marketing .prod-card { cursor: pointer; }
 .futels-marketing .prod-card .card-link { position: static; }
-.futels-marketing .prod-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.futels-marketing .prod-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .futels-marketing .prod-card .tool-link:not(.card-link) { position: relative; z-index: 2; }
 .futels-marketing .prod-card:hover .card-link { text-decoration: underline; }
 .futels-marketing .prod-card:hover .card-link svg { transform: translateX(3px); }
@@ -3514,3 +3514,15 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .giant-small { margin-top: clamp(36px, 5vw, 64px); font-size: clamp(30px, 7.2vw, 96px); line-height: 1; }
 .futels-marketing .giant-sub { color: #8d8b90; font-weight: 500; }
 .futels-marketing .giant-gap { display: inline-block; width: 0.24em; }
+
+/* Whole-card click everywhere else (Finance, Security plans, the Store's custom-software card, the team card):
+   the card's main link (.card-link) stretches over the card; every other link in it sits above. */
+.futels-marketing :is(.fin-info-card, .founder-card):has(.card-link) { position: relative; cursor: pointer; }
+.futels-marketing :is(.fin-info-card, .founder-card) .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.futels-marketing :is(.work-card, .fin-info-card, .founder-card):has(.card-link) a:not(.card-link) { position: relative; z-index: 2; }
+.futels-marketing :is(.fin-info-card, .founder-card) .card-link:focus-visible { outline: none; }
+.futels-marketing :is(.fin-info-card, .founder-card):has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.futels-marketing .founder-card:hover .founder-name a { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: none) {
+  .futels-marketing :is(.fin-info-card, .founder-card):has(.card-link):active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
+}

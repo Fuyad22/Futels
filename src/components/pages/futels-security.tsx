@@ -152,7 +152,7 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
                     <ul className="work-highlights">
                       {plan.points.map((p) => <li key={p.en}>{bn ? p.bn : p.en}</li>)}
                     </ul>
-                    <a className="pill pill-dark" href={to(action.href)}>{bn ? action.label.bn : action.label.en}</a>
+                    <a className="pill pill-dark card-link" href={to(action.href)}>{bn ? action.label.bn : action.label.en}</a>
                   </article>
                 );
               })}

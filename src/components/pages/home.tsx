@@ -280,7 +280,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                       )}
                     </div>
                     <div className="member-body">
-                      <h3 className="founder-name"><a href={to("/founder")}>{t(member.name)}</a></h3>
+                      <h3 className="founder-name"><a className="card-link" href={to("/founder")}>{t(member.name)}</a></h3>
                       <p className="founder-role mono">{t(member.role)}</p>
                       {member.education && <p className="founder-edu">{t(member.education)}</p>}
                       <p className="founder-bio">{t(member.bio)}</p>

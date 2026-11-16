@@ -44,11 +44,12 @@ function ProductSmall({ id, icon, name, chip, chipClass, text, links, delay }: {
         <img className="prod-icon" src={`/icons/products/${icon}.svg`} alt="" width={112} height={112} loading="lazy" />
       </div>
       <div className="prod-small-links">
-        {links.map((link) =>
+        {/* The first link covers the whole card (card-link), so a click anywhere on the card opens it. */}
+        {links.map((link, i) =>
           link.internal ? (
-            <Link key={link.href} className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></Link>
+            <Link key={link.href} className={i === 0 ? "tool-link card-link" : "tool-link"} href={link.href}>{link.label} <ChevronRightIcon /></Link>
           ) : (
-            <a key={link.href} className="tool-link" href={link.href}>{link.label} <ChevronRightIcon /></a>
+            <a key={link.href} className={i === 0 ? "tool-link card-link" : "tool-link"} href={link.href}>{link.label} <ChevronRightIcon /></a>
           ),
         )}
       </div>
@@ -60,7 +61,7 @@ const INTRO = "Software products and AI, made in Bangladesh.";
 const INTRO_MORE =
   "We build our own software, like Futels Education and Futels Finance, and train AI that understands Bangla. If your business needs its own software or AI, we build that too.";
 
-/** The homepage, in Bangla (/) or English (/en). */
+/** The homepage, in English (/) or Bangla (/bn). */
 export function HomePage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const to = (path: string) => href(lang, path);
@@ -146,7 +147,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                       <span className={`tool-chip chip-${product.status}`}>{t(STATUS_LABEL[product.status])}</span>
                       <h3 className="prod-name"><Lockup name={product.name} /></h3>
                       <p className="prod-desc">{t(product.description)}</p>
-                      <a className="tool-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
+                      <a className="tool-link card-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
                     </div>
                     {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG (the product's app icon) */}
                     <img className="prod-icon prod-icon-big" src={`/icons/products/futels-${key}.svg`} alt="" width={160} height={160} />
@@ -584,7 +585,7 @@ function organizationJsonLd(lang: Lang) {
       },
       {
         "@type": "FAQPage",
-        "@id": `${url}${lang === "en" ? "/en" : ""}/#faq`,
+        "@id": `${url}${lang === "bn" ? "/bn" : ""}/#faq`,
         inLanguage: lang,
         mainEntity: FAQ.map((item) => ({
           "@type": "Question",

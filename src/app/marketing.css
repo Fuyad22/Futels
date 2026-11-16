@@ -3435,3 +3435,15 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   .futels-marketing .prod-big .prod-icon-big { order: -1; width: 72px; height: 72px; border-radius: 19px; margin: 0 0 18px; }
 }
 @media (max-width: 480px) { .futels-marketing .try-card .try-row input { flex: none; height: 48px; } }
+/* Whole-card click: the card's main link stretches over the card; any second link sits above it. */
+.futels-marketing .prod-card { cursor: pointer; }
+.futels-marketing .prod-card .card-link { position: static; }
+.futels-marketing .prod-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.futels-marketing .prod-card .tool-link:not(.card-link) { position: relative; z-index: 2; }
+.futels-marketing .prod-card:hover .card-link { text-decoration: underline; }
+.futels-marketing .prod-card:hover .card-link svg { transform: translateX(3px); }
+.futels-marketing .prod-card .card-link:focus-visible { outline: none; }
+.futels-marketing .prod-card:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: none) {
+  .futels-marketing .prod-card:active { transform: scale(0.985); transition: transform 0.15s var(--ease-out); }
+}

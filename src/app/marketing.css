@@ -3321,7 +3321,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 /* Whole-card click: the product name's link stretches over its card. */
 .futels-marketing .founder-builds li { position: relative; cursor: pointer; transition: background-color 0.2s ease; }
 .futels-marketing .founder-builds .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.futels-marketing .founder-builds li:hover .card-link { text-decoration: underline; text-underline-offset: 4px; }
+.futels-marketing .founder-builds a.card-link:hover { text-decoration: none; }
 .futels-marketing .founder-builds .card-link:focus-visible { outline: none; }
 .futels-marketing .founder-builds li:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (hover: none) {
@@ -3531,7 +3531,8 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing :is(.work-card, .fin-info-card, .founder-card):has(.card-link) a:not(.card-link) { position: relative; z-index: 2; }
 .futels-marketing :is(.fin-info-card, .founder-card) .card-link:focus-visible { outline: none; }
 .futels-marketing :is(.fin-info-card, .founder-card):has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.futels-marketing .founder-card:hover .founder-name a { text-decoration: underline; text-underline-offset: 4px; }
+/* No underline on the name: the card itself lifts on hover. (The stretched layer is part of the link, so its :hover is true anywhere on the card.) */
+.futels-marketing .founder-card .founder-name a.card-link, .futels-marketing .founder-card .founder-name a.card-link:hover { text-decoration: none; }
 @media (hover: none) {
   .futels-marketing :is(.fin-info-card, .founder-card):has(.card-link):active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
 }

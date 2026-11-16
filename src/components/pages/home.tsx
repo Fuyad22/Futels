@@ -89,8 +89,18 @@ export function HomePage({ lang }: { lang: Lang }) {
               {t("Made in Bangladesh")}
             </p>
             <h1 className="hero-title">
-              <span className="line"><span>{t("Software for")}</span></span>{" "}
-              <span className="line"><span>{t("everyday work.")}</span></span>
+              {/* One phrase is set apart (a soft pill; italic serif in English): "everyday" / "দৈনন্দিন". */}
+              {bn ? (
+                <>
+                  <span className="line"><span><em className="hero-accent">দৈনন্দিন</em> কাজের</span></span>{" "}
+                  <span className="line"><span>জন্য সফটওয়্যার।</span></span>
+                </>
+              ) : (
+                <>
+                  <span className="line"><span>Software for</span></span>{" "}
+                  <span className="line"><span><em className="hero-accent">everyday</em> work.</span></span>
+                </>
+              )}
             </h1>
             <p className="hero-sub">{t("Ready-to-use software for schools, farms and businesses, and AI that understands Bangla, trained for your work.")}</p>
             <div className="hero-ctas">

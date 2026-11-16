@@ -33,7 +33,8 @@ export function MarketingMotion() {
             revealObserver.unobserve(entry.target);
           }
         },
-        { rootMargin: "0px 0px -7% 0px", threshold: 0 }
+        // Start a little before a part comes on screen, so quick scrolling never shows an empty gap.
+        { rootMargin: "0px 0px 25% 0px", threshold: 0 }
       );
       revealTargets.forEach((el) => {
         if (!el.classList.contains("is-in")) revealObserver.observe(el);

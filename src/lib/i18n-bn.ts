@@ -317,6 +317,8 @@ export const BN: Record<string, string> = {
     "পরে নিজেই সহজে বদলাতে পারবেন",
   "Domain, hosting and email set up":
     "ডোমেইন, হোস্টিং আর ইমেইল সেট করে দেওয়া",
+  "Looks right on phones and computers":
+    "ফোন আর কম্পিউটার দুটোতেই ঠিক দেখায়",
   "Web app development":
     "ওয়েব অ্যাপ তৈরি",
   "Software that runs in the browser: dashboards, booking systems, portals and more.":
@@ -338,21 +340,21 @@ export const BN: Record<string, string> = {
   "Published on Google Play for you":
     "Google Play-তে তুলে দেওয়ার কাজটাও আমরা করি",
   "Frontend development":
-    "ফ্রন্টএন্ড ডেভেলপমেন্ট",
+    "সাইটের সামনের অংশ",
   "The part people see and use: fast, clean pages that work in every browser.":
     "সাইটের যে অংশ মানুষ দেখে আর ব্যবহার করে: দ্রুত, পরিষ্কার পেজ, সব ব্রাউজারে চলে।",
   "React and Next.js":
-    "React আর Next.js",
+    "React আর Next.js দিয়ে বানানো",
   "Works with a keyboard and with screen readers":
     "কিবোর্ড আর স্ক্রিন রিডার দিয়েও ব্যবহার করা যায়",
   "Your design turned into a working site":
     "আপনার ডিজাইন থেকে চালু সাইট বানানো",
   "Backend development":
-    "ব্যাকএন্ড ডেভেলপমেন্ট",
+    "সাইটের ভেতরের কাজ",
   "The engine behind your site: data, logins, payments and links to other services.":
     "সাইটের ভেতরের ইঞ্জিন: তথ্য রাখা, লগইন, পেমেন্ট আর অন্য সার্ভিসের সাথে যোগাযোগ।",
   "APIs and databases (MongoDB, PostgreSQL)":
-    "API আর ডেটাবেস (MongoDB, PostgreSQL)",
+    "তথ্য রাখার ব্যবস্থা: MongoDB, PostgreSQL",
   "Secure sign-in and user accounts":
     "নিরাপদ লগইন আর সবার আলাদা অ্যাকাউন্ট",
   "Connections to SMS, email and payment services":

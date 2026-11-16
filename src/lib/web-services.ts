@@ -30,6 +30,7 @@ export const WEB_SERVICE_GROUPS: WebServiceGroup[] = [
           "Business, shop, school and portfolio sites",
           "Easy for you to update later",
           "Domain, hosting and email set up",
+          "Looks right on phones and computers",
         ],
       },
       {
@@ -57,9 +58,9 @@ export const WEB_SERVICE_GROUPS: WebServiceGroup[] = [
         name: "Frontend development",
         summary: "The part people see and use: fast, clean pages that work in every browser.",
         includes: [
-          "React and Next.js",
-          "Works with a keyboard and with screen readers",
           "Your design turned into a working site",
+          "Works with a keyboard and with screen readers",
+          "React and Next.js",
         ],
       },
       {
@@ -67,9 +68,9 @@ export const WEB_SERVICE_GROUPS: WebServiceGroup[] = [
         name: "Backend development",
         summary: "The engine behind your site: data, logins, payments and links to other services.",
         includes: [
-          "APIs and databases (MongoDB, PostgreSQL)",
           "Secure sign-in and user accounts",
           "Connections to SMS, email and payment services",
+          "APIs and databases (MongoDB, PostgreSQL)",
         ],
       },
     ],

@@ -51,7 +51,8 @@ export function NewsListPage({ lang }: { lang: Lang }) {
                   <span>{t(post.topic)}</span>
                 </p>
                 <h2 className="news-title">
-                  <Link href={href(lang, `/news/${post.slug}`)}>{t(post.title)}</Link>
+                  {/* card-link covers the whole row, so a click anywhere on the post opens it */}
+                  <Link className="card-link" href={href(lang, `/news/${post.slug}`)}>{t(post.title)}</Link>
                 </h2>
                 <p className="news-summary">{t(post.summary)}</p>
                 </div>

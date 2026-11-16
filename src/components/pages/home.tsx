@@ -68,6 +68,14 @@ export function HomePage({ lang }: { lang: Lang }) {
   const bn = lang === "bn";
   const shield = STORE_APPS.find((app) => app.slug === "futels-shield");
   const more = bn ? "বিস্তারিত দেখুন" : "Learn more";
+  // What a card says about its product. The apps marked "in development" are all online and free to use
+  // (the Store lists them as free, early access), so the card says that instead of "in development".
+  const chipOf = (product: Product) =>
+    product.status !== "in-development"
+      ? t(STATUS_LABEL[product.status])
+      : product.key === "security"
+        ? (bn ? "ফ্রি চেক" : "Free check")
+        : (bn ? "ফ্রি · শুরুর সংস্করণ" : "Free · early version");
   return (
     <div className="futels-marketing" lang={lang}>
       <script
@@ -144,7 +152,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="section-head" data-reveal>
               <p className="eyebrow">{t("Products")}</p>
               <h2>{t("Our products")}</h2>
-              <p className="section-sub">{t("Some are ready to use today. Some are still being built. Each card tells you which.")}</p>
+              <p className="section-sub">{bn ? "এখানকার সব অ্যাপ আজই ব্যবহার করা যায়। কয়েকটা এখনো শুরুর সংস্করণ, কার্ডেই লেখা আছে।" : "Every app here can be used today. Some are early versions, and the card says so."}</p>
             </div>
 
             {/* The two main products, each with its app icon */}
@@ -154,7 +162,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 return (
                   <article key={key} id={product.href.split("#")[1]} className="prod-card prod-big" data-reveal style={order(i)}>
                     <div className="prod-text">
-                      <span className={`tool-chip chip-${product.status}`}>{t(STATUS_LABEL[product.status])}</span>
+                      <span className={`tool-chip chip-${product.status}`}>{chipOf(product)}</span>
                       <h3 className="prod-name"><Lockup name={product.name} /></h3>
                       <p className="prod-desc">{t(product.description)}</p>
                       <a className="tool-link card-link" href={to(product.cta.href)}>{t(product.cta.label)} <ChevronRightIcon /></a>
@@ -171,7 +179,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <ProductSmall
                 id="product-agriculture" icon="futels-agriculture" delay={2}
                 name={productLine("agriculture").name}
-                chip={t(STATUS_LABEL[productLine("agriculture").status])} chipClass="chip-in-development"
+                chip={chipOf(productLine("agriculture"))} chipClass="chip-in-development"
                 text={t(productLine("agriculture").summary)}
                 links={[{ href: to(productLine("agriculture").cta.href), label: more }]}
               />
@@ -201,7 +209,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   <ProductSmall
                     key={key} id={product.href.split("#")[1]} icon={`futels-${key}`} delay={i + 5}
                     name={product.name}
-                    chip={t(STATUS_LABEL[product.status])} chipClass={`chip-${product.status}`}
+                    chip={chipOf(product)} chipClass={`chip-${product.status}`}
                     text={t(product.summary)}
                     links={[
                       { href: to(product.cta.href), label: t(product.cta.label) },

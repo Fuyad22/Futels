@@ -9,6 +9,14 @@ import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
 
 /** The news list, in Bangla (/news) or English (/en/news). Posts without a translation show in English. */
+/** The icon beside a post: its product's own icon, or the Futels logo for company news. */
+const TOPIC_ICON: Record<string, string> = {
+  "Futels AI": "/icons/products/futels-ai.svg",
+  "Futels Education": "/icons/products/futels-education.svg",
+  "Futels Agriculture": "/icons/products/futels-agriculture.svg",
+  "Futels Finance": "/icons/products/futels-finance.svg",
+};
+
 export function NewsListPage({ lang }: { lang: Lang }) {
   const t = translator(lang);
   return (
@@ -27,6 +35,9 @@ export function NewsListPage({ lang }: { lang: Lang }) {
           <ol className="news-list">
             {NEWS.map((post) => (
               <li key={post.slug} className="news-item">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a small static icon */}
+                <img className="news-icon" src={TOPIC_ICON[post.topic] ?? "/icons/futels-192.png"} alt="" width={52} height={52} loading="lazy" />
+                <div>
                 <p className="news-meta">
                   <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
                   <span aria-hidden="true">·</span>
@@ -36,6 +47,7 @@ export function NewsListPage({ lang }: { lang: Lang }) {
                   <Link href={href(lang, `/news/${post.slug}`)}>{t(post.title)}</Link>
                 </h2>
                 <p className="news-summary">{t(post.summary)}</p>
+                </div>
               </li>
             ))}
           </ol>

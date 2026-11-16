@@ -3289,3 +3289,64 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 @media (max-width: 720px) { .futels-marketing .founder-builds { grid-template-columns: minmax(0, 1fr); } }
 .futels-marketing .legal-body .founder-builds { padding-left: 0; list-style: none; }
 .futels-marketing .legal-body .founder-builds li { margin: 0; }
+
+/* ===== home "how we work": a real icon on each card (replaces the grey drawings) ===== */
+.futels-marketing .principle-icon {
+  display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 26px; border-radius: 20px;
+  background: #ffffff; color: #121212; box-shadow: 0 10px 22px -14px rgba(10, 10, 10, 0.4);
+  transition: transform 0.4s var(--ease-out), background-color 0.3s ease, color 0.3s ease;
+}
+.futels-marketing .principle-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.futels-marketing .principle-card:hover .principle-icon { transform: rotate(-6deg) scale(1.06); background: #121212; color: #ffffff; }
+@media (prefers-reduced-motion: reduce) { .futels-marketing .principle-icon { transition: none; } }
+
+/* ===== News: the product's icon beside each post ===== */
+.futels-marketing .news-layout .news-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; align-items: start; }
+.futels-marketing .news-icon { width: 52px; height: 52px; margin-top: 2px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 20px -12px rgba(20, 20, 30, 0.4); }
+@media (max-width: 560px) {
+  .futels-marketing .news-layout .news-item { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+  .futels-marketing .news-icon { width: 40px; height: 40px; border-radius: 11px; }
+}
+
+/* ===== Store: custom software in the grid, Subscriptions as a panel ===== */
+.futels-marketing .work-card.store-custom, .futels-marketing .work-card.store-custom:hover { background: #121212; color: #ffffff; }
+.futels-marketing .store-custom .work-summary { color: rgba(255, 255, 255, 0.76); }
+.futels-marketing .work-card.store-custom .store-price { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.futels-marketing .store-custom-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: auto; padding-top: 22px; }
+.futels-marketing .store-custom .pill-dark { background: #ffffff; color: #121212; }
+.futels-marketing .store-custom .tool-link { color: #f0b46a; }
+.futels-marketing .store-panel {
+  display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(20px, 5vw, 64px); align-items: start;
+  padding: clamp(26px, 4vw, 44px); border-radius: 30px; background: var(--soft);
+}
+.futels-marketing .store-panel .fw-section-title { margin: 0; }
+.futels-marketing .store-panel .store-info-text { margin: 0; max-width: none; font-size: 17px; }
+.futels-marketing .store-panel .store-info-text a { display: inline-block; margin-top: 12px; font-weight: 600; color: #121212; }
+@media (max-width: 760px) { .futels-marketing .store-panel { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== footer: the link columns use the whole right side ===== */
+@media (min-width: 1000px) {
+  .futels-marketing .foot-top { display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.6fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .futels-marketing .foot-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; width: 100%; }
+}
+
+/* ===== Futels Security below the top ===== */
+.futels-marketing .sec-plans { max-width: none; }
+.futels-marketing .sec-plan .work-name { font-size: 26px; letter-spacing: -0.02em; }
+.futels-marketing .sec-plan .work-summary strong { font-size: 30px; letter-spacing: -0.02em; color: #121212; }
+.futels-marketing .sec-plans-intro { max-width: 46em; font-size: 17px; }
+.futels-marketing .sec-how li, .futels-marketing .sec-what-card { border-radius: 26px; }
+.futels-marketing .sec-what-card { padding: 24px; }
+.futels-marketing .sec-faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(32px, 6vw, 96px); row-gap: 10px; max-width: none; margin-top: clamp(56px, 8vw, 96px); align-items: start; }
+.futels-marketing .sec-faq .fw-section-title { grid-column: 1; grid-row: 1 / span 12; margin: 0; }
+.futels-marketing .sec-faq details, .futels-marketing .sec-faq details:last-child { grid-column: 2; border: 0; border-radius: 20px; background: var(--soft); padding: 0 22px; }
+.futels-marketing .sec-faq summary { padding: 18px 0; }
+@media (max-width: 800px) {
+  .futels-marketing .sec-faq { grid-template-columns: minmax(0, 1fr); }
+  .futels-marketing .sec-faq .fw-section-title { grid-row: auto; margin-bottom: 12px; }
+  .futels-marketing .sec-faq details, .futels-marketing .sec-faq details:last-child { grid-column: 1; }
+}
+
+/* ===== Futels Web below the top ===== */
+.futels-marketing .fw-page .fw-steps li { padding: 28px; border-radius: 26px; }
+.futels-marketing .fw-build-note { border-radius: 22px; }

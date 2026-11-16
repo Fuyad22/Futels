@@ -204,21 +204,21 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="principles">
               <div data-reveal style={order(0)}>
                 <div className="principle-card">
-                  <div className="p-illo p-narrow" aria-hidden="true"><span /><span /><span /><span /></div>
+                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM12 12h.01" /></svg></span>
                   <div className="principle-word">{t("One job each.")}</div>
                   <p className="principle-copy">{t("Each app does one job well, so you can learn it in a few minutes.")}</p>
                 </div>
               </div>
               <div data-reveal style={order(1)}>
                 <div className="principle-card">
-                  <div className="p-illo p-ship" aria-hidden="true"><span className="track" /><span className="box" /><span className="flag" /></div>
+                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M19 15a6 6 0 0 1 3 6" /></svg></span>
                   <div className="principle-word">{t("Built with you.")}</div>
                   <p className="principle-copy">{t("We share early versions, listen to the people who use them and improve what they ask for.")}</p>
                 </div>
               </div>
               <div data-reveal style={order(2)}>
                 <div className="principle-card">
-                  <div className="p-illo p-prune" aria-hidden="true"><span /><span className="cut" /><span /><span className="cut" /></div>
+                  <span className="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.1 8.1 20 20M20 4 8.1 15.9M14.5 9.5 20 4" /></svg></span>
                   <div className="principle-word">{t("Nothing extra.")}</div>
                   <p className="principle-copy">{t("If nobody uses a feature, we remove it. The apps stay fast and clear.")}</p>
                 </div>

@@ -187,6 +187,25 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
 
             <div className="work-grid store-grid">
               {STORE_APPS.map((app) => <AppCard key={app.slug} app={app} lang={lang} origin={origin} />)}
+              <article className="work-card store-custom">
+                <div className="store-card-top">
+                  <span className="store-icon">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+                    <img src="/icons/products/futels-developer.svg" alt="" width={56} height={56} loading="lazy" decoding="async" />
+                  </span>
+                  <span className="store-price">{bn ? "আপনার জন্য বানানো" : "Made for you"}</span>
+                </div>
+                <h2 className="work-name">{bn ? "নিজস্ব সফটওয়্যার" : "Custom software"}</h2>
+                <p className="work-summary">
+                  {bn
+                    ? "এখানে যা দরকার তা নেই? Futels Developer আপনার কাজের ধরন মেনে সফটওয়্যার বানায়। কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।"
+                    : "Can’t find what you need here? Futels Developer builds software made to fit how you work. Tell us what you need, and we’ll tell you the cost and the time."}
+                </p>
+                <div className="store-custom-actions">
+                  <Link className="pill pill-dark" href={to(PROJECT_INQUIRY_HREF)}>{t("Start a project")}</Link>
+                  <Link className="tool-link" href={to("/futels-developer")}>{t("See Futels Developer")} <span aria-hidden="true">→</span></Link>
+                </div>
+              </article>
             </div>
 
             {!hasPaid && (
@@ -196,7 +215,7 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
             )}
           </div>
 
-          <section className="store-info" aria-labelledby="store-paid">
+          <section className="store-info store-panel" aria-labelledby="store-paid">
             <h2 id="store-paid" className="fw-section-title">{bn ? "সাবস্ক্রিপশন" : "Subscriptions"}</h2>
             <p className="store-info-text">
               {bn
@@ -245,16 +264,6 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
               </p>
             </section>
           )}
-
-          <section className="work-cta" aria-labelledby="store-cta">
-            <h2 id="store-cta">{t("Need custom software?")}</h2>
-            <p>
-              {bn
-                ? "Futels Developer আপনার কাজের ধরন মেনে নিজস্ব সফটওয়্যার বানায়। কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।"
-                : "Futels Developer builds custom software tools, made to fit how you work. Tell us what you need, and we’ll tell you the cost and the time."}
-            </p>
-            <Link className="pill pill-dark pill-lg" href={to(PROJECT_INQUIRY_HREF)}>{t("Start a project")}</Link>
-          </section>
         </div>
       </main>
       <SiteFooter lang={lang} origin={origin} />

@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { href, type Lang } from "@/lib/i18n";
 import "@/app/marketing.css";
+import "@/app/marketing-news.css";
 
 const TEXT = {
   en: {

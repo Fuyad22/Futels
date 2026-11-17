@@ -6,6 +6,7 @@ import { href, translator, type Lang } from "@/lib/i18n";
 import { SECURITY_PLANS, planAction } from "@/lib/security-plans";
 import { taka } from "@/lib/store";
 import "@/app/marketing.css";
+import "@/app/marketing-futels-security.css";
 
 const EXAMPLES = ["futels.com", "google.com", "github.com"];
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import "./marketing.css";
+import "./marketing-legal.css";
 
 // Shown when a page fails to render. The nav and footer are left out on purpose:
 // they may be what failed.

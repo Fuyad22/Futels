@@ -1,3 +1,4 @@
+import { OffscreenPause } from "@/components/offscreen-pause";
 import { NavBar, type NavLabels, type NavLink, type NavProduct } from "@/components/nav-bar";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
@@ -38,5 +39,10 @@ export function SiteNav({ lang = "en", origin }: { lang?: Lang; origin?: string 
     summary: t(product.summary),
     href: storeSiteLink(href(lang, product.href), origin),
   }));
-  return <NavBar lang={lang} labels={labels} links={links} products={products} origin={origin} />;
+  return (
+    <>
+      <NavBar lang={lang} labels={labels} links={links} products={products} origin={origin} />
+      <OffscreenPause />
+    </>
+  );
 }

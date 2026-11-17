@@ -1,0 +1,141 @@
+/* Styles only the futels-security page uses. Its component imports this right after marketing.css. */
+/* ===== Futels Security: free website check (components/security-check.tsx) =====
+   Animations use only transform and opacity (plus one SVG stroke), and stop with reduced motion. */
+.futels-marketing .sec-page { overflow: hidden; }
+@keyframes sec-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.futels-marketing .sec-tool { margin: 8px 0 20px; }
+.futels-marketing .sec-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.futels-marketing .sec-input-wrap { position: relative; flex: 1 1 280px; min-width: 0; display: flex; }
+.futels-marketing .sec-input-icon { position: absolute; left: 20px; top: 50%; width: 20px; height: 20px; translate: 0 -50%; fill: none; stroke: #8a888d; stroke-width: 1.6; stroke-linejoin: round; pointer-events: none; }
+.futels-marketing .sec-submit { height: 60px; }
+.futels-marketing .sec-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 4px 0; color: #6b6a70; font-size: 14px; }
+.futels-marketing .sec-chip {
+  height: 32px; padding: 0 14px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 999px; background: #fff;
+  font: inherit; font-size: 13.5px; color: #2c2b2f; cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+.futels-marketing .sec-error { margin-top: 14px; }
+.futels-marketing .sec-honest { max-width: 720px; margin: 0 0 64px; color: #6b6a70; font-size: 14.5px; line-height: 1.6; }
+/* scanning */
+.futels-marketing .sec-scanning {
+  display: flex; gap: 24px; align-items: center; margin-top: 24px; padding: 24px 28px;
+  border-radius: 28px; background: #fff; border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 24px 48px -32px rgba(10, 10, 10, 0.3); animation: sec-rise 0.35s var(--ease-out);
+}
+.futels-marketing .sec-scan-shield { position: relative; flex: none; width: 76px; height: 86px; overflow: hidden; }
+.futels-marketing .sec-scan-host { margin: 0 0 8px; font-weight: 600; font-size: 18px; overflow-wrap: anywhere; }
+.futels-marketing .sec-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.futels-marketing .sec-step-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: 0.35; transition: opacity 0.3s ease, transform 0.3s ease; }
+.futels-marketing .sec-steps li.is-done .sec-step-dot { opacity: 1; }
+/* result */
+.futels-marketing .sec-result {
+  margin-top: 24px; padding: 28px; border-radius: 28px; scroll-margin-top: 96px;
+  background: #fff; border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 24px 48px -32px rgba(10, 10, 10, 0.3);
+  outline: none; animation: sec-rise 0.45s var(--ease-out);
+}
+.futels-marketing .sec-summary { display: flex; gap: 26px; align-items: center; padding-bottom: 22px; border-bottom: 1px solid rgba(0, 0, 0, 0.07); }
+.futels-marketing .sec-ring { position: relative; flex: none; width: 128px; height: 128px; }
+.futels-marketing .sec-ring circle { fill: none; stroke-width: 10; }
+.futels-marketing .sec-ring-track { stroke: #efede8; }
+.futels-marketing .sec-ring-bar { stroke-linecap: round; stroke: var(--ring, #2f7d5b); }
+.futels-marketing .sec-ring-grade { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 14px; font-family: var(--font-google-sans-flex), sans-serif; font-size: 44px; font-weight: 600; color: var(--ring); }
+.futels-marketing .sec-ring-score { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 13px; color: #6b6a70; font-variant-numeric: tabular-nums; }
+.futels-marketing .sec-ring-score::after { content: "/100"; }
+.futels-marketing .sec-summary-text { min-width: 0; }
+.futels-marketing .sec-counts { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
+.futels-marketing .sec-count { padding: 4px 10px; border-radius: 999px; font-size: 13px; }
+.futels-marketing .sec-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 18px; }
+.futels-marketing .sec-filters { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft); }
+.futels-marketing .sec-filter {
+  height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: 14px; color: #5b5a60; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
+}
+.futels-marketing .sec-filter span { margin-left: 4px; color: #9d9ba0; font-variant-numeric: tabular-nums; }
+.futels-marketing .sec-filter[aria-selected="true"] { background: #fff; color: #121212; box-shadow: 0 1px 2px rgba(20, 20, 30, 0.08), 0 0 0 1px rgba(20, 20, 30, 0.06); }
+.futels-marketing .sec-actions { display: flex; gap: 6px; }
+.futels-marketing .sec-action {
+  height: 34px; padding: 0 14px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 999px; background: #fff;
+  font: inherit; font-size: 14px; color: #2c2b2f; cursor: pointer; transition: border-color 0.2s ease;
+}
+.futels-marketing .sec-action:hover { border-color: rgba(0, 0, 0, 0.3); }
+.futels-marketing .sec-flash { min-height: 20px; margin: 6px 4px 0; color: #2f7d5b; font-size: 13.5px; }
+.futels-marketing .sec-group { margin-top: 18px; }
+.futels-marketing .sec-group ul { list-style: none; margin: 0; padding: 0; }
+.futels-marketing .sec-check { border-top: 1px solid rgba(0, 0, 0, 0.06); animation: sec-rise 0.4s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.futels-marketing .sec-check:first-child { border-top: 0; }
+.futels-marketing .sec-check summary { display: flex; align-items: center; gap: 14px; padding: 14px 0; cursor: pointer; list-style: none; }
+.futels-marketing .sec-check summary::-webkit-details-marker { display: none; }
+.futels-marketing .sec-icon { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; }
+.futels-marketing .sec-check-title { flex: 1; min-width: 0; margin: 0; font-weight: 500; color: #121212; }
+.futels-marketing .sec-chevron { flex: none; width: 8px; height: 8px; margin-right: 4px; border-right: 1.6px solid #8a888d; border-bottom: 1.6px solid #8a888d; transform: rotate(45deg); transition: transform 0.25s var(--ease-out); }
+.futels-marketing .sec-check details[open] .sec-chevron { transform: rotate(225deg); }
+.futels-marketing .sec-check-body { padding: 0 0 14px 40px; animation: sec-rise 0.3s var(--ease-out); }
+.futels-marketing .sec-check-detail { margin: 0; color: #5b5a60; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.futels-marketing .sec-fix { margin: 8px 0 0; font-size: 14px; color: #2c2b2f; }
+.futels-marketing .sec-fix span { font-weight: 600; }
+.futels-marketing .sec-fix code {
+  display: inline; padding: 2px 6px; border-radius: 6px; background: var(--soft);
+  font-family: var(--font-bengali), var(--font-google-sans-code), ui-monospace, monospace; font-size: 13px;
+  overflow-wrap: anywhere; white-space: normal;
+}
+.futels-marketing .sec-empty { margin: 18px 0 0; color: #6b6a70; }
+/* sections */
+.futels-marketing .sec-how ol { list-style: none; margin: 0 0 64px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.futels-marketing .sec-how-num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #121212; color: #fff; font-weight: 600; }
+.futels-marketing .sec-how h3 { margin: 14px 0 4px; font-size: 18px; font-weight: 600; }
+.futels-marketing .sec-how p { margin: 0; color: #5b5a60; line-height: 1.55; }
+.futels-marketing .sec-what { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 64px; }
+.futels-marketing .sec-service { max-width: 640px; margin: 0 0 20px; }
+.futels-marketing .work-cta .sec-service li { color: #e6e5e8; }
+.futels-marketing .work-cta .sec-permission { margin: 0 0 22px; color: #9d9ba0; font-size: 14px; }
+.futels-marketing .sec-faq { margin-top: 64px; max-width: 760px; }
+.futels-marketing .sec-faq details { border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .sec-faq details:last-child { border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .sec-faq summary { padding: 18px 0; font-size: 17px; font-weight: 500; cursor: pointer; }
+.futels-marketing .sec-faq p { margin: 0 0 18px; color: #5b5a60; line-height: 1.6; }
+.futels-marketing[lang="bn"] .sec-group h3 { text-transform: none; letter-spacing: 0; font-size: 15px; }
+@media (max-width: 760px) {
+  .futels-marketing .sec-how ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .futels-marketing .sec-result, .futels-marketing .sec-scanning { padding: 20px 18px; border-radius: 22px; }
+  .futels-marketing .sec-submit { width: 100%; }
+  .futels-marketing .sec-summary { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .futels-marketing .sec-ring { width: 108px; height: 108px; }
+  .futels-marketing .sec-ring-grade { font-size: 38px; }
+  .futels-marketing .sec-ring-score { bottom: 24px; }
+  .futels-marketing .sec-check-body { padding-left: 0; }
+  .futels-marketing .sec-scanning { gap: 16px; }
+  .futels-marketing .sec-scan-shield { width: 56px; height: 64px; }
+  .futels-marketing .sec-toolbar { flex-direction: column; align-items: stretch; }
+  .futels-marketing .sec-filters { overflow-x: auto; flex-wrap: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .sec-result, .futels-marketing .sec-scanning, .futels-marketing .sec-check, .futels-marketing .sec-check-body { animation: none; }
+}
+/* Futels Security monthly plans */
+.futels-marketing .sec-plans-intro { margin-bottom: 28px; }
+.futels-marketing .sec-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; align-items: stretch; }
+@media (max-width: 700px) {
+  .futels-marketing .sec-plans { grid-template-columns: minmax(0, 1fr); }
+}
+.futels-marketing .sec-plan { display: flex; flex-direction: column; }
+.futels-marketing .sec-plan .work-name { margin-top: 0; }
+.futels-marketing .sec-plan .work-highlights { flex: 1; margin-bottom: 28px; }
+.futels-marketing .sec-plans-note { margin: 18px 0 0; color: #6b6a70; font-size: 14px; }
+.futels-marketing .sec-plan:hover { translate: none; box-shadow: none; }
+/* ===== Futels Security below the top ===== */
+.futels-marketing .sec-plans { max-width: none; }
+.futels-marketing .sec-plan .work-name { font-size: 26px; letter-spacing: -0.02em; }
+.futels-marketing .sec-plan .work-summary strong { font-size: 30px; letter-spacing: -0.02em; color: #121212; }
+.futels-marketing .sec-plans-intro { max-width: 46em; font-size: 17px; }
+.futels-marketing .sec-faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(32px, 6vw, 96px); row-gap: 10px; max-width: none; margin-top: clamp(56px, 8vw, 96px); align-items: start; }
+.futels-marketing .sec-faq .fw-section-title { grid-column: 1; grid-row: 1 / span 12; margin: 0; }
+.futels-marketing .sec-faq details, .futels-marketing .sec-faq details:last-child { grid-column: 2; border: 0; border-radius: 20px; background: var(--soft); padding: 0 22px; }
+.futels-marketing .sec-faq summary { padding: 18px 0; }
+@media (max-width: 800px) {
+  .futels-marketing .sec-faq { grid-template-columns: minmax(0, 1fr); }
+  .futels-marketing .sec-faq .fw-section-title { grid-row: auto; margin-bottom: 12px; }
+  .futels-marketing .sec-faq details, .futels-marketing .sec-faq details:last-child { grid-column: 1; }
+}

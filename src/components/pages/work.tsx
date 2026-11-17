@@ -4,6 +4,7 @@ import { href, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import { PORTFOLIO_URL, WORK, type WorkProject } from "@/lib/work";
 import "@/app/marketing.css";
+import "@/app/marketing-work.css";
 
 function ProjectCard({ project, lang }: { project: WorkProject; lang: Lang }) {
   const t = translator(lang);

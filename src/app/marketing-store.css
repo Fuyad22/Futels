@@ -1,0 +1,117 @@
+/* Styles only the store page uses. Its component imports this right after marketing.css. */
+.futels-marketing .store-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(24px, 4vw, 36px); }
+.futels-marketing .store-filters label {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px;
+  border: 1px solid rgba(0, 0, 0, 0.09); border-radius: 999px; background: #ffffff;
+  color: #2c2b2f; font-size: 15px; cursor: pointer; user-select: none; white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.futels-marketing .store-filters label:hover { background: var(--soft); border-color: rgba(0, 0, 0, 0.16); }
+.futels-marketing .store > #store-f-all:checked ~ .store-filters label[for="store-f-all"],
+.futels-marketing .store > #store-f-free:checked ~ .store-filters label[for="store-f-free"],
+.futels-marketing .store > #store-f-paid:checked ~ .store-filters label[for="store-f-paid"],
+.futels-marketing .store > #store-f-android:checked ~ .store-filters label[for="store-f-android"],
+.futels-marketing .store > #store-f-windows:checked ~ .store-filters label[for="store-f-windows"],
+.futels-marketing .store > #store-f-web:checked ~ .store-filters label[for="store-f-web"] {
+  background: #121212; border-color: #121212; color: #ffffff;
+}
+.futels-marketing .store > #store-f-all:focus-visible ~ .store-filters label[for="store-f-all"],
+.futels-marketing .store > #store-f-free:focus-visible ~ .store-filters label[for="store-f-free"],
+.futels-marketing .store > #store-f-paid:focus-visible ~ .store-filters label[for="store-f-paid"],
+.futels-marketing .store > #store-f-android:focus-visible ~ .store-filters label[for="store-f-android"],
+.futels-marketing .store > #store-f-windows:focus-visible ~ .store-filters label[for="store-f-windows"],
+.futels-marketing .store > #store-f-web:focus-visible ~ .store-filters label[for="store-f-web"] {
+  outline: 2px solid #121212; outline-offset: 3px;
+}
+.futels-marketing .store > #store-f-free:checked ~ .store-grid .store-card:not([data-price="free"]),
+.futels-marketing .store > #store-f-paid:checked ~ .store-grid .store-card:not([data-price="paid"]),
+.futels-marketing .store > #store-f-android:checked ~ .store-grid .store-card:not([data-platforms~="android"]),
+.futels-marketing .store > #store-f-windows:checked ~ .store-grid .store-card:not([data-platforms~="windows"]),
+.futels-marketing .store > #store-f-web:checked ~ .store-grid .store-card:not([data-platforms~="web"]) { display: none; }
+.futels-marketing .store-empty {
+  display: none; margin: 0; padding: 28px; border-radius: 22px; background: var(--soft);
+  color: #4a494e; font-size: 16px; text-align: center;
+}
+.futels-marketing .store > #store-f-paid:checked ~ .store-empty { display: block; }
+.futels-marketing .store-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.futels-marketing .store-icon {
+  display: block; width: 56px; height: 56px; border-radius: 15px; overflow: hidden; flex: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 6px 14px -8px rgba(20, 20, 30, 0.35);
+  transition: transform 0.4s var(--ease-out);
+}
+.futels-marketing .store-icon img { display: block; width: 100%; height: 100%; }
+.futels-marketing .store-card:hover .store-icon { transform: scale(1.06) rotate(-3deg); }
+.futels-marketing .store-price {
+  flex: none; padding: 4px 12px; border-radius: 999px; background: #121212; color: #ffffff;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+}
+.futels-marketing .store-price-free { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
+.futels-marketing .store-card .work-name { margin-top: 18px; }
+.futels-marketing .store-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  margin: 0 0 12px; color: var(--muted); font-size: 14px;
+}
+.futels-marketing .store-early {
+  padding: 1px 9px; border-radius: 999px; background: rgba(201, 122, 34, 0.14); color: #8a5214;
+  font-size: 12px; font-weight: 600;
+}
+.futels-marketing .store-facts { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.futels-marketing .store-actions { align-items: center; padding-top: 18px; }
+.futels-marketing .store-actions .pill { height: 42px; padding: 0 18px; font-size: 14.5px; }
+/* Whole-card click (see AppCard): the card's link stretches over the card; the other button and the price tip sit above it. */
+.futels-marketing .store-card { position: relative; cursor: pointer; }
+.futels-marketing .store-card:has(.tool-link.card-link):hover .card-link { text-decoration: underline; }
+@media (hover: none) {
+  .futels-marketing .store-card:active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
+}
+.futels-marketing .store-info { margin-top: clamp(48px, 7vw, 80px); }
+.futels-marketing .store-info-text { margin: 16px 0 0; max-width: 62ch; color: #55545a; font-size: 16px; line-height: 1.6; }
+.futels-marketing .store-info-text a { color: inherit; text-underline-offset: 4px; }
+.futels-marketing .store-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.futels-marketing .store-steps p { margin-top: 14px; }
+@media (max-width: 980px) {
+  .futels-marketing .store-steps { grid-template-columns: minmax(0, 1fr); }
+}
+/* Phones: press feedback on the filter chips, like the other buttons (pure CSS) */
+@media (hover: none) and (pointer: coarse) {
+  .futels-marketing .store-filters label { -webkit-tap-highlight-color: transparent; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.05), background-color 0.2s ease, color 0.2s ease; }
+  .futels-marketing .store-filters label:active { transform: scale(0.96); transition-duration: 0.08s; }
+}
+/* Store: the real app icons in a loose grid at the top right, like a phone's home screen */
+.futels-marketing .store-hero { align-items: center; }
+.futels-marketing .store-icons { display: grid; grid-template-columns: repeat(3, 96px); gap: 22px; padding: 8px; }
+.futels-marketing .store-icons img {
+  width: 96px; height: 96px; border-radius: 24px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 18px 34px -18px rgba(20, 20, 30, 0.45);
+  transition: transform 0.5s var(--ease-out);
+}
+.futels-marketing .store-icons img:nth-child(even) { transform: translateY(26px); }
+@media (max-width: 860px) {
+  .futels-marketing .store-icons { grid-template-columns: repeat(5, 56px); gap: 12px; padding: 0; }
+  .futels-marketing .store-icons img { width: 56px; height: 56px; border-radius: 15px; }
+  .futels-marketing .store-icons img:nth-child(even) { transform: translateY(10px); }
+}
+@media (min-width: 861px) {
+  .futels-marketing .store-icons { display: flex; flex-wrap: wrap; justify-content: center; width: 352px; box-sizing: border-box; }
+}
+/* ===== Store: custom software in the grid, Subscriptions as a panel ===== */
+.futels-marketing .work-card.store-custom, .futels-marketing .work-card.store-custom:hover { background: #121212; color: #ffffff; }
+.futels-marketing .store-custom .work-summary { color: rgba(255, 255, 255, 0.76); }
+.futels-marketing .work-card.store-custom .store-price { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.futels-marketing .store-custom-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: auto; padding-top: 22px; }
+.futels-marketing .store-custom .pill-dark { background: #ffffff; color: #121212; }
+.futels-marketing .store-custom .tool-link { color: #f0b46a; }
+.futels-marketing .store-panel {
+  display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(20px, 5vw, 64px); align-items: start;
+  padding: clamp(26px, 4vw, 44px); border-radius: 30px; background: var(--soft);
+}
+.futels-marketing .store-panel .fw-section-title { margin: 0; }
+.futels-marketing .store-panel .store-info-text { margin: 0; max-width: none; font-size: 17px; }
+.futels-marketing .store-panel .store-info-text a { display: inline-block; margin-top: 12px; font-weight: 600; color: #121212; }
+@media (max-width: 760px) {
+  .futels-marketing .store-panel { grid-template-columns: minmax(0, 1fr); }
+}
+/* ===== Store: the custom-software card lists what can be built, like its neighbours ===== */
+.futels-marketing .store-custom .work-highlights li { color: rgba(255, 255, 255, 0.86); }
+.futels-marketing .store-custom .work-highlights li::before { background: #f0b46a; }

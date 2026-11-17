@@ -11,6 +11,7 @@ import { href, translator, type Lang } from "@/lib/i18n";
 import { WEB_INQUIRY_HREF } from "@/lib/products";
 import { WEB_SERVICE_GROUPS, WEB_STEPS } from "@/lib/web-services";
 import "@/app/marketing.css";
+import "@/app/marketing-futels-web.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 const speedCheckOn = Boolean(process.env.PAGESPEED_API_KEY);

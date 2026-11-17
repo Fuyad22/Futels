@@ -16,6 +16,7 @@ import { FOUNDER, founderPersonJsonLd } from "@/lib/founder";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
+import "@/app/marketing-home.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 

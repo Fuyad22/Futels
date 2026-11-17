@@ -3,6 +3,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import type { Lang } from "@/lib/i18n-paths";
 import "@/app/marketing.css";
+import "@/app/marketing-legal.css";
 
 /** Layout for the privacy, terms and trust pages: site nav, a readable column, site footer. */
 export function LegalPage({

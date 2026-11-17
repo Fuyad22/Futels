@@ -4,6 +4,7 @@ import { SHIELD_APK } from "@/lib/shield";
 import type { Lang } from "@/lib/i18n";
 import { href } from "@/lib/i18n";
 import "@/app/marketing.css";
+import "@/app/marketing-futels-shield.css";
 
 /** Futels Shield: what the Android app does and where to get it, in Bangla (/futels-shield) or English (/en/futels-shield). */
 export function FutelsShieldPage({ lang }: { lang: Lang }) {

@@ -6,6 +6,7 @@ import { href, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
+import "@/app/marketing-founder.css";
 
 const BUILDS = [
   { name: "Futels AI", icon: "futels-ai", href: "/futels-ai", note: "Chat, writing help, to-do lists and exam questions, in Bangla and English." },

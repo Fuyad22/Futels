@@ -1,0 +1,46 @@
+/* Styles only the futels-shield page uses. Its component imports this right after marketing.css. */
+/* An app's own page shows its icon beside the small label (the page itself keeps the Futels
+   brass: product colours live on the icons, not on pages). */
+.futels-marketing .eyebrow-product { display: flex; align-items: center; gap: 12px; }
+.futels-marketing .eyebrow-product img {
+  width: 40px; height: 40px; border-radius: 11px; flex: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 6px 14px -8px rgba(20, 20, 30, 0.35);
+}
+.futels-marketing .prod-phone {
+  flex: none; align-self: flex-end; width: 236px; height: 390px; margin-right: 40px; overflow: hidden;
+  border: 9px solid #151515; border-bottom: 0; border-radius: 38px 38px 0 0; background: #fff;
+  box-shadow: 0 30px 60px -20px rgba(21, 21, 21, 0.4);
+  transition: transform 0.5s var(--ease-out);
+}
+.futels-marketing .prod-phone img { display: block; width: 100%; height: auto; }
+.futels-marketing .app-hero-actions { display: flex; align-items: center; gap: 16px; margin: 30px 0 0; flex-wrap: wrap; }
+.futels-marketing .app-hero-note { color: var(--muted); font-size: 15px; }
+.futels-marketing .app-hero-phone { margin: 0; text-align: center; }
+.futels-marketing .app-hero-phone .app-phone { width: 270px; height: 470px; margin: 0; border-radius: 40px 40px 0 0; }
+.futels-marketing .app-hero-phone figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; }
+@media (max-width: 860px) {
+  .futels-marketing .app-hero-phone .app-phone { width: 240px; height: 400px; margin: 0 auto; }
+}
+/* ===== Futels Shield download panel: short steps, one button, details tucked away ===== */
+.futels-marketing .dl-steps { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: dl; }
+.futels-marketing .dl-steps li { counter-increment: dl; display: flex; align-items: center; gap: 12px; color: #e6e5e8; font-size: 16px; line-height: 1.4; }
+.futels-marketing .dl-steps li::before {
+  content: counter(dl); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 13px; font-weight: 600;
+}
+@media (min-width: 900px) {
+  .futels-marketing .dl-steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+.futels-marketing .dl-action { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.futels-marketing .dl-meta { color: #9d9ba0; font-size: 14px; }
+.futels-marketing .dl-more { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.futels-marketing .dl-more summary { cursor: pointer; color: #b9b7bb; font-size: 14px; list-style: none; }
+.futels-marketing .dl-more summary::-webkit-details-marker { display: none; }
+.futels-marketing .dl-more summary::after { content: " +"; }
+.futels-marketing .dl-more[open] summary::after { content: " −"; }
+.futels-marketing .dl-more summary:hover { color: #ffffff; }
+.futels-marketing .dl-more-body { margin-top: 14px; }
+.futels-marketing .work-cta .dl-more-body p { margin: 0 0 12px; max-width: 62ch; color: #9d9ba0; font-size: 14px; line-height: 1.55; }
+.futels-marketing .work-cta .dl-more-body p.dl-hash { margin-bottom: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #d6d5d8; overflow-wrap: anywhere; }
+.futels-marketing .dl-hash span { display: block; margin-bottom: 2px; font-family: inherit; font-size: 12px; color: #9d9ba0; }
+.futels-marketing .work-head.app-hero:not(.store-hero) .app-hero-phone figcaption { display: none; }

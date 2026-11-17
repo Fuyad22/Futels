@@ -1,0 +1,4 @@
+/* Styles only the work page uses. Its component imports this right after marketing.css. */
+.futels-marketing .work-kind { margin: 0; color: var(--muted); font-size: 14px; }
+.futels-marketing .work-stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 0; padding: 0; list-style: none; }
+.futels-marketing .work-featured .work-stack li { background: #ffffff; }

@@ -7,6 +7,7 @@ import { formatDate, href, translator, type Lang } from "@/lib/i18n";
 import { NEWS, type NewsPost } from "@/lib/news";
 import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
+import "@/app/marketing-news.css";
 
 /** The news list, in Bangla (/news) or English (/en/news). Posts without a translation show in English. */
 /** The icon beside a post: its product's own icon, or the Futels logo for company news. */

@@ -11,6 +11,7 @@ import { BB_LINKS, BB_POLICY_RATE, FINANCE_CONSULTING, FINANCE_INQUIRY_HREF, FIN
 import { formatDate, href, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import "@/app/marketing.css";
+import "@/app/marketing-finance.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 

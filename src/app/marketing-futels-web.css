@@ -1,0 +1,361 @@
+/* Styles only the futels-web page uses. Its component imports this right after marketing.css. */
+.futels-marketing .fw-services .work-name { margin-top: 0; }
+.futels-marketing .fw-build-note {
+  margin: 20px 0 0; padding: 18px 22px; border-radius: 16px;
+  background: var(--soft); color: #3c3b40; font-size: 16px; line-height: 1.6;
+}
+.futels-marketing .fw-build-note a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+/* ===== Futels Web: service tabs, picker, live demos (web-explorer.tsx, web-demos.tsx) =====
+   Only transform / opacity / colour animate; demos play only while on screen ([data-play]). */
+.futels-marketing .fw-hint { margin: 0 0 14px; color: #55545a; font-size: 15px; }
+.futels-marketing .fw-tabs {
+  display: flex; gap: 6px; margin: 0 0 clamp(28px, 4vw, 40px); padding: 5px;
+  width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  border-radius: 999px; background: var(--soft);
+}
+.futels-marketing .fw-tabs::-webkit-scrollbar { display: none; }
+.futels-marketing .fw-tabs button {
+  flex: none; height: 40px; padding: 0 18px; border: 0; border-radius: 999px;
+  background: transparent; color: #4a494e; font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.futels-marketing .fw-tabs button:hover { color: #121212; }
+.futels-marketing .fw-tabs button[aria-selected="true"] {
+  background: #fff; color: #121212;
+  box-shadow: 0 0 0 1px rgba(20, 20, 30, 0.06), 0 6px 16px -10px rgba(20, 20, 30, 0.35);
+}
+.futels-marketing .fw-panel-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(24px, 4vw, 56px);
+  align-items: center; margin-bottom: clamp(24px, 3vw, 36px);
+}
+@media (max-width: 760px) {
+  .futels-marketing .fw-panel-head { grid-template-columns: minmax(0, 1fr); }
+}
+.futels-marketing .fw-panel .fw-section-title { margin-bottom: 6px; }
+/* cards with an Add button */
+.futels-marketing .fw-card { position: relative; transition: box-shadow 0.3s ease, translate 0.4s var(--ease-out), border-color 0.25s ease; }
+.futels-marketing .fw-card[data-picked] { border-color: rgba(18, 18, 18, 0.55); box-shadow: 0 0 0 1px rgba(18, 18, 18, 0.55), 0 22px 44px -30px rgba(10, 10, 10, 0.35); }
+.futels-marketing .fw-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.futels-marketing .fw-card .work-name { margin: 0 0 8px; }
+.futels-marketing .fw-add {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 999px; background: #fff;
+  color: #2c2b2f; font: inherit; font-size: 13.5px; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.3s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.futels-marketing .fw-add:hover { border-color: rgba(0, 0, 0, 0.25); }
+.futels-marketing .fw-add[aria-pressed="true"] { background: #121212; border-color: #121212; color: #fff; }
+.futels-marketing .fw-add:active { transform: scale(0.95); }
+/* the "n selected · Get a quote" tray */
+.futels-marketing .fw-tray {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50;
+  display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px;
+  border-radius: 999px; background: rgba(18, 18, 18, 0.94); color: #f5f5f5;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, 140%); opacity: 0; visibility: hidden;
+  transition: transform 0.45s var(--ease-out), opacity 0.3s ease, visibility 0s linear 0.45s;
+}
+.futels-marketing .fw-tray[data-open] { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform 0.45s var(--ease-out), opacity 0.3s ease; }
+.futels-marketing .fw-tray-count { font-size: 14.5px; white-space: nowrap; }
+.futels-marketing .fw-tray-clear {
+  height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent;
+  color: #b9b7bb; font: inherit; font-size: 14px; cursor: pointer;
+}
+.futels-marketing .fw-tray-clear:hover { color: #fff; }
+.futels-marketing .fw-tray .fw-tray-go { height: 40px; background: #fff; color: #121212; }
+.futels-marketing .fw-tray .fw-tray-go:hover { background: #ecebe8; }
+@media (max-width: 480px) {
+  .futels-marketing .fw-tray { left: 12px; right: 12px; transform: translateY(140%); justify-content: space-between; }
+  .futels-marketing .fw-tray[data-open] { transform: none; }
+}
+/* ---- demo frame */
+.futels-marketing .fw-demo { margin: 0; }
+.futels-marketing .fw-demo-stage {
+  position: relative; height: 230px; overflow: hidden; border-radius: 24px;
+  background: linear-gradient(160deg, #f6f4ef, #eeebe4); border: 1px solid rgba(0, 0, 0, 0.05);
+  display: grid; place-items: center;
+}
+.futels-marketing .fw-demo figcaption { margin-top: 10px; color: #6b6a70; font-size: 14px; text-align: center; }
+.futels-marketing .fw-demo[data-play] * { animation-play-state: running; }
+/* build: a browser that narrows from computer to tablet to phone */
+.futels-marketing .db-devices { position: absolute; top: 14px; left: 16px; height: 18px; font-size: 12px; color: #55545a; }
+.futels-marketing .db-devices span { position: absolute; left: 0; white-space: nowrap; opacity: 0; animation: db-label 9s infinite; }
+.futels-marketing .db-devices span:nth-child(2) { animation-delay: 3s; }
+.futels-marketing .db-devices span:nth-child(3) { animation-delay: 6s; }
+@keyframes db-label { 0%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+.futels-marketing .db-bar { display: flex; align-items: center; gap: 4px; height: 18px; padding: 0 8px; background: #f2f1ee; }
+.futels-marketing .db-bar i { width: 5px; height: 5px; border-radius: 50%; background: #d4d2cc; flex: none; }
+.futels-marketing .db-url { margin-left: 6px; font-size: 8.5px; color: #8a898e; white-space: nowrap; overflow: hidden; }
+.futels-marketing .db-page { container-type: inline-size; padding: 9px; display: flex; flex-direction: column; gap: 8px; }
+.futels-marketing .db-nav { display: flex; gap: 5px; align-items: center; }
+.futels-marketing .db-nav b { width: 22px; height: 7px; border-radius: 3px; background: #e2603a; }
+.futels-marketing .db-nav span { width: 16px; height: 5px; border-radius: 3px; background: #e4e2dd; }
+.futels-marketing .db-nav span:first-of-type { margin-left: auto; }
+.futels-marketing .db-hero { display: flex; flex-direction: column; gap: 4px; }
+.futels-marketing .db-hero span { height: 8px; width: 70%; border-radius: 3px; background: #2c2b2f; }
+.futels-marketing .db-hero span + span { width: 50%; background: #c9c7c1; height: 5px; }
+.futels-marketing .db-hero b { width: 34px; height: 10px; border-radius: 6px; background: #121212; margin-top: 2px; }
+.futels-marketing .db-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.futels-marketing .db-grid i { height: 34px; border-radius: 6px; background: #f1efea; }
+@container (max-width: 180px) {
+  .futels-marketing .db-grid { grid-template-columns: repeat(2, 1fr); }
+  .futels-marketing .db-grid i { height: 26px; }
+}
+@container (max-width: 100px) {
+  .futels-marketing .db-grid { grid-template-columns: 1fr; }
+  .futels-marketing .db-grid i { height: 14px; }
+  .futels-marketing .db-nav span { display: none; }
+}
+.futels-marketing .dd-card {
+  width: 150px; padding: 10px; border-radius: 16px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 16px 32px -20px rgba(0, 0, 0, 0.35);
+  display: flex; flex-direction: column; gap: 6px; margin-top: -14px;
+}
+.futels-marketing .dd-img { height: 62px; border-radius: 10px; background: var(--dd-soft); display: grid; place-items: center; }
+.futels-marketing .dd-img span { width: 26px; height: 26px; border-radius: 50%; background: var(--dd-accent); opacity: 0.85; }
+.futels-marketing .dd-title { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: #121212; }
+.futels-marketing .dd-line { height: 5px; width: 90%; border-radius: 3px; background: #e7e5e0; }
+.futels-marketing .dd-short { width: 60%; }
+.futels-marketing .dd-btn { margin-top: 4px; padding: 6px 0; border-radius: 999px; background: var(--dd-accent); color: #fff; font-size: 11px; text-align: center; }
+.futels-marketing .dd-swatches { position: absolute; bottom: 16px; left: 50%; display: flex; gap: 10px; transform: translateX(-50%); }
+.futels-marketing .dd-swatches i { width: 14px; height: 14px; border-radius: 50%; background: #e2603a; }
+.futels-marketing .dd-swatches i:nth-child(2) { background: #4f7a66; }
+.futels-marketing .dd-swatches i:nth-child(3) { background: #3d5ba8; }
+.futels-marketing .dd-swatches b {
+  position: absolute; left: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%;
+  box-shadow: 0 0 0 2px #121212; animation: dd-ring 9s var(--ease-out) infinite;
+}
+@keyframes dd-ring { 0%, 28% { transform: translateX(0); } 34%, 61% { transform: translateX(24px); } 67%, 94% { transform: translateX(48px); } 100% { transform: translateX(0); } }
+/* marketing: your result moves up the search list */
+.futels-marketing .dm-search {
+  position: absolute; top: 16px; left: 16px; right: 80px; display: flex; align-items: center; gap: 7px;
+  height: 30px; padding: 0 12px; border-radius: 999px; background: #fff; color: #55545a; font-size: 12px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07); white-space: nowrap; overflow: hidden;
+}
+.futels-marketing .dm-results { position: absolute; top: 60px; left: 16px; right: 16px; margin: 0; padding: 0; list-style: none; }
+.futels-marketing .dm-url { height: 5px; width: 34%; border-radius: 3px; background: #c9c7c1; }
+.futels-marketing .dm-t { height: 6px; width: 72%; border-radius: 3px; background: #dcdad4; }
+.futels-marketing .dm-r1 { top: 0; }
+.futels-marketing .dm-url-you { width: auto; height: auto; background: none; color: #b5492a; font-size: 10.5px; font-weight: 600; line-height: 1; }
+.futels-marketing .dm-you .dm-t { background: #2c2b2f; opacity: 0.75; }
+.futels-marketing .dm-you em { position: absolute; right: 10px; top: 8px; color: #4f7a66; font-style: normal; font-weight: 700; font-size: 14px; opacity: 0; animation: dm-arrow 8s infinite; }
+@keyframes dm-arrow { 0%, 30% { opacity: 0; } 45%, 85% { opacity: 1; } 100% { opacity: 0; } }
+/* run: pick a payment method, pay, done */
+.futels-marketing .dr-card {
+  position: relative; width: 200px; padding: 12px; border-radius: 16px; background: #fff; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 16px 32px -20px rgba(0, 0, 0, 0.35);
+  display: flex; flex-direction: column; gap: 9px;
+}
+.futels-marketing .dr-lock { display: flex; align-items: center; gap: 4px; margin: 0; color: #4f7a66; font-size: 10.5px; font-weight: 600; }
+.futels-marketing .dr-methods { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.futels-marketing .dr-methods span {
+  height: 30px; display: grid; place-items: center; border-radius: 8px; background: #f4f2ed; color: #2c2b2f; font-size: 11px;
+}
+.futels-marketing .dr-methods b {
+  position: absolute; left: 0; top: 0; width: calc((100% - 12px) / 3); height: 30px; border-radius: 8px;
+  box-shadow: 0 0 0 2px #121212; animation: dr-pick 8s var(--ease-out) infinite;
+}
+@keyframes dr-pick {
+  0%, 12% { transform: translateX(0); }
+  17%, 29% { transform: translateX(calc(100% + 6px)); }
+  34%, 46% { transform: translateX(calc(200% + 12px)); }
+  51%, 100% { transform: translateX(0); }
+}
+.futels-marketing .dr-via { margin: -3px 0 0; color: #8a898e; font-size: 10px; text-align: center; }
+.futels-marketing .dr-done span { color: #121212; }
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .db-devices span:first-child { opacity: 1; }
+}
+@media (max-width: 640px) {
+  /* the tab row swipes sideways: fade its right edge so that's obvious */
+  .futels-marketing .fw-tabs { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+}
+/* Futels Web tabs: the selected tab is a glass capsule that glides between tabs (same glass and
+   spring as the top menu's hover). Before the page's script measures the tabs, the selected
+   tab keeps its plain white pill, so nothing jumps. */
+.futels-marketing .fw-tabs { position: relative; isolation: isolate; }
+.futels-marketing .fw-tabs-glass {
+  position: absolute; left: 0; top: 5px; bottom: 5px; z-index: -1;
+  width: var(--tw, 0px); transform: translateX(var(--tx, 0px));
+  border-radius: 999px; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 249, 246, 0.82) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(30, 30, 40, 0.06),
+    0 0 0 1px rgba(20, 20, 30, 0.07),
+    0 1px 2px rgba(20, 20, 30, 0.07),
+    0 8px 20px -10px rgba(20, 20, 30, 0.32);
+  transition:
+    transform 0.46s cubic-bezier(0.2, 0.9, 0.25, 1.05),
+    width 0.46s cubic-bezier(0.2, 0.9, 0.25, 1.05),
+    opacity 0.2s ease;
+}
+.futels-marketing .fw-tabs-glass::after {
+  content: ""; position: absolute; left: 12%; right: 12%; top: 1px; height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+}
+.futels-marketing .fw-tabs[data-glass] .fw-tabs-glass { opacity: 1; }
+.futels-marketing .fw-tabs[data-glass] button[aria-selected="true"] { background: transparent; box-shadow: none; }
+.futels-marketing .fw-tabs button { position: relative; }
+/* hover (mouse only): a lighter glass capsule follows the pointer between tabs and fades out
+   when it leaves the bar; it hides itself over the selected tab, which has its own capsule */
+.futels-marketing .fw-tabs-hover { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .futels-marketing .fw-tabs-hover {
+      display: block; position: absolute; left: 0; top: 5px; bottom: 5px; z-index: -1;
+      width: var(--hw, 0px); transform: translateX(var(--hx, 0px));
+      border-radius: 999px; pointer-events: none; opacity: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(250, 249, 246, 0.5) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(20, 20, 30, 0.05), 0 6px 16px -10px rgba(20, 20, 30, 0.25);
+      transition:
+        transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.05),
+        width 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.05),
+        opacity 0.22s ease;
+    }
+  .futels-marketing .fw-tabs-hover[data-show] { opacity: 1; }
+  .futels-marketing .fw-tabs-hover[data-show][data-on-selected] { opacity: 0; }
+  .futels-marketing .fw-tabs button:hover { color: #121212; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .fw-tabs-hover { transition: opacity 0.15s ease; }
+}
+/* phones: the tab dips a little when pressed */
+@media (hover: none) and (pointer: coarse) {
+  .futels-marketing .fw-tabs button { transition: transform 0.3s var(--ease-out), color 0.25s ease; }
+  .futels-marketing .fw-tabs button:active { transform: scale(0.96); transition-duration: 0.08s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .fw-tabs-glass { transition: opacity 0.15s ease; }
+}
+.futels-marketing .fw-tabs[data-glass] button[aria-selected="true"] { color: var(--fw-accent, #121212); }
+.futels-marketing .fw-explorer .fw-tabs-glass { box-shadow:
+  inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -2px 0 color-mix(in srgb, var(--fw-accent, #121212) 55%, transparent),
+  0 0 0 1px rgba(20, 20, 30, 0.07), 0 1px 2px rgba(20, 20, 30, 0.07), 0 8px 20px -10px rgba(20, 20, 30, 0.32); }
+.futels-marketing .fw-card { overflow: hidden; animation: fw-card-in 0.5s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes fw-card-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.futels-marketing .fw-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--fw-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out);
+}
+.futels-marketing .fw-card-top { align-items: center; margin-bottom: 16px; }
+.futels-marketing .fw-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  background: var(--fw-soft); color: var(--fw-accent);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.4s var(--ease-out);
+}
+.futels-marketing .fw-card .fw-add[aria-pressed="true"] { background: var(--fw-accent); border-color: var(--fw-accent); }
+.futels-marketing .fw-card[data-picked] {
+  background: linear-gradient(180deg, var(--fw-soft), #ffffff 70%);
+  border-color: color-mix(in srgb, var(--fw-accent) 60%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fw-accent) 60%, transparent), 0 22px 44px -30px color-mix(in srgb, var(--fw-accent) 70%, transparent);
+}
+.futels-marketing .fw-card[data-picked]::before { transform: scaleX(1); }
+.futels-marketing .fw-card[data-picked] .fw-icon { background: var(--fw-accent); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .futels-marketing .fw-card:hover::before { transform: scaleX(1); }
+  .futels-marketing .fw-card:hover .fw-icon { background: var(--fw-accent); color: #fff; transform: translateY(-2px) rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .fw-card { animation: none; }
+  .futels-marketing .fw-card:hover .fw-icon { transform: none; }
+}
+/* ===== Futels Web: website speed check (components/speed-check.tsx) ===== */
+.futels-marketing .spd-section {
+  margin: 0 0 clamp(48px, 7vw, 80px); padding: clamp(22px, 3.4vw, 36px); border-radius: 28px;
+  background: linear-gradient(160deg, #f6f4ef, #efece5); border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.futels-marketing .spd-head .fw-section-title { margin-bottom: 6px; }
+.futels-marketing .spd-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.futels-marketing .spd-input { flex: 1 1 260px; background: #fff; }
+.futels-marketing .spd-device { display: inline-flex; gap: 4px; margin: 12px 0 0; padding: 4px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.7); }
+.futels-marketing .spd-device label { position: relative; cursor: pointer; }
+.futels-marketing .spd-device input { position: absolute; opacity: 0; pointer-events: none; }
+.futels-marketing .spd-device span {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px;
+  color: #55545a; font-size: 14px; transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.futels-marketing .spd-device input:checked + span {
+  background: #fff; color: #121212;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(20, 20, 30, 0.07), 0 6px 14px -10px rgba(20, 20, 30, 0.4);
+}
+.futels-marketing .spd-device input:focus-visible + span { outline: 2px solid #121212; outline-offset: 2px; }
+.futels-marketing .spd-wait { margin-top: 18px; }
+.futels-marketing .spd-wait p { margin: 10px 0 0; color: #55545a; font-size: 15px; }
+.futels-marketing .spd-wait-bar { display: block; height: 4px; border-radius: 999px; overflow: hidden; background: rgba(0, 0, 0, 0.07); position: relative; }
+.futels-marketing .spd-wait-bar::after {
+  content: ""; position: absolute; inset: 0; width: 35%; border-radius: inherit; background: #121212;
+  animation: spd-slide 1.4s ease-in-out infinite;
+}
+@keyframes spd-slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+.futels-marketing .spd-result {
+  margin-top: 22px; padding: clamp(20px, 3vw, 30px); border-radius: 24px; background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06); outline: none; animation: fw-panel-in 0.45s var(--ease-out) both;
+}
+.futels-marketing .spd-summary { display: flex; gap: 22px; align-items: center; padding-bottom: 22px; border-bottom: 1px solid rgba(0, 0, 0, 0.07); }
+.futels-marketing .spd-ring { --c: #4f7a66; position: relative; flex: none; width: 104px; height: 104px; }
+.futels-marketing .spd-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.futels-marketing .spd-ring circle { fill: none; stroke-width: 10; }
+.futels-marketing .spd-ring-track { stroke: rgba(0, 0, 0, 0.07); }
+.futels-marketing .spd-ring-fill {
+  stroke: var(--c); stroke-linecap: round; stroke-dasharray: 326.73;
+  stroke-dashoffset: calc(326.73 * (1 - var(--score) / 100));
+  animation: spd-fill 1.1s var(--ease-out) both;
+}
+@keyframes spd-fill { from { stroke-dashoffset: 326.73; } }
+.futels-marketing .spd-ring span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--c); font-size: 32px; font-weight: 600; letter-spacing: -0.02em;
+}
+.futels-marketing .spd-metrics { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.futels-marketing .spd-metric { --c: #4f7a66; padding: 14px 16px; border-radius: 18px; background: #faf9f6; border: 1px solid rgba(0, 0, 0, 0.05); }
+.futels-marketing .spd-metric-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.futels-marketing .spd-metric-name { color: #2c2b2f; font-size: 14.5px; font-weight: 600; }
+.futels-marketing .spd-tag {
+  flex: none; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent);
+}
+.futels-marketing .spd-value { margin: 8px 0 2px; color: #121212; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.futels-marketing .spd-about { margin: 0; color: #6b6a70; font-size: 13.5px; line-height: 1.5; }
+.futels-marketing .spd-field { --c: #4f7a66; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; color: #3c3b40; font-size: 15px; }
+.futels-marketing .spd-tips { margin-top: 24px; }
+.futels-marketing .spd-tips ol { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: tip; display: flex; flex-direction: column; gap: 8px; }
+.futels-marketing .spd-tips li::before {
+  content: counter(tip); position: absolute; left: 14px; top: 11px;
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: #121212; color: #fff; font-size: 12px; font-weight: 600;
+}
+.futels-marketing .spd-tips em { color: #4f7a66; font-style: normal; font-size: 13.5px; font-weight: 600; }
+.futels-marketing .spd-tips > p { margin: 10px 0 0; color: #55545a; }
+.futels-marketing .spd-result .sec-upsell { margin-top: 24px; }
+.futels-marketing .spd-source { margin: 16px 0 0; color: #8a898e; font-size: 13px; }
+@media (max-width: 560px) {
+  .futels-marketing .spd-submit { width: 100%; justify-content: center; }
+  .futels-marketing .spd-summary { gap: 16px; }
+  .futels-marketing .spd-ring { width: 84px; height: 84px; }
+  .futels-marketing .spd-ring span { font-size: 26px; }
+  .futels-marketing .spd-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .spd-ring-fill, .futels-marketing .spd-result { animation: none; }
+  .futels-marketing .spd-wait-bar::after { animation-duration: 3s; }
+}
+.futels-marketing .fw-build-note { border-radius: 22px; }
+/* ===== Futels Web services: the heading and its example share one panel; the last row of cards fills the width ===== */
+.futels-marketing .fw-explorer .fw-panel-head { padding: clamp(22px, 3vw, 36px); border-radius: 30px; background: var(--soft); margin-bottom: 20px; }
+.futels-marketing .fw-explorer .fw-panel-head .fw-group-intro { margin-bottom: 0; font-size: 17px; }
+.futels-marketing .fw-explorer .fw-demo-stage { background: #ffffff; border-color: transparent; }
+@media (min-width: 981px) {
+  .futels-marketing .fw-services { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .futels-marketing .fw-services > * { grid-column: span 2; }
+  /* five cards: three, then two wide ones */
+  .futels-marketing .fw-services > :nth-last-child(2):nth-child(3n + 1),
+    .futels-marketing .fw-services > :nth-last-child(2):nth-child(3n + 1) + * { grid-column: span 3; }
+  /* four cards: two rows of two */
+  .futels-marketing .fw-services:has(> :nth-child(4):last-child) > * { grid-column: span 3; }
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  .futels-marketing .fw-services > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

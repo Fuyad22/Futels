@@ -7,6 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 import { href, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import "@/app/marketing.css";
+import "@/app/marketing-futels-developer.css";
 
 const order = (n: number) => ({ "--d": n }) as CSSProperties;
 type Text = { en: string; bn: string };

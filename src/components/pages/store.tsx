@@ -9,6 +9,7 @@ import { siteUrl } from "@/lib/site-url";
 import { STORE_ORIGIN, storeSiteLink } from "@/lib/store-host";
 import { getAction, isFree, priceLabel, STORE_APPS, type StoreApp, type StorePlatform } from "@/lib/store";
 import "@/app/marketing.css";
+import "@/app/marketing-store.css";
 
 
 // The other Futels apps (Education, AI, Agriculture) are separate apps, so they and files need a

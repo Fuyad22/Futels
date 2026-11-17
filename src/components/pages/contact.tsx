@@ -6,6 +6,7 @@ import { CONTACT_TOPICS, type ContactTopic } from "@/lib/contact-topics";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { SOCIAL_LINKS } from "@/lib/social";
 import "@/app/marketing.css";
+import "@/app/marketing-contact.css";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon, linkedin: LinkedinIcon };
 

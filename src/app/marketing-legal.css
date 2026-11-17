@@ -1,0 +1,22 @@
+/* Styles only the legal page uses. Its component imports this right after marketing.css. */
+.futels-marketing .legal-updated { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.futels-marketing .legal-note { padding: 16px 18px; border-radius: 16px; background: var(--soft); }
+.futels-marketing .legal-table { margin: 8px 0 16px; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 16px; overflow: hidden; }
+.futels-marketing .legal-row {
+  display: grid; grid-template-columns: 1.1fr 2fr 0.9fr; gap: 12px;
+  padding: 12px 16px; font-size: 15px; color: #3c3b40;
+}
+.futels-marketing .legal-row + .legal-row { border-top: 1px solid rgba(0, 0, 0, 0.06); }
+.futels-marketing .legal-head { background: var(--soft); font-size: 13px; font-weight: 600; color: #56555a; }
+@media (max-width: 560px) {
+  .futels-marketing .legal-row { grid-template-columns: 1fr; gap: 2px; }
+  .futels-marketing .legal-head { display: none; }
+}
+/* ===== 404 and error pages ===== */
+.futels-marketing .oops-sec { min-height: 62vh; display: grid; align-items: center; }
+.futels-marketing .oops-code {
+  margin: 0 0 8px; font-family: var(--font-bengali), var(--font-google-sans-code), ui-monospace, monospace; font-size: 14px; color: var(--muted);
+}
+.futels-marketing .oops-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.futels-marketing .oops-links { margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.futels-marketing .oops-links a { color: #3c3b40; text-underline-offset: 4px; }

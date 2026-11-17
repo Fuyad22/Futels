@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import "./marketing.css";
+import "./marketing-legal.css";
 
 export const metadata = { title: "Page not found" };
 

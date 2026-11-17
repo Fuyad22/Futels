@@ -241,9 +241,9 @@ async function journeys(tab) {
   check(sheet.open, "phone: menu doesn't open");
   check(Math.abs(sheet.top - sheet.bar) <= 2, `phone: menu starts at ${sheet.top}px, the bar ends at ${sheet.bar}px`);
   check(await tab.ev(`document.documentElement.style.overflow === 'hidden'`), "phone: page behind the open menu still scrolls");
-  await tab.ev(`document.querySelector('.nav-sheet a[href="/work"]').click()`);
+  await tab.ev(`document.querySelector('.nav-sheet a[href="/store"]').click()`);
   await sleep(1500);
-  check((await tab.ev(`location.pathname`)) === "/work", "phone: menu link doesn't navigate");
+  check((await tab.ev(`location.pathname`)) === "/store", "phone: menu link doesn't navigate");
   check(await tab.ev(`document.querySelector('.nav-sheet').hidden`), "phone: menu stays open after following a link");
 
   // Contact: preselected topic from the link, a server-side check answered in Bangla, and the

@@ -86,8 +86,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         {/* Warns visitors if the site is shown on someone else's domain (a copy). See public/domain-guard.js. */}
         <script src="/domain-guard.js" defer />
-        {/* The page sets its own language on its wrapper; this copies it to <html lang> (see public/html-lang.js). */}
-        <script src="/html-lang.js" defer />
       </body>
     </html>
   );

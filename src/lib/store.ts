@@ -109,7 +109,7 @@ export const STORE_APPS: StoreApp[] = [
   {
     slug: "futels-education",
     name: "Futels Education",
-    platforms: ["web"],
+    platforms: ["android", "web"],
     priceBdt: 0,
     early: true,
     icon: "cap",
@@ -123,8 +123,9 @@ export const STORE_APPS: StoreApp[] = [
       { en: "Collect fees and print receipts", bn: "বেতন তুলুন, রসিদ প্রিন্ট করুন" },
       { en: "Guardians see reports in Bangla, no app needed", bn: "অভিভাবক বাংলায় রিপোর্ট দেখেন, অ্যাপ লাগে না" },
     ],
-    facts: { en: "Runs in your browser, free while in early access", bn: "ব্রাউজারেই চলে, শুরুর সময়ে বিনামূল্যে" },
-    get: { label: { en: "Open Futels Education", bn: "Futels Education খুলুন" }, href: "/futels-education" },
+    facts: { en: "Version 0.1.0 · 45 MB · Android, or in your browser", bn: "সংস্করণ 0.1.0 · 45 MB · অ্যান্ড্রয়েডে, অথবা ব্রাউজারে" },
+    get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: "/updates/futels-education.apk", download: true },
+    more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-education" },
   },
   {
     slug: "futels-security",

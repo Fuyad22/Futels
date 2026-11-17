@@ -9,5 +9,16 @@
       "en": "A fresh new look: a clearer weather card, a bigger leaf-check button, and simple tips for good leaf photos.",
       "bn": "নতুন চেহারা: আবহাওয়া আরও পরিষ্কার, পাতার ছবি দিয়ে রোগ চেনার বড় বোতাম, আর ভালো ছবি তোলার সহজ টিপস।"
     }
+  },
+  "com.futels.education": {
+    "name": "Futels Education",
+    "page": "/futels-education",
+    "files": [
+      "futels-education.apk"
+    ],
+    "notes": {
+      "en": "First Android release: the school and coaching-centre app in a full-screen window. Back button, calls and messages open your phone's own apps, spreadsheets download to the share sheet, and a no-internet screen.",
+      "bn": "প্রথম অ্যান্ড্রয়েড সংস্করণ: স্কুল ও কোচিং সেন্টারের অ্যাপ এখন পূর্ণ পর্দায়। ফোনের ব্যাক বাটন, কল ও মেসেজ ফোনের নিজের অ্যাপে খোলে, স্প্রেডশিট শেয়ার মেনুতে নামে, আর ইন্টারনেট না থাকলে আলাদা পর্দা দেখায়।"
+    }
   }
 }

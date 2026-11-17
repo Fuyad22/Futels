@@ -1,6 +1,29 @@
 {
   "schema": 1,
   "apps": {
+    "com.futels.education": {
+      "name": "Futels Education",
+      "versionName": "0.1.0",
+      "minSdk": 24,
+      "page": "/futels-education",
+      "notes": {
+        "en": "First Android release: the school and coaching-centre app in a full-screen window. Back button, calls and messages open your phone's own apps, spreadsheets download to the share sheet, and a no-internet screen.",
+        "bn": "প্রথম অ্যান্ড্রয়েড সংস্করণ: স্কুল ও কোচিং সেন্টারের অ্যাপ এখন পূর্ণ পর্দায়। ফোনের ব্যাক বাটন, কল ও মেসেজ ফোনের নিজের অ্যাপে খোলে, স্প্রেডশিট শেয়ার মেনুতে নামে, আর ইন্টারনেট না থাকলে আলাদা পর্দা দেখায়।"
+      },
+      "apks": [
+        {
+          "file": "/updates/futels-education.apk",
+          "versionCode": 1,
+          "size": 47322708,
+          "sha256": "457bd7c11e5e392d307d79350b866656a7a009a17c068b6ce9dcb1be68d158e0",
+          "abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ]
+        }
+      ]
+    },
     "com.futels.krishi": {
       "name": "Futels Agriculture",
       "versionName": "0.1.5",

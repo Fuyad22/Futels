@@ -11,7 +11,7 @@ export function TrustPage({ lang }: { lang: Lang }) {
 
 function TrustEn() {
   return (
-    <LegalPage
+    <LegalPage art="trust"
       lang="en"
       eyebrow="Trust"
       title="Trust & security"
@@ -96,7 +96,7 @@ function TrustEn() {
 
 function TrustBn() {
   return (
-    <LegalPage
+    <LegalPage art="trust"
       lang="bn"
       eyebrow="আস্থা"
       title="আস্থা ও নিরাপত্তা"

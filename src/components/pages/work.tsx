@@ -1,4 +1,5 @@
 import { SiteFooter } from "@/components/site-footer";
+import { PageArt } from "@/components/page-art";
 import { SiteNav } from "@/components/site-nav";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
@@ -47,6 +48,7 @@ export function WorkPage({ lang }: { lang: Lang }) {
       <main id="top" className="band band-light legal-sec">
         <div className="wrap">
           <header className="work-head">
+            <PageArt icon="work" color="#c97a22" />
             <p className="eyebrow">{t("Work")}</p>
             <h1 className="legal-title">{t("What we’ve built")}</h1>
             <p className="legal-intro">

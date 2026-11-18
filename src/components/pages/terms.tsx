@@ -8,7 +8,7 @@ export function TermsPage({ lang }: { lang: Lang }) {
 
 function TermsEn() {
   return (
-    <LegalPage
+    <LegalPage art="terms"
       lang="en"
       eyebrow="Legal"
       title="Terms of service"
@@ -106,7 +106,7 @@ function TermsEn() {
 
 function TermsBn() {
   return (
-    <LegalPage
+    <LegalPage art="terms"
       lang="bn"
       eyebrow="আইনি"
       title="ব্যবহারের শর্ত"

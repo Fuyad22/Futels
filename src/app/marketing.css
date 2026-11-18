@@ -1616,3 +1616,21 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .anim-off,
 .futels-marketing .anim-off::before,
 .futels-marketing .anim-off::after { animation-play-state: paused !important; }
+
+/* ===== page art (components/page-art.tsx): the right side of the older page-top panels (Work, News, Contact,
+   policy pages), the icon in the same slow rings as the product pages. The text keeps clear of it. ===== */
+/* (the panel's own rule makes every child position: relative, so this needs the same specificity and more) */
+.futels-marketing .legal-sec .wrap > .work-head > .page-art { position: absolute; right: clamp(16px, 3vw, 48px); top: 50%; translate: 0 -50%; scale: 0.86; }
+.futels-marketing .work-head:has(.page-art) > :not(.page-art) { max-width: min(36em, calc(100% - 300px)); }
+.futels-marketing .page-art-tile {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 150px; height: 150px; border-radius: 40px;
+  background: #ffffff; color: var(--pc);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 34px 50px -26px rgba(20, 20, 30, 0.45);
+  animation: sec-float 6s ease-in-out infinite;
+}
+.futels-marketing .page-art-tile svg { width: 68px; height: 68px; }
+@media (max-width: 960px) {
+  .futels-marketing .legal-sec .wrap > .work-head > .page-art { display: none; }
+  .futels-marketing .work-head:has(.page-art) > :not(.page-art) { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .futels-marketing .page-art-tile { animation: none; } }

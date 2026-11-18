@@ -8,7 +8,7 @@ export function FutelsShieldPrivacyPage({ lang }: { lang: Lang }) {
 
 function PrivacyEn() {
   return (
-    <LegalPage
+    <LegalPage art="privacy"
       lang="en"
       eyebrow="Futels Shield"
       title="Futels Shield privacy policy"
@@ -93,7 +93,7 @@ function PrivacyEn() {
 
 function PrivacyBn() {
   return (
-    <LegalPage
+    <LegalPage art="privacy"
       lang="bn"
       eyebrow="Futels Shield"
       title="Futels Shield-এর গোপনীয়তা নীতি"

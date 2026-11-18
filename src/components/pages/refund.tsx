@@ -8,7 +8,7 @@ export function RefundPage({ lang }: { lang: Lang }) {
 
 function RefundEn() {
   return (
-    <LegalPage
+    <LegalPage art="refund"
       lang="en"
       eyebrow="Legal"
       title="Refund and cancellation policy"
@@ -93,7 +93,7 @@ function RefundEn() {
 
 function RefundBn() {
   return (
-    <LegalPage
+    <LegalPage art="refund"
       lang="bn"
       eyebrow="আইনি"
       title="টাকা ফেরত ও বাতিলের নিয়ম"

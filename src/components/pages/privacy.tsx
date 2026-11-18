@@ -8,7 +8,7 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
 
 function PrivacyEn() {
   return (
-    <LegalPage
+    <LegalPage art="privacy"
       lang="en"
       eyebrow="Legal"
       title="Privacy policy"
@@ -155,7 +155,7 @@ function PrivacyEn() {
 
 function PrivacyBn() {
   return (
-    <LegalPage
+    <LegalPage art="privacy"
       lang="bn"
       eyebrow="আইনি"
       title="গোপনীয়তা নীতি"

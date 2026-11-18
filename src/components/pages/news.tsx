@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageArt } from "@/components/page-art";
 import { NewsSignup } from "@/components/news-signup";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -26,6 +27,7 @@ export function NewsListPage({ lang }: { lang: Lang }) {
       <main id="top" className="band band-light legal-sec">
         <div className="wrap">
           <header className="work-head">
+            <PageArt icon="news" color="#5c7c6e" />
             <p className="eyebrow">{t("News")}</p>
             <h1 className="legal-title">{t("What’s new at Futels.")}</h1>
             <p className="legal-intro">{t("Launches, updates and plans from Futels Technology, newest first.")}</p>

@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/contact-form";
+import { PageArt } from "@/components/page-art";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -27,6 +28,7 @@ export function ContactPage({ lang, defaultTopic, services = [] }: { lang: Lang;
       <main id="top" className="band band-light legal-sec">
         <div className="wrap">
           <header className="work-head">
+            <PageArt icon="contact" color="#e1512b" />
             <p className="eyebrow">{t("Contact")}</p>
             <h1 className="legal-title">{t("Talk to us.")}</h1>
             <p className="legal-intro">

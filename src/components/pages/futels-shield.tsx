@@ -6,6 +6,14 @@ import { href } from "@/lib/i18n";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-shield.css";
 
+/** One line icon per feature card: message check, blocked call, phone check, on your phone only. */
+const FEATURE_ICONS = [
+  <><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7.5L7 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z" /><path d="m8.8 11 2.2 2.2 4.2-4.2" /></>,
+  <><path d="M6.6 4.5h2.6l1.4 3.6-1.8 1.2a9.5 9.5 0 0 0 5.9 5.9l1.2-1.8 3.6 1.4v2.6a1.8 1.8 0 0 1-1.9 1.8A15.2 15.2 0 0 1 4.8 6.4a1.8 1.8 0 0 1 1.8-1.9z" /><path d="m15 4.5 4.5 4.5M19.5 4.5 15 9" /></>,
+  <><rect x="6.5" y="3" width="11" height="18" rx="2.5" /><path d="M10.5 18h3M9.5 10.5l1.8 1.8 3.2-3.3" /></>,
+  <><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5" /></>,
+];
+
 /** Futels Shield: what the Android app does and where to get it, in Bangla (/futels-shield) or English (/en/futels-shield). */
 export function FutelsShieldPage({ lang }: { lang: Lang }) {
   const bn = lang === "bn";
@@ -66,9 +74,15 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
             </figure>
           </header>
 
-          <div className="work-grid">
-            {cards.map(([title, text]) => (
+          {/* Four features, two by two, each with its own icon (a row of three left the fourth alone). */}
+          <div className="work-grid shield-features">
+            {cards.map(([title, text], i) => (
               <article key={title} className="work-card">
+                <span className="shield-feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    {FEATURE_ICONS[i]}
+                  </svg>
+                </span>
                 <h2 className="work-name">{title}</h2>
                 <p className="work-summary">{text}</p>
               </article>

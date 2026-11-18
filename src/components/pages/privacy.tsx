@@ -12,7 +12,7 @@ function PrivacyEn() {
       lang="en"
       eyebrow="Legal"
       title="Privacy policy"
-      updated="13 November 2026"
+      updated="18 November 2026"
       intro="What Futels collects, why we collect it, and what you can ask us to do with it. In plain English."
     >
       <h2>Who we are</h2>
@@ -64,7 +64,7 @@ function PrivacyEn() {
       </p>
 
       <h2>Cookies</h2>
-      <p>We only use cookies that the service needs to work. No advertising, analytics or tracking cookies.</p>
+      <p>We use the cookies the service needs to work, and Google Analytics cookies to count visits and see which pages are used (through Google Tag Manager). No advertising cookies. You can block Google Analytics with your browser&rsquo;s settings or Google&rsquo;s opt-out add-on, and the site still works.</p>
       <div className="legal-table" role="table" aria-label="Cookies">
         <div role="row" className="legal-row legal-head">
           <span role="columnheader">Cookie</span>
@@ -86,6 +86,11 @@ function PrivacyEn() {
           <span role="cell">Keeps you logged in, on Clerk&rsquo;s sign-in address for Futels</span>
           <span role="cell">Until you log out</span>
         </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">_ga, _ga_*</span>
+          <span role="cell">Counts visits without telling us who you are (set by Google Analytics)</span>
+          <span role="cell">Up to 2 years</span>
+        </div>
       </div>
 
       <h2>How we use your data</h2>
@@ -105,6 +110,7 @@ function PrivacyEn() {
       <p>We use a small number of providers, each only for its own job:</p>
       <ul>
         <li><strong>Vercel</strong>: hosts the website and app.</li>
+        <li><strong>Google Analytics</strong> (through Google Tag Manager): visit counts and which pages are used.</li>
         <li><strong>Clerk</strong>: runs sign-in and stores your account.</li>
         <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form, the early-access list and the news email list.</li>
         <li><strong>Resend</strong>: delivers our notification and news emails.</li>
@@ -153,7 +159,7 @@ function PrivacyBn() {
       lang="bn"
       eyebrow="আইনি"
       title="গোপনীয়তা নীতি"
-      updated="১৩ নভেম্বর ২০২৬"
+      updated="১৮ নভেম্বর ২০২৬"
       intro="Futels কী তথ্য নেয়, কেন নেয়, আর সেই তথ্য নিয়ে আপনি আমাদের কী করতে বলতে পারেন। সহজ ভাষায়।"
       translatedFrom="/privacy"
     >
@@ -203,7 +209,7 @@ function PrivacyBn() {
       </p>
 
       <h2>কুকি</h2>
-      <p>আমরা শুধু সেই কুকি ব্যবহার করি যা সেবা চালাতে দরকার। কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং কুকি নেই।</p>
+      <p>সেবা চালাতে যে কুকি দরকার সেগুলো ব্যবহার করি। আর কতজন সাইটে আসে, কোন পেজ বেশি দেখা হয় তা জানতে Google Analytics-এর কুকি ব্যবহার করি (Google Tag Manager দিয়ে)। বিজ্ঞাপনের কোনো কুকি নেই। ব্রাউজারের সেটিং বা Google-এর opt-out অ্যাড-অন দিয়ে Google Analytics বন্ধ রাখতে পারেন, তাতেও সাইট ঠিকমতো চলবে।</p>
       <div className="legal-table" role="table" aria-label="কুকি">
         <div role="row" className="legal-row legal-head">
           <span role="columnheader">কুকি</span>
@@ -225,6 +231,11 @@ function PrivacyBn() {
           <span role="cell">Futels-এর জন্য Clerk-এর সাইন-ইন ঠিকানায় আপনাকে লগইন রাখে</span>
           <span role="cell">লগআউট পর্যন্ত</span>
         </div>
+        <div role="row" className="legal-row">
+          <span role="cell" className="mono">_ga, _ga_*</span>
+          <span role="cell">আপনি কে তা না জানিয়ে কতবার সাইটে আসা হলো গোনে (Google Analytics রাখে)</span>
+          <span role="cell">সর্বোচ্চ ২ বছর</span>
+        </div>
       </div>
 
       <h2>আমরা আপনার তথ্য কীভাবে ব্যবহার করি</h2>
@@ -241,6 +252,7 @@ function PrivacyBn() {
       <p>আমরা অল্প কয়েকটি সেবাদাতা ব্যবহার করি, প্রত্যেকে শুধু নিজের কাজের জন্য:</p>
       <ul>
         <li><strong>Vercel</strong>: ওয়েবসাইট ও অ্যাপ হোস্ট করে।</li>
+        <li><strong>Google Analytics</strong> (Google Tag Manager দিয়ে): কতজন আসে আর কোন পেজ দেখা হয়।</li>
         <li><strong>Clerk</strong>: সাইন-ইন চালায় ও আপনার অ্যাকাউন্ট রাখে।</li>
         <li><strong>MongoDB Atlas</strong>: আপনার অনুরোধ, যোগাযোগ ফর্মের বার্তা, আর্লি অ্যাক্সেস তালিকা আর নিউজ ইমেইল তালিকা রাখে।</li>
         <li><strong>Resend</strong>: আমাদের নোটিফিকেশন ও নিউজ ইমেইল পৌঁছে দেয়।</li>

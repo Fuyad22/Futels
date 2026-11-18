@@ -11,7 +11,7 @@ export function AuthSkeleton({ fields = 2 }: { fields?: number }) {
       <div
         role="status"
         aria-label="Loading"
-        className="auth-skel w-full max-w-[25rem] rounded-2xl border border-line bg-white p-8 shadow-[0_1px_3px_rgba(0,0,0,0.05)]"
+        className="auth-skel w-full max-w-[26rem] rounded-[28px] bg-white p-8 sm:p-10 shadow-[0_1px_2px_rgba(20,20,30,0.04),0_28px_56px_-30px_rgba(20,20,30,0.3)]"
       >
         <div className={`${bar} mx-auto h-6 w-40`} />
         <div className={`${bar} mx-auto mt-3 h-4 w-56`} />

@@ -9,7 +9,7 @@ export const isFileDestination = (destination: string) => destination.startsWith
  */
 export function DownloadStarted({ file }: { file: string }) {
   return (
-    <div className="w-full max-w-[25rem] rounded-2xl border border-line bg-white p-8 text-center shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+    <div className="w-full max-w-[26rem] rounded-[28px] bg-white text-center p-8 sm:p-10 shadow-[0_1px_2px_rgba(20,20,30,0.04),0_28px_56px_-30px_rgba(20,20,30,0.3)]">
       <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M5 12.5l4.5 4.5L19 7.5" />

@@ -16,9 +16,9 @@ type Job = { kind: "email"; email: string } | { kind: "google" };
 type Err = { code?: string; longMessage?: string; message?: string } | null;
 
 const input =
-  "h-11 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/10";
+  "h-12 w-full rounded-xl border border-line bg-white px-4 text-[15px] text-ink outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/10";
 const primary =
-  "h-11 w-full rounded-xl bg-ink px-4 text-[15px] font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60";
+  "h-12 w-full rounded-full bg-ink px-4 text-[15px] font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60";
 const linkBtn = "text-muted underline-offset-4 hover:text-ink hover:underline";
 
 function GoogleMark() {
@@ -250,7 +250,7 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
   if (downloading) return <DownloadStarted file={destination} />;
   if (already) {
     return (
-      <div className="w-full max-w-[25rem] rounded-2xl border border-line bg-white p-8 text-center shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+      <div className="w-full max-w-[26rem] rounded-[28px] bg-white p-8 sm:p-10 shadow-[0_1px_2px_rgba(20,20,30,0.04),0_28px_56px_-30px_rgba(20,20,30,0.3)] text-center">
         <h1 className="text-[22px] font-semibold tracking-tight text-ink">You’re signed in</h1>
         <p className="mt-1.5 text-[14px] leading-relaxed text-muted">Opening your page…</p>
         <a href={destination} className="mt-6 flex h-11 w-full items-center justify-center rounded-xl bg-ink px-4 text-[15px] font-medium text-white transition hover:opacity-90">
@@ -261,8 +261,8 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
   }
 
   return (
-    <div className="w-full max-w-[25rem] rounded-2xl border border-line bg-white p-8 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
-      <h1 className="text-center text-[22px] font-semibold tracking-tight text-ink">{title}</h1>
+    <div className="w-full max-w-[26rem] rounded-[28px] bg-white p-8 sm:p-10 shadow-[0_1px_2px_rgba(20,20,30,0.04),0_28px_56px_-30px_rgba(20,20,30,0.3)]">
+      <h1 className="text-center text-[24px] font-semibold tracking-tight text-ink">{title}</h1>
       <p className="mt-1.5 text-center text-[14px] leading-relaxed text-muted">{sub}</p>
 
       {step === "choose" ? (
@@ -271,7 +271,7 @@ export function FastLogin({ destination, mode = "login" }: { destination: string
             type="button"
             onClick={chooseGoogle}
             disabled={busy}
-            className="mt-7 flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-line bg-white text-[15px] font-medium text-ink transition hover:bg-paper disabled:opacity-60"
+            className="mt-7 flex h-12 w-full items-center justify-center gap-2.5 rounded-full border border-line bg-white text-[15px] font-medium text-ink transition hover:bg-paper disabled:opacity-60"
           >
             <GoogleMark />
             Continue with Google

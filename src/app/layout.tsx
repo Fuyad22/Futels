@@ -74,6 +74,8 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+const GTM_ID = "GTM-NLXBRWM7";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -81,6 +83,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${googleSansFlex.variable} ${googleSans.variable} ${googleSansCode.variable} ${tiroBangla.variable}`}
     >
+      <head>
+        {/* Google Tag Manager (container GTM-NLXBRWM7): Google Analytics and Search Console verification run through it.
+            The first line starts GTM's page-view event; the file loads without holding up the page. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});`,
+          }}
+        />
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+      </head>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         {/* Clerk is added only where sign-in UI is shown (components/clerk-root.tsx). */}
         {children}

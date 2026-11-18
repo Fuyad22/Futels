@@ -13,6 +13,11 @@ const dev = process.env.NODE_ENV === "development";
 const clerkDev = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith("pk_test") || dev;
 const clerk = ["https://clerk.futels.com", ...(clerkDev ? ["https://*.clerk.accounts.dev"] : [])].join(" ");
 
+// Google Tag Manager and the Google Analytics tag it loads (see src/app/layout.tsx).
+const googleScripts = "https://www.googletagmanager.com";
+const googleConnect = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
+const googleImages = "https://www.googletagmanager.com https://*.google-analytics.com";
+
 const common = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
@@ -30,18 +35,18 @@ export function contentSecurityPolicy(inlineScriptHashes?: string[]): string {
   if (inlineScriptHashes) {
     return [
       "default-src 'self'",
-      `script-src 'self' ${inlineScriptHashes.join(" ")}`,
-      "img-src 'self' data: blob:",
-      "connect-src 'self' https://formspree.io", // the contact form's copy goes to Formspree from the browser
+      `script-src 'self' ${googleScripts} ${inlineScriptHashes.join(" ")}`,
+      `img-src 'self' data: blob: ${googleImages}`,
+      `connect-src 'self' https://formspree.io ${googleConnect}`, // Formspree: the contact form's copy, sent from the browser
       "frame-src 'none'",
       ...common,
     ].join("; ");
   }
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline' ${clerk} https://cdn.protect.clerk.com https://challenges.cloudflare.com${dev ? " 'unsafe-eval'" : ""}`,
-    "img-src 'self' data: blob: https://img.clerk.com",
-    `connect-src 'self' ${clerk} https://clerk-telemetry.com https://*.protect.clerk.com https://*.protect.clerk.com:* https://formspree.io${dev ? " ws:" : ""}`,
+    `script-src 'self' 'unsafe-inline' ${clerk} https://cdn.protect.clerk.com https://challenges.cloudflare.com ${googleScripts}${dev ? " 'unsafe-eval'" : ""}`,
+    `img-src 'self' data: blob: https://img.clerk.com ${googleImages}`,
+    `connect-src 'self' ${clerk} https://clerk-telemetry.com https://*.protect.clerk.com https://*.protect.clerk.com:* https://formspree.io ${googleConnect}${dev ? " ws:" : ""}`,
     "frame-src https://challenges.cloudflare.com",
     ...common,
   ].join("; ");

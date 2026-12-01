@@ -8,6 +8,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Turnstile } from "@/components/turnstile";
 import { createApprovalRequestAction } from "@/lib/actions";
 import { requireUser } from "@/lib/auth/session";
 import { PRIVATE_PAGE } from "@/lib/seo";
@@ -111,6 +112,8 @@ export default async function NewRequestPage() {
               />
             </div>
           </div>
+
+          <Turnstile />
 
           <div className="mt-2 flex items-center gap-3">
             <SubmitButton pendingLabel="Sending…">Send for approval</SubmitButton>

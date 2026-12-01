@@ -35,10 +35,10 @@ export function contentSecurityPolicy(inlineScriptHashes?: string[]): string {
   if (inlineScriptHashes) {
     return [
       "default-src 'self'",
-      `script-src 'self' ${googleScripts} ${inlineScriptHashes.join(" ")}`,
+      `script-src 'self' https://challenges.cloudflare.com ${googleScripts} ${inlineScriptHashes.join(" ")}`, // Cloudflare: the forms' Turnstile check
       `img-src 'self' data: blob: ${googleImages}`,
       `connect-src 'self' https://formspree.io ${googleConnect}`, // Formspree: the contact form's copy, sent from the browser
-      "frame-src 'none'",
+      "frame-src https://challenges.cloudflare.com",
       ...common,
     ].join("; ");
   }

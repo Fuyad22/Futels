@@ -569,6 +569,7 @@ export const BN: Record<string, string> = {
 
   // ---- form messages (from the server actions)
   "Too many tries. Please wait a minute and try again.": "অনেকবার চেষ্টা হয়ে গেছে। এক মিনিট পরে আবার চেষ্টা করুন।",
+  "Please complete the verification and try again.": "যাচাইটা সম্পন্ন করে আবার চেষ্টা করুন।",
   "That email doesn't look right. Mind checking it?": "ইমেইলটা ঠিক মনে হচ্ছে না। একবার দেখে নেবেন?",
   "Something went wrong on our side. Please try again, or email support@futels.tech.": "আমাদের দিকে একটা সমস্যা হয়েছে। আবার চেষ্টা করুন, অথবা support@futels.tech-এ ইমেইল করুন।",
   "Too many messages. Please wait a minute and try again.": "অনেক বার্তা পাঠানো হয়ে গেছে। এক মিনিট পরে আবার চেষ্টা করুন।",

@@ -8,6 +8,7 @@ import { getClientIp } from "./request-ip";
 import { isRateLimited } from "./rate-limit";
 import { siteUrl } from "./site-url";
 import { translator } from "./i18n";
+import { verifyTurnstile } from "./turnstile";
 
 export type NewsSignupState =
   | { status: "idle" }
@@ -43,6 +44,9 @@ export async function subscribeNewsAction(_previous: NewsSignupState, formData: 
 
   // Hidden honeypot field: people never see it, form-filling bots do.
   if (formData.get("company")) return { status: "sent", emailed: true };
+  if (!(await verifyTurnstile(formData, ip))) {
+    return { status: "error", message: t("Please complete the verification and try again.") };
+  }
 
   const parsed = emailSchema.safeParse(formData.get("email"));
   if (!parsed.success) return { status: "error", message: t("That email doesn't look right. Mind checking it?") };

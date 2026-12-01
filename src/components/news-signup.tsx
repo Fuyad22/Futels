@@ -3,6 +3,7 @@
 import { useActionState, useEffect } from "react";
 import { subscribeNewsAction, type NewsSignupState } from "@/lib/news-actions";
 import type { Lang } from "@/lib/i18n-paths";
+import { Turnstile } from "@/components/turnstile";
 
 const INITIAL_STATE: NewsSignupState = { status: "idle" };
 
@@ -62,6 +63,7 @@ export function NewsSignup({ lang = "en" }: { lang?: Lang }) {
               required
             />
             <input type="text" name="company" className="signup-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <Turnstile appearance="interaction-only" size="flexible" style={{ flexBasis: "100%", order: 1 }} />
             <button type="submit" className="pill pill-dark" disabled={pending}>
               {pending ? text.joining : text.join}
             </button>

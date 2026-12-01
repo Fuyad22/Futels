@@ -21,15 +21,21 @@ import { addToWaitlist } from "./waitlist";
 import { saveInquiry } from "./inquiries";
 import { CONTACT_TOPICS, FORMSPREE_ENDPOINT, isContactTopic, type ContactTopic } from "./contact-topics";
 import { translator } from "./i18n";
+import { verifyTurnstile } from "./turnstile";
 
 const ACTION_LIMIT = 20;
 const ACTION_WINDOW_MS = 60_000;
+const CAPTCHA_FAILED = "Please complete the verification and try again.";
 
 async function assertNotRateLimited(scope: string) {
   const ip = await getClientIp();
   if (isRateLimited(`${scope}:${ip}`, ACTION_LIMIT, ACTION_WINDOW_MS)) {
     throw new Error("Too many requests. Please try again in a minute.");
   }
+}
+
+async function assertPassedCaptcha(formData: FormData) {
+  if (!(await verifyTurnstile(formData, await getClientIp()))) throw new Error(CAPTCHA_FAILED);
 }
 
 const newRequestSchema = z.object({
@@ -50,6 +56,7 @@ export async function createApprovalRequestAction(formData: FormData) {
   const user = await requireUser();
   if (!APPROVALS_LIVE) throw new Error("Client approvals isn't available yet.");
   await assertNotRateLimited("create-request");
+  await assertPassedCaptcha(formData);
 
   const parsed = newRequestSchema.safeParse({
     clientName: formData.get("clientName"),
@@ -82,6 +89,7 @@ export async function createApprovalRequestAction(formData: FormData) {
 
 export async function approveRequestAction(formData: FormData) {
   await assertNotRateLimited("approve-request");
+  await assertPassedCaptcha(formData);
 
   const parsed = tokenActionSchema
     .pick({ token: true, clientNote: true })
@@ -149,6 +157,7 @@ export async function approveRequestAction(formData: FormData) {
 
 export async function requestChangesAction(formData: FormData) {
   await assertNotRateLimited("request-changes");
+  await assertPassedCaptcha(formData);
 
   const parsed = tokenActionSchema.safeParse({
     token: formData.get("token"),
@@ -197,6 +206,7 @@ export async function joinWaitlistAction(
 
   // Hidden honeypot field: people never see it, form-filling bots do.
   if (formData.get("company")) return { status: "joined" };
+  if (!(await verifyTurnstile(formData, ip))) return { status: "error", message: t(CAPTCHA_FAILED) };
 
   const parsed = waitlistEmailSchema.safeParse(formData.get("email"));
   if (!parsed.success) {
@@ -300,6 +310,7 @@ export async function sendContactAction(_previous: ContactState, formData: FormD
 
   // Hidden honeypot field: people never see it, form-filling bots do.
   if (formData.get("website")) return { status: "sent" };
+  if (!(await verifyTurnstile(formData, ip))) return fail(CAPTCHA_FAILED);
 
   const parsed = contactSchema.safeParse(values);
   if (!parsed.success) {

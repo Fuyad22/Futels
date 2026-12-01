@@ -5,6 +5,7 @@ import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { sendContactAction, type ContactState } from "@/lib/actions";
 import { CONTACT_TOPICS, FORMSPREE_ENDPOINT, isContactTopic, type ContactTopic } from "@/lib/contact-topics";
 import type { Lang } from "@/lib/i18n-paths";
+import { Turnstile } from "@/components/turnstile";
 
 const INITIAL_STATE: ContactState = { status: "idle" };
 const SUPPORT_EMAIL = "support@futels.tech";
@@ -134,6 +135,8 @@ export function ContactForm({ defaultTopic, defaultMessage, lang, labels }: { de
         />
       </div>
       <input type="text" name="website" className="signup-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+      <Turnstile appearance="interaction-only" />
 
       {state.status === "error" && <p className="contact-error" role="alert">{state.message}</p>}
 

@@ -4,8 +4,10 @@ import { useActionState, useEffect } from "react";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
 import { joinWaitlistAction, type WaitlistState } from "@/lib/actions";
 import type { Lang } from "@/lib/i18n-paths";
+import { Turnstile } from "@/components/turnstile";
 
 const INITIAL_STATE: WaitlistState = { status: "idle" };
+const CAPTCHA_STYLE = { flexBasis: "100%", display: "flex", justifyContent: "center", order: 1 };
 
 // Its few words in both languages, so this client component needs no dictionary.
 const TEXT = {
@@ -47,6 +49,7 @@ export function SignupForm({ lang = "en" }: { lang?: Lang }) {
         required
       />
       <input type="text" name="company" className="signup-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <Turnstile theme="dark" appearance="interaction-only" style={CAPTCHA_STYLE} />
       <button type="submit" className="cta-btn" data-magnetic disabled={pending}>
         {pending ? text.joining : text.join}
         <ArrowRightIcon />

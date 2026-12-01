@@ -3,6 +3,7 @@ import { Wordmark } from "@/components/logo";
 import { CheckIcon, FileIcon, LockIcon } from "@/components/icons";
 import { Textarea } from "@/components/ui/textarea";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { Turnstile } from "@/components/turnstile";
 import { getApprovalRequestByToken } from "@/lib/data";
 import { approveRequestAction, requestChangesAction } from "@/lib/actions";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
@@ -71,6 +72,8 @@ export default async function ClientApprovalPage({
                 placeholder="Anything you'd like changed?"
               />
             </div>
+
+            <Turnstile className="mt-4" size="flexible" />
 
             <div className="mt-5 flex flex-col gap-3.5">
               <SubmitButton

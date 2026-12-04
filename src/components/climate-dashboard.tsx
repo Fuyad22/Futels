@@ -1,0 +1,559 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import type { ClimateCopy } from "@/lib/climate/copy";
+import { DISTRICTS, DIVISIONS, type District } from "@/lib/climate/districts";
+import { levelOf, type AlertKind } from "@/lib/climate/levels";
+import { DISTRICT_PATHS, MAP, project } from "@/lib/climate/map-paths";
+import type { ClimateData, DayForecast, DistrictClimate } from "@/lib/climate/types";
+import type { Lang } from "@/lib/i18n-paths";
+
+// Futels Climate: the forecast for all 64 districts (from /api/climate, cached for half an hour) on a district
+// map, with the chosen district's week, the day's extremes, a few alerts and a searchable table.
+
+type Metric = "high" | "low" | "rain" | "now";
+type Condition = keyof ClimateCopy["conditions"];
+const STORE_KEY = "futels-climate-district";
+const subscribeNothing = () => () => {};
+function readSaved(): string | null {
+  try {
+    const key = localStorage.getItem(STORE_KEY);
+    return key && DISTRICTS.some((d) => d.key === key) ? key : null;
+  } catch {
+    return null; // private mode or blocked storage: start with Dhaka
+  }
+}
+
+/** The MET Norway symbol, in the few kinds the page draws. */
+function conditionOf(symbol: string): Condition {
+  if (symbol.includes("thunder")) return "thunder";
+  if (symbol.startsWith("heavy")) return "heavyrain";
+  if (symbol.startsWith("light") && /rain|sleet|snow/.test(symbol)) return "lightrain";
+  if (/rain|sleet|snow/.test(symbol)) return "rain";
+  if (symbol.startsWith("fog")) return "fog";
+  if (symbol.startsWith("cloudy")) return "cloudy";
+  if (symbol.startsWith("partlycloudy") || symbol.startsWith("fair")) return "partly";
+  return "clear";
+}
+
+// Colour scales. Temperatures use one fixed scale all year, so a colour always means the same heat.
+const TEMP_STOPS: [number, string][] = [
+  [6, "#2f5d9e"], [12, "#4f8fc9"], [17, "#87c1d9"], [21, "#b9e0cf"], [25, "#f3e3a1"], [29, "#f6bd6a"],
+  [33, "#ef8a48"], [37, "#de5436"], [41, "#a82a2a"],
+];
+const RAIN_STOPS: [number, string][] = [[0, "#eef1f3"], [1, "#d3e6f5"], [10, "#9ac6ea"], [30, "#5799d3"], [60, "#2b66ab"], [100, "#1b3f78"]];
+
+function mix(a: string, b: string, t: number): string {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(",")})`;
+}
+function scale(stops: [number, string][], v: number): string {
+  if (v <= stops[0][0]) return stops[0][1];
+  for (let i = 1; i < stops.length; i++) {
+    if (v <= stops[i][0]) return mix(stops[i - 1][1], stops[i][1], (v - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]));
+  }
+  return stops[stops.length - 1][1];
+}
+
+/**
+ * Temperatures on the map: the colours keep their meaning (blue cold, orange hot), but when the whole country is
+ * within a few degrees (most of winter) the differences are stretched around the middle so they still show.
+ * The legend under the map gives the real numbers.
+ */
+function tempScale(values: number[]): { colour: (v: number) => string; lo: number; hi: number } {
+  if (!values.length) return { colour: (v) => scale(TEMP_STOPS, v), lo: 6, hi: 41 };
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const mid = (lo + hi) / 2;
+  const stretch = Math.min(3, Math.max(1, 12 / Math.max(hi - lo, 0.1)));
+  return { colour: (v) => scale(TEMP_STOPS, mid + (v - mid) * stretch), lo, hi };
+}
+
+const rain3 = (d: DistrictClimate) => d.days.slice(0, 3).reduce((sum, day) => sum + day.rain, 0);
+
+function valueOf(d: DistrictClimate | undefined, metric: Metric, dayIndex: number): number | null {
+  if (!d) return null;
+  if (metric === "now") return d.now.temp;
+  if (metric === "rain") return d.days[dayIndex]?.rain ?? null;
+  const day = d.days[dayIndex];
+  return day ? (metric === "high" ? day.max : day.min) : null;
+}
+
+/** "৫ ডিসেম্বর, রাত ২:০৭" / "5 December, 2:07 am", in Bangladesh time. */
+function whenText(iso: string, lang: Lang, locale: string): string {
+  const at = new Date(iso);
+  const date = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "Asia/Dhaka" }).format(at);
+  const local = new Date(at.getTime() + 6 * 3600_000);
+  const h = local.getUTCHours(), m = local.getUTCMinutes();
+  const h12 = h % 12 || 12;
+  const f = (n: number, pad = false) => new Intl.NumberFormat(locale, { minimumIntegerDigits: pad ? 2 : 1, useGrouping: false }).format(n);
+  if (lang === "en") return `${date}, ${h12}:${f(m, true)} ${h < 12 ? "am" : "pm"}`;
+  const part = h < 4 ? "রাত" : h < 6 ? "ভোর" : h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 18 ? "বিকেল" : h < 20 ? "সন্ধ্যা" : "রাত";
+  return `${date}, ${part} ${f(h12)}:${f(m, true)}`;
+}
+
+export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy }) {
+  const locale = lang === "bn" ? "bn-BD" : "en-GB";
+  const [data, setData] = useState<ClimateData | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [metric, setMetric] = useState<Metric>("high");
+  const [dayIndex, setDayIndex] = useState(0);
+  // The district chosen last time on this device (read after the page has loaded, so the built page matches).
+  const saved = useSyncExternalStore(subscribeNothing, readSaved, () => null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const selected = picked ?? saved ?? "dhaka";
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<{ by: keyof ClimateCopy["columns"]; desc: boolean }>({ by: "district", desc: false });
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  const fetchData = useCallback(() => {
+    fetch("/api/climate")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((json: ClimateData) => setData(json))
+      .catch(() => setFailed(true));
+  }, []);
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+  const retry = () => {
+    setFailed(false);
+    fetchData();
+  };
+
+  const choose = (key: string, scroll = false) => {
+    setPicked(key);
+    try {
+      localStorage.setItem(STORE_KEY, key);
+    } catch {
+      /* not saved; fine */
+    }
+    if (scroll) detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const num = useMemo(() => {
+    const f0 = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+    return (n: number) => f0.format(Math.round(n));
+  }, [locale]);
+  const byKey = useMemo(() => new Map((data?.districts ?? []).map((d) => [d.key, d])), [data]);
+  const name = (d: District) => (lang === "bn" ? d.bn : d.en);
+
+  // The first forecast day may be tomorrow (late in the evening), so days are named from their dates.
+  const dhakaToday = data ? new Date(Date.parse(data.fetchedAt) + 6 * 3600_000).toISOString().slice(0, 10) : "";
+  const dayName = (date: string) => {
+    if (date === dhakaToday) return copy.today;
+    const next = new Date(Date.parse(`${dhakaToday}T00:00:00Z`) + 86400_000).toISOString().slice(0, 10);
+    if (date === next) return copy.tomorrow;
+    return new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+  };
+  const shortDay = (date: string) =>
+    date === dhakaToday ? copy.today : new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+  const sample = data?.districts[0];
+  const dayTabs = sample ? sample.days.slice(0, 3) : [];
+
+  const temps = useMemo(
+    () => tempScale((data?.districts ?? []).map((d) => valueOf(d, metric, dayIndex)).filter((v): v is number => v !== null)),
+    [data, metric, dayIndex],
+  );
+  const colourOf = (key: string) => {
+    const v = valueOf(byKey.get(key), metric, dayIndex);
+    if (v === null) return "#e4e2de";
+    return metric === "rain" ? scale(RAIN_STOPS, v) : temps.colour(v);
+  };
+  const unit = metric === "rain" ? copy.unitMm : copy.unitC;
+  const metricLabel = copy.metrics[metric];
+
+  // The day's extremes across the country.
+  const highlights = useMemo(() => {
+    if (!data?.districts.length) return null;
+    const list = data.districts.filter((d) => d.days.length);
+    const pick = (score: (d: DistrictClimate) => number) => list.reduce((best, d) => (score(d) > score(best) ? d : best));
+    const hottest = pick((d) => d.days[0].max);
+    const coolest = pick((d) => -d.days[0].min);
+    const wettest = pick(rain3);
+    const windiest = pick((d) => d.days[0].wind);
+    return { hottest, coolest, wettest, windiest };
+  }, [data]);
+
+  // Alerts: Futels' levels over the next 3 days, the strongest day per district and kind.
+  const alerts = useMemo(() => {
+    const out: { kind: AlertKind; level: number; items: { key: string; value: number; date: string }[] }[] = [];
+    if (!data) return out;
+    const kinds: AlertKind[] = ["heat", "cold", "rain", "wind"];
+    for (const kind of kinds) {
+      const found = new Map<number, { key: string; value: number; date: string }[]>();
+      for (const d of data.districts) {
+        let best: { level: number; value: number; date: string } | null = null;
+        for (const day of d.days.slice(0, 3)) {
+          const value = kind === "heat" ? day.max : kind === "cold" ? day.min : kind === "rain" ? day.rain : day.wind;
+          const level = levelOf(kind, value);
+          if (level && (!best || level > best.level)) best = { level, value, date: day.date };
+        }
+        if (best) found.set(best.level, [...(found.get(best.level) ?? []), { key: d.key, value: best.value, date: best.date }]);
+      }
+      for (const [level, items] of [...found.entries()].sort((a, b) => b[0] - a[0])) {
+        items.sort((a, b) => (kind === "cold" ? a.value - b.value : b.value - a.value));
+        out.push({ kind, level, items });
+      }
+    }
+    return out;
+  }, [data]);
+
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = DISTRICTS.filter((d) => !q || d.bn.includes(q) || d.en.toLowerCase().includes(q));
+    const v = (d: District): number | string => {
+      const c = byKey.get(d.key);
+      switch (sort.by) {
+        case "district":
+          return name(d);
+        case "now":
+          return c?.now.temp ?? -99;
+        case "high":
+          return c?.days[0]?.max ?? -99;
+        case "low":
+          return c?.days[0]?.min ?? -99;
+        case "rain":
+          return c ? rain3(c) : -1;
+        case "wind":
+          return c?.days[0]?.wind ?? -1;
+      }
+    };
+    return [...list].sort((a, b) => {
+      const x = v(a), y = v(b);
+      const cmp = typeof x === "string" ? x.localeCompare(String(y), locale) : x - (y as number);
+      return sort.desc ? -cmp : cmp;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, sort, byKey, lang]);
+
+  const focusKey = hovered ?? selected;
+  const focus = DISTRICTS.find((d) => d.key === focusKey)!;
+  const sel = DISTRICTS.find((d) => d.key === selected)!;
+  const selData = byKey.get(selected);
+  const updated = data ? whenText(data.fetchedAt, lang, locale) : "";
+  const focusValue = valueOf(byKey.get(focusKey), metric, dayIndex);
+  const [fx, fy] = project(focus.lat, focus.lon);
+
+  return (
+    <section className="clim" aria-busy={!data && !failed}>
+      {/* controls */}
+      <div className="clim-bar">
+        <div className="clim-seg" role="tablist" aria-label={copy.metrics.high}>
+          {(["high", "low", "rain", "now"] as Metric[]).map((m) => (
+            <button key={m} type="button" role="tab" aria-selected={metric === m} className={metric === m ? "is-on" : ""} onClick={() => setMetric(m)}>
+              {copy.metrics[m]}
+            </button>
+          ))}
+        </div>
+        {metric !== "now" && dayTabs.length > 0 && (
+          <div className="clim-seg clim-seg-days" role="tablist">
+            {dayTabs.map((day, i) => (
+              <button key={day.date} type="button" role="tab" aria-selected={dayIndex === i} className={dayIndex === i ? "is-on" : ""} onClick={() => setDayIndex(i)}>
+                {dayName(day.date)}
+              </button>
+            ))}
+          </div>
+        )}
+        <p className="clim-updated">
+          {data ? <>{copy.updated}: {updated}</> : failed ? null : copy.loading}
+        </p>
+      </div>
+
+      {failed && (
+        <div className="clim-failed" role="alert">
+          <p>{copy.failed}</p>
+          <button type="button" className="pill pill-dark" onClick={retry}>{copy.retry}</button>
+        </div>
+      )}
+      {data && data.missing.length > 0 && <p className="clim-note">{copy.partial}</p>}
+
+      <div className="clim-main">
+        {/* the map */}
+        <div className="clim-map-card">
+          <div className="clim-map-box">
+          <svg
+            className={data ? "clim-map" : "clim-map is-loading"}
+            viewBox={`-6 -6 ${MAP.w + 12} ${MAP.h + 12}`}
+            role="img"
+            aria-label={copy.mapLabel.replace("{metric}", metricLabel)}
+            onMouseLeave={() => setHovered(null)}
+          >
+            {DISTRICTS.map((d) => (
+              <path
+                key={d.key}
+                d={DISTRICT_PATHS[d.key]}
+                fill={data ? colourOf(d.key) : "#ebe9e5"}
+                className={d.key === selected ? "is-selected" : d.key === hovered ? "is-hover" : undefined}
+                onMouseEnter={() => setHovered(d.key)}
+                onClick={() => choose(d.key)}
+              >
+                <title>{name(d)}</title>
+              </path>
+            ))}
+            {/* the selected district's outline again, on top, so its border isn't hidden by its neighbours */}
+            <path d={DISTRICT_PATHS[selected]} className="clim-map-outline" />
+            {data && (
+              <g className="clim-pin" transform={`translate(${fx} ${fy})`}>
+                <circle r="5" />
+              </g>
+            )}
+          </svg>
+          {data && (
+            <div className="clim-tip" style={{ "--xf": (fx + 6) / (MAP.w + 12), "--yf": (fy + 6) / (MAP.h + 12) } as CSSProperties} aria-live="polite">
+              <strong>{name(focus)}</strong>
+              <span>
+                {focusValue === null ? copy.noData : `${num(focusValue)} ${unit}`}
+              </span>
+            </div>
+          )}
+          </div>
+          <Legend metric={metric} unit={unit} num={num} temps={data ? temps : null} />
+        </div>
+
+        {/* the chosen district */}
+        <div className="clim-detail" ref={detailRef}>
+          <div className="clim-detail-head">
+            <div>
+              <h2 className="clim-detail-name">{name(sel)}</h2>
+              <p className="clim-detail-div">{DIVISIONS[sel.division][lang]}</p>
+            </div>
+            {selData && <WeatherIcon condition={conditionOf(selData.now.symbol)} label={copy.conditions[conditionOf(selData.now.symbol)]} night={selData.now.symbol.endsWith("_night")} big />}
+          </div>
+          {selData ? (
+            <>
+              <p className="clim-now">
+                <span className="clim-now-temp">{num(selData.now.temp)}°</span>
+                <span className="clim-now-text">
+                  {copy.metrics.now} · {copy.conditions[conditionOf(selData.now.symbol)]}
+                </span>
+              </p>
+              <dl className="clim-facts">
+                <div><dt>{copy.feels}</dt><dd>{num(selData.now.feels)} {copy.unitC}</dd></div>
+                <div><dt>{copy.humidity}</dt><dd>{num(selData.now.humidity)}%</dd></div>
+                <div><dt>{copy.wind}</dt><dd>{num(selData.now.wind)} {copy.unitKmh}</dd></div>
+              </dl>
+              <h3 className="clim-week-title">{copy.next7}</h3>
+              <ol className="clim-week">
+                {selData.days.map((day) => (
+                  <WeekRow key={day.date} day={day} label={shortDay(day.date)} copy={copy} num={num} />
+                ))}
+              </ol>
+            </>
+          ) : (
+            <p className="clim-detail-empty">{data ? copy.noData : copy.loading}</p>
+          )}
+        </div>
+      </div>
+
+      {/* the day's extremes */}
+      {highlights && (
+        <div className="clim-high">
+          <h2 className="clim-h2">{copy.highlights}</h2>
+          <div className="clim-high-grid">
+            <Highlight label={copy.hottest} d={highlights.hottest} value={`${num(highlights.hottest.days[0].max)} ${copy.unitC}`} tone="hot" name={name} onPick={choose} />
+            <Highlight label={copy.coolest} d={highlights.coolest} value={`${num(highlights.coolest.days[0].min)} ${copy.unitC}`} tone="cold" name={name} onPick={choose} />
+            {rain3(highlights.wettest) >= 0.5 ? (
+              <Highlight label={copy.wettest} d={highlights.wettest} value={`${num(rain3(highlights.wettest))} ${copy.unitMm}`} tone="rain" name={name} onPick={choose} />
+            ) : (
+              <div className="clim-high-card tone-rain">
+                <p className="clim-high-label">{copy.wettest}</p>
+                <p className="clim-high-value">{copy.dryEverywhere}</p>
+              </div>
+            )}
+            <Highlight label={copy.windiest} d={highlights.windiest} value={`${num(highlights.windiest.days[0].wind)} ${copy.unitKmh}`} tone="wind" name={name} onPick={choose} />
+          </div>
+        </div>
+      )}
+
+      {/* alerts */}
+      {data && (
+        <div className="clim-alerts">
+          <h2 className="clim-h2">{copy.alertsTitle}</h2>
+          {alerts.length === 0 ? (
+            <p className="clim-alerts-none">{copy.alertsNone}</p>
+          ) : (
+            <ul className="clim-alert-list">
+              {alerts.map((a) => (
+                <li key={`${a.kind}${a.level}`} className={`clim-alert kind-${a.kind} level-${a.level}`}>
+                  <span className="clim-alert-tag">{copy.alertKinds[a.kind][a.level - 1]}</span>
+                  <span className="clim-alert-places">
+                    {a.items.slice(0, 8).map((item, i) => {
+                      const d = DISTRICTS.find((x) => x.key === item.key)!;
+                      const unitOf = a.kind === "rain" ? copy.unitMm : a.kind === "wind" ? copy.unitKmh : copy.unitC;
+                      return (
+                        <span key={item.key}>
+                          {i > 0 && ", "}
+                          <button type="button" className="clim-link" onClick={() => choose(item.key, true)}>{name(d)}</button>{" "}
+                          <span className="clim-alert-val">({num(item.value)} {unitOf}, {shortDay(item.date)})</span>
+                        </span>
+                      );
+                    })}
+                    {a.items.length > 8 && <> {copy.alertMore.replace("{count}", num(a.items.length - 8))}</>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {/* every district */}
+      <div className="clim-table-wrap">
+        <div className="clim-table-head">
+          <h2 className="clim-h2">{copy.tableTitle}</h2>
+          <input
+            className="clim-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={copy.search}
+            aria-label={copy.search}
+          />
+        </div>
+        <div className="clim-table-scroll">
+          <table className="clim-table">
+            <thead>
+              <tr>
+                {(Object.keys(copy.columns) as (keyof ClimateCopy["columns"])[]).map((col) => (
+                  <th key={col} scope="col" aria-sort={sort.by === col ? (sort.desc ? "descending" : "ascending") : undefined}>
+                    <button type="button" onClick={() => setSort((s) => ({ by: col, desc: s.by === col ? !s.desc : col !== "district" }))}>
+                      {copy.columns[col]}
+                      <span className="clim-sort" aria-hidden="true">{sort.by === col ? (sort.desc ? "↓" : "↑") : ""}</span>
+                    </button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((d) => {
+                const c = byKey.get(d.key);
+                return (
+                  <tr key={d.key} className={d.key === selected ? "is-selected" : undefined}>
+                    <th scope="row">
+                      <button type="button" className="clim-link" onClick={() => choose(d.key, true)} aria-label={copy.showOnMap.replace("{name}", name(d))}>
+                        {name(d)}
+                      </button>
+                      <span className="clim-row-div">{DIVISIONS[d.division][lang].replace(/ বিভাগ| Division/, "")}</span>
+                    </th>
+                    <td>{c ? <>{num(c.now.temp)}°</> : "–"}</td>
+                    <td><span className="clim-cell-dot" style={{ background: c?.days[0] ? scale(TEMP_STOPS, c.days[0].max) : "transparent" }} />{c?.days[0] ? <>{num(c.days[0].max)}°</> : "–"}</td>
+                    <td><span className="clim-cell-dot" style={{ background: c?.days[0] ? scale(TEMP_STOPS, c.days[0].min) : "transparent" }} />{c?.days[0] ? <>{num(c.days[0].min)}°</> : "–"}</td>
+                    <td>{c && rain3(c) >= 0.5 ? `${num(rain3(c))} ${copy.unitMm}` : "–"}</td>
+                    <td>{c?.days[0] ? `${num(c.days[0].wind)} ${copy.unitKmh}` : "–"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {rows.length === 0 && <p className="clim-note">{copy.searchNone}</p>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Legend({ metric, unit, num, temps }: {
+  metric: Metric; unit: string; num: (n: number) => string; temps: { colour: (v: number) => string; lo: number; hi: number } | null;
+}) {
+  if (metric === "rain" || !temps) {
+    const gradient = `linear-gradient(90deg, ${RAIN_STOPS.map(([, c], i) => `${c} ${(i / (RAIN_STOPS.length - 1)) * 100}%`).join(", ")})`;
+    return (
+      <div className="clim-legend" aria-hidden="true">
+        <span className="clim-legend-bar" style={{ background: metric === "rain" ? gradient : "#ebe9e5" }} />
+        <span className="clim-legend-ticks">
+          {metric === "rain" ? [0, 10, 30, 60, 100].map((t) => <span key={t}>{num(t)}{t === 100 ? "+" : ""} {t === 0 ? unit : ""}</span>) : null}
+        </span>
+      </div>
+    );
+  }
+  // Today's real range, coldest to hottest district, in the map's own colours.
+  const steps = 6;
+  const values = Array.from({ length: steps + 1 }, (_, i) => temps.lo + ((temps.hi - temps.lo) * i) / steps);
+  const gradient = `linear-gradient(90deg, ${values.map((v, i) => `${temps.colour(v)} ${(i / steps) * 100}%`).join(", ")})`;
+  return (
+    <div className="clim-legend" aria-hidden="true">
+      <span className="clim-legend-bar" style={{ background: gradient }} />
+      <span className="clim-legend-ticks">
+        <span>{num(temps.lo)} {unit}</span>
+        <span>{num((temps.lo + temps.hi) / 2)} {unit}</span>
+        <span>{num(temps.hi)} {unit}</span>
+      </span>
+    </div>
+  );
+}
+
+function WeekRow({ day, label, copy, num }: { day: DayForecast; label: string; copy: ClimateCopy; num: (n: number) => string }) {
+  const condition = conditionOf(day.symbol);
+  // The bar spans the day's low to high on a 6–41 °C track, like a phone's weather app.
+  const left = Math.max(0, Math.min(100, ((day.min - 6) / 35) * 100));
+  const right = Math.max(0, Math.min(100, ((day.max - 6) / 35) * 100));
+  return (
+    <li className="clim-day">
+      <span className="clim-day-name">{label}</span>
+      <WeatherIcon condition={condition} label={copy.conditions[condition]} />
+      <span className="clim-day-rain">{day.rain >= 0.5 ? `${num(day.rain)} ${copy.unitMm}` : ""}</span>
+      <span className="clim-day-min">{num(day.min)}°</span>
+      <span className="clim-day-track" aria-hidden="true">
+        <span
+          className="clim-day-range"
+          style={{ left: `${left}%`, width: `${Math.max(4, right - left)}%`, background: `linear-gradient(90deg, ${scale(TEMP_STOPS, day.min)}, ${scale(TEMP_STOPS, day.max)})` }}
+        />
+      </span>
+      <span className="clim-day-max">{num(day.max)}°</span>
+    </li>
+  );
+}
+
+function Highlight({ label, d, value, tone, name, onPick }: {
+  label: string; d: DistrictClimate; value: string; tone: string; name: (d: District) => string; onPick: (key: string, scroll?: boolean) => void;
+}) {
+  const district = DISTRICTS.find((x) => x.key === d.key)!;
+  return (
+    <button type="button" className={`clim-high-card tone-${tone}`} onClick={() => onPick(d.key, true)}>
+      <span className="clim-high-label">{label}</span>
+      <span className="clim-high-value">{value}</span>
+      <span className="clim-high-place">{name(district)}</span>
+    </button>
+  );
+}
+
+/** Small weather pictures, drawn with strokes on a 24×24 grid. */
+function WeatherIcon({ condition, label, big, night }: { condition: Condition; label: string; big?: boolean; night?: boolean }) {
+  const sun = night ? <path className="wi-moon" d="M15.5 4.5a7.5 7.5 0 1 0 4 12.6A6.2 6.2 0 0 1 15.5 4.5Z" /> : <><circle cx="12" cy="12" r="4.2" className="wi-sun" /><path className="wi-sun" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></>;
+  const cloud = (y = 0) => <path className="wi-cloud" transform={`translate(0 ${y})`} d="M7.5 18h9.2a3.8 3.8 0 0 0 .3-7.6 5.2 5.2 0 0 0-9.9 1.4A3.1 3.1 0 0 0 7.5 18Z" />;
+  const drops = (n: number) => <path className="wi-rain" d={n === 1 ? "M12 19.5l-.8 2" : n === 2 ? "M10 19.5l-.8 2M14.5 19.5l-.8 2" : "M8.5 19.5l-.8 2M12.2 19.5l-.8 2M15.9 19.5l-.8 2"} />;
+  let body;
+  switch (condition) {
+    case "clear":
+      body = sun;
+      break;
+    case "partly":
+      body = <><g transform="translate(-3.5 -3.5) scale(.75)">{sun}</g>{cloud(1.5)}</>;
+      break;
+    case "cloudy":
+      body = cloud(0);
+      break;
+    case "fog":
+      body = <path className="wi-cloud" d="M4 9h16M6 13h12M4 17h16" />;
+      break;
+    case "lightrain":
+      body = <>{cloud(-2.5)}{drops(1)}</>;
+      break;
+    case "rain":
+      body = <>{cloud(-2.5)}{drops(2)}</>;
+      break;
+    case "heavyrain":
+      body = <>{cloud(-2.5)}{drops(3)}</>;
+      break;
+    case "thunder":
+      body = <>{cloud(-2.5)}<path className="wi-bolt" d="M12.8 15.5l-2.3 3.4h2.4l-1.4 3" /></>;
+      break;
+  }
+  return (
+    <svg className={big ? "wi wi-big" : "wi"} viewBox="0 0 24 24" role="img" aria-label={label}>
+      <title>{label}</title>
+      {body}
+    </svg>
+  );
+}

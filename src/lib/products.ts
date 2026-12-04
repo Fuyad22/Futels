@@ -10,7 +10,7 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
 };
 
 export type Product = {
-  key: "approvals" | "finance" | "ai" | "education" | "developer" | "web" | "agriculture" | "security";
+  key: "approvals" | "finance" | "ai" | "education" | "developer" | "web" | "agriculture" | "climate" | "security";
   name: string;
   /** The word after "Futels" in the product's logo lockup. */
   brand: string;
@@ -120,6 +120,17 @@ export const PRODUCT_LINES: Product[] = [
     cta: { label: "See Futels Agriculture", href: "/futels-agriculture" },
     // Built by futels-agriculture/app/tool/publish_apk.sh into apk/ (served at /downloads).
     more: { label: "Download the Android app (APK)", href: "/downloads/fosholbondhu.apk" },
+  },
+  {
+    key: "climate",
+    name: "Futels Climate",
+    brand: "Climate",
+    status: "in-development",
+    href: "/futels-climate",
+    summary: "Weather for all 64 districts on one map.",
+    description:
+      "Today’s heat, tonight’s cold, rain and wind for all 64 districts of Bangladesh on one map, with each district’s next 7 days. Free.",
+    cta: { label: "See Futels Climate", href: "/futels-climate" },
   },
   {
     key: "security",

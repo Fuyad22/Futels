@@ -5,6 +5,11 @@
 // Check coverage: node scripts/bangla-missing.mjs . --missing (tech names and the hidden Approvals text stay English on purpose).
 
 export const BN: Record<string, string> = {
+  // ---- Futels Climate (the page's own words are in lib/climate/copy.ts)
+  "Weather for all 64 districts on one map.": "৬৪ জেলার আবহাওয়া, এক ম্যাপে।",
+  "Today’s heat, tonight’s cold, rain and wind for all 64 districts of Bangladesh on one map, with each district’s next 7 days. Free.":
+    "বাংলাদেশের ৬৪ জেলার আজকের গরম, রাতের শীত, বৃষ্টি আর বাতাস এক ম্যাপে, সাথে প্রতিটি জেলার আগামী ৭ দিন। ফ্রি।",
+  "See Futels Climate": "Futels Climate দেখুন",
   // ---- menu, footer, shared
   "Futels home": "Futels হোম",
   "Primary": "মূল মেনু",

@@ -1,0 +1,164 @@
+/* Styles only the Futels Climate page uses (components/climate-dashboard.tsx, components/pages/futels-climate.tsx).
+   Soft panels like the rest of the site; colour comes only from the weather itself. */
+.futels-marketing .clim-page { overflow: hidden; }
+.futels-marketing .clim { --clim-ink: #121212; --clim-muted: #6b6a70; --clim-line: rgba(0, 0, 0, 0.07); margin: 8px 0 72px; }
+@keyframes clim-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* controls */
+.futels-marketing .clim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
+.futels-marketing .clim-seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--soft); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.futels-marketing .clim-seg::-webkit-scrollbar { display: none; }
+.futels-marketing .clim-seg button {
+  flex: none; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: 14.5px; font-weight: 500; color: #4a494e; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.futels-marketing .clim-seg button:hover { color: var(--clim-ink); }
+.futels-marketing .clim-seg button.is-on { background: #fff; color: var(--clim-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 16px -10px rgba(0, 0, 0, 0.35); }
+.futels-marketing .clim-seg button:focus-visible { outline: 2px solid var(--clim-ink); outline-offset: 2px; }
+.futels-marketing .clim-updated { margin: 0 0 0 auto; color: var(--clim-muted); font-size: 13.5px; }
+.futels-marketing .clim-failed { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 16px; padding: 18px 22px; border-radius: 22px; background: #fbefe9; color: #6d2a12; }
+.futels-marketing .clim-failed p { margin: 0; }
+.futels-marketing .clim-note { margin: 0 0 14px; color: var(--clim-muted); font-size: 14px; }
+
+/* map + chosen district */
+.futels-marketing .clim-main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.futels-marketing .clim-map-card { position: relative; padding: 24px 24px 18px; border-radius: 30px; background: var(--soft); }
+.futels-marketing .clim-map { display: block; width: 100%; max-height: 640px; height: auto; overflow: visible; }
+.futels-marketing .clim-map path { stroke: #fff; stroke-width: 0.9; stroke-linejoin: round; cursor: pointer; transition: fill 0.45s ease, opacity 0.2s ease; }
+.futels-marketing .clim-map.is-loading path { animation: clim-pulse 1.4s ease-in-out infinite alternate; cursor: default; }
+@keyframes clim-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+.futels-marketing .clim-map:hover path:not(.is-hover):not(.is-selected):not(.clim-map-outline) { opacity: 0.88; }
+.futels-marketing .clim-map path.is-hover { stroke: #121212; stroke-width: 1.4; }
+.futels-marketing .clim-map .clim-map-outline { fill: none; stroke: #121212; stroke-width: 2.2; pointer-events: none; }
+.futels-marketing .clim-pin circle { fill: #121212; stroke: #fff; stroke-width: 2; }
+.futels-marketing .clim-map-box { position: relative; }
+.futels-marketing .clim-tip {
+  position: absolute; left: clamp(64px, calc(var(--xf) * 100%), calc(100% - 64px)); top: calc(var(--yf) * 100%);
+  display: flex; flex-direction: column; gap: 1px; padding: 8px 12px; border-radius: 14px; background: #121212; color: #fff;
+  font-size: 13px; line-height: 1.35; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.5); transform: translate(-50%, calc(-100% - 12px));
+  transition: left 0.18s var(--ease-out), top 0.18s var(--ease-out);
+}
+.futels-marketing .clim-tip strong { font-size: 14px; font-weight: 600; }
+.futels-marketing .clim-legend { display: grid; gap: 6px; margin-top: 14px; }
+.futels-marketing .clim-legend-bar { display: block; height: 8px; border-radius: 999px; }
+.futels-marketing .clim-legend-ticks { display: flex; justify-content: space-between; color: var(--clim-muted); font-size: 12px; }
+
+.futels-marketing .clim-detail { scroll-margin-top: 96px; padding: 28px; border-radius: 30px; background: #fff; border: 1px solid var(--clim-line); box-shadow: 0 24px 48px -36px rgba(10, 10, 10, 0.35); }
+.futels-marketing .clim-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.futels-marketing .clim-detail-name { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.futels-marketing .clim-detail-div { margin: 4px 0 0; color: var(--clim-muted); font-size: 14px; }
+.futels-marketing .clim-detail-empty { margin: 24px 0 0; color: var(--clim-muted); }
+.futels-marketing .clim-now { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; animation: clim-rise 0.35s var(--ease-out); }
+.futels-marketing .clim-now-temp { font-size: 64px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.futels-marketing .clim-now-text { color: var(--clim-muted); font-size: 15px; }
+.futels-marketing .clim-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; }
+.futels-marketing .clim-facts div { padding: 12px 14px; border-radius: 16px; background: var(--soft); }
+.futels-marketing .clim-facts dt { color: var(--clim-muted); font-size: 12.5px; }
+.futels-marketing .clim-facts dd { margin: 2px 0 0; font-size: 16px; font-weight: 600; }
+.futels-marketing .clim-week-title { margin: 24px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--clim-muted); }
+.futels-marketing .clim-week { list-style: none; margin: 0; padding: 0; }
+.futels-marketing .clim-day {
+  display: grid; grid-template-columns: minmax(64px, 0.9fr) 30px minmax(44px, 0.7fr) 34px minmax(70px, 2fr) 34px;
+  align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--clim-line); font-size: 15px;
+}
+.futels-marketing .clim-day:first-child { border-top: 0; }
+.futels-marketing .clim-day-name { font-weight: 500; }
+.futels-marketing .clim-day-rain { color: #2b66ab; font-size: 13px; }
+.futels-marketing .clim-day-min { color: var(--clim-muted); text-align: right; }
+.futels-marketing .clim-day-max { font-weight: 600; }
+.futels-marketing .clim-day-track { position: relative; height: 6px; border-radius: 999px; background: #efede8; }
+.futels-marketing .clim-day-range { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+
+/* weather icons */
+.futels-marketing .wi { width: 26px; height: 26px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.futels-marketing .wi-big { width: 56px; height: 56px; flex: none; }
+.futels-marketing .wi .wi-sun { stroke: #e7a11a; }
+.futels-marketing .wi circle.wi-sun { fill: #fbe3a4; }
+.futels-marketing .wi .wi-cloud { stroke: #7d8a99; fill: #fff; }
+.futels-marketing .wi .wi-rain { stroke: #3e8bd2; }
+.futels-marketing .wi .wi-bolt { stroke: #e7a11a; }
+.futels-marketing .wi .wi-moon { stroke: #8a7fb8; fill: #ece8f8; }
+
+/* section titles */
+.futels-marketing .clim-h2 { margin: 0 0 16px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
+
+/* the day's extremes */
+.futels-marketing .clim-high { margin-top: 56px; }
+.futels-marketing .clim-high-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.futels-marketing .clim-high-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 20px 22px; border: 0; border-radius: 24px;
+  background: var(--soft); font: inherit; text-align: left; color: inherit; cursor: pointer;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+.futels-marketing div.clim-high-card { cursor: default; }
+.futels-marketing button.clim-high-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -24px rgba(0, 0, 0, 0.5); }
+.futels-marketing .clim-high-card:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
+.futels-marketing .clim-high-label { color: var(--clim-muted); font-size: 13.5px; margin: 0; }
+.futels-marketing .clim-high-value { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+.futels-marketing div.clim-high-card .clim-high-value { font-size: 18px; font-weight: 500; margin-top: 8px; }
+.futels-marketing .clim-high-place { font-size: 15px; font-weight: 500; }
+.futels-marketing .clim-high-card.tone-hot { background: #fdf0e6; }
+.futels-marketing .clim-high-card.tone-cold { background: #eaf2fa; }
+.futels-marketing .clim-high-card.tone-rain { background: #e8f0f8; }
+.futels-marketing .clim-high-card.tone-wind { background: #eef2ef; }
+
+/* alerts */
+.futels-marketing .clim-alerts { margin-top: 48px; }
+.futels-marketing .clim-alerts-none { margin: 0; padding: 18px 22px; border-radius: 22px; background: #eef4ef; color: #2c4a37; font-size: 15px; line-height: 1.55; }
+.futels-marketing .clim-alert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.futels-marketing .clim-alert { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; padding: 14px 18px; border-radius: 18px; background: var(--soft); font-size: 15px; line-height: 1.55; }
+.futels-marketing .clim-alert-tag { flex: none; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #fff; }
+.futels-marketing .clim-alert.kind-heat .clim-alert-tag { background: #fde2cf; color: #8a3410; }
+.futels-marketing .clim-alert.kind-heat.level-3 .clim-alert-tag, .futels-marketing .clim-alert.kind-heat.level-4 .clim-alert-tag { background: #b3261e; color: #fff; }
+.futels-marketing .clim-alert.kind-cold .clim-alert-tag { background: #d7e7f7; color: #1f4f86; }
+.futels-marketing .clim-alert.kind-rain .clim-alert-tag { background: #cfe2f6; color: #1b3f78; }
+.futels-marketing .clim-alert.kind-wind .clim-alert-tag { background: #dfe8e1; color: #24452f; }
+.futels-marketing .clim-alert-val { color: var(--clim-muted); font-size: 13.5px; }
+.futels-marketing .clim-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.25); text-underline-offset: 3px; cursor: pointer; }
+.futels-marketing .clim-link:hover { text-decoration-color: currentColor; }
+
+/* the table */
+.futels-marketing .clim-table-wrap { margin-top: 56px; }
+.futels-marketing .clim-table-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.futels-marketing .clim-table-head .clim-h2 { margin: 0; }
+.futels-marketing .clim-search { width: min(100%, 300px); height: 44px; padding: 0 18px; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 999px; font: inherit; font-size: 15px; background: #fff; }
+.futels-marketing .clim-search:focus { outline: 2px solid #121212; outline-offset: 2px; }
+.futels-marketing .clim-table-scroll { overflow: auto; max-height: min(640px, 75vh); border-radius: 24px; border: 1px solid var(--clim-line); background: #fff; }
+.futels-marketing .clim-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.futels-marketing .clim-table th, .futels-marketing .clim-table td { padding: 11px 16px; text-align: left; white-space: nowrap; border-top: 1px solid var(--clim-line); }
+.futels-marketing .clim-table thead th { border-top: 0; background: #f4f3f0; position: sticky; top: 0; z-index: 1; }
+.futels-marketing .clim-table thead button { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #4a494e; cursor: pointer; }
+.futels-marketing .clim-sort { display: inline-block; width: 1em; margin-left: 2px; }
+.futels-marketing .clim-table tbody th { font-weight: 400; }
+.futels-marketing .clim-row-div { margin-left: 8px; color: var(--clim-muted); font-size: 12.5px; }
+.futels-marketing .clim-table tbody tr.is-selected { background: #f7f6f3; }
+.futels-marketing .clim-cell-dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; vertical-align: 1px; }
+
+/* about */
+.futels-marketing .clim-about { max-width: 760px; margin-bottom: 80px; color: #4a494e; font-size: 15px; line-height: 1.65; }
+.futels-marketing .clim-about p { margin: 0 0 12px; }
+.futels-marketing .clim-about a { color: var(--fg, #121212); text-decoration: underline; text-underline-offset: 3px; }
+.futels-marketing .clim-about-small { color: var(--clim-muted, #6b6a70); font-size: 13.5px; }
+
+@media (max-width: 960px) {
+  .futels-marketing .clim-main { grid-template-columns: minmax(0, 1fr); }
+  .futels-marketing .clim-map { max-height: 560px; }
+  .futels-marketing .clim-high-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .futels-marketing .clim-map-card { padding: 16px 14px 14px; border-radius: 24px; }
+  .futels-marketing .clim-detail { padding: 22px 18px; border-radius: 24px; }
+  .futels-marketing .clim-now-temp { font-size: 54px; }
+  .futels-marketing .clim-day { grid-template-columns: minmax(48px, 0.9fr) 26px minmax(38px, 0.8fr) 28px minmax(48px, 1.6fr) 28px; gap: 8px; font-size: 14px; }
+  .futels-marketing .clim-high-card { padding: 16px; border-radius: 20px; }
+  .futels-marketing .clim-high-value { font-size: 22px; }
+  .futels-marketing .clim-updated { margin-left: 0; width: 100%; }
+  .futels-marketing .clim-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+  .futels-marketing .clim-seg button { padding: 0 6px; font-size: 13.5px; }
+  .futels-marketing .clim-table th, .futels-marketing .clim-table td { padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .clim-map path, .futels-marketing .clim-high-card, .futels-marketing .clim-now { transition: none; animation: none; }
+}

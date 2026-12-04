@@ -26,6 +26,7 @@ export const BN: Record<string, string> = {
   "Made in Bangladesh": "বাংলাদেশে তৈরি",
   "Finance": "Finance",
   "Store": "স্টোর",
+  "Upcoming": "আসছে",
   "Work": "আমাদের কাজ",
   "News": "খবর",
   "Approach": "যেভাবে কাজ করি",

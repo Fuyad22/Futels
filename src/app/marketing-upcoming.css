@@ -1,0 +1,15 @@
+/* Upcoming (/upcoming): apps on the way, with estimated release months. Card parts come from marketing-store.css. */
+.futels-marketing .upcoming-grid { list-style: none; margin: 0; padding: 0; }
+.futels-marketing .upcoming-grid > li { display: flex; min-width: 0; }
+.futels-marketing .upcoming-grid > li > .upcoming-card { flex: 1; }
+.futels-marketing .upcoming-card .work-name { margin-top: 18px; }
+.futels-marketing .upcoming-card:hover .store-icon { transform: scale(1.06) rotate(-3deg); }
+.futels-marketing .upcoming-eta { display: grid; justify-items: end; gap: 1px; text-align: right; line-height: 1.25; }
+.futels-marketing .upcoming-eta-label { color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; }
+.futels-marketing .upcoming-eta time { font-size: 15px; font-weight: 650; color: #121212; font-variant-numeric: tabular-nums; }
+.futels-marketing .upcoming-status { padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.futels-marketing .upcoming-status-built { background: rgba(92, 124, 110, 0.16); color: #3f5d50; }
+.futels-marketing .upcoming-status-in-development { background: rgba(201, 122, 34, 0.14); color: #8a5214; }
+.futels-marketing .upcoming-status-planned { background: rgba(18, 18, 18, 0.07); color: #55545a; }
+.futels-marketing .upcoming-cta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+.futels-marketing .upcoming-cta-links .pill { height: 42px; padding: 0 18px; font-size: 14.5px; }

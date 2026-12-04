@@ -1,0 +1,6 @@
+{
+  "_note": "Runs on a laptop CPU in a few minutes. For testing the pipeline, not for real use. With the small site corpus it overfits after about 150 steps; best/ keeps the weights from before that.",
+  "model": {"vocab_size": 4096, "context_length": 256, "n_layers": 4, "n_heads": 4, "d_model": 256, "dropout": 0.2},
+  "train": {"batch_size": 16, "grad_accum": 1, "max_steps": 400, "lr": 1e-3, "min_lr": 1e-4, "weight_decay": 0.1,
+            "warmup_steps": 50, "eval_every": 25, "eval_batches": 20, "log_every": 25}
+}

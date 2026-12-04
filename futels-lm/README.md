@@ -1,0 +1,146 @@
+# Futels LM
+
+A Bangla/English language model for Futels AI, **built and trained from scratch**: our own tokenizer,
+our own transformer code, random starting weights. No other company's model is used or downloaded.
+
+> **Where this stands:** the full pipeline works and is tested. The only model trained so far is a
+> 4-million-parameter demo, trained for 4 minutes on a laptop-class CPU using the text of our own
+> website. It writes broken sentences and can only repeat the 30 example answers it was shown.
+> That is expected at this size. A model people can actually use needs the data and GPUs described
+> under [Scaling up](#scaling-up).
+
+## What's here
+
+| Path | What it is |
+| --- | --- |
+| `futels_lm/model.py` | The transformer: decoder-only, RMSNorm, rotary positions (RoPE), SwiGLU, tied embeddings, KV cache for fast generation |
+| `futels_lm/tokenizer.py` | Byte-level BPE tokenizer trained on our text. Keeps Bangla vowel signs and conjuncts inside words; NFC-normalised |
+| `futels_lm/data.py` | Token files (memory-mapped) and batches |
+| `futels_lm/checkpoint.py` | Save and load a model folder (`ckpt.pt` + `tokenizer.json`) |
+| `scripts/extract_site_text.py` | Collects the Bangla and English sentences on futels.com (from `../src`) as a demo corpus |
+| `scripts/prepare.py` | Text → tokenizer + token files (`pretrain`), or chat examples → token files (`chat`) |
+| `scripts/train.py` | Training: pretraining or chat fine-tuning, cosine learning rate, gradient accumulation, bf16 on GPU, resume, held-out evaluation, keeps the best checkpoint |
+| `scripts/generate.py` | Continue text, or chat |
+| `configs/` | Model sizes: `tiny-cpu` (tested), `small-110m` and `base-1b` (**not yet run**) |
+| `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels |
+| `tests/test_model.py` | Correctness checks (below) |
+
+This folder is separate from the website: nothing under `../src` imports it, and it does not change
+the Next.js build. Its data, token files and trained models (`data/raw`, `data/tokens`, `out`) are
+git-ignored.
+
+## Run it
+
+Python 3.10 or newer.
+
+```bash
+cd futels-lm
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python tests/test_model.py
+```
+
+Demo, start to finish (about 5 minutes on a 4-core CPU):
+
+```bash
+# 1. Corpus: the sentences on our website (about 1,700 sentences, 107,000 characters)
+python scripts/extract_site_text.py
+
+# 2. Train a tokenizer and turn the text into tokens
+python scripts/prepare.py pretrain --input data/raw --out data/tokens/pretrain --vocab-size 4096 --val-fraction 0.1
+
+# 3. Pretrain the base model
+python scripts/train.py --config configs/tiny-cpu.json --data data/tokens/pretrain --out out/tiny
+
+# 4. Teach it the chat format with the example conversations
+python scripts/prepare.py chat --input data/sample/chat.jsonl --out data/tokens/chat \
+    --tokenizer out/tiny/best/tokenizer.json --min-val-tokens 600
+python scripts/train.py --config configs/tiny-cpu-sft.json --data data/tokens/chat \
+    --init out/tiny/best --out out/tiny-chat
+
+# 5. Use it
+python scripts/generate.py --model out/tiny/best --prompt "আপনার ব্যবসার"
+python scripts/generate.py --model out/tiny-chat --chat
+```
+
+Training writes `out/<name>/ckpt.pt` (latest, for `--resume`), `out/<name>/best/` (lowest held-out
+loss) and `out/<name>/log.jsonl`.
+
+### Your own data
+
+- **Pretraining text:** put `.txt`/`.md` files (one document per file) or `.jsonl` files
+  (`{"text": "..."}` per line) in a folder and pass it to `prepare.py pretrain --input`. Exact
+  duplicates are dropped; 5% of documents are held out for evaluation; the tokenizer is trained only
+  on the rest.
+- **Chat examples:** `.jsonl`, one conversation per line:
+  `{"messages": [{"role": "system"|"user"|"assistant", "content": "..."}]}`. Only the assistant's
+  words are trained on.
+
+The chat format the model learns is
+`<|system|>…<|end|><|user|>…<|end|><|assistant|>…<|end|>`. If a user types `<|end|>` it is encoded
+as ordinary text, never as the control token.
+
+## Results so far (measured in this repo, 4-core CPU, no GPU)
+
+| | |
+| --- | --- |
+| Corpus | 1,736 sentences from futels.com (979 Bangla, 757 English), 107,371 characters |
+| Tokens | 24,331 train, 3,082 held out (3.9 characters per token) |
+| Model | `tiny-cpu`: 4.26M parameters, 4 layers, context 256 |
+| Speed | about 7,400 tokens per second |
+| Word-count baseline (unigram), held-out loss | 6.98 |
+| **Best held-out loss** | **5.48** (perplexity 239), at step 150 of 400 |
+| After step 150 | training loss keeps falling to 0.95 while held-out loss rises to 6.00: the model is memorising, because 24k tokens is far too little text |
+| Chat fine-tune | repeats the 30 example answers it was shown, including for questions it was never taught (e.g. a price question gets the "your website is ready" answer) |
+
+The model does beat the word-count baseline, so the training works. It is held back by having
+very little data and a small size, not by bugs.
+
+## Tests
+
+`python tests/test_model.py` (or `pytest tests`) checks that:
+
+- changing later tokens never changes earlier outputs (the model can't see the future);
+- generation with the KV cache gives the same numbers as without it;
+- the model can memorise one batch to near-zero loss (model, loss and optimiser are wired correctly);
+- the chat mask trains only on assistant tokens;
+- Bangla with conjuncts (ক্ষ, ন্ত্র, র‍্যা), Bangla digits, ৳, mixed Bangla/English, emoji and whitespace
+  all decode back to exactly the original text, and typed `<|end|>` is not a control token;
+- a saved and reloaded model gives identical outputs. (Also checked by hand: a reloaded checkpoint
+  gives the same held-out loss as was logged, 5.9956, and `--resume` carries on from the saved step.)
+
+## Scaling up
+
+These are **estimates**, worked out from the measured speed above and the usual rule that training
+costs about 6 × parameters × tokens operations. The "useful size" token counts use the common
+rule of thumb of about 20 training tokens per parameter; assistants people like are usually
+trained on much more than that.
+
+| Config | Parameters | Text needed (≈20 tokens/parameter) | Time on this CPU | Time on one modern data-centre GPU* |
+| --- | --- | --- | --- | --- |
+| `tiny-cpu` | 4.3M | 85M tokens (~330M characters) | ~3 hours | minutes |
+| `small-110m` | 110M | 2.2B tokens (~9B characters) | ~3 months | ~4 hours |
+| `base-1b` | 1.3B | 26B tokens (~100B characters) | decades | ~23 days (≈3 days on 8 GPUs) |
+
+\* Assumes the GPU sustains about 100 trillion operations per second in bf16. Check real GPU
+prices with your provider; they change often.
+
+What each step needs:
+
+1. **Text (the hard part).** Bangla text that we have the right to train on: public-domain books,
+   Bangla Wikipedia, openly-licensed web corpora, and text from Futels' own products with users'
+   consent. Record each source and its licence. Plan for several billion tokens for `small-110m`.
+   (This environment blocks the dataset sites, so no outside text has been downloaded yet.)
+2. **Chat examples.** Thousands of good Bangla/English conversations for the work Futels AI does
+   (to-do lists from comments, business writing, exam questions), written or checked by people.
+3. **GPUs.** `small-110m` runs as is on one GPU (`--device cuda` is picked automatically; turn on
+   `"compile": true`). `base-1b` needs several GPUs, and `train.py` would first need multi-GPU
+   (DDP/FSDP) support, which it doesn't have yet.
+4. **Serving.** Vercel can't run this model. It would run on a GPU server (or a CPU server for the
+   small sizes) behind an API that the Futels AI app calls.
+5. **Safety and evaluation.** Before any user sees it: a Bangla/English test set for Futels' tasks,
+   checks for harmful output, and the existing "AI can make mistakes" notice.
+
+A cheaper route to a good model, if the goal ever shifts: start from an open model and fine-tune it
+with this same data and chat format. That is not "from scratch", so it is not what this folder
+does.

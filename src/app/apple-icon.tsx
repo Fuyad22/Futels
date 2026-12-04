@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { MARK_BLOCKS, MARK_RADIUS, MARK_VIEWBOX } from "@/components/logo";
 
-// Home-screen icon for iOS: the block mark on ink. iOS rounds the corners itself.
+// Home-screen icon for iOS: the block mark (with its soft gradient and shadow) on white. iOS rounds the corners itself.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
@@ -23,7 +23,8 @@ export default function AppleIcon() {
               width: block.width * SCALE,
               height: block.height * SCALE,
               borderRadius: MARK_RADIUS * SCALE,
-              background: block.fill,
+              backgroundImage: `linear-gradient(to bottom right, ${block.shades[0]}, ${block.shades[1]}, ${block.shades[2]})`,
+              boxShadow: `0 2px 5px ${block.shades[2]}52`,
             }}
           />
         ))}

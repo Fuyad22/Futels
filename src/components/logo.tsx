@@ -1,29 +1,47 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 
 // The Futels mark: three rounded blocks, one per brand colour, that snap
 // together into an F. Each block is a tool; together they make the company.
-// Drawn on a 52x56 grid; the favicon (src/app/icon.svg) and the generated
-// apple-icon use the same blocks.
+// Drawn on a 52x56 grid; the favicon (src/app/icon.svg), the generated apple-icon and
+// brand/scripts/render_logo_enhanced.mjs use the same blocks. Each block has a soft
+// same-hue gradient (light top-left, deeper bottom-right) and a light tinted shadow.
 export const MARK_VIEWBOX = { width: 52, height: 56 } as const;
 export const MARK_RADIUS = 6.5;
 export const MARK_BLOCKS = [
-  { x: 0, y: 0, width: 17, height: 56, fill: "#C97A22" }, // stem, brass
-  { x: 21, y: 0, width: 31, height: 17, fill: "#E1512B" }, // top bar, vermilion
-  { x: 21, y: 21, width: 21, height: 17, fill: "#5C7C6E" }, // middle bar, sage
+  { x: 0, y: 0, width: 17, height: 56, fill: "#C97A22", shades: ["#D98B31", "#C97A22", "#B4691A"] }, // stem, brass
+  { x: 21, y: 0, width: 31, height: 17, fill: "#E1512B", shades: ["#EA6139", "#E1512B", "#CC4220"] }, // top bar, vermilion
+  { x: 21, y: 21, width: 21, height: 17, fill: "#5C7C6E", shades: ["#719485", "#5C7C6E", "#4E6B5E"] }, // middle bar, sage
 ] as const;
 
 export function LogoMark({ className, style }: { className?: string; style?: CSSProperties }) {
+  // Unique gradient/filter ids: the mark can appear several times on one page.
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
     <svg
       viewBox={`0 0 ${MARK_VIEWBOX.width} ${MARK_VIEWBOX.height}`}
       className={className}
-      style={style}
+      style={{ overflow: "visible", ...style }}
       aria-hidden="true"
       focusable="false"
     >
-      {MARK_BLOCKS.map((block) => (
-        <rect key={block.fill} {...block} rx={MARK_RADIUS} />
+      {/* The rects come first so CSS can address them as rect:nth-child(1..3). */}
+      {MARK_BLOCKS.map(({ x, y, width, height, fill }, i) => (
+        <rect key={fill} x={x} y={y} width={width} height={height} rx={MARK_RADIUS} fill={`url(#${id}g${i})`} filter={`url(#${id}s${i})`} />
       ))}
+      <defs>
+        {MARK_BLOCKS.map(({ x, y, width, height, shades }, i) => (
+          <linearGradient key={`g${i}`} id={`${id}g${i}`} gradientUnits="userSpaceOnUse" x1={x} y1={y} x2={x + width} y2={y + height}>
+            <stop offset="0" stopColor={shades[0]} />
+            <stop offset=".5" stopColor={shades[1]} />
+            <stop offset="1" stopColor={shades[2]} />
+          </linearGradient>
+        ))}
+        {MARK_BLOCKS.map(({ shades }, i) => (
+          <filter key={`s${i}`} id={`${id}s${i}`} x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1.1" floodColor={shades[2]} floodOpacity=".32" />
+          </filter>
+        ))}
+      </defs>
     </svg>
   );
 }

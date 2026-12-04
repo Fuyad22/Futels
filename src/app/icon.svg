@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="17" y2="56"><stop offset="0" stop-color="#D98B31"/><stop offset=".5" stop-color="#C97A22"/><stop offset="1" stop-color="#B4691A"/></linearGradient>
+    <linearGradient id="v" gradientUnits="userSpaceOnUse" x1="21" y1="0" x2="52" y2="17"><stop offset="0" stop-color="#EA6139"/><stop offset=".5" stop-color="#E1512B"/><stop offset="1" stop-color="#CC4220"/></linearGradient>
+    <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="21" y1="21" x2="42" y2="38"><stop offset="0" stop-color="#719485"/><stop offset=".5" stop-color="#5C7C6E"/><stop offset="1" stop-color="#4E6B5E"/></linearGradient>
+  </defs>
   <rect width="64" height="64" rx="14" fill="#ffffff"/>
   <g transform="translate(12 10.5) scale(0.769)">
-    <rect x="0" y="0" width="17" height="56" rx="6.5" fill="#C97A22"/>
-    <rect x="21" y="0" width="31" height="17" rx="6.5" fill="#E1512B"/>
-    <rect x="21" y="21" width="21" height="17" rx="6.5" fill="#5C7C6E"/>
+    <rect x="0" y="0" width="17" height="56" rx="6.5" fill="url(#b)"/>
+    <rect x="21" y="0" width="31" height="17" rx="6.5" fill="url(#v)"/>
+    <rect x="21" y="21" width="21" height="17" rx="6.5" fill="url(#s)"/>
   </g>
 </svg>

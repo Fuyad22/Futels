@@ -21,11 +21,10 @@ import { addToWaitlist } from "./waitlist";
 import { saveInquiry } from "./inquiries";
 import { CONTACT_TOPICS, FORMSPREE_ENDPOINT, isContactTopic, type ContactTopic } from "./contact-topics";
 import { translator } from "./i18n";
-import { verifyTurnstile } from "./turnstile";
+import { CAPTCHA_FAILED, verifyTurnstile } from "./turnstile";
 
 const ACTION_LIMIT = 20;
 const ACTION_WINDOW_MS = 60_000;
-const CAPTCHA_FAILED = "Please complete the verification and try again.";
 
 async function assertNotRateLimited(scope: string) {
   const ip = await getClientIp();

@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRightIcon } from "@/components/icons";
+import { Turnstile } from "@/components/turnstile";
 import { securityCheckAction, type SecurityCheckState, type ShownCheck } from "@/lib/security-actions";
 import type { Lang } from "@/lib/i18n-paths";
 
@@ -246,6 +247,7 @@ export function SecurityCheck({ lang, labels, examples }: { lang: Lang; labels: 
           {pending ? labels.checking : labels.check}
           <ArrowRightIcon />
         </button>
+        <Turnstile appearance="interaction-only" size="flexible" />
       </form>
 
       <div className="sec-suggest">

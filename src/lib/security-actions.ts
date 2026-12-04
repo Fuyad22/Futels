@@ -3,6 +3,7 @@
 import { translator } from "@/lib/i18n";
 import { isRateLimited } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
+import { CAPTCHA_FAILED, verifyTurnstile } from "@/lib/turnstile";
 import { ScanError, scanWebsite, type CheckGroup, type CheckStatus, type ScanResult } from "@/lib/security-scan";
 
 export type ShownCheck = { id: string; group: CheckGroup; status: CheckStatus; title: string; detail: string; fix?: string };
@@ -33,6 +34,7 @@ export async function securityCheckAction(_previous: SecurityCheckState, formDat
   if (isRateLimited(`security-check:${ip}`, 6, 60_000) || isRateLimited(`security-check-hour:${ip}`, 40, 3_600_000)) {
     return fail("Too many checks. Please wait a minute and try again.");
   }
+  if (!(await verifyTurnstile(formData, ip))) return fail(CAPTCHA_FAILED);
 
   let result: ScanResult;
   try {

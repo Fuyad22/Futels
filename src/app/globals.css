@@ -51,3 +51,7 @@ html {
 
 /* The sign-in outline goes the moment Clerk's real form is on the page (see components/auth/auth-skeleton.tsx). */
 .auth-skel:has(~ [data-clerk-component]) { display: none; }
+
+/* Cloudflare Turnstile box (components/turnstile.tsx): its own full-width line in row forms, no gap while empty. */
+.captcha-box { flex: 1 0 100%; width: 100%; max-width: 100%; }
+.captcha-box:empty { display: none; }

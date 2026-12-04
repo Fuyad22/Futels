@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, type CSSProperties } from "react";
 import { ArrowRightIcon } from "@/components/icons";
+import { Turnstile } from "@/components/turnstile";
 import { speedCheckAction, type SpeedCheckState } from "@/lib/speed-actions";
 import type { MetricId, Rating } from "@/lib/speed-check";
 import type { Lang } from "@/lib/i18n-paths";
@@ -89,6 +90,7 @@ export function SpeedCheck({ lang, labels }: { lang: Lang; labels: SpeedCheckLab
           <label><input type="radio" name="strategy" value="mobile" defaultChecked={strategy === "mobile"} /> <span>{labels.phone}</span></label>
           <label><input type="radio" name="strategy" value="desktop" defaultChecked={strategy === "desktop"} /> <span>{labels.computer}</span></label>
         </fieldset>
+        <Turnstile appearance="interaction-only" size="flexible" />
       </form>
 
       {pending && (

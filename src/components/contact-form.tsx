@@ -12,9 +12,9 @@ const SUPPORT_EMAIL = "support@futels.tech";
 const noSubscribe = () => () => {};
 
 /** Sends the message to Formspree from the visitor's browser. Fire and forget: the server
- * action still saves and emails it, so a Formspree hiccup never loses a message. */
-function sendToFormspree(form: HTMLFormElement) {
-  const data = new FormData(form);
+ * action still saves and emails it, so a Formspree hiccup never loses a message. It is sent only
+ * after the server accepted the message, so the person check and the bot trap apply to it too. */
+function sendToFormspree(data: FormData) {
   const get = (key: string) => String(data.get(key) ?? "").trim();
   if (get("website")) return; // the hidden bot trap was filled in
   const topic = get("topic");
@@ -59,6 +59,8 @@ export function ContactForm({ defaultTopic, defaultMessage, lang, labels }: { de
   // tells the server not to (without JavaScript, the server sends it instead).
   const browserSends = useSyncExternalStore(noSubscribe, () => true, () => false);
   const doneRef = useRef<HTMLDivElement>(null);
+  // What was sent, kept until the server answers; forwarded to Formspree only if it was accepted.
+  const submittedRef = useRef<FormData | null>(null);
 
   // Nowhere to deliver the message (e.g. a local preview): open it as a prefilled email.
   useEffect(() => {
@@ -68,9 +70,14 @@ export function ContactForm({ defaultTopic, defaultMessage, lang, labels }: { de
     window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
   }, [state]);
 
+  // Accepted by the server ("sent", or "fallback" when it couldn't store or email it): forward the copy.
+  // A refused message (bot trap, person check, mistakes in the form) is never forwarded.
   useEffect(() => {
+    if (state.status !== "sent" && state.status !== "fallback") return;
     if (state.status === "sent") doneRef.current?.focus();
-  }, [state.status]);
+    if (submittedRef.current) sendToFormspree(submittedRef.current);
+    submittedRef.current = null;
+  }, [state]);
 
   if (state.status === "sent") {
     return (
@@ -92,7 +99,9 @@ export function ContactForm({ defaultTopic, defaultMessage, lang, labels }: { de
       key={state.status === "error" ? state.at : 0}
       className="contact-form"
       action={formAction}
-      onSubmit={(event: FormEvent<HTMLFormElement>) => sendToFormspree(event.currentTarget)}
+      onSubmit={(event: FormEvent<HTMLFormElement>) => {
+        submittedRef.current = new FormData(event.currentTarget);
+      }}
     >
       <input type="hidden" name="lang" value={lang} />
       {browserSends && <input type="hidden" name="formspree" value="browser" />}

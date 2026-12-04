@@ -3,6 +3,7 @@
 import { translator } from "@/lib/i18n";
 import { isRateLimited } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
+import { CAPTCHA_FAILED, verifyTurnstile } from "@/lib/turnstile";
 import { runSpeedCheck, SpeedError, type SpeedResult, type Strategy } from "@/lib/speed-check";
 
 export type SpeedCheckState =
@@ -34,6 +35,7 @@ export async function speedCheckAction(_previous: SpeedCheckState, formData: For
   if (isRateLimited(`speed-check:${ip}`, 4, 60_000) || isRateLimited(`speed-check-hour:${ip}`, 20, 3_600_000)) {
     return fail("Too many checks. Please wait a minute and try again.");
   }
+  if (!(await verifyTurnstile(formData, ip))) return fail(CAPTCHA_FAILED);
 
   const key = `${strategy}:${url.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
   try {

@@ -60,61 +60,86 @@ export function summarise(json: MetResponse): Omit<DistrictClimate, "key"> {
     symbol: first.next_1_hours?.summary.symbol_code ?? first.next_6_hours?.summary.symbol_code ?? "cloudy",
   };
 
-  const days = new Map<string, { max: number; min: number; rain: number; wind: number; symbol: string; symbolWeight: number; hours: number }>();
-  const day = (date: string) => {
+  // Each day's high is its daytime peak (6 am to 6 pm); its low is the night that follows (6 pm to 8 am),
+  // as forecasts on TV give "today's high, tonight's low". A high is only given while today's afternoon is still
+  // ahead (before 2 pm), so in the evening it is never the evening temperature passed off as the day's high.
+  type Acc = { max: number; min: number; rain: number; wind: number; day: string; dayW: number; night: string; nightW: number };
+  const days = new Map<string, Acc>();
+  const acc = (date: string) => {
     let d = days.get(date);
-    if (!d) days.set(date, (d = { max: -Infinity, min: Infinity, rain: 0, wind: 0, symbol: "", symbolWeight: -1, hours: 0 }));
+    if (!d) days.set(date, (d = { max: -Infinity, min: Infinity, rain: 0, wind: 0, day: "", dayW: -1, night: "", nightW: -1 }));
     return d;
   };
+  const prev = (date: string) => new Date(Date.parse(`${date}T00:00:00Z`) - 86400_000).toISOString().slice(0, 10);
+  /** The day whose night an hour belongs to: 6 pm–midnight is that day's night, midnight–8 am the day before's. */
+  const nightOf = (ms: number) => (dhakaHour(ms) >= 18 ? dhakaDate(ms) : dhakaHour(ms) < 8 ? prev(dhakaDate(ms)) : null);
+  const isDaytime = (ms: number) => dhakaHour(ms) >= 6 && dhakaHour(ms) < 18;
+  const daySymbol = (date: string, symbol: string) => {
+    const d = acc(date);
+    if (weight(symbol) > d.dayW) { d.day = symbol; d.dayW = weight(symbol); }
+  };
+  const nightSymbol = (date: string, symbol: string) => {
+    const d = acc(date);
+    if (weight(symbol) > d.nightW) { d.night = symbol; d.nightW = weight(symbol); }
+  };
+
   let rainCoveredUntil = 0;
   for (const step of steps) {
     const t = Date.parse(step.time);
     const { instant, next_1_hours: h1, next_6_hours: h6 } = step.data;
-    const d = day(dhakaDate(t));
-    d.hours++;
+    const date = dhakaDate(t);
     const temp = instant.details.air_temperature;
     if (temp !== undefined) {
-      d.max = Math.max(d.max, temp);
-      d.min = Math.min(d.min, temp);
+      if (isDaytime(t)) acc(date).max = Math.max(acc(date).max, temp);
+      const night = nightOf(t);
+      if (night) acc(night).min = Math.min(acc(night).min, temp);
     }
-    if (instant.details.wind_speed !== undefined) d.wind = Math.max(d.wind, instant.details.wind_speed * 3.6);
+    if (instant.details.wind_speed !== undefined) acc(date).wind = Math.max(acc(date).wind, instant.details.wind_speed * 3.6);
+    if (h1 && isDaytime(t)) daySymbol(date, h1.summary.symbol_code);
+    if (h1 && nightOf(t)) nightSymbol(nightOf(t)!, h1.summary.symbol_code);
     if (h6) {
-      // The 6-hour max/min also catch the peaks between the 6-hourly steps further ahead.
-      const mid = day(dhakaDate(t + 3 * 3600_000));
-      if (h6.details.air_temperature_max !== undefined) mid.max = Math.max(mid.max, h6.details.air_temperature_max);
-      if (h6.details.air_temperature_min !== undefined) mid.min = Math.min(mid.min, h6.details.air_temperature_min);
-      // The day's picture: the most notable 6 hours that start in daylight (6 am or noon).
+      // The 6-hour periods that start at 6 am or noon are daytime; at 6 pm or midnight, night. Their max and min
+      // also catch the peaks between the 6-hourly steps further ahead.
       const hour = dhakaHour(t);
-      if ((hour === 6 || hour === 12) && weight(h6.summary.symbol_code) > mid.symbolWeight) {
-        mid.symbol = h6.summary.symbol_code;
-        mid.symbolWeight = weight(h6.summary.symbol_code);
+      if (hour === 6 || hour === 12) {
+        if (h6.details.air_temperature_max !== undefined) acc(date).max = Math.max(acc(date).max, h6.details.air_temperature_max);
+        daySymbol(date, h6.summary.symbol_code);
+      } else if (hour === 18 || hour === 0) {
+        const night = hour === 18 ? date : prev(date);
+        if (h6.details.air_temperature_min !== undefined) acc(night).min = Math.min(acc(night).min, h6.details.air_temperature_min);
+        nightSymbol(night, h6.summary.symbol_code);
       }
     }
     // Rain: hour by hour while the forecast is hourly, then 6 hours at a time, never counting an hour twice.
     if (t >= rainCoveredUntil) {
       if (h1?.details.precipitation_amount !== undefined) {
-        d.rain += h1.details.precipitation_amount;
+        acc(date).rain += h1.details.precipitation_amount;
         rainCoveredUntil = t + 3600_000;
       } else if (h6?.details.precipitation_amount !== undefined) {
-        day(dhakaDate(t + 3 * 3600_000)).rain += h6.details.precipitation_amount;
+        acc(dhakaDate(t + 3 * 3600_000)).rain += h6.details.precipitation_amount;
         rainCoveredUntil = t + 6 * 3600_000;
       }
     }
   }
 
-  const today = dhakaDate(Date.parse(steps[0].time));
+  const t0 = Date.parse(steps[0].time);
+  const today = dhakaDate(t0);
+  const afternoonAhead = dhakaHour(t0) < 14;
   const out: DayForecast[] = [];
   for (const [date, d] of [...days.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-    if (date < today || out.length >= DAYS || !Number.isFinite(d.max)) continue;
-    // Late in the evening only a few hours of today are left; its "high" would just be the night, so skip it.
-    if (date === today && d.hours < 6) continue;
+    if (date < today || out.length >= DAYS) continue;
+    const max = Number.isFinite(d.max) && (date > today || afternoonAhead) ? round1(d.max) : null;
+    const min = Number.isFinite(d.min) ? round1(d.min) : null;
+    if (max === null && min === null) continue;
+    const night = !d.day || (date === today && !afternoonAhead && d.night !== "");
     out.push({
       date,
-      max: round1(d.max),
-      min: round1(d.min),
+      max,
+      min,
       rain: round1(d.rain),
       wind: Math.round(d.wind),
-      symbol: d.symbol || now.symbol,
+      symbol: (night ? d.night : d.day) || d.day || d.night || now.symbol,
+      night: night || undefined,
     });
   }
   return { now, days: out };

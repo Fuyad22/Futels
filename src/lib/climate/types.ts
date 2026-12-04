@@ -3,15 +3,18 @@
 export type DayForecast = {
   /** The calendar day in Bangladesh, "2026-12-05". */
   date: string;
-  /** °C */
-  max: number;
-  min: number;
+  /** °C: the daytime high (6 am–6 pm); null for today once the afternoon has passed. */
+  max: number | null;
+  /** °C: the low of the night that follows (6 pm–8 am). */
+  min: number | null;
   /** mm over the day */
   rain: number;
   /** strongest wind in the forecast steps, km/h */
   wind: number;
   /** MET Norway symbol code, e.g. "partlycloudy_day", "lightrain", "rainandthunder". */
   symbol: string;
+  /** The symbol is for the night (today, in the evening). */
+  night?: boolean;
 };
 
 export type DistrictClimate = {

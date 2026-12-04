@@ -71,13 +71,22 @@ function tempScale(values: number[]): { colour: (v: number) => string; lo: numbe
 
 const rain3 = (d: DistrictClimate) => d.days.slice(0, 3).reduce((sum, day) => sum + day.rain, 0);
 
-function valueOf(d: DistrictClimate | undefined, metric: Metric, dayIndex: number): number | null {
+const dayOf = (d: DistrictClimate | undefined, date: string | null) => (d && date ? d.days.find((day) => day.date === date) : undefined);
+
+function valueOf(d: DistrictClimate | undefined, metric: Metric, date: string | null): number | null {
   if (!d) return null;
   if (metric === "now") return d.now.temp;
-  if (metric === "rain") return d.days[dayIndex]?.rain ?? null;
-  const day = d.days[dayIndex];
-  return day ? (metric === "high" ? day.max : day.min) : null;
+  const day = dayOf(d, date);
+  if (!day) return null;
+  return metric === "rain" ? day.rain : metric === "high" ? day.max : day.min;
 }
+
+/** The days a metric can show: a high only while that day's afternoon is ahead, a low for each night. */
+const datesFor = (d: DistrictClimate | undefined, metric: Metric) =>
+  (d?.days ?? []).filter((day) => (metric === "high" ? day.max !== null : metric === "low" ? day.min !== null : true)).slice(0, 3).map((day) => day.date);
+
+/** "2026-12-05" in Bangladesh for this moment. */
+const dhakaDateOf = (ms: number) => new Date(ms + 6 * 3600_000).toISOString().slice(0, 10);
 
 /** "৫ ডিসেম্বর, রাত ২:০৭" / "5 December, 2:07 am", in Bangladesh time. */
 function whenText(iso: string, lang: Lang, locale: string): string {
@@ -97,7 +106,9 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const [data, setData] = useState<ClimateData | null>(null);
   const [failed, setFailed] = useState(false);
   const [metric, setMetric] = useState<Metric>("high");
-  const [dayIndex, setDayIndex] = useState(0);
+  const [dateChoice, setDateChoice] = useState<string | null>(null);
+  // Today in Bangladesh by this device's clock, taken when the forecast arrives (names "Today", "Tomorrow").
+  const [today, setToday] = useState("");
   // The district chosen last time on this device (read after the page has loaded, so the built page matches).
   const saved = useSyncExternalStore(subscribeNothing, readSaved, () => null);
   const [picked, setPicked] = useState<string | null>(null);
@@ -110,7 +121,10 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const fetchData = useCallback(() => {
     fetch("/api/climate")
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-      .then((json: ClimateData) => setData(json))
+      .then((json: ClimateData) => {
+        setToday(dhakaDateOf(Date.now()));
+        setData(json);
+      })
       .catch(() => setFailed(true));
   }, []);
   useEffect(() => {
@@ -139,7 +153,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const name = (d: District) => (lang === "bn" ? d.bn : d.en);
 
   // The first forecast day may be tomorrow (late in the evening), so days are named from their dates.
-  const dhakaToday = data ? new Date(Date.parse(data.fetchedAt) + 6 * 3600_000).toISOString().slice(0, 10) : "";
+  const dhakaToday = today;
   const dayName = (date: string) => {
     if (date === dhakaToday) return copy.today;
     const next = new Date(Date.parse(`${dhakaToday}T00:00:00Z`) + 86400_000).toISOString().slice(0, 10);
@@ -149,14 +163,15 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const shortDay = (date: string) =>
     date === dhakaToday ? copy.today : new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
   const sample = data?.districts[0];
-  const dayTabs = sample ? sample.days.slice(0, 3) : [];
+  const dayTabs = datesFor(sample, metric);
+  const activeDate = metric === "now" ? null : dateChoice && dayTabs.includes(dateChoice) ? dateChoice : dayTabs[0] ?? null;
+  // The table and the highlights use the next day that has a high, and tonight's low.
+  const highDate = datesFor(sample, "high")[0] ?? null;
+  const lowDate = datesFor(sample, "low")[0] ?? null;
 
-  const temps = useMemo(
-    () => tempScale((data?.districts ?? []).map((d) => valueOf(d, metric, dayIndex)).filter((v): v is number => v !== null)),
-    [data, metric, dayIndex],
-  );
+  const temps = tempScale((data?.districts ?? []).map((d) => valueOf(d, metric, activeDate)).filter((v): v is number => v !== null));
   const colourOf = (key: string) => {
-    const v = valueOf(byKey.get(key), metric, dayIndex);
+    const v = valueOf(byKey.get(key), metric, activeDate);
     if (v === null) return "#e4e2de";
     return metric === "rain" ? scale(RAIN_STOPS, v) : temps.colour(v);
   };
@@ -168,12 +183,14 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
     if (!data?.districts.length) return null;
     const list = data.districts.filter((d) => d.days.length);
     const pick = (score: (d: DistrictClimate) => number) => list.reduce((best, d) => (score(d) > score(best) ? d : best));
-    const hottest = pick((d) => d.days[0].max);
-    const coolest = pick((d) => -d.days[0].min);
+    const high = (d: DistrictClimate) => dayOf(d, highDate)?.max ?? -99;
+    const low = (d: DistrictClimate) => dayOf(d, lowDate)?.min ?? 99;
+    const hottest = pick(high);
+    const coolest = pick((d) => -low(d));
     const wettest = pick(rain3);
     const windiest = pick((d) => d.days[0].wind);
-    return { hottest, coolest, wettest, windiest };
-  }, [data]);
+    return { hottest, coolest, wettest, windiest, high, low };
+  }, [data, highDate, lowDate]);
 
   // Alerts: Futels' levels over the next 3 days, the strongest day per district and kind.
   const alerts = useMemo(() => {
@@ -186,6 +203,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
         let best: { level: number; value: number; date: string } | null = null;
         for (const day of d.days.slice(0, 3)) {
           const value = kind === "heat" ? day.max : kind === "cold" ? day.min : kind === "rain" ? day.rain : day.wind;
+          if (value === null) continue;
           const level = levelOf(kind, value);
           if (level && (!best || level > best.level)) best = { level, value, date: day.date };
         }
@@ -210,9 +228,9 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
         case "now":
           return c?.now.temp ?? -99;
         case "high":
-          return c?.days[0]?.max ?? -99;
+          return dayOf(c, highDate)?.max ?? -99;
         case "low":
-          return c?.days[0]?.min ?? -99;
+          return dayOf(c, lowDate)?.min ?? -99;
         case "rain":
           return c ? rain3(c) : -1;
         case "wind":
@@ -225,14 +243,14 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       return sort.desc ? -cmp : cmp;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, sort, byKey, lang]);
+  }, [query, sort, byKey, lang, highDate, lowDate]);
 
   const focusKey = hovered ?? selected;
   const focus = DISTRICTS.find((d) => d.key === focusKey)!;
   const sel = DISTRICTS.find((d) => d.key === selected)!;
   const selData = byKey.get(selected);
   const updated = data ? whenText(data.fetchedAt, lang, locale) : "";
-  const focusValue = valueOf(byKey.get(focusKey), metric, dayIndex);
+  const focusValue = valueOf(byKey.get(focusKey), metric, activeDate);
   const [fx, fy] = project(focus.lat, focus.lon);
 
   return (
@@ -248,9 +266,9 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
         </div>
         {metric !== "now" && dayTabs.length > 0 && (
           <div className="clim-seg clim-seg-days" role="tablist">
-            {dayTabs.map((day, i) => (
-              <button key={day.date} type="button" role="tab" aria-selected={dayIndex === i} className={dayIndex === i ? "is-on" : ""} onClick={() => setDayIndex(i)}>
-                {dayName(day.date)}
+            {dayTabs.map((date) => (
+              <button key={date} type="button" role="tab" aria-selected={activeDate === date} className={activeDate === date ? "is-on" : ""} onClick={() => setDateChoice(date)}>
+                {dayName(date)}
               </button>
             ))}
           </div>
@@ -351,8 +369,8 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
         <div className="clim-high">
           <h2 className="clim-h2">{copy.highlights}</h2>
           <div className="clim-high-grid">
-            <Highlight label={copy.hottest} d={highlights.hottest} value={`${num(highlights.hottest.days[0].max)} ${copy.unitC}`} tone="hot" name={name} onPick={choose} />
-            <Highlight label={copy.coolest} d={highlights.coolest} value={`${num(highlights.coolest.days[0].min)} ${copy.unitC}`} tone="cold" name={name} onPick={choose} />
+            <Highlight label={`${copy.hottest} · ${highDate ? dayName(highDate) : ""}`} d={highlights.hottest} value={`${num(highlights.high(highlights.hottest))} ${copy.unitC}`} tone="hot" name={name} onPick={choose} />
+            <Highlight label={`${copy.coolest} · ${lowDate ? dayName(lowDate) : ""}`} d={highlights.coolest} value={`${num(highlights.low(highlights.coolest))} ${copy.unitC}`} tone="cold" name={name} onPick={choose} />
             {rain3(highlights.wettest) >= 0.5 ? (
               <Highlight label={copy.wettest} d={highlights.wettest} value={`${num(rain3(highlights.wettest))} ${copy.unitMm}`} tone="rain" name={name} onPick={choose} />
             ) : (
@@ -419,6 +437,8 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
                   <th key={col} scope="col" aria-sort={sort.by === col ? (sort.desc ? "descending" : "ascending") : undefined}>
                     <button type="button" onClick={() => setSort((s) => ({ by: col, desc: s.by === col ? !s.desc : col !== "district" }))}>
                       {copy.columns[col]}
+                      {col === "high" && highDate ? <span className="clim-th-day"> · {dayName(highDate)}</span> : null}
+                      {col === "low" && lowDate ? <span className="clim-th-day"> · {dayName(lowDate)}</span> : null}
                       <span className="clim-sort" aria-hidden="true">{sort.by === col ? (sort.desc ? "↓" : "↑") : ""}</span>
                     </button>
                   </th>
@@ -437,8 +457,8 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
                       <span className="clim-row-div">{DIVISIONS[d.division][lang].replace(/ বিভাগ| Division/, "")}</span>
                     </th>
                     <td>{c ? <>{num(c.now.temp)}°</> : "–"}</td>
-                    <td><span className="clim-cell-dot" style={{ background: c?.days[0] ? scale(TEMP_STOPS, c.days[0].max) : "transparent" }} />{c?.days[0] ? <>{num(c.days[0].max)}°</> : "–"}</td>
-                    <td><span className="clim-cell-dot" style={{ background: c?.days[0] ? scale(TEMP_STOPS, c.days[0].min) : "transparent" }} />{c?.days[0] ? <>{num(c.days[0].min)}°</> : "–"}</td>
+                    <td>{dayOf(c, highDate)?.max != null ? <>{num(dayOf(c, highDate)!.max!)}°</> : "–"}</td>
+                    <td>{dayOf(c, lowDate)?.min != null ? <>{num(dayOf(c, lowDate)!.min!)}°</> : "–"}</td>
                     <td>{c && rain3(c) >= 0.5 ? `${num(rain3(c))} ${copy.unitMm}` : "–"}</td>
                     <td>{c?.days[0] ? `${num(c.days[0].wind)} ${copy.unitKmh}` : "–"}</td>
                   </tr>
@@ -485,22 +505,24 @@ function Legend({ metric, unit, num, temps }: {
 
 function WeekRow({ day, label, copy, num }: { day: DayForecast; label: string; copy: ClimateCopy; num: (n: number) => string }) {
   const condition = conditionOf(day.symbol);
-  // The bar spans the day's low to high on a 6–41 °C track, like a phone's weather app.
-  const left = Math.max(0, Math.min(100, ((day.min - 6) / 35) * 100));
-  const right = Math.max(0, Math.min(100, ((day.max - 6) / 35) * 100));
+  // The bar spans the night's low to the day's high on a 6–41 °C track, like a phone's weather app.
+  const pos = (v: number) => Math.max(0, Math.min(100, ((v - 6) / 35) * 100));
+  const lo = day.min ?? day.max, hi = day.max ?? day.min;
   return (
     <li className="clim-day">
       <span className="clim-day-name">{label}</span>
-      <WeatherIcon condition={condition} label={copy.conditions[condition]} />
+      <WeatherIcon condition={condition} label={copy.conditions[condition]} night={day.night} />
       <span className="clim-day-rain">{day.rain >= 0.5 ? `${num(day.rain)} ${copy.unitMm}` : ""}</span>
-      <span className="clim-day-min">{num(day.min)}°</span>
+      <span className="clim-day-min">{day.min !== null ? `${num(day.min)}°` : "–"}</span>
       <span className="clim-day-track" aria-hidden="true">
-        <span
-          className="clim-day-range"
-          style={{ left: `${left}%`, width: `${Math.max(4, right - left)}%`, background: `linear-gradient(90deg, ${scale(TEMP_STOPS, day.min)}, ${scale(TEMP_STOPS, day.max)})` }}
-        />
+        {lo !== null && hi !== null && (
+          <span
+            className="clim-day-range"
+            style={{ left: `${pos(Math.min(lo, hi))}%`, width: `${Math.max(4, pos(Math.max(lo, hi)) - pos(Math.min(lo, hi)))}%`, background: `linear-gradient(90deg, ${scale(TEMP_STOPS, Math.min(lo, hi))}, ${scale(TEMP_STOPS, Math.max(lo, hi))})` }}
+          />
+        )}
       </span>
-      <span className="clim-day-max">{num(day.max)}°</span>
+      <span className="clim-day-max">{day.max !== null ? `${num(day.max)}°` : "–"}</span>
     </li>
   );
 }

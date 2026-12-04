@@ -134,7 +134,7 @@
 .futels-marketing .clim-table tbody th { font-weight: 400; }
 .futels-marketing .clim-row-div { margin-left: 8px; color: var(--clim-muted); font-size: 12.5px; }
 .futels-marketing .clim-table tbody tr.is-selected { background: #f7f6f3; }
-.futels-marketing .clim-cell-dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; vertical-align: 1px; }
+.futels-marketing .clim-th-day { font-weight: 400; color: #8a888d; }
 
 /* about */
 .futels-marketing .clim-about { max-width: 760px; margin-bottom: 80px; color: #4a494e; font-size: 15px; line-height: 1.65; }

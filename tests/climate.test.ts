@@ -3,6 +3,8 @@ import { DISTRICTS } from "@/lib/climate/districts";
 import { levelOf } from "@/lib/climate/levels";
 import { DISTRICT_PATHS } from "@/lib/climate/map-paths";
 import { summarise } from "@/lib/climate/met";
+// A real MET Norway forecast for Dhaka (Data from MET Norway, CC BY 4.0), fetched at 1 am Dhaka time on 5 December 2026.
+import dhaka from "./fixtures/met-dhaka.json";
 
 // A small MET Norway forecast: hourly steps first, then 6-hourly ones, like the real one.
 function forecast() {
@@ -48,6 +50,26 @@ describe("Futels Climate", () => {
     expect(days[0].min).toBe(12);
     expect(days.length).toBeLessThanOrEqual(7);
     for (let i = 1; i < days.length; i++) expect(days[i].date > days[i - 1].date).toBe(true);
+  });
+
+  it("keeps 'today's high' and 'tonight's low' honest at any hour", () => {
+    type Met = Parameters<typeof summarise>[0];
+    const full = summarise(dhaka as Met);
+    const from = (utc: string) => {
+      const steps = (dhaka as Met).properties.timeseries;
+      return summarise({ properties: { ...(dhaka as Met).properties, timeseries: steps.slice(steps.findIndex((s) => s.time === utc)) } });
+    };
+    expect(full.days[0].date).toBe("2026-12-05");
+    expect(full.days[0].max).not.toBeNull();
+    // 10 am: the afternoon is still ahead, so the day's high is the same as seen at 1 am.
+    expect(from("2026-12-05T04:00:00Z").days[0]).toMatchObject({ date: "2026-12-05", max: full.days[0].max, min: full.days[0].min });
+    // 4 pm and 8 pm: no "high" for today any more (it would only be the evening); tonight's low is unchanged.
+    for (const utc of ["2026-12-05T10:00:00Z", "2026-12-05T14:00:00Z"]) {
+      const day = from(utc).days[0];
+      expect(day.date).toBe("2026-12-05");
+      expect(day.max).toBeNull();
+      expect(day.min).toBe(full.days[0].min);
+    }
   });
 
   it("flags days at Futels' levels", () => {

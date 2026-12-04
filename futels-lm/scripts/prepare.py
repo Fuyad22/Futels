@@ -153,8 +153,11 @@ def cmd_chat(args) -> None:
         splits[split][1].extend(mask + [0])
         roles.update(m["role"] for m in msgs)
     if len(splits["val"][0]) < args.min_val_tokens:
-        # Tiny chat sets: repeat a slice of train as val so training runs; the eval is then not held out.
-        ids, mask = splits["train"]
+        # Tiny chat sets: put any held-out conversations back into train, then repeat a slice of
+        # train as val so training runs. The eval is then not held out.
+        ids = splits["train"][0] + splits["val"][0]
+        mask = splits["train"][1] + splits["val"][1]
+        splits["train"] = (ids, mask)
         cut = max(0, len(ids) - max(args.min_val_tokens, int(len(ids) * args.val_fraction)))
         splits["val"] = (ids[cut:], mask[cut:])
         val_note = "copy of the last part of train (too few conversations to hold any out)"

@@ -42,16 +42,30 @@ def main() -> None:
     model, tok, state = checkpoint.load(args.model, args.device)
     print(f"[{args.model}: {model.num_params() / 1e6:.1f}M parameters, step {state['step']}]", file=sys.stderr)
 
+    ctx = model.cfg.context_length
+    max_new = min(args.max_new_tokens, ctx - 1)
+
     def run(ids: list[int], stop: set[int]) -> str:
+        ids = ids[-(ctx - max_new):]  # leave room for the reply
         x = torch.tensor([ids], dtype=torch.long, device=args.device)
-        y = model.generate(x, args.max_new_tokens, args.temperature, args.top_k, args.top_p, stop)
-        return tok.decode(y[0, len(ids):].tolist()).strip()
+        y = model.generate(x, max_new, args.temperature, args.top_k, args.top_p, stop)
+        return tok.decode(y[0, len(ids):].tolist())
+
+    def chat_prompt(history: list[dict]) -> list[int]:
+        # Forget the oldest turns (keeping the system message) until the reply has room.
+        system = [m for m in history[:1] if m["role"] == "system"]
+        turns = history[len(system):]
+        while True:
+            ids = tok.prompt_ids(system + turns)
+            if len(ids) <= ctx - max_new or len(turns) <= 1:
+                return ids
+            turns = turns[2:] if len(turns) > 2 else turns[1:]
 
     if not args.chat:
         prompt = normalize(args.prompt or "")
         ids = tok.encode(prompt) or [tok.eot_id]
         for i in range(args.samples):
-            print(prompt + run(ids, {tok.eot_id}).rstrip())
+            print(prompt + run(ids, {tok.eot_id}).rstrip())  # keep the space after the prompt
             if i + 1 < args.samples:
                 print("-" * 40)
         return
@@ -72,7 +86,7 @@ def main() -> None:
             if not q:
                 continue
         history.append({"role": "user", "content": q})
-        reply = run(tok.prompt_ids(history), {tok.end_id, tok.eot_id})
+        reply = run(chat_prompt(history), {tok.end_id, tok.eot_id}).strip()
         print(reply)
         history.append({"role": "assistant", "content": reply})
 

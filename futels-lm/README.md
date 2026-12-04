@@ -91,14 +91,14 @@ as ordinary text, never as the control token.
 | Word-count baseline (unigram), held-out loss | 6.98 |
 | **Best held-out loss** | **5.48** (perplexity 239), at step 150 of 400 |
 | After step 150 | training loss keeps falling to 0.95 while held-out loss rises to 6.00: the model is memorising, because 24k tokens is far too little text |
-| Chat fine-tune | repeats the 30 example answers it was shown, including for questions it was never taught (e.g. a price question gets the "your website is ready" answer) |
+| Chat fine-tune | answers only with the 30 example answers it was shown, often the wrong one: "Futels কী?" gets the Futels AI answer, and a price question (never taught) gets the "build a website for your shop" answer |
 
 The model does beat the word-count baseline, so the training works. It is held back by having
 very little data and a small size, not by bugs.
 
 ## Tests
 
-`python tests/test_model.py` (or `pytest tests`) checks that:
+`python tests/test_model.py` checks that:
 
 - changing later tokens never changes earlier outputs (the model can't see the future);
 - generation with the KV cache gives the same numbers as without it;

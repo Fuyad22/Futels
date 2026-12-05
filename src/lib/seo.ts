@@ -38,7 +38,7 @@ export function pageMetadata({
   const bn = lang === "bn";
   const url = href(lang, path);
   const desc = description ?? (bn ? DEFAULT_DESCRIPTION_BN : DEFAULT_DESCRIPTION);
-  const fullTitle = title ? `${title} | Futels` : bn ? DEFAULT_TITLE_BN : DEFAULT_TITLE;
+  const fullTitle = title ? `${title} | Futels Technology` : bn ? DEFAULT_TITLE_BN : DEFAULT_TITLE;
   // Pages in both languages point search engines at each other (hreflang).
   const languages = hasBangla(path) ? { en: href("en", path), bn: path, "x-default": path } : undefined;
   return {
@@ -47,7 +47,7 @@ export function pageMetadata({
     alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       type: "website",
-      siteName: "Futels",
+      siteName: "Futels Technology",
       locale: bn ? "bn_BD" : "en_US",
       alternateLocale: languages ? [bn ? "en_US" : "bn_BD"] : undefined,
       url,

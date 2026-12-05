@@ -41,10 +41,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
     default: DEFAULT_TITLE,
-    template: "%s | Futels",
+    template: "%s | Futels Technology",
   },
   description: DEFAULT_DESCRIPTION,
-  applicationName: "Futels",
+  applicationName: "Futels Technology",
   keywords: [
     "Futels",
     "Futels Technology",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   // Each public page sets its own canonical URL and og:url via pageMetadata().
   openGraph: {
     type: "website",
-    siteName: "Futels",
+    siteName: "Futels Technology",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     locale: "en_US",

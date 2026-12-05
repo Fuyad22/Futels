@@ -6,7 +6,7 @@ describe("page metadata for search engines", () => {
     const meta = pageMetadata({ path: "/founder", title: "Founder" });
     expect(meta.alternates?.canonical).toBe("/en/founder");
     expect(meta.alternates?.languages).toEqual({ en: "/en/founder", bn: "/founder", "x-default": "/founder" });
-    expect(meta.openGraph).toMatchObject({ url: "/en/founder", locale: "en_US", title: "Founder | Futels" });
+    expect(meta.openGraph).toMatchObject({ url: "/en/founder", locale: "en_US", title: "Founder | Futels Technology" });
   });
 
   it("points Bangla pages at their plain address", () => {

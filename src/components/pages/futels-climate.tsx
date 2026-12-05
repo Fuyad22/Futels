@@ -38,6 +38,12 @@ export function FutelsClimatePage({ lang }: { lang: Lang }) {
               <a href="https://www.bmd.gov.bd/" rel="noopener" target="_blank">bmd.gov.bd</a>
             </p>
             <p>{copy.aboutTown}</p>
+            <p>
+              {copy.aboutClimate}{" "}
+              <a href="https://crudata.uea.ac.uk/cru/data/hrg/" rel="noopener" target="_blank">CRU TS</a>
+              {" · "}
+              <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener license" target="_blank">OGL v3</a>
+            </p>
             <p className="clim-about-small">
               {copy.aboutMap}{" "}
               <a href="https://www.geoboundaries.org/" rel="noopener" target="_blank">geoboundaries.org</a>

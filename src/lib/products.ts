@@ -127,9 +127,9 @@ export const PRODUCT_LINES: Product[] = [
     brand: "Climate",
     status: "in-development",
     href: "/futels-climate",
-    summary: "Weather for all 64 districts on one map.",
+    summary: "Weather and climate for all 64 districts.",
     description:
-      "Today’s heat, tonight’s cold, rain and wind for all 64 districts of Bangladesh on one map, with each district’s next 7 days. Free.",
+      "Today’s heat, tonight’s cold, rain and wind for all 64 districts of Bangladesh on one map, each district’s next 7 days, and its climate since 1981. Free.",
     cta: { label: "See Futels Climate", href: "/futels-climate" },
   },
   {

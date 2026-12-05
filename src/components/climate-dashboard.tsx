@@ -7,13 +7,15 @@ import { ALERT_KINDS, strongestAlerts } from "@/lib/climate/alerts";
 import type { AlertKind } from "@/lib/climate/levels";
 import { ClimateNotify } from "@/components/climate-notify";
 import { DISTRICT_PATHS, MAP, project } from "@/lib/climate/map-paths";
-import type { ClimateData, DayForecast, DistrictClimate } from "@/lib/climate/types";
+import type { ClimateData, ClimateNormals, DayForecast, DistrictClimate } from "@/lib/climate/types";
+import { normalOn } from "@/lib/climate/normals";
+import { ClimateHistory } from "@/components/climate-history";
 import type { Lang } from "@/lib/i18n-paths";
 
 // Futels Climate: the forecast for all 64 districts (from /api/climate, cached for half an hour) on a district
 // map, with the chosen district's week, the day's extremes, a few alerts and a searchable table.
 
-type Metric = "high" | "low" | "rain" | "now";
+type Metric = "high" | "low" | "rain" | "now" | "anom";
 type Condition = keyof ClimateCopy["conditions"];
 const STORE_KEY = "futels-climate-district";
 const subscribeNothing = () => () => {};
@@ -44,6 +46,8 @@ const TEMP_STOPS: [number, string][] = [
   [33, "#ef8a48"], [37, "#de5436"], [41, "#a82a2a"],
 ];
 const RAIN_STOPS: [number, string][] = [[0, "#eef1f3"], [1, "#d3e6f5"], [10, "#9ac6ea"], [30, "#5799d3"], [60, "#2b66ab"], [100, "#1b3f78"]];
+// "Against normal": how far the day's high is from the 1991-2020 normal for that date, blue cooler to red warmer.
+const ANOM_STOPS: [number, string][] = [[-6, "#2166ac"], [-3, "#67a9cf"], [-1, "#d1e5f0"], [0, "#f5f3ee"], [1, "#fddbc7"], [3, "#ef8a62"], [6, "#b2182b"]];
 
 function mix(a: string, b: string, t: number): string {
   const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
@@ -75,17 +79,21 @@ const rain3 = (d: DistrictClimate) => d.days.slice(0, 3).reduce((sum, day) => su
 
 const dayOf = (d: DistrictClimate | undefined, date: string | null) => (d && date ? d.days.find((day) => day.date === date) : undefined);
 
-function valueOf(d: DistrictClimate | undefined, metric: Metric, date: string | null): number | null {
+function valueOf(d: DistrictClimate | undefined, metric: Metric, date: string | null, normals?: ClimateNormals | null): number | null {
   if (!d) return null;
   if (metric === "now") return d.now.temp;
   const day = dayOf(d, date);
   if (!day) return null;
+  if (metric === "anom") {
+    const n = normals?.districts[d.key];
+    return n && day.max !== null ? day.max - normalOn(n.months, day.date).hi : null;
+  }
   return metric === "rain" ? day.rain : metric === "high" ? day.max : day.min;
 }
 
 /** The days a metric can show: a high only while that day's afternoon is ahead, a low for each night. */
 const datesFor = (d: DistrictClimate | undefined, metric: Metric) =>
-  (d?.days ?? []).filter((day) => (metric === "high" ? day.max !== null : metric === "low" ? day.min !== null : true)).slice(0, 3).map((day) => day.date);
+  (d?.days ?? []).filter((day) => (metric === "high" || metric === "anom" ? day.max !== null : metric === "low" ? day.min !== null : true)).slice(0, 3).map((day) => day.date);
 
 /** "2026-12-05" in Bangladesh for this moment. */
 const dhakaDateOf = (ms: number) => new Date(ms + 6 * 3600_000).toISOString().slice(0, 10);
@@ -119,6 +127,14 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{ by: keyof ClimateCopy["columns"]; desc: boolean }>({ by: "district", desc: false });
   const detailRef = useRef<HTMLDivElement>(null);
+  // The districts' climate (1991-2020 normals and every year since 1981): a static file, loaded once.
+  const [normals, setNormals] = useState<ClimateNormals | null>(null);
+  useEffect(() => {
+    fetch("/data/climate-normals.json")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((json: ClimateNormals) => setNormals(json))
+      .catch(() => setNormals(null)); // the weather still works; the climate parts just don't show
+  }, []);
 
   const fetchData = useCallback(() => {
     fetch("/api/climate")
@@ -173,11 +189,11 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
 
   const temps = tempScale((data?.districts ?? []).map((d) => valueOf(d, metric, activeDate)).filter((v): v is number => v !== null));
   const colourOf = (key: string) => {
-    const v = valueOf(byKey.get(key), metric, activeDate);
+    const v = valueOf(byKey.get(key), metric, activeDate, normals);
     if (v === null) return "#e4e2de";
-    return metric === "rain" ? scale(RAIN_STOPS, v) : temps.colour(v);
+    return metric === "rain" ? scale(RAIN_STOPS, v) : metric === "anom" ? scale(ANOM_STOPS, v) : temps.colour(v);
   };
-  const unit = metric === "rain" ? copy.unitMm : copy.unitC;
+  const unit = metric === "rain" ? copy.unitMm : metric === "anom" ? copy.anomUnit : copy.unitC;
   const metricLabel = copy.metrics[metric];
 
   // The day's extremes across the country.
@@ -245,7 +261,9 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const sel = DISTRICTS.find((d) => d.key === selected)!;
   const selData = byKey.get(selected);
   const updated = data ? whenText(data.fetchedAt, lang, locale) : "";
-  const focusValue = valueOf(byKey.get(focusKey), metric, activeDate);
+  const focusValue = valueOf(byKey.get(focusKey), metric, activeDate, normals);
+  const signed = (v: number) => (Math.round(v) > 0 ? "+" : Math.round(v) < 0 ? "−" : "") + num(Math.abs(v));
+  const metrics: Metric[] = normals ? ["high", "low", "rain", "now", "anom"] : ["high", "low", "rain", "now"];
   const [fx, fy] = project(focus.lat, focus.lon);
 
   return (
@@ -253,7 +271,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       {/* controls */}
       <div className="clim-bar">
         <div className="clim-seg" role="tablist" aria-label={copy.metrics.high}>
-          {(["high", "low", "rain", "now"] as Metric[]).map((m) => (
+          {metrics.map((m) => (
             <button key={m} type="button" role="tab" aria-selected={metric === m} className={metric === m ? "is-on" : ""} onClick={() => setMetric(m)}>
               {copy.metrics[m]}
             </button>
@@ -316,12 +334,12 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
             <div className="clim-tip" style={{ "--xf": (fx + 6) / (MAP.w + 12), "--yf": (fy + 6) / (MAP.h + 12) } as CSSProperties} aria-live="polite">
               <strong>{name(focus)}</strong>
               <span>
-                {focusValue === null ? copy.noData : `${num(focusValue)} ${unit}`}
+                {focusValue === null ? copy.noData : metric === "anom" ? `${signed(focusValue)} ${unit}` : `${num(focusValue)} ${unit}`}
               </span>
             </div>
           )}
           </div>
-          <Legend metric={metric} unit={unit} num={num} temps={data ? temps : null} />
+          <Legend metric={metric} unit={unit} num={num} temps={data ? temps : null} normalWord={copy.anomNormal} />
         </div>
 
         {/* the chosen district */}
@@ -358,6 +376,19 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
           )}
         </div>
       </div>
+
+      {/* the chosen district's climate: its normal year and its long-term record */}
+      {normals && selData && today && (
+        <ClimateHistory
+          lang={lang}
+          copy={copy}
+          place={name(sel)}
+          normals={normals}
+          districtKey={selected}
+          days={selData.days}
+          thisMonth={Number(today.slice(5, 7)) - 1}
+        />
+      )}
 
       {/* the day's extremes */}
       {highlights && (
@@ -471,9 +502,22 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   );
 }
 
-function Legend({ metric, unit, num, temps }: {
-  metric: Metric; unit: string; num: (n: number) => string; temps: { colour: (v: number) => string; lo: number; hi: number } | null;
+function Legend({ metric, unit, num, temps, normalWord }: {
+  metric: Metric; unit: string; num: (n: number) => string; temps: { colour: (v: number) => string; lo: number; hi: number } | null; normalWord: string;
 }) {
+  if (metric === "anom") {
+    const gradient = `linear-gradient(90deg, ${ANOM_STOPS.map(([v, c]) => `${c} ${((v + 6) / 12) * 100}%`).join(", ")})`;
+    return (
+      <div className="clim-legend" aria-hidden="true">
+        <span className="clim-legend-bar" style={{ background: gradient }} />
+        <span className="clim-legend-ticks">
+          <span>−{num(6)} °C</span>
+          <span>{normalWord}</span>
+          <span>+{num(6)} °C</span>
+        </span>
+      </div>
+    );
+  }
   if (metric === "rain" || !temps) {
     const gradient = `linear-gradient(90deg, ${RAIN_STOPS.map(([, c], i) => `${c} ${(i / (RAIN_STOPS.length - 1)) * 100}%`).join(", ")})`;
     return (

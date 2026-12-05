@@ -6,9 +6,9 @@
 
 export const BN: Record<string, string> = {
   // ---- Futels Climate (the page's own words are in lib/climate/copy.ts)
-  "Weather for all 64 districts on one map.": "৬৪ জেলার আবহাওয়া, এক ম্যাপে।",
-  "Today’s heat, tonight’s cold, rain and wind for all 64 districts of Bangladesh on one map, with each district’s next 7 days. Free.":
-    "বাংলাদেশের ৬৪ জেলার আজকের গরম, রাতের শীত, বৃষ্টি আর বাতাস এক ম্যাপে, সাথে প্রতিটি জেলার আগামী ৭ দিন। ফ্রি।",
+  "Weather and climate for all 64 districts.": "৬৪ জেলার আবহাওয়া আর জলবায়ু।",
+  "Today’s heat, tonight’s cold, rain and wind for all 64 districts of Bangladesh on one map, each district’s next 7 days, and its climate since 1981. Free.":
+    "বাংলাদেশের ৬৪ জেলার আজকের গরম, রাতের শীত, বৃষ্টি আর বাতাস এক ম্যাপে, প্রতিটি জেলার আগামী ৭ দিন, আর ১৯৮১ থেকে তার জলবায়ু। ফ্রি।",
   "See Futels Climate": "Futels Climate দেখুন",
   // ---- menu, footer, shared
   "Futels home": "Futels হোম",

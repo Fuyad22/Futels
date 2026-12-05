@@ -882,6 +882,8 @@
 .futels-marketing .giant.is-in .giant-mark rect { animation: futels-block-in 0.9s var(--spring) backwards; }
 .futels-marketing .giant.is-in .giant-mark rect:nth-child(2) { --from: 22px -18px; animation-delay: 0.1s; }
 .futels-marketing .giant.is-in .giant-mark rect:nth-child(3) { --from: 26px 6px; animation-delay: 0.2s; }
+.futels-marketing .giant .giant-icon { height: 0.74em; } /* a product's own symbol in place of the Futels mark (SiteFooter icon) */
+.futels-marketing .giant.is-in .giant-icon { animation: futels-block-in 0.9s var(--spring) backwards; }
 @keyframes futels-block-in {
   from { opacity: 0; translate: var(--from, 0 26px); }
   to { opacity: 1; translate: none; }

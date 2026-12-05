@@ -171,7 +171,7 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} product="Web" />
+      <SiteFooter lang={lang} product="Web" icon="futels-web" />
     </div>
   );
 }

@@ -223,7 +223,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} product="Finance" />
+      <SiteFooter lang={lang} product="Finance" icon="futels-finance" />
     </div>
   );
 }

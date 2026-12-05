@@ -149,7 +149,7 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} product="Shield" />
+      <SiteFooter lang={lang} product="Shield" icon="futels-shield" />
     </div>
   );
 }

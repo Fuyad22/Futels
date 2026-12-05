@@ -166,6 +166,3 @@
 /* Icon next to the "Futels Climate" name on every screen size, like Futels Finance. */
 .futels-marketing .clim-page .page-hero-mini { display: block; }
 
-/* The Climate symbol (no tile) in place of the Futels mark in this page's footer logo. */
-.futels-marketing .giant .giant-icon { height: 0.74em; width: auto; }
-.futels-marketing .giant.is-in .giant-icon { animation: clim-rise 0.8s var(--spring) backwards; }

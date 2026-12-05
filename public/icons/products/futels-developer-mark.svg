@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 19 80 62">
+<defs>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A7A7AF"/><stop offset="1" stop-color="#8A8A94"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5D5D64"/><stop offset="1" stop-color="#3A3A42"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38383A"/><stop offset="1" stop-color="#121214"/></linearGradient>
+<linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3A42"/><stop offset="1" stop-color="#121214"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6BE55"/><stop offset="1" stop-color="#D17F12"/></linearGradient>
+</defs>
+<path d="M32 33 L16 50 L32 67" fill="none" stroke="url(#md)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 33 L84 50 L68 67" fill="none" stroke="url(#md)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="44.25" y="21" width="11.5" height="58" rx="5.75" fill="url(#br)" transform="rotate(13 50 50)"/>
+</svg>

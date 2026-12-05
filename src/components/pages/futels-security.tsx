@@ -182,7 +182,7 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} product="Security" />
+      <SiteFooter lang={lang} product="Security" icon="futels-security" />
     </div>
   );
 }

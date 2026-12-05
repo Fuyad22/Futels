@@ -152,7 +152,7 @@ export function FutelsDeveloperPage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} product="Developer" />
+      <SiteFooter lang={lang} product="Developer" icon="futels-developer" />
     </div>
   );
 }

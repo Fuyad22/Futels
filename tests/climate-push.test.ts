@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alertId, isNewAlert, strongestAlerts, warningMessage, welcomeMessage } from "@/lib/climate/alerts";
+import { airAlert, alertId, isNewAlert, strongestAlerts, warningMessage, welcomeMessage } from "@/lib/climate/alerts";
 import { isPushEndpoint } from "@/lib/climate/push";
 
 const day = (date: string, max: number | null, min: number | null, rain = 0, wind = 10) => ({ date, max, min, rain, wind, symbol: "clearsky_day" });
@@ -60,5 +60,22 @@ describe("Futels Climate notifications", () => {
     ]) {
       expect(isPushEndpoint(bad), bad).toBe(false);
     }
+  });
+
+  it("warns about very unhealthy or hazardous air from today on, the worst of the next 3 days", () => {
+    const air = {
+      source: "CAMS", run: "2026-12-05T00:00:00Z", fetchedAt: "2026-12-05T11:30:00Z",
+      days: ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"],
+      districts: { dhaka: { pm25: [300, 104, 130, 120, 400] }, sylhet: { pm25: [20, 50, 125.4, 60, 70] } },
+    };
+    expect(airAlert(air, "dhaka", "2026-12-06")).toEqual({ kind: "air", level: 1, value: 130, date: "2026-12-07" });
+    expect(airAlert(air, "dhaka", "2026-12-05")).toEqual({ kind: "air", level: 2, value: 300, date: "2026-12-05" });
+    expect(airAlert(air, "sylhet", "2026-12-05")).toBeNull();
+    expect(airAlert(null, "dhaka", "2026-12-05")).toBeNull();
+    const now = Date.parse("2026-12-06T01:00:00Z");
+    const msg = warningMessage("dhaka", [{ kind: "air", level: 1, value: 130, date: "2026-12-07" }], "en", now);
+    expect(msg.title).toBe("Dhaka: air quality warning");
+    expect(msg.body).toContain("Very unhealthy air, PM2.5 130 µg/m³");
+    expect(warningMessage("dhaka", [{ kind: "air", level: 1, value: 130, date: "2026-12-07" }], "bn", now).title).toBe("ঢাকা: বাতাসের মান নিয়ে সতর্কতা");
   });
 });

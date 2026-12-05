@@ -88,7 +88,7 @@ const en = {
   alertMore: "and {count} more",
   notify: {
     title: "Get warnings as notifications",
-    text: "We'll send a notification to this phone or computer when your district is forecast to have strong heat, a cold night, heavy rain or strong wind in the next 3 days. At most once a day, around 7 am. No account needed.",
+    text: "We'll send a notification to this phone or computer when your district is forecast to have strong heat, a cold night, heavy rain, strong wind or very unhealthy air in the next 3 days. At most once a day, around 7 am. No account needed.",
     district: "District",
     turnOn: "Turn on notifications",
     working: "Turning on…",
@@ -209,7 +209,7 @@ const bn: ClimateCopy = {
   alertMore: "আর আরও {count}টি জেলা",
   notify: {
     title: "সতর্কতা নোটিফিকেশনে পান",
-    text: "আগামী ৩ দিনে আপনার জেলায় তীব্র গরম, ঠান্ডা রাত, ভারী বৃষ্টি বা জোরে বাতাসের পূর্বাভাস থাকলে এই ফোন বা কম্পিউটারে নোটিফিকেশন যাবে। দিনে বড়জোর একবার, সকাল ৭টার দিকে। কোনো অ্যাকাউন্ট লাগবে না।",
+    text: "আগামী ৩ দিনে আপনার জেলায় তীব্র গরম, ঠান্ডা রাত, ভারী বৃষ্টি, জোরে বাতাস বা খুব অস্বাস্থ্যকর বাতাসের পূর্বাভাস থাকলে এই ফোন বা কম্পিউটারে নোটিফিকেশন যাবে। দিনে বড়জোর একবার, সকাল ৭টার দিকে। কোনো অ্যাকাউন্ট লাগবে না।",
     district: "জেলা",
     turnOn: "নোটিফিকেশন চালু করুন",
     working: "চালু হচ্ছে…",

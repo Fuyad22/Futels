@@ -1,12 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { alertId, isNewAlert, strongestAlerts, warningMessage } from "@/lib/climate/alerts";
+import { airAlert, alertId, dhakaDate, isNewAlert, strongestAlerts, warningMessage } from "@/lib/climate/alerts";
+import { latestAir } from "@/lib/climate/air-store";
 import { ENOUGH, getClimate } from "@/lib/climate/cache";
 import { sendPush, vapidPublicKey } from "@/lib/climate/push";
 import { allClimatePush, markClimatePushSent, removeClimatePush, type ClimatePushDoc } from "@/lib/climate/push-store";
 import { isDatabaseConfigured } from "@/lib/mongodb";
 
 // Run by Vercel Cron once a day (vercel.json, 7 am in Bangladesh): for every browser that turned on Futels Climate's
-// warnings, check its district's next 3 days against Futels' levels and send one notification with any warning it
+// warnings, check its district's next 3 days against Futels' levels (and the air-quality forecast: very unhealthy or
+// hazardous PM2.5, from /api/climate/air's store) and send one notification with any warning it
 // hasn't been sent before (the same kind on the same day is sent again only if it gets stronger). Vercel calls it
 // with "Authorization: Bearer <CRON_SECRET>"; anyone else is refused.
 
@@ -30,6 +32,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "The forecast couldn't be loaded" }, { status: 503, headers: noStore });
   }
   const byKey = new Map(climate.districts.map((d) => [d.key, d]));
+  // Air quality is a bonus: if it can't be loaded, the weather warnings still go out.
+  const air = await latestAir().catch(() => null);
+  const today = dhakaDate(Date.now());
 
   const subs = await allClimatePush();
   const counts = { browsers: subs.length, sent: 0, nothingNew: 0, gone: 0, failed: 0 };
@@ -37,7 +42,8 @@ export async function GET(request: NextRequest) {
   const handle = async (sub: ClimatePushDoc) => {
     const district = byKey.get(sub.district);
     if (!district) return;
-    const fresh = strongestAlerts(district).filter((a) => isNewAlert(a, sub.sent));
+    const airWarning = airAlert(air, sub.district, today);
+    const fresh = [...strongestAlerts(district), ...(airWarning ? [airWarning] : [])].filter((a) => isNewAlert(a, sub.sent));
     if (!fresh.length) {
       counts.nothingNew++;
       return;

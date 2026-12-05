@@ -7,7 +7,8 @@ import { ALERT_KINDS, strongestAlerts } from "@/lib/climate/alerts";
 import type { AlertKind } from "@/lib/climate/levels";
 import { ClimateNotify } from "@/components/climate-notify";
 import { DISTRICT_PATHS, MAP, project } from "@/lib/climate/map-paths";
-import type { ClimateData, ClimateNormals, DayForecast, DistrictClimate } from "@/lib/climate/types";
+import type { AirData, ClimateData, ClimateNormals, DayForecast, DistrictClimate } from "@/lib/climate/types";
+import { AIR_COLOURS, airLevel } from "@/lib/climate/air";
 import { normalOn } from "@/lib/climate/normals";
 import { ClimateHistory } from "@/components/climate-history";
 import type { Lang } from "@/lib/i18n-paths";
@@ -15,7 +16,7 @@ import type { Lang } from "@/lib/i18n-paths";
 // Futels Climate: the forecast for all 64 districts (from /api/climate, cached for half an hour) on a district
 // map, with the chosen district's week, the day's extremes, a few alerts and a searchable table.
 
-type Metric = "high" | "low" | "rain" | "now" | "anom";
+type Metric = "high" | "low" | "rain" | "now" | "anom" | "air";
 type Condition = keyof ClimateCopy["conditions"];
 const STORE_KEY = "futels-climate-district";
 const subscribeNothing = () => () => {};
@@ -135,6 +136,14 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       .then((json: ClimateNormals) => setNormals(json))
       .catch(() => setNormals(null)); // the weather still works; the climate parts just don't show
   }, []);
+  // Air quality (the CAMS PM2.5 forecast, uploaded once or twice a day); without it the "Air" view is hidden.
+  const [air, setAir] = useState<AirData | null>(null);
+  useEffect(() => {
+    fetch("/api/climate/air")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((json: AirData) => setAir(json))
+      .catch(() => setAir(null));
+  }, []);
 
   const fetchData = useCallback(() => {
     fetch("/api/climate")
@@ -181,7 +190,13 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const shortDay = (date: string) =>
     date === dhakaToday ? copy.today : new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
   const sample = data?.districts[0];
-  const dayTabs = datesFor(sample, metric);
+  // Air-quality days from today on (an old upload simply has none left, and the view hides).
+  const airDays = useMemo(() => (air && today ? air.days.filter((d) => d >= today).slice(0, 3) : []), [air, today]);
+  const airOn = (key: string, date: string | null) => {
+    const i = air && date ? air.days.indexOf(date) : -1;
+    return i >= 0 ? air!.districts[key]?.pm25[i] ?? null : null;
+  };
+  const dayTabs = metric === "air" ? airDays : datesFor(sample, metric);
   const activeDate = metric === "now" ? null : dateChoice && dayTabs.includes(dateChoice) ? dateChoice : dayTabs[0] ?? null;
   // The table and the highlights use the next day that has a high, and tonight's low.
   const highDate = datesFor(sample, "high")[0] ?? null;
@@ -189,11 +204,15 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
 
   const temps = tempScale((data?.districts ?? []).map((d) => valueOf(d, metric, activeDate)).filter((v): v is number => v !== null));
   const colourOf = (key: string) => {
+    if (metric === "air") {
+      const pm = airOn(key, activeDate);
+      return pm === null ? "#e4e2de" : AIR_COLOURS[airLevel(pm)];
+    }
     const v = valueOf(byKey.get(key), metric, activeDate, normals);
     if (v === null) return "#e4e2de";
     return metric === "rain" ? scale(RAIN_STOPS, v) : metric === "anom" ? scale(ANOM_STOPS, v) : temps.colour(v);
   };
-  const unit = metric === "rain" ? copy.unitMm : metric === "anom" ? copy.anomUnit : copy.unitC;
+  const unit = metric === "rain" ? copy.unitMm : metric === "anom" ? copy.anomUnit : metric === "air" ? copy.air.unit : copy.unitC;
   const metricLabel = copy.metrics[metric];
 
   // The day's extremes across the country.
@@ -261,9 +280,11 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const sel = DISTRICTS.find((d) => d.key === selected)!;
   const selData = byKey.get(selected);
   const updated = data ? whenText(data.fetchedAt, lang, locale) : "";
-  const focusValue = valueOf(byKey.get(focusKey), metric, activeDate, normals);
+  const focusValue = metric === "air" ? airOn(focusKey, activeDate) : valueOf(byKey.get(focusKey), metric, activeDate, normals);
   const signed = (v: number) => (Math.round(v) > 0 ? "+" : Math.round(v) < 0 ? "−" : "") + num(Math.abs(v));
-  const metrics: Metric[] = normals ? ["high", "low", "rain", "now", "anom"] : ["high", "low", "rain", "now"];
+  const metrics: Metric[] = ["high", "low", "rain", "now", ...(normals ? (["anom"] as const) : []), ...(airDays.length ? (["air"] as const) : [])];
+  // The chosen district's air today (or the first day the forecast has).
+  const selAir = airDays.length ? airOn(selected, airDays[0]) : null;
   const [fx, fy] = project(focus.lat, focus.lon);
 
   return (
@@ -334,12 +355,19 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
             <div className="clim-tip" style={{ "--xf": (fx + 6) / (MAP.w + 12), "--yf": (fy + 6) / (MAP.h + 12) } as CSSProperties} aria-live="polite">
               <strong>{name(focus)}</strong>
               <span>
-                {focusValue === null ? copy.noData : metric === "anom" ? `${signed(focusValue)} ${unit}` : `${num(focusValue)} ${unit}`}
+                {focusValue === null
+                  ? copy.noData
+                  : metric === "anom"
+                    ? `${signed(focusValue)} ${unit}`
+                    : metric === "air"
+                      ? `${num(focusValue)} ${unit} · ${copy.air.levels[airLevel(focusValue)]}`
+                      : `${num(focusValue)} ${unit}`}
               </span>
             </div>
           )}
           </div>
-          <Legend metric={metric} unit={unit} num={num} temps={data ? temps : null} normalWord={copy.anomNormal} />
+          <Legend metric={metric} unit={unit} num={num} temps={data ? temps : null} normalWord={copy.anomNormal} airLevels={copy.air.levels} />
+          {metric === "air" && <p className="clim-air-note">{copy.air.note}</p>}
         </div>
 
         {/* the chosen district */}
@@ -364,6 +392,18 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
                 <div><dt>{copy.humidity}</dt><dd>{num(selData.now.humidity)}%</dd></div>
                 <div><dt>{copy.wind}</dt><dd>{num(selData.now.wind)} {copy.unitKmh}</dd></div>
               </dl>
+              {selAir !== null && (
+                <div className={`clim-air level-${airLevel(selAir)}`}>
+                  <span className="clim-air-dot" style={{ background: AIR_COLOURS[airLevel(selAir)] }} aria-hidden="true" />
+                  <div>
+                    <p className="clim-air-head">
+                      {copy.air.title} · {dayName(airDays[0])}: <strong>{copy.air.levels[airLevel(selAir)]}</strong>
+                    </p>
+                    <p className="clim-air-value">{copy.air.line.replace("{value}", num(selAir))}</p>
+                    <p className="clim-air-advice">{copy.air.advice[airLevel(selAir)]}</p>
+                  </div>
+                </div>
+              )}
               <h3 className="clim-week-title">{copy.next7}</h3>
               <ol className="clim-week">
                 {selData.days.map((day) => (
@@ -502,9 +542,23 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   );
 }
 
-function Legend({ metric, unit, num, temps, normalWord }: {
-  metric: Metric; unit: string; num: (n: number) => string; temps: { colour: (v: number) => string; lo: number; hi: number } | null; normalWord: string;
+function Legend({ metric, unit, num, temps, normalWord, airLevels }: {
+  metric: Metric; unit: string; num: (n: number) => string; temps: { colour: (v: number) => string; lo: number; hi: number } | null; normalWord: string; airLevels: string[];
 }) {
+  if (metric === "air") {
+    // The six levels as equal steps, each with its own colour (the US EPA's PM2.5 levels).
+    const gradient = `linear-gradient(90deg, ${AIR_COLOURS.map((c, i) => `${c} ${(i / 6) * 100}% ${((i + 1) / 6) * 100}%`).join(", ")})`;
+    return (
+      <div className="clim-legend" aria-hidden="true">
+        <span className="clim-legend-bar" style={{ background: gradient }} />
+        <span className="clim-legend-ticks">
+          <span>{airLevels[0]}</span>
+          <span>{airLevels[3]}</span>
+          <span>{airLevels[5]}</span>
+        </span>
+      </div>
+    );
+  }
   if (metric === "anom") {
     const gradient = `linear-gradient(90deg, ${ANOM_STOPS.map(([v, c]) => `${c} ${((v + 6) / 12) * 100}%`).join(", ")})`;
     return (

@@ -33,7 +33,7 @@ export type ClimateData = {
   missing: string[];
 };
 
-/** One month's 1991-2020 normal for a district (public/data/climate-normals.json, from NASA POWER). */
+/** One month's 1991-2020 normal for a district (public/data/climate-normals.json, from CRU TS). */
 export type MonthNormal = {
   /** °C, the average daytime high (the mean of each day's maximum). */
   hi: number;
@@ -58,8 +58,21 @@ export type ClimateNormals = {
   source: string;
   /** The normals' period, [1991, 2020]. */
   normals: [number, number];
-  /** The years in `temp` and `rain`, [1981, 2025]. */
+  /** The years in `temp` and `rain`, e.g. [1981, 2023]. */
   years: [number, number];
   built: string;
   districts: Record<string, DistrictNormals>;
+};
+
+/** The shape of /api/climate/air: the CAMS air-quality forecast, sent once or twice a day by scripts/fetch-air-quality.py. */
+export type AirData = {
+  source: string;
+  /** The CAMS forecast run (ISO, 00 or 12 UTC). */
+  run: string;
+  /** When the script fetched it (ISO). */
+  fetchedAt: string;
+  /** Calendar days in Bangladesh, "2026-12-06". */
+  days: string[];
+  /** Per district: PM2.5 in µg/m³, the average over each day in `days`. */
+  districts: Record<string, { pm25: number[] }>;
 };

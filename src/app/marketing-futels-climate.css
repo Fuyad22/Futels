@@ -56,6 +56,14 @@
 .futels-marketing .clim-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; }
 .futels-marketing .clim-facts div { padding: 12px 14px; border-radius: 16px; background: var(--soft); }
 .futels-marketing .clim-facts dt { color: var(--clim-muted); font-size: 12.5px; }
+.futels-marketing .clim-air { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--soft); }
+.futels-marketing .clim-air-dot { flex: none; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9); }
+.futels-marketing .clim-air p { margin: 0; }
+.futels-marketing .clim-air-head { font-size: 14.5px; }
+.futels-marketing .clim-air-head strong { font-weight: 650; }
+.futels-marketing .clim-air-value { margin-top: 2px !important; color: var(--clim-muted); font-size: 13px; }
+.futels-marketing .clim-air-advice { margin-top: 6px !important; font-size: 13.5px; line-height: 1.5; }
+.futels-marketing .clim-air-note { margin: 10px 0 0; color: var(--clim-muted); font-size: 12.5px; line-height: 1.5; }
 .futels-marketing .clim-facts dd { margin: 2px 0 0; font-size: 16px; font-weight: 600; }
 .futels-marketing .clim-week-title { margin: 24px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--clim-muted); }
 .futels-marketing .clim-week { list-style: none; margin: 0; padding: 0; }

@@ -1,0 +1,35 @@
+# Futels Climate's air quality: twice a day, fetch the CAMS PM2.5 forecast for the 64 districts and upload it to
+# futels.com (scripts/fetch-air-quality.py). Needs two repository secrets:
+#   ADS_KEY            the Copernicus Atmosphere Data Store API key (its dataset licence accepted on the ADS site)
+#   AIR_UPLOAD_SECRET  the same value as the Vercel setting of that name
+name: Air quality
+
+on:
+  schedule:
+    - cron: "20 11 * * *" # after the 00 UTC CAMS run is published (5:20 pm in Bangladesh)
+    - cron: "20 23 * * *" # after the 12 UTC run (5:20 am in Bangladesh)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: air-quality
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "cdsapi==0.7.7" "xarray>=2025.6" "netCDF4>=1.7" "numpy>=2,<3"
+      - name: Fetch and upload
+        env:
+          ADS_KEY: ${{ secrets.ADS_KEY }}
+          AIR_UPLOAD_SECRET: ${{ secrets.AIR_UPLOAD_SECRET }}
+        run: python scripts/fetch-air-quality.py --post

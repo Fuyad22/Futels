@@ -55,6 +55,10 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
   const switchLabel = other === "bn" ? "বাংলা" : "English";
   // On the store's own address (see lib/store-host.ts) links to the rest of the site are absolute.
   const h = (path: string) => storeSiteLink(path, origin);
+  // Log in, then come back to this page (not the dashboard). Not from the login pages themselves, and not on the
+  // store's own address, whose pages the login can't send people back to.
+  const backHere = !origin && pathname && !/^\/(en\/)?(login|signup)(\/|$)/.test(pathname);
+  const loginHref = backHere ? `/login?next=${encodeURIComponent(pathname)}` : h("/login");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -167,7 +171,7 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
             /* A plain link (a full page load): only that lets Clerk renew a login token that has run out. */
             <a className="nav-login" href={h("/dashboard")} onClick={close}>{labels.dashboard}</a>
           ) : (
-            <Link className="nav-login" href={h("/login")} onClick={close}>{labels.logIn}</Link>
+            <Link className="nav-login" href={loginHref} onClick={close}>{labels.logIn}</Link>
           )}
           <Link className="pill pill-dark nav-cta" href={h(href(lang, "/contact"))} onClick={close}>
             {labels.contactUs}
@@ -236,7 +240,7 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
           {signedIn ? (
             <li><a href={h("/dashboard")} onClick={close}>{labels.dashboard}</a></li>
           ) : (
-            <li><Link href={h("/login")} onClick={close}>{labels.logIn}</Link></li>
+            <li><Link href={loginHref} onClick={close}>{labels.logIn}</Link></li>
           )}
         </ul>
         <Link className="pill pill-dark sheet-cta" href={h(href(lang, "/contact"))} onClick={close}>{labels.contactUs}</Link>

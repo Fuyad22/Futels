@@ -82,3 +82,10 @@ export async function unsubscribeNews(token: string): Promise<"en" | "bn" | null
   );
   return doc ? doc.lang : null;
 }
+
+/** Everyone who confirmed the news email list (for sending a post from the admin dashboard). */
+export async function confirmedNewsSubscribers(): Promise<Pick<NewsSubscriber, "email" | "lang" | "unsubscribeToken">[]> {
+  return (await subscribers())
+    .find({ status: "confirmed" }, { projection: { _id: 0, email: 1, lang: 1, unsubscribeToken: 1 } })
+    .toArray();
+}

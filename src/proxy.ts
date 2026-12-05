@@ -10,7 +10,7 @@ import { zoneOrigin } from "@/lib/zones";
 // English version is under /en (/en/founder). Old Bangla addresses (/bn/…) are sent to the plain address.
 // The signed-in pages show a loading outline while they are prepared (dashboard/loading.tsx). A signed-out
 // visitor is sent to /login from here, at once, so they never see that outline first.
-const isPrivatePage = createRouteMatcher(["/dashboard(.*)", "/approvals(.*)", "/new", "/new/(.*)"]);
+const isPrivatePage = createRouteMatcher(["/dashboard(.*)", "/admin(.*)", "/approvals(.*)", "/new", "/new/(.*)"]);
 const clerk = clerkMiddleware(
   async (auth, request) => {
     if (!isPrivatePage(request)) return;

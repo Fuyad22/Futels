@@ -5,21 +5,30 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { FOUNDER } from "@/lib/founder";
 import { formatDate, href, translator, type Lang } from "@/lib/i18n";
-import { NEWS, type NewsPost } from "@/lib/news";
+import type { NewsView } from "@/lib/news";
 import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
 import "@/app/marketing-news.css";
 
-/** The news list, in Bangla (/news) or English (/en/news). Posts without a translation show in English. */
 /** The icon beside a post: its product's own icon, or the Futels logo for company news. */
 const TOPIC_ICON: Record<string, string> = {
   "Futels AI": "/icons/products/futels-ai.svg",
   "Futels Education": "/icons/products/futels-education.svg",
   "Futels Agriculture": "/icons/products/futels-agriculture.svg",
+  "Futels Climate": "/icons/products/futels-climate.svg",
+  "Futels Shield": "/icons/products/futels-shield.svg",
+  "Futels Security": "/icons/products/futels-security.svg",
   "Futels Finance": "/icons/products/futels-finance.svg",
 };
 
-export function NewsListPage({ lang }: { lang: Lang }) {
+/** A post's button: a page on this site (in the page's language) or another site. */
+function linkHref(target: string, lang: Lang) {
+  return target.startsWith("/") ? href(lang, target) : target;
+}
+
+/** The news list, in Bangla (/news) or English (/en/news). The posts arrive already in the page's language
+ * (lib/news.ts localizeNews: a post without Bangla shows in English). */
+export function NewsListPage({ lang, posts }: { lang: Lang; posts: NewsView[] }) {
   const t = translator(lang);
   return (
     <div className="futels-marketing" lang={lang}>
@@ -36,13 +45,13 @@ export function NewsListPage({ lang }: { lang: Lang }) {
           <div className="news-layout">
           <aside className="news-side"><NewsSignup lang={lang} /></aside>
           <ol className="news-list">
-            {NEWS.map((post) => (
+            {posts.map((post) => (
               <li key={post.slug} className="news-item">
                 {/* eslint-disable-next-line @next/next/no-img-element -- a small static icon */}
                 <img
                   className={post.image ? "news-icon news-photo" : "news-icon"}
                   src={post.image?.src ?? TOPIC_ICON[post.topic] ?? "/icons/futels-192.png"}
-                  alt={post.image ? t(post.image.alt) : ""}
+                  alt={post.image?.alt ?? ""}
                   width={post.image?.width ?? 52}
                   height={post.image?.height ?? 52}
                   loading="lazy"
@@ -55,9 +64,9 @@ export function NewsListPage({ lang }: { lang: Lang }) {
                 </p>
                 <h2 className="news-title">
                   {/* card-link covers the whole row, so a click anywhere on the post opens it */}
-                  <Link className="card-link" href={href(lang, `/news/${post.slug}`)}>{t(post.title)}</Link>
+                  <Link className="card-link" href={href(lang, `/news/${post.slug}`)}>{post.title}</Link>
                 </h2>
-                <p className="news-summary">{t(post.summary)}</p>
+                <p className="news-summary">{post.summary}</p>
                 </div>
               </li>
             ))}
@@ -70,14 +79,13 @@ export function NewsListPage({ lang }: { lang: Lang }) {
   );
 }
 
-function articleJsonLd(post: NewsPost, lang: Lang) {
+function articleJsonLd(post: NewsView, lang: Lang) {
   const url = siteUrl();
-  const t = translator(lang);
   return {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: t(post.title),
-    description: t(post.summary),
+    headline: post.title,
+    description: post.summary,
     inLanguage: lang,
     datePublished: post.date,
     dateModified: post.date,
@@ -89,7 +97,7 @@ function articleJsonLd(post: NewsPost, lang: Lang) {
 }
 
 /** One news post, in Bangla (/news/…) or English (/en/news/…). */
-export function NewsPostPage({ post, lang }: { post: NewsPost; lang: Lang }) {
+export function NewsPostPage({ post, lang }: { post: NewsView; lang: Lang }) {
   const t = translator(lang);
   return (
     <div className="futels-marketing" lang={lang}>
@@ -108,22 +116,28 @@ export function NewsPostPage({ post, lang }: { post: NewsPost; lang: Lang }) {
             <span aria-hidden="true">·</span>
             <span>{t(post.topic)}</span>
           </p>
-          <h1 className="legal-title">{t(post.title)}</h1>
+          <h1 className="legal-title">{post.title}</h1>
           {post.image && (
             <figure className="news-figure">
               {/* eslint-disable-next-line @next/next/no-img-element -- one static photo, already sized */}
-              <img src={post.image.src} alt={t(post.image.alt)} width={post.image.width} height={post.image.height} />
-              <figcaption>{t(post.image.alt)}</figcaption>
+              <img src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} />
+              <figcaption>{post.image.alt}</figcaption>
             </figure>
           )}
           <div className="legal-body news-body">
             {post.body.map((paragraph, i) => (
-              <p key={i}>{t(paragraph)}</p>
+              <p key={i}>{paragraph}</p>
             ))}
           </div>
           {post.link && (
             <p className="news-cta">
-              <a className="pill pill-dark" href={href(lang, post.link.href)}>{t(post.link.label)}</a>
+              <a
+                className="pill pill-dark"
+                href={linkHref(post.link.href, lang)}
+                {...(post.link.href.startsWith("/") ? {} : { rel: "noopener noreferrer", target: "_blank" })}
+              >
+                {post.link.label}
+              </a>
             </p>
           )}
           <p className="news-byline">

@@ -1,4 +1,5 @@
 import { NewsListPage } from "@/components/pages/news";
+import { newsList } from "@/lib/news-pages";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,6 +10,6 @@ export const metadata = pageMetadata({
   lang: "bn",
 });
 
-export default function Page() {
-  return <NewsListPage lang="bn" />;
+export default async function Page() {
+  return <NewsListPage lang="bn" posts={await newsList("bn")} />;
 }

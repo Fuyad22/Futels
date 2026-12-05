@@ -31,6 +31,9 @@ const contentSecurityPolicy = contentSecurityPolicyFor();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // News pictures are uploaded through a server action (lib/news-admin-actions.ts): shrunk in the browser to
+  // under 1 MB first, plus room for the form's own bytes.
+  experimental: { serverActions: { bodySizeLimit: "2mb" } },
   // The union / ward boundaries are read from disk by /api/places (src/lib/places.ts).
   outputFileTracingIncludes: {
     "/api/places": ["./src/data/bd-places.json"],

@@ -1,4 +1,6 @@
 // Emails one news post to everyone who confirmed the news email list.
+// The admin dashboard (/admin/news) does this too, with a button; this script is the command-line way.
+// Don't use both for the same post: only the dashboard remembers that a post has been sent.
 //
 //   node scripts/send-news.mjs <slug>            shows who would get it (sends nothing)
 //   node scripts/send-news.mjs <slug> --send     sends it

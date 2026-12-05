@@ -1,25 +1,117 @@
-// Futels news: short, dated updates shown on /news, each with its own page.
-// Only real, checkable events. Newest first. To add one, put a new entry at the top;
-// the list page, the post page, the sitemap and the structured data all read from here.
+import type { Lang } from "@/lib/i18n-paths";
+
+// Futels news: short, dated updates shown on /news (Bangla) and /en/news, each with its own page.
+// Only real, checkable events.
+//
+// Posts live in the database (`news_posts`, see lib/news-store.ts) and are written in the admin dashboard
+// (/admin/news). BUILT_IN_NEWS below are the posts from before the dashboard: they are copied into the database
+// once, and shown as they are when there is no database (a local preview).
+
+export const NEWS_TOPICS = [
+  "Company",
+  "Futels AI",
+  "Futels Education",
+  "Futels Agriculture",
+  "Futels Climate",
+  "Futels Shield",
+  "Futels Security",
+  "Futels Finance",
+  "Accounts",
+] as const;
+export type NewsTopic = (typeof NEWS_TOPICS)[number];
+
+/** The same text in English and Bangla. An empty Bangla text shows the English one. */
+export type Bilingual = { en: string; bn: string };
 
 export type NewsPost = {
-  /** URL part: /news/<slug>. Never change it once published. */
+  id: string;
+  /** URL part: /news/<slug>. Locked once the post has been published. */
   slug: string;
   /** Publication date, YYYY-MM-DD. */
   date: string;
-  title: string;
+  topic: NewsTopic;
+  title: Bilingual;
   /** One or two sentences for the list and the search snippet. */
-  summary: string;
+  summary: Bilingual;
   /** Paragraphs of the post. */
+  body: { en: string[]; bn: string[] };
+  /** A button under the post: a path on this site (/futels-ai) or a full https:// address. */
+  link?: { href: string; label: Bilingual };
+  /** The post's own picture: shown in the list and on the post, and used when the post is shared. */
+  image?: { src: string; width: number; height: number; alt: Bilingual };
+  status: "draft" | "published";
+  /** First published (ISO time). Once set, the slug can't change. */
+  publishedAt?: string;
+  /** ISO time. */
+  updatedAt: string;
+  /** Emailed to the news list (each post at most once). */
+  emailed?: { status: "sending" | "sent" | "partial"; at: string; sent: number; total: number };
+};
+
+/** A post in one language, as the pages show it. */
+export type NewsView = {
+  slug: string;
+  date: string;
+  topic: NewsTopic;
+  title: string;
+  summary: string;
   body: string[];
-  /** The product it is about, shown as a tag. */
-  topic: "Company" | "Futels AI" | "Futels Education" | "Futels Agriculture" | "Futels Finance" | "Accounts";
+  link?: { href: string; label: string };
+  image?: { src: string; width: number; height: number; alt: string };
+};
+
+const pick = (text: Bilingual, lang: Lang) => (lang === "bn" && text.bn.trim() ? text.bn : text.en);
+
+export function localizeNews(post: NewsPost, lang: Lang): NewsView {
+  const body = lang === "bn" && post.body.bn.some((p) => p.trim()) ? post.body.bn : post.body.en;
+  return {
+    slug: post.slug,
+    date: post.date,
+    topic: post.topic,
+    title: pick(post.title, lang),
+    summary: pick(post.summary, lang),
+    body,
+    ...(post.link ? { link: { href: post.link.href, label: pick(post.link.label, lang) } } : {}),
+    ...(post.image ? { image: { src: post.image.src, width: post.image.width, height: post.image.height, alt: pick(post.image.alt, lang) } } : {}),
+  };
+}
+
+/** "Futels AI opens!" -> "futels-ai-opens". Latin letters and digits only (a Bangla title gives ""). */
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80)
+    .replace(/-+$/, "");
+}
+
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Paragraphs from a text box: split on blank lines, trimmed, empty ones dropped. */
+export function toParagraphs(text: string): string[] {
+  return text
+    .replace(/\r\n?/g, "\n")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/** The posts from before the dashboard, in their old shape (English, Bangla from the site dictionary). */
+export type BuiltInNewsPost = {
+  slug: string;
+  date: string;
+  title: string;
+  summary: string;
+  body: string[];
+  topic: NewsTopic;
   link?: { label: string; href: string };
-  /** The post's own picture (a path in /public): shown in the list and on the post, and used when the post is shared. Without one, the list shows the product's icon. */
   image?: { src: string; alt: string; width: number; height: number };
 };
 
-export const NEWS: NewsPost[] = [
+export const BUILT_IN_NEWS: BuiltInNewsPost[] = [
   {
     slug: "meet-the-founder-fuyad-hassan",
     date: "2026-11-15",
@@ -135,11 +227,30 @@ export const NEWS: NewsPost[] = [
   },
 ];
 
-export function getNewsPost(slug: string): NewsPost | undefined {
-  return NEWS.find((post) => post.slug === slug);
-}
-
 /** "21 October 2026" from "2026-10-21". */
 export function formatNewsDate(date: string): string {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** Newest first: by date, then the most recently published. */
+export function sortNews<T extends Pick<NewsPost, "date" | "publishedAt" | "updatedAt">>(posts: T[]): T[] {
+  return [...posts].sort((a, b) => b.date.localeCompare(a.date) || (b.publishedAt ?? b.updatedAt).localeCompare(a.publishedAt ?? a.updatedAt));
+}
+
+/** "5 Dec 2026, 2:30 PM", in Bangladesh time (for the admin dashboard). */
+export function formatDhakaTime(iso: string): string {
+  return new Date(iso).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Dhaka",
+  });
+}
+
+/** Today in Bangladesh, YYYY-MM-DD. */
+export function dhakaToday(now = new Date()): string {
+  return now.toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
 }

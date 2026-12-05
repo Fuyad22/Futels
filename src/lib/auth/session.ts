@@ -12,6 +12,8 @@ export type CurrentUser = {
   id: string;
   /** Empty for an account made with a phone number only. */
   email: string;
+  /** The email address has been confirmed (by a code, or by Google). */
+  emailVerified: boolean;
   name: string;
   mfaEnabled: boolean;
   createdAt: Date;
@@ -22,7 +24,8 @@ const primaryEmail = (user: User) => user.primaryEmailAddress?.emailAddress ?? "
 function toCurrentUser(user: User): CurrentUser {
   const email = primaryEmail(user);
   const name = user.fullName?.trim() || user.firstName?.trim() || email.split("@")[0] || user.primaryPhoneNumber?.phoneNumber || "there";
-  return { id: user.id, email, name, mfaEnabled: user.twoFactorEnabled, createdAt: new Date(user.createdAt) };
+  const emailVerified = user.primaryEmailAddress?.verification?.status === "verified";
+  return { id: user.id, email, emailVerified, name, mfaEnabled: user.twoFactorEnabled, createdAt: new Date(user.createdAt) };
 }
 
 // currentUser() asks Clerk's servers for the account on every page, which is the slow part of opening the

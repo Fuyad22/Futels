@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BN_PAGES } from "@/lib/i18n-paths";
-import { NEWS, getNewsPost } from "@/lib/news";
+import { BUILT_IN_NEWS, SLUG_PATTERN } from "@/lib/news";
 import { PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
 import { WORK } from "@/lib/work";
 import { CONTACT_TOPICS, isContactTopic } from "@/lib/contact-topics";
@@ -22,19 +22,17 @@ describe("pages", () => {
 });
 
 describe("news", () => {
-  it("has unique slugs, real dates and the newest first", () => {
-    const slugs = NEWS.map((p) => p.slug);
+  it("has built-in posts with unique slugs, real dates and the newest first", () => {
+    const slugs = BUILT_IN_NEWS.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const post of NEWS) {
-      expect(post.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    for (const post of BUILT_IN_NEWS) {
+      expect(post.slug).toMatch(SLUG_PATTERN);
       expect(post.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Number.isNaN(Date.parse(post.date))).toBe(false);
       expect(post.body.length).toBeGreaterThan(0);
-      expect(getNewsPost(post.slug)).toBe(post);
     }
-    const dates = NEWS.map((p) => p.date);
+    const dates = BUILT_IN_NEWS.map((p) => p.date);
     expect([...dates].sort().reverse()).toEqual(dates);
-    expect(getNewsPost("no-such-post")).toBeUndefined();
   });
 });
 

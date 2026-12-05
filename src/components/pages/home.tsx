@@ -175,8 +175,8 @@ export function HomePage({ lang }: { lang: Lang }) {
               })}
             </div>
 
-            {/* Apps and the planning service: three identical cards */}
-            <div className="prod-more">
+            {/* Apps and the planning service: four identical cards, two by two */}
+            <div className="prod-more prod-more-four">
               <ProductSmall
                 id="product-agriculture" icon="futels-agriculture" delay={2}
                 name={productLine("agriculture").name}
@@ -184,16 +184,23 @@ export function HomePage({ lang }: { lang: Lang }) {
                 text={t(productLine("agriculture").summary)}
                 links={[{ href: to(productLine("agriculture").cta.href), label: more }]}
               />
+              <ProductSmall
+                id="product-climate" icon="futels-climate" delay={3}
+                name={productLine("climate").name}
+                chip={chipOf(productLine("climate"))} chipClass="chip-in-development"
+                text={t(productLine("climate").summary)}
+                links={[{ href: to(productLine("climate").cta.href), label: more, internal: true }]}
+              />
               {shield && (
                 <ProductSmall
-                  icon="futels-shield" delay={3} name={shield.name}
+                  icon="futels-shield" delay={4} name={shield.name}
                   chip={bn ? "ফ্রি অ্যাপ" : "Free app"} chipClass="chip-in-development"
                   text={shield.tagline[lang]}
                   links={[{ href: to("/futels-shield"), label: more, internal: true }]}
                 />
               )}
               <ProductSmall
-                id="product-finance" icon="futels-finance" delay={4}
+                id="product-finance" icon="futels-finance" delay={5}
                 name={productLine("finance").name}
                 chip={t(STATUS_LABEL[productLine("finance").status])} chipClass={`chip-${productLine("finance").status}`}
                 text={t(productLine("finance").summary)}
@@ -208,7 +215,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 const product = productLine(key);
                 return (
                   <ProductSmall
-                    key={key} id={product.href.split("#")[1]} icon={`futels-${key}`} delay={i + 5}
+                    key={key} id={product.href.split("#")[1]} icon={`futels-${key}`} delay={i + 6}
                     name={product.name}
                     chip={chipOf(product)} chipClass={`chip-${product.status}`}
                     text={t(product.summary)}

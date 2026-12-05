@@ -4,7 +4,7 @@ import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES } from "@/lib/products";
-import { SOCIAL_LINKS } from "@/lib/social";
+import { PRODUCT_INSTAGRAM, SOCIAL_LINKS, type ProductInstagram } from "@/lib/social";
 import { storeSiteLink } from "@/lib/store-host";
 
 const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon, linkedin: LinkedinIcon };
@@ -59,8 +59,11 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
  * The footer of every public page. The logo at the bottom is giant on the home page (`big`); on other pages it is
  * small, with the same animation, and names the page's product when there is one (`product="Web"` shows "Futels Web").
  * `icon` (a product icon name) puts that product's symbol, without its tile (/icons/products/<icon>-mark.svg), in place of the Futels mark.
+ * `instagram`: a product with its own Instagram account (lib/social.ts); the Instagram link goes there instead.
  */
-export function SiteFooter({ lang = "en", origin, big = false, product, icon }: { lang?: Lang; origin?: string; big?: boolean; product?: string; icon?: string }) {
+export function SiteFooter({ lang = "en", origin, big = false, product, icon, instagram }: {
+  lang?: Lang; origin?: string; big?: boolean; product?: string; icon?: string; instagram?: ProductInstagram;
+}) {
   const letters: { letter: string; sub: boolean }[] = [
     ..."Futels".split("").map((letter) => ({ letter, sub: false })),
     ...(product && !big ? [{ letter: " ", sub: true }, ...product.split("").map((letter) => ({ letter, sub: true }))] : []),
@@ -77,9 +80,12 @@ export function SiteFooter({ lang = "en", origin, big = false, product, icon }: 
           <ul className="foot-social" aria-label={t("Futels on social media")}>
             {SOCIAL_LINKS.map((link) => {
               const Icon = SOCIAL_ICONS[link.network];
+              const own = link.network === "instagram" && instagram;
+              const url = own ? `https://www.instagram.com/${PRODUCT_INSTAGRAM[instagram]}` : link.href;
+              const who = own && product ? `Futels ${product}` : "Futels";
               return (
                 <li key={link.network}>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`Futels on ${link.label}`} title={link.label}>
+                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${who} on ${link.label}`} title={own ? `@${PRODUCT_INSTAGRAM[instagram]}` : link.label}>
                     <Icon />
                   </a>
                 </li>

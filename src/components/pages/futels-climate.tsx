@@ -45,7 +45,7 @@ export function FutelsClimatePage({ lang }: { lang: Lang }) {
           </section>
         </div>
       </main>
-      <SiteFooter lang={lang} product="Climate" />
+      <SiteFooter lang={lang} product="Climate" icon="futels-climate" />
     </div>
   );
 }

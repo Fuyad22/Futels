@@ -13,6 +13,7 @@ export const FOUNDER = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/fuyad-hassan/" },
     { label: "GitHub", href: "https://github.com/Fuyad22" },
     { label: "Instagram", href: "https://www.instagram.com/fuyad_swe/" },
+    { label: "futels.tech", href: "https://www.futels.tech/" },
     { label: "Portfolio", href: "https://fuyad22.github.io/fuyad/" },
   ],
   knowsAbout: ["Full-stack web development", "Machine learning", "Mobile app development", "Software engineering"],

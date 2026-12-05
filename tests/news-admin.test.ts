@@ -142,11 +142,17 @@ describe("admin", () => {
   it("lets in only listed, confirmed email addresses", () => {
     const env = " Owner@Example.com , second@example.com ,";
     expect(adminEmails(env)).toEqual(["owner@example.com", "second@example.com"]);
-    expect(isAdmin({ email: "owner@example.com", emailVerified: true }, env)).toBe(true);
-    expect(isAdmin({ email: "OWNER@example.com", emailVerified: true }, env)).toBe(true);
-    expect(isAdmin({ email: "owner@example.com", emailVerified: false }, env)).toBe(false);
-    expect(isAdmin({ email: "someone@example.com", emailVerified: true }, env)).toBe(false);
-    expect(isAdmin({ email: "", emailVerified: true }, "")).toBe(false);
+    expect(isAdmin({ verifiedEmails: ["owner@example.com"] }, env)).toBe(true);
+    // Any confirmed address on the account counts, not just the main one.
+    expect(isAdmin({ verifiedEmails: ["other@gmail.com", "second@example.com"] }, env)).toBe(true);
+    expect(isAdmin({ verifiedEmails: ["someone@example.com"] }, env)).toBe(false);
+    expect(isAdmin({ verifiedEmails: [] }, env)).toBe(false);
+    expect(isAdmin({ verifiedEmails: ["owner@example.com"] }, "")).toBe(false);
     expect(isAdmin(null, env)).toBe(false);
+  });
+
+  it("reads the list however it was typed", () => {
+    expect(adminEmails('"a@x.com"; b@y.com,	<C@Z.com>  d@w.com')).toEqual(["a@x.com", "b@y.com", "c@z.com", "d@w.com"]);
+    expect(adminEmails("ADMIN_EMAILS")).toEqual([]);
   });
 });

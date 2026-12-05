@@ -58,7 +58,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 /**
  * The footer of every public page. The logo at the bottom is giant on the home page (`big`); on other pages it is
  * small, with the same animation, and names the page's product when there is one (`product="Web"` shows "Futels Web").
- * `icon` (a file in /icons/products, without ".svg") puts that product's app icon in place of the Futels mark.
+ * `icon` (a product icon name) puts that product's symbol, without its tile (/icons/products/<icon>-mark.svg), in place of the Futels mark.
  */
 export function SiteFooter({ lang = "en", origin, big = false, product, icon }: { lang?: Lang; origin?: string; big?: boolean; product?: string; icon?: string }) {
   const letters: { letter: string; sub: boolean }[] = [
@@ -106,7 +106,7 @@ export function SiteFooter({ lang = "en", origin, big = false, product, icon }: 
         <div className={big ? "giant" : "giant giant-small"} aria-hidden="true" data-reveal>
           {icon && !big ? (
             // eslint-disable-next-line @next/next/no-img-element -- a small static SVG
-            <img className="giant-mark giant-icon" src={`/icons/products/${icon}.svg`} alt="" width={96} height={96} />
+            <img className="giant-mark giant-icon" src={`/icons/products/${icon}-mark.svg`} alt="" width={70} height={76} />
           ) : (
             <LogoMark className="giant-mark" />
           )}

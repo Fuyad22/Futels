@@ -1,0 +1,195 @@
+"""Train Futels LM: pretraining on plain text, or chat fine-tuning (SFT) on prepared chat data.
+
+  python scripts/train.py --config configs/tiny-cpu.json --data data/tokens/pretrain --out out/tiny
+  python scripts/train.py --config configs/tiny-cpu-sft.json --data data/tokens/chat \
+      --init out/tiny --out out/tiny-chat
+  python scripts/train.py ... --resume       # continue out/<name> from its last checkpoint
+
+Chat data is recognised by its mask file; the loss then counts only the assistant's tokens.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from futels_lm import checkpoint  # noqa: E402
+from futels_lm.data import TokenData  # noqa: E402
+from futels_lm.model import FutelsLM, ModelConfig  # noqa: E402
+
+TRAIN_DEFAULTS = {
+    "batch_size": 16,  # sequences per micro-batch
+    "grad_accum": 1,  # micro-batches per optimizer step
+    "max_steps": 2000,
+    "lr": 1e-3,
+    "min_lr": 1e-4,
+    "warmup_steps": 100,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "eval_every": 200,
+    "eval_batches": 20,
+    "log_every": 20,
+    "seed": 1337,
+    "compile": False,
+}
+
+
+def lr_at(step: int, cfg: dict) -> float:
+    if step < cfg["warmup_steps"]:
+        return cfg["lr"] * (step + 1) / cfg["warmup_steps"]
+    progress = min(1.0, (step - cfg["warmup_steps"]) / max(1, cfg["max_steps"] - cfg["warmup_steps"]))
+    return cfg["min_lr"] + 0.5 * (1 + math.cos(math.pi * progress)) * (cfg["lr"] - cfg["min_lr"])
+
+
+def make_optimizer(model: torch.nn.Module, cfg: dict, device: str):
+    decay = [p for p in model.parameters() if p.requires_grad and p.dim() >= 2]
+    no_decay = [p for p in model.parameters() if p.requires_grad and p.dim() < 2]
+    groups = [{"params": decay, "weight_decay": cfg["weight_decay"]}, {"params": no_decay, "weight_decay": 0.0}]
+    fused = device.startswith("cuda")
+    return torch.optim.AdamW(groups, lr=cfg["lr"], betas=(cfg["beta1"], cfg["beta2"]), fused=fused)
+
+
+@torch.no_grad()
+def evaluate(model, data: TokenData, cfg: dict, autocast) -> dict:
+    model.eval()
+    out = {}
+    for split in ("train", "val"):
+        total, count = 0.0, 0
+        for x, y, m in data.eval_batches(split, cfg["batch_size"], cfg["eval_batches"]):
+            with autocast():
+                _, loss = model(x, y, loss_mask=m)
+            n = int(m.sum()) if m is not None else y.numel()
+            total += loss.item() * n
+            count += n
+        out[f"{split}_loss"] = total / max(1, count)
+        out[f"{split}_ppl"] = math.exp(min(20.0, out[f"{split}_loss"]))
+    model.train()
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", required=True, help="JSON file with 'model' and 'train' sections")
+    ap.add_argument("--data", required=True, help="folder written by scripts/prepare.py")
+    ap.add_argument("--out", required=True, help="folder for ckpt.pt, best/, tokenizer.json and log.jsonl")
+    ap.add_argument("--init", help="start from this model folder's weights (for fine-tuning)")
+    ap.add_argument("--resume", action="store_true", help="continue from --out/ckpt.pt")
+    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--max-steps", type=int, help="override train.max_steps")
+    args = ap.parse_args()
+
+    raw = json.loads(Path(args.config).read_text())
+    train_cfg = {**TRAIN_DEFAULTS, **raw.get("train", {})}
+    if args.max_steps is not None:
+        train_cfg["max_steps"] = args.max_steps
+    out_dir = Path(args.out)
+    data_dir = Path(args.data)
+    tokenizer_path = data_dir / "tokenizer.json"
+    device = args.device
+
+    torch.manual_seed(train_cfg["seed"])
+    if device.startswith("cuda"):
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+    use_bf16 = device.startswith("cuda") and torch.cuda.is_bf16_supported()
+
+    def autocast():
+        return torch.autocast("cuda", dtype=torch.bfloat16) if use_bf16 else contextlib.nullcontext()
+
+    start_step = 0
+    state = None
+    if args.resume:
+        model, _, state = checkpoint.load(out_dir, device)
+        start_step = state["step"]
+        print(f"resuming {out_dir} at step {start_step}")
+    elif args.init:
+        model, _, init_state = checkpoint.load(args.init, device)
+        print(f"fine-tuning from {args.init} (step {init_state['step']})")
+        tokenizer_path = Path(args.init) / "tokenizer.json"
+    else:
+        model = FutelsLM(ModelConfig(**raw["model"])).to(device)
+
+    data = TokenData(data_dir, model.cfg.context_length, device)
+    if data.meta["vocab_size"] > model.cfg.vocab_size:
+        raise SystemExit(f"data uses {data.meta['vocab_size']} token ids but the model has {model.cfg.vocab_size}")
+    if args.init and (Path(args.init) / "data_meta.json").exists():
+        init_meta = json.loads((Path(args.init) / "data_meta.json").read_text())
+        if init_meta.get("tokenizer_sha256") != data.meta.get("tokenizer_sha256"):
+            raise SystemExit("this data was tokenized with a different tokenizer than the --init model; "
+                             "run prepare.py with --tokenizer <init model>/tokenizer.json")
+
+    optimizer = make_optimizer(model, train_cfg, device)
+    if state is not None and state.get("optimizer"):
+        optimizer.load_state_dict(state["optimizer"])
+    fwd = torch.compile(model) if train_cfg["compile"] else model
+
+    n_params = model.num_params()
+    tokens_per_step = train_cfg["batch_size"] * train_cfg["grad_accum"] * model.cfg.context_length
+    print(f"model: {n_params / 1e6:.2f}M parameters | {tokens_per_step} tokens per step | device {device}"
+          f"{' (bf16)' if use_bf16 else ''} | {'chat' if data.is_chat else 'pretraining'} data")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "data_meta.json").write_text(json.dumps(data.meta, indent=2))
+    log = (out_dir / "log.jsonl").open("a")
+    gen = torch.Generator().manual_seed(train_cfg["seed"] + start_step)
+    best_val = state["extra"].get("best_val", float("inf")) if state else float("inf")
+
+    model.train()
+    t0 = time.time()
+    step = start_step
+    for step in range(start_step, train_cfg["max_steps"]):
+        lr = lr_at(step, train_cfg)
+        for g in optimizer.param_groups:
+            g["lr"] = lr
+        loss_sum = 0.0
+        for _ in range(train_cfg["grad_accum"]):
+            x, y, m = data.get_batch("train", train_cfg["batch_size"], gen)
+            with autocast():
+                _, loss = fwd(x, y, loss_mask=m)
+            (loss / train_cfg["grad_accum"]).backward()
+            loss_sum += loss.item()
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), train_cfg["grad_clip"])
+        optimizer.step()
+        optimizer.zero_grad(set_to_none=True)
+
+        done = step + 1
+        if done % train_cfg["log_every"] == 0 or done == start_step + 1:
+            dt = time.time() - t0
+            tok_s = tokens_per_step * (done - start_step) / max(dt, 1e-9)
+            row = {"step": done, "loss": loss_sum / train_cfg["grad_accum"], "lr": lr,
+                   "grad_norm": float(norm), "tokens_per_sec": round(tok_s)}
+            print(f"step {done:>6} | loss {row['loss']:.4f} | lr {lr:.2e} | {tok_s:,.0f} tok/s")
+            log.write(json.dumps(row) + "\n")
+            log.flush()
+        if done % train_cfg["eval_every"] == 0 or done == train_cfg["max_steps"]:
+            ev = evaluate(fwd, data, train_cfg, autocast)
+            improved = ev["val_loss"] < best_val
+            best_val = min(best_val, ev["val_loss"])
+            print(f"eval {done:>6} | train {ev['train_loss']:.4f} | val {ev['val_loss']:.4f} "
+                  f"(perplexity {ev['val_ppl']:.1f}){' | new best' if improved else ''}")
+            log.write(json.dumps({"step": done, **ev}) + "\n")
+            log.flush()
+            extra = {"best_val": best_val, "last_eval": ev}
+            # ckpt.pt is always the latest state (for --resume); best/ keeps the weights with the
+            # lowest held-out loss, which is the model to use once training starts to overfit.
+            checkpoint.save(out_dir, model, optimizer, done, train_cfg, tokenizer_path, extra=extra)
+            if improved:
+                checkpoint.save(out_dir / "best", model, None, done, train_cfg, tokenizer_path, extra=extra)
+                (out_dir / "best" / "data_meta.json").write_text(json.dumps(data.meta, indent=2))
+    log.close()
+    print(f"done: latest weights in {out_dir}, lowest held-out loss ({best_val:.4f}) in {out_dir / 'best'}")
+
+
+if __name__ == "__main__":
+    main()

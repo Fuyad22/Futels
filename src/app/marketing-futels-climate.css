@@ -162,3 +162,6 @@
 @media (prefers-reduced-motion: reduce) {
   .futels-marketing .clim-map path, .futels-marketing .clim-high-card, .futels-marketing .clim-now { transition: none; animation: none; }
 }
+
+/* Icon next to the "Futels Climate" name on every screen size, like Futels Finance. */
+.futels-marketing .clim-page .page-hero-mini { display: block; }

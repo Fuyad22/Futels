@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { ClimateCopy } from "@/lib/climate/copy";
 import { DISTRICTS, DIVISIONS, type District } from "@/lib/climate/districts";
-import { levelOf, type AlertKind } from "@/lib/climate/levels";
+import { ALERT_KINDS, strongestAlerts } from "@/lib/climate/alerts";
+import type { AlertKind } from "@/lib/climate/levels";
+import { ClimateNotify } from "@/components/climate-notify";
 import { DISTRICT_PATHS, MAP, project } from "@/lib/climate/map-paths";
 import type { ClimateData, DayForecast, DistrictClimate } from "@/lib/climate/types";
 import type { Lang } from "@/lib/i18n-paths";
@@ -196,17 +198,10 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const alerts = useMemo(() => {
     const out: { kind: AlertKind; level: number; items: { key: string; value: number; date: string }[] }[] = [];
     if (!data) return out;
-    const kinds: AlertKind[] = ["heat", "cold", "rain", "wind"];
-    for (const kind of kinds) {
+    for (const kind of ALERT_KINDS) {
       const found = new Map<number, { key: string; value: number; date: string }[]>();
       for (const d of data.districts) {
-        let best: { level: number; value: number; date: string } | null = null;
-        for (const day of d.days.slice(0, 3)) {
-          const value = kind === "heat" ? day.max : kind === "cold" ? day.min : kind === "rain" ? day.rain : day.wind;
-          if (value === null) continue;
-          const level = levelOf(kind, value);
-          if (level && (!best || level > best.level)) best = { level, value, date: day.date };
-        }
+        const best = strongestAlerts(d).find((a) => a.kind === kind);
         if (best) found.set(best.level, [...(found.get(best.level) ?? []), { key: d.key, value: best.value, date: best.date }]);
       }
       for (const [level, items] of [...found.entries()].sort((a, b) => b[0] - a[0])) {
@@ -415,6 +410,9 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
           )}
         </div>
       )}
+
+      {/* warnings as push notifications, for one district */}
+      {data && <ClimateNotify lang={lang} copy={copy} district={selected} />}
 
       {/* every district */}
       <div className="clim-table-wrap">

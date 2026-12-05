@@ -12,7 +12,7 @@ function PrivacyEn() {
       lang="en"
       eyebrow="Legal"
       title="Privacy policy"
-      updated="18 November 2026"
+      updated="5 December 2026"
       intro="What Futels collects, why we collect it, and what you can ask us to do with it. In plain English."
     >
       <h2>Who we are</h2>
@@ -61,6 +61,16 @@ function PrivacyEn() {
         device too. Area boundaries come from the Bangladesh Bureau of Statistics via geoBoundaries
         (CC BY 3.0 IGO). The photo check runs inside your browser: leaf photos are checked on your
         phone and are never uploaded to us or anyone else.
+      </p>
+
+      <h2>Futels Climate notifications</h2>
+      <p>
+        If you turn on warning notifications on the Futels Climate page, we keep your browser&rsquo;s push address and
+        its keys (made by your browser&rsquo;s push service, such as Google&rsquo;s or Mozilla&rsquo;s), the district you
+        chose, your language and which warnings we&rsquo;ve already sent. Nothing else: no name, email, phone number or
+        location. We use them only to send that district&rsquo;s weather warnings. Turning notifications off, or
+        blocking them in your browser, deletes them. Futels Climate&rsquo;s forecasts come from MET Norway, which never
+        receives anything about you.
       </p>
 
       <h2>Cookies</h2>
@@ -112,10 +122,11 @@ function PrivacyEn() {
         <li><strong>Vercel</strong>: hosts the website and app.</li>
         <li><strong>Google Analytics</strong> (through Google Tag Manager): visit counts and which pages are used.</li>
         <li><strong>Clerk</strong>: runs sign-in and stores your account.</li>
-        <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form, the early-access list and the news email list.</li>
+        <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form, the early-access list, the news email list and Futels Climate&rsquo;s notification addresses.</li>
         <li><strong>Resend</strong>: delivers our notification and news emails.</li>
         <li><strong>SSLCommerz</strong>: processes payments, once payments are switched on.</li>
         <li><strong>Open-Meteo</strong>: weather forecasts for the ফসলবন্ধু farmer app (receives only a rounded location).</li>
+        <li><strong>Browser push services</strong> (Google, Mozilla, Microsoft or Apple, depending on your browser): deliver Futels Climate&rsquo;s notifications, if you turn them on.</li>
       </ul>
 
       <h2>How long we keep it</h2>
@@ -159,7 +170,7 @@ function PrivacyBn() {
       lang="bn"
       eyebrow="আইনি"
       title="গোপনীয়তা নীতি"
-      updated="১৮ নভেম্বর ২০২৬"
+      updated="৫ ডিসেম্বর ২০২৬"
       intro="Futels কী তথ্য নেয়, কেন নেয়, আর সেই তথ্য নিয়ে আপনি আমাদের কী করতে বলতে পারেন। সহজ ভাষায়।"
       translatedFrom="/privacy"
     >
@@ -208,6 +219,14 @@ function PrivacyBn() {
         আপলোড হয় না।
       </p>
 
+      <h2>Futels Climate নোটিফিকেশন</h2>
+      <p>
+        Futels Climate পাতায় সতর্কতা নোটিফিকেশন চালু করলে আমরা রাখি আপনার ব্রাউজারের পুশ ঠিকানা ও তার চাবি (এগুলো বানায় আপনার
+        ব্রাউজারের পুশ সেবা, যেমন Google বা Mozilla), আপনার বেছে নেওয়া জেলা, ভাষা, আর কোন সতর্কতা আগে পাঠানো হয়েছে। এর বাইরে
+        কিছু না: নাম, ইমেইল, ফোন নম্বর বা অবস্থান নয়। এগুলো শুধু ওই জেলার আবহাওয়ার সতর্কতা পাঠাতে ব্যবহার হয়। নোটিফিকেশন বন্ধ করলে
+        বা ব্রাউজারে আটকে দিলে এগুলো মুছে যায়। Futels Climate-এর পূর্বাভাস আসে MET Norway থেকে, যারা আপনার সম্পর্কে কিছুই পায় না।
+      </p>
+
       <h2>কুকি</h2>
       <p>সেবা চালাতে যে কুকি দরকার সেগুলো ব্যবহার করি। আর কতজন সাইটে আসে, কোন পেজ বেশি দেখা হয় তা জানতে Google Analytics-এর কুকি ব্যবহার করি (Google Tag Manager দিয়ে)। বিজ্ঞাপনের কোনো কুকি নেই। ব্রাউজারের সেটিং বা Google-এর opt-out অ্যাড-অন দিয়ে Google Analytics বন্ধ রাখতে পারেন, তাতেও সাইট ঠিকমতো চলবে।</p>
       <div className="legal-table" role="table" aria-label="কুকি">
@@ -254,10 +273,11 @@ function PrivacyBn() {
         <li><strong>Vercel</strong>: ওয়েবসাইট ও অ্যাপ হোস্ট করে।</li>
         <li><strong>Google Analytics</strong> (Google Tag Manager দিয়ে): কতজন আসে আর কোন পেজ দেখা হয়।</li>
         <li><strong>Clerk</strong>: সাইন-ইন চালায় ও আপনার অ্যাকাউন্ট রাখে।</li>
-        <li><strong>MongoDB Atlas</strong>: আপনার অনুরোধ, যোগাযোগ ফর্মের বার্তা, আর্লি অ্যাক্সেস তালিকা আর নিউজ ইমেইল তালিকা রাখে।</li>
+        <li><strong>MongoDB Atlas</strong>: আপনার অনুরোধ, যোগাযোগ ফর্মের বার্তা, আর্লি অ্যাক্সেস তালিকা, নিউজ ইমেইল তালিকা আর Futels Climate-এর নোটিফিকেশন ঠিকানা রাখে।</li>
         <li><strong>Resend</strong>: আমাদের নোটিফিকেশন ও নিউজ ইমেইল পৌঁছে দেয়।</li>
         <li><strong>SSLCommerz</strong>: পেমেন্ট চালু হলে পেমেন্ট প্রক্রিয়া করে।</li>
         <li><strong>Open-Meteo</strong>: ফসলবন্ধু কৃষক অ্যাপের আবহাওয়ার পূর্বাভাস দেয় (শুধু গোল করা অবস্থান পায়)।</li>
+        <li><strong>ব্রাউজারের পুশ সেবা</strong> (আপনার ব্রাউজার অনুযায়ী Google, Mozilla, Microsoft বা Apple): চালু করলে Futels Climate-এর নোটিফিকেশন পৌঁছে দেয়।</li>
       </ul>
 
       <h2>কতদিন রাখি</h2>

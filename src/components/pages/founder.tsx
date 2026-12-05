@@ -110,6 +110,7 @@ export function FounderPage({ lang }: { lang: Lang }) {
             <p>{t("Need a software tool made for your work? Tell us what you need, and we’ll tell you the cost and the time.")}</p>
             <a className="pill pill-dark pill-lg" href={to(PROJECT_INQUIRY_HREF)}>{t("Start a project")}</a>
             <p className="founder-contact">{t("Or write to")} <a href="mailto:support@futels.tech">support@futels.tech</a>.</p>
+            <p className="founder-contact">{t("Write to the founder directly:")} <a href="mailto:fuyad@futels.com">fuyad@futels.com</a></p>
           </section>
         </div>
       </main>

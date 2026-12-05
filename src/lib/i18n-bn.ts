@@ -222,6 +222,7 @@ export const BN: Record<string, string> = {
   "Need a software tool made for your work? Tell us what you need, and we’ll tell you the cost and the time.":
     "আপনার কাজের জন্য নিজস্ব সফটওয়্যার লাগবে? কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।",
   "Or write to": "অথবা লিখুন",
+  "Write to the founder directly:": "প্রতিষ্ঠাতাকে সরাসরি লিখুন:",
 
   // ---- work
   "What we’ve built": "আমরা যা বানিয়েছি",

@@ -1,0 +1,11 @@
+# Prompts the model continues at every evaluation (scripts/train.py --prompts). One per line.
+বাংলাদেশের রাজধানী ঢাকা
+ধান চাষের জন্য
+একটি ছোট ব্যবসা শুরু করতে হলে
+মুক্তিযুদ্ধ
+সালোকসংশ্লেষণ হলো এমন একটি প্রক্রিয়া
+কম্পিউটার
+The capital of Bangladesh is
+A small business needs
+Photosynthesis is the process
+The internet

@@ -10,6 +10,7 @@ import { zoneOrigin } from "@/lib/zones";
 // English version is under /en (/en/founder). Old Bangla addresses (/bn/…) are sent to the plain address.
 // The signed-in pages show a loading outline while they are prepared (dashboard/loading.tsx). A signed-out
 // visitor is sent to /login from here, at once, so they never see that outline first.
+const CLERK_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 const isPrivatePage = createRouteMatcher(["/dashboard(.*)", "/admin(.*)", "/approvals(.*)", "/new", "/new/(.*)"]);
 const clerk = clerkMiddleware(
   async (auth, request) => {
@@ -57,6 +58,9 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   // branch (see the matcher), so ordinary page loads in those apps never wait on the proxy.
   const zone = zoneOrigin(request.nextUrl.pathname);
   if (zone) return NextResponse.rewrite(new URL(request.nextUrl.pathname + request.nextUrl.search, zone));
+  // Without Clerk's keys (the automatic tests on GitHub run without secrets) Clerk would fail every request.
+  // Public pages then work as usual and the signed-in pages send visitors to /login. The live site has the keys.
+  if (!CLERK_CONFIGURED) return isPrivatePage(request) ? NextResponse.redirect(new URL("/login", request.url)) : NextResponse.next();
   return clerk(request, event);
 }
 

@@ -1,0 +1,52 @@
+# Every push and pull request: lint, type check, unit tests, a production build and the browser tests
+# (every page at computer and phone width, menus, language switch, contact form). A red ✗ on GitHub means
+# something broke; open the run to see which check. Runs with no secrets: the database the tests use is a
+# throwaway one in this job, and email, payments and sign-in are switched off.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      # A throwaway MongoDB for the database tests (tests/news-admin-db.test.ts). Never a real one.
+      mongo:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Lint
+        run: npx eslint src tests scripts
+      - name: Type check
+        run: npx next typegen && npx tsc --noEmit
+      - name: Unit tests
+        env:
+          TEST_MONGODB_URI: mongodb://127.0.0.1:27017
+        run: npx vitest run
+
+      - name: Build
+        run: npm run build
+      - name: Browser tests
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run test:e2e

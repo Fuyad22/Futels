@@ -6,7 +6,9 @@ import { describe, expect, it } from "vitest";
 // public/downloads/apps.json is what the Futels Android apps read to offer an update. It is built by
 // scripts/app-manifest.mjs from the real APK files, and this test makes sure it still matches them:
 // if you replace an APK, run `node scripts/app-manifest.mjs` and commit the new apps.json.
-const manifest = JSON.parse(readFileSync(join("public", "downloads", "apps.json"), "utf8"));
+type Apk = { file: string; size: number; sha256: string; versionCode: number };
+type App = { name: string; versionName: string; minSdk: number; apks: Apk[]; notes?: { en?: string; bn?: string } };
+const manifest = JSON.parse(readFileSync(join("public", "downloads", "apps.json"), "utf8")) as { schema: number; apps: Record<string, App> };
 
 describe("apps.json (the in-app updater's list)", () => {
   it("uses the schema the apps understand", () => {
@@ -15,7 +17,7 @@ describe("apps.json (the in-app updater's list)", () => {
   });
 
   it("describes every app completely", () => {
-    for (const [packageName, app] of Object.entries<any>(manifest.apps)) {
+    for (const [packageName, app] of Object.entries(manifest.apps)) {
       expect(packageName, "an Android package name").toMatch(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/);
       expect(app.name).toBeTruthy();
       expect(app.versionName).toMatch(/^\d+\.\d+\.\d+/);
@@ -30,7 +32,7 @@ describe("apps.json (the in-app updater's list)", () => {
   });
 
   it("matches the APK files that are actually on the site", () => {
-    for (const [packageName, app] of Object.entries<any>(manifest.apps)) {
+    for (const [packageName, app] of Object.entries(manifest.apps)) {
       for (const apk of app.apks) {
         expect(apk.file, packageName).toMatch(/^\/updates\/[A-Za-z0-9._-]+\.apk$/);
         const path = join("apk", apk.file.replace("/updates/", ""));

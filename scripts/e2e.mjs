@@ -13,7 +13,7 @@
 //   - every link to another page of the site works
 // and these journeys: top-bar menus, phone menu, language switch, the Bangla hint line,
 // the contact form (Bangla validation message, Formspree copy from the browser), the places API.
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -48,7 +48,8 @@ const children = [];
 function cleanup() {
   for (const child of children) {
     try {
-      if (process.platform === "win32") spawn("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+      // Synchronous: an "exit" handler can't wait for anything, and an async taskkill never ran.
+      if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
       else child.kill("SIGTERM");
     } catch {}
   }
@@ -70,6 +71,9 @@ async function waitFor(url, ms = 60_000) {
 
 async function startServer() {
   if (!existsSync(".next/BUILD_ID")) throw new Error("No production build. Run `npm run build` first.");
+  // Never test a server left over from an earlier run (it could be an older build).
+  const busy = await fetch(`http://localhost:${PORT}/`).then(() => true, () => false);
+  if (busy) throw new Error(`Port ${PORT} is already in use (a server left from an earlier run?). Stop it and try again.`);
   // Empty values switch the database, email and payments off (Next never overrides a variable
   // that is already set, even to ""), so the contact form can be posted without side effects.
   const env = { ...process.env, MONGODB_URI: "", RESEND_API_KEY: "", NOTIFY_EMAIL: "", STRIPE_SECRET_KEY: "", FORMSPREE_ENDPOINT: "http://127.0.0.1:9/never" };
@@ -96,7 +100,8 @@ function chromePath() {
 let profileDir;
 async function startChrome() {
   profileDir = mkdtempSync(join(tmpdir(), "futels-e2e-"));
-  const child = spawn(chromePath(), ["--headless=new", `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${profileDir}`, "--no-first-run", "--disable-gpu", "about:blank"], { stdio: "ignore" });
+  const sandbox = process.env.CI ? ["--no-sandbox"] : []; // GitHub's Linux machines need it
+  const child = spawn(chromePath(), [...sandbox, "--headless=new", `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${profileDir}`, "--no-first-run", "--disable-gpu", "about:blank"], { stdio: "ignore" });
   children.push(child);
   await waitFor(`http://127.0.0.1:${CDP_PORT}/json/version`, 30_000);
 }
@@ -168,6 +173,11 @@ const pathOf = (u) => new URL(u, ORIGIN).pathname;
 // Other apps on futels.com are separate deployments (proxied); their pages are checked by their
 // own tests, so here they only need to answer.
 const OTHER_APP = /^\/(futels-education|futels-ai|futels-agriculture)(\/|$)/;
+// Parts that read data the local test server deliberately doesn't have (no database, no upload
+// secrets): they answer 404/503 there by design. Checked only against a real site (--base).
+const NEEDS_DATABASE = /\/api\/climate\/(air|push)(\?|$)/;
+let OWN_SERVER = false;
+const expectedMissing = (text) => OWN_SERVER && NEEDS_DATABASE.test(text);
 
 async function checkPage(tab, path, width, mobile, links) {
   const where = `${path} @${width}`;
@@ -176,10 +186,10 @@ async function checkPage(tab, path, width, mobile, links) {
   const onEvent = (d) => {
     if (d.method === "Runtime.exceptionThrown") errors.push(d.params.exceptionDetails.exception?.description?.split("\n")[0] ?? d.params.exceptionDetails.text);
     if (d.method === "Runtime.consoleAPICalled" && d.params.type === "error") errors.push(d.params.args.map((a) => a.value ?? a.description).join(" ").slice(0, 200));
-    if (d.method === "Log.entryAdded" && d.params.entry.level === "error" && !/favicon/.test(d.params.entry.url ?? "")) errors.push(`${d.params.entry.text} ${d.params.entry.url ?? ""}`.slice(0, 200));
+    if (d.method === "Log.entryAdded" && d.params.entry.level === "error" && !/favicon/.test(d.params.entry.url ?? "") && !expectedMissing(d.params.entry.url ?? "")) errors.push(`${d.params.entry.text} ${d.params.entry.url ?? ""}`.slice(0, 200));
     if (d.method === "Network.responseReceived") {
       const { status, url } = d.params.response;
-      if (status >= 400 && internal(url) && !/\/_vercel\/(insights|speed-insights)/.test(url)) failed.push(`${status} ${url}`);
+      if (status >= 400 && internal(url) && !/\/_vercel\/(insights|speed-insights)/.test(url) && !expectedMissing(url)) failed.push(`${status} ${url}`);
     }
   };
   tab.on(onEvent);
@@ -276,14 +286,19 @@ async function journeys(tab) {
     await tab.ev(fill("   ", "e2e@example.com", "এটা একটা স্বয়ংক্রিয় পরীক্ষা, এটা মুছে ফেলুন।"));
     await sleep(2500);
     const error = await tab.ev(`document.querySelector('.contact-error')?.textContent ?? ''`);
-    check(/[\u0980-\u09FF]/.test(error), `contact: a blank name should get a Bangla error, got "${error}"`);
-    check(caught.length === 1, `contact: the browser should send one Formspree copy, sent ${caught.length}`);
-    const body = caught[0]?.postData ?? "";
-    check(!caught[0] || caught[0].method === "POST", "contact: Formspree copy isn't a POST");
-    check(caught.length === 0 || caught.every((r) => r.method === "POST"), "contact: Formspree request needed a CORS preflight");
+    check(/[ঀ-৿]/.test(error), `contact: a blank name should get a Bangla error, got "${error}"`);
+    check(caught.length === 0, `contact: a refused message must not go to Formspree, sent ${caught.length}`);
+
+    // A good message: once the server accepts it, the browser forwards one copy to Formspree.
+    // (This server has no database or email, so it answers "fallback": still accepted.)
+    await tab.go(`${BASE}/contact`, 2000);
+    await tab.ev(fill("E2E Test", "e2e@example.com", "এটা একটা স্বয়ংক্রিয় পরীক্ষা, এটা মুছে ফেলুন।"));
+    for (let i = 0; i < 20 && caught.length === 0; i++) await sleep(500);
+    check(caught.length === 1, `contact: an accepted message should send one Formspree copy, sent ${caught.length}`);
+    check(caught.every((r) => r.method === "POST"), "contact: Formspree request needed a CORS preflight (it should be a plain form post)");
+    check(/E2E Test/.test(caught[0]?.postData ?? ""), "contact: the Formspree copy doesn't carry the message");
     tab.off(onPaused);
     await tab.send("Fetch.disable");
-    void body;
   }
 
   // Link prefetches inside the Education and AI apps go through futels.com (src/proxy.ts).
@@ -305,7 +320,10 @@ async function journeys(tab) {
 // ---------- run ----------
 async function main() {
   const started = Date.now();
-  if (!BASE) BASE = await startServer();
+  if (!BASE) {
+    BASE = await startServer();
+    OWN_SERVER = true;
+  }
   BASE = BASE.replace(/\/$/, "");
   ORIGIN = new URL(BASE).origin;
   log(`Testing ${BASE}${READ_ONLY ? " (read-only)" : ""}`);

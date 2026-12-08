@@ -17,17 +17,18 @@ our own transformer code, random starting weights. No other company's model is u
 | `futels_lm/tokenizer.py` | Byte-level BPE tokenizer trained on our text. Keeps Bangla vowel signs and conjuncts inside words; NFC-normalised |
 | `futels_lm/data.py` | Token files (memory-mapped) and batches |
 | `futels_lm/checkpoint.py` | Save and load a model folder (`ckpt.pt` + `tokenizer.json`) |
+| `scripts/download_wikipedia.py` | Downloads Bangla (and other) Wikipedia as training text, checksum-checked, with its licence recorded |
 | `scripts/extract_site_text.py` | Collects the Bangla and English sentences on futels.com (from `../src`) as a demo corpus |
 | `scripts/prepare.py` | Text → tokenizer + token files (`pretrain`), or chat examples → token files (`chat`) |
 | `scripts/train.py` | Training: pretraining or chat fine-tuning, cosine learning rate, gradient accumulation, bf16 on GPU, resume, held-out evaluation, keeps the best checkpoint |
 | `scripts/generate.py` | Continue text, or chat |
-| `configs/` | Model sizes: `tiny-cpu` (tested), `small-110m` and `base-1b` (**not yet run**) |
+| `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m` and `base-1b` (**not yet run**) |
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels |
 | `tests/test_model.py` | Correctness checks (below) |
 
 This folder is separate from the website: nothing under `../src` imports it, and it does not change
-the Next.js build. Its data, token files and trained models (`data/raw`, `data/tokens`, `out`) are
-git-ignored.
+the Next.js build. Its data, token files and trained models (`data/raw`, `data/cache`,
+`data/tokens`, `out`) are git-ignored.
 
 ## Run it
 
@@ -65,6 +66,48 @@ python scripts/generate.py --model out/tiny-chat --chat
 
 Training writes `out/<name>/ckpt.pt` (latest, for `--resume`), `out/<name>/best/` (lowest held-out
 loss) and `out/<name>/log.jsonl`.
+
+### The real corpus: Wikipedia in Bangla and English
+
+```bash
+pip install -r requirements-data.txt
+python scripts/download_wikipedia.py                              # all of Bangla Wikipedia
+python scripts/download_wikipedia.py --lang en --max-articles 40000   # an English sample
+python scripts/prepare.py pretrain --input data/raw/wikipedia-bn data/raw/wikipedia-en \
+    --out data/tokens/wiki-bn-en --vocab-size 32768 --val-fraction 0.005
+```
+
+The text comes from the [`wikimedia/wikipedia`](https://huggingface.co/datasets/wikimedia/wikipedia)
+dataset (snapshot 2023-11-01), which is the plain text of the official Wikimedia dumps. Licence:
+**CC BY-SA 3.0 and GFDL**. Training on it is fine; if we ever publish the text itself, or text the
+model copies from it, it needs attribution to Wikipedia's contributors under the same licence.
+Each download writes a `sources.json` with the source, licence and counts.
+
+Measured here (4-core CPU; download about 1 minute, preparation about 4 minutes):
+
+| | Bangla | English | Together |
+| --- | --- | --- | --- |
+| Articles kept (300+ characters, duplicates removed) | 134,800 (all) | 40,000 (sample) | 174,800 |
+| Characters | 353M | 226M | 579M |
+| Characters per token (32,768-token vocabulary) | 4.28 | 3.96 | 4.08 |
+| Training tokens | | | **141M** |
+| Held-out tokens (904 whole articles never trained on) | | | 754k |
+| Word-count (unigram) baseline, held-out loss | | | 8.32 |
+
+The tokenizer learned whole Bangla words (` দোকানের`, ` ওয়েবসাইট`, ` মন্তব্য` and ` তালিকা` are
+one or two tokens each) and common English words, and turns 1,000 test articles of each
+language back into exactly the original text.
+
+A 35-minute CPU check on this corpus (`configs/wiki-cpu.json`, 23.2M parameters, about 2,000
+tokens per second, 1,000 steps = 4.1M tokens, 3% of the data): held-out loss fell steadily from
+10.4 to **6.13** (word-count baseline 8.32) and was still falling, with no sign of overfitting,
+unlike the tiny site corpus. It now writes Bangla and English with real words and grammar but no
+meaning yet, e.g. "ধান চাষের জন্য একটি কিছু গুরুত্বপূর্ণ ছিল।" and "The capital of the United States,
+and the United States." Making sense needs the full data and a bigger model, i.e. a GPU.
+
+141M tokens is all of Bangla Wikipedia, and it is still too little for `small-110m` (about
+2.2B tokens would be ideal; see below). It is enough to train `small-110m` for a first real
+version: a few passes over the data, watching the held-out loss for overfitting.
 
 ### Your own data
 
@@ -130,7 +173,8 @@ What each step needs:
 1. **Text (the hard part).** Bangla text that we have the right to train on: public-domain books,
    Bangla Wikipedia, openly-licensed web corpora, and text from Futels' own products with users'
    consent. Record each source and its licence. Plan for several billion tokens for `small-110m`.
-   (This environment blocks the dataset sites, so no outside text has been downloaded yet.)
+   Done so far: Bangla Wikipedia plus an English sample, 141M tokens (above). Next candidates:
+   openly licensed Bangla web corpora and public-domain books, each checked for its licence.
 2. **Chat examples.** Thousands of good Bangla/English conversations for the work Futels AI does
    (to-do lists from comments, business writing, exam questions), written or checked by people.
 3. **GPUs.** `small-110m` runs as is on one GPU (`--device cuda` is picked automatically; turn on

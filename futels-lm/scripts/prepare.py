@@ -51,73 +51,117 @@ def is_val(text: str, fraction: float) -> bool:
     return (h % 10_000) < fraction * 10_000
 
 
+def sample_hash(text: str) -> float:
+    """A stable number in [0, 1) per document, independent of the validation split."""
+    h = hashlib.sha256(b"tokenizer-sample:" + text.encode("utf-8")).digest()
+    return int.from_bytes(h[:8], "big") / 2**64
+
+
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def unigram_baseline(train: np.ndarray, val: np.ndarray, vocab: int) -> float:
+def unigram_baseline(train_counts: np.ndarray, val_counts: np.ndarray) -> float:
     """Cross-entropy (nats per token) of val under train's token frequencies with add-one smoothing.
     A trained model has to beat this to have learned anything beyond word counts."""
-    counts = np.bincount(train, minlength=vocab).astype(np.float64) + 1.0
-    logp = np.log(counts / counts.sum())
-    return float(-logp[val].mean())
+    p = (train_counts.astype(np.float64) + 1.0)
+    logp = np.log(p / p.sum())
+    return float(-(val_counts * logp).sum() / max(1, val_counts.sum()))
+
+
+def unique_docs(files: list[Path], stats: dict | None = None):
+    """Documents from files, exact duplicates dropped. Deterministic, so it can be read twice."""
+    seen: set[bytes] = set()
+    for text in read_text_files(files):
+        key = hashlib.sha256(text.encode("utf-8")).digest()
+        if key in seen:
+            if stats is not None:
+                stats["dupes"] += 1
+            continue
+        seen.add(key)
+        if stats is not None:
+            stats["docs"] += 1
+            stats["chars"] += len(text)
+        yield text
 
 
 def cmd_pretrain(args) -> None:
     out = Path(args.out)
     files = find_files(args.input, TEXT_SUFFIXES)
-    docs, seen, dupes = [], set(), 0
-    for text in read_text_files(files):
-        key = hashlib.sha256(text.encode("utf-8")).digest()
-        if key in seen:
-            dupes += 1
-            continue
-        seen.add(key)
-        docs.append(text)
-    train_docs = [d for d in docs if not is_val(d, args.val_fraction)]
-    val_docs = [d for d in docs if is_val(d, args.val_fraction)]
-    print(f"{len(files)} files, {len(docs)} documents ({dupes} duplicates dropped), "
-          f"{sum(map(len, docs)):,} characters")
-
     out.mkdir(parents=True, exist_ok=True)
     tok_path = out / "tokenizer.json"
     if args.tokenizer:
         shutil.copyfile(args.tokenizer, tok_path)
         tok = FutelsTokenizer(tok_path)
     else:
-        # The tokenizer only ever sees training documents.
-        tok = train_tokenizer(train_docs or docs, args.vocab_size, tok_path)
+        # The tokenizer only ever sees training documents: an even sample of about
+        # --tokenizer-chars characters across all files (so every language is represented).
+        train_chars = sum(len(d) for d in unique_docs(files) if not is_val(d, args.val_fraction))
+        keep = min(1.0, args.tokenizer_chars / max(1, train_chars))
+
+        def tokenizer_text():
+            for d in unique_docs(files):
+                if not is_val(d, args.val_fraction) and sample_hash(d) < keep:
+                    yield d
+        tok = train_tokenizer(tokenizer_text(), args.vocab_size, tok_path)
         print(f"trained tokenizer: {tok.vocab_size} tokens")
 
-    def stream(ds: list[str]) -> list[int]:
-        ids: list[int] = []
-        for enc in tok.encode_batch(ds):
-            ids.extend(enc)
-            ids.append(tok.eot_id)
-        return ids
+    if tok.vocab_size > np.iinfo(np.uint16).max:
+        raise SystemExit("vocab_size must stay below 65535 (tokens are stored as uint16)")
 
-    train_ids, val_ids = stream(train_docs), stream(val_docs)
+    # Second pass: encode in batches and append straight to the token files, so memory use stays
+    # flat however large the corpus is.
+    stats = {"docs": 0, "dupes": 0, "chars": 0}
+    counts = {s: np.zeros(tok.vocab_size, dtype=np.int64) for s in ("train", "val")}
+    sizes = {"train": 0, "val": 0}
+    handles = {s: (out / f"{s}.bin").open("wb") for s in ("train", "val")}
+    batch: list[str] = []
+
+    def flush() -> None:
+        for text, ids in zip(batch, tok.encode_batch(batch)):
+            split = "val" if is_val(text, args.val_fraction) else "train"
+            arr = np.asarray(ids + [tok.eot_id], dtype=np.uint16)
+            arr.tofile(handles[split])
+            counts[split] += np.bincount(arr, minlength=tok.vocab_size)
+            sizes[split] += arr.size
+        batch.clear()
+
+    for text in unique_docs(files, stats):
+        batch.append(text)
+        if len(batch) >= 1000:
+            flush()
+            print(f"\r  {stats['docs']:,} documents, {sizes['train'] + sizes['val']:,} tokens", end="", file=sys.stderr)
+    flush()
+    print(file=sys.stderr)
+    for h in handles.values():
+        h.close()
+    print(f"{len(files)} files, {stats['docs']:,} documents ({stats['dupes']} duplicates dropped), "
+          f"{stats['chars']:,} characters")
+
     split_note = "by document"
-    if len(val_ids) < args.min_val_tokens:
+    if sizes["val"] < args.min_val_tokens:
         # Too few documents for a document-level split (e.g. one big file): hold out the tail instead.
-        all_ids = train_ids + val_ids
-        cut = int(len(all_ids) * (1 - args.val_fraction))
-        train_ids, val_ids = all_ids[:cut], all_ids[cut:]
+        all_ids = np.concatenate([np.fromfile(out / "train.bin", dtype=np.uint16),
+                                  np.fromfile(out / "val.bin", dtype=np.uint16)])
+        cut = int(all_ids.size * (1 - args.val_fraction))
+        write_tokens(out / "train.bin", all_ids[:cut])
+        write_tokens(out / "val.bin", all_ids[cut:])
+        counts = {"train": np.bincount(all_ids[:cut], minlength=tok.vocab_size),
+                  "val": np.bincount(all_ids[cut:], minlength=tok.vocab_size)}
+        sizes = {"train": cut, "val": all_ids.size - cut}
         split_note = "last tokens of the stream (too few documents for a document split)"
 
-    write_tokens(out / "train.bin", train_ids)
-    write_tokens(out / "val.bin", val_ids)
-    chars = sum(map(len, docs))
     meta = {
         "kind": "pretrain",
         "vocab_size": tok.vocab_size,
         "tokenizer_sha256": sha256_file(tok_path),
-        "train_tokens": len(train_ids),
-        "val_tokens": len(val_ids),
+        "train_tokens": sizes["train"],
+        "val_tokens": sizes["val"],
         "val_split": split_note,
-        "chars_per_token": round(chars / max(1, len(train_ids) + len(val_ids)), 3),
-        "unigram_baseline_val_loss": round(
-            unigram_baseline(np.array(train_ids), np.array(val_ids), tok.vocab_size), 4),
+        "documents": stats["docs"],
+        "characters": stats["chars"],
+        "chars_per_token": round(stats["chars"] / max(1, sizes["train"] + sizes["val"]), 3),
+        "unigram_baseline_val_loss": round(unigram_baseline(counts["train"], counts["val"]), 4),
         "sources": [str(f) for f in files],
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
@@ -194,6 +238,8 @@ def main() -> None:
         p.add_argument("--min-val-tokens", type=int, default=2048)
         if name == "pretrain":
             p.add_argument("--vocab-size", type=int, default=16384)
+            p.add_argument("--tokenizer-chars", type=int, default=100_000_000,
+                           help="train the tokenizer on at most this many characters of text")
     args = ap.parse_args()
     {"pretrain": cmd_pretrain, "chat": cmd_chat}[args.cmd](args)
 

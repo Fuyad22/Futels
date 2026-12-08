@@ -1,0 +1,6 @@
+{
+  "_note": "A ~23M-parameter model for a short CPU check on the Wikipedia corpus (data/tokens/wiki-bn-en). Sees only a few million of the 141M tokens in 30 minutes; the real run is small-110m on a GPU.",
+  "model": {"vocab_size": 32768, "context_length": 256, "n_layers": 6, "n_heads": 6, "d_model": 384, "dropout": 0.0},
+  "train": {"batch_size": 16, "grad_accum": 1, "max_steps": 1000, "lr": 1e-3, "min_lr": 1e-4,
+            "warmup_steps": 100, "eval_every": 100, "eval_batches": 20, "log_every": 25}
+}

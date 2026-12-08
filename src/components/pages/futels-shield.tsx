@@ -1,4 +1,5 @@
 import { SiteFooter } from "@/components/site-footer";
+import { GuideLink } from "@/components/guide-link";
 import { SiteNav } from "@/components/site-nav";
 import { SHIELD_APK } from "@/lib/shield";
 import type { Lang } from "@/lib/i18n";
@@ -57,6 +58,7 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
               <a className="pill pill-dark pill-lg" href="#shield-get">{bn ? "অ্যাপ নামান" : "Get the app"}</a>
               <span className="app-hero-note">{bn ? "ফ্রি · অ্যান্ড্রয়েড" : "Free · Android"}</span>
             </p>
+            <GuideLink slug="futels-shield" lang={lang} />
             </div>
             {/* A real screen from the app (emulator, Shield 0.4.0): a sample scam SMS checked as dangerous. */}
             <figure className="app-hero-phone">

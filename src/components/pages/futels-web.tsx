@@ -41,6 +41,7 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
       <main id="top" className="band band-light legal-sec fw-page">
         <div className="wrap">
           <ProductHero
+            guide={{ slug: "futels-web", lang }}
             icon="futels-web" name="Futels Web" color="#d9431e"
             chip={t("Taking projects")} chipClass="chip-taking-projects"
             title={t("Websites, apps and online marketing")}

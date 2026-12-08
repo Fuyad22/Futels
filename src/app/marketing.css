@@ -1636,3 +1636,15 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   .futels-marketing .work-head:has(.page-art) > :not(.page-art) { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { .futels-marketing .page-art-tile { animation: none; } }
+
+/* "Read the guide" under a product page's top section (components/guide-link.tsx) */
+.futels-marketing .guide-link {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 15px; font-weight: 500;
+  color: #56555a; text-decoration: none; transition: color 0.15s ease;
+}
+.futels-marketing .guide-link svg { flex: none; color: var(--accent); }
+.futels-marketing .guide-link span { transition: transform 0.15s ease; }
+.futels-marketing .guide-link:hover { color: #121212; }
+.futels-marketing .guide-link:hover span { transform: translateX(3px); }
+.futels-marketing .page-hero-text .guide-link { display: flex; width: fit-content; }
+@media (prefers-reduced-motion: reduce) { .futels-marketing .guide-link span { transition: none; } }

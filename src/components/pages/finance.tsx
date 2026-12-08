@@ -30,6 +30,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
       <main id="top" className="band band-light legal-sec fw-page fin-page">
         <div className="wrap">
           <ProductHero
+            guide={{ slug: "futels-finance", lang }}
             icon="futels-finance" name="Futels Finance" color="#d17f12"
             chip={t("Available now")} chipClass="chip-in-development"
             title={t("Money planning and finance tools for small businesses")}

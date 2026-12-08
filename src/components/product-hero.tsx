@@ -1,11 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
+import { GuideLink } from "@/components/guide-link";
+import type { Lang } from "@/lib/i18n-paths";
 
 /**
  * The top of a product or service page (Futels Web, Developer, Security, Finance): the product's name as on the
  * home cards (Futels in ink, the product in grey), its status, the headline, and its icon on the right.
  * The page keeps the Futels colours; `color` only tints the rings around the icon.
  */
-export function ProductHero({ icon, name, chip, chipClass, title, intro, color, art, children }: {
+export function ProductHero({ icon, name, chip, chipClass, title, intro, color, art, guide, children }: {
   /** File name in /icons/products, without ".svg". */
   icon: string;
   name: string;
@@ -17,6 +19,8 @@ export function ProductHero({ icon, name, chip, chipClass, title, intro, color, 
   color: string;
   /** Replaces the big icon on the right (e.g. the Finance chart). */
   art?: ReactNode;
+  /** The product's help guide (a slug in src/lib/docs.ts), linked under the buttons. */
+  guide?: { slug: string; lang: Lang };
   /** Buttons under the intro. */
   children?: ReactNode;
 }) {
@@ -34,6 +38,7 @@ export function ProductHero({ icon, name, chip, chipClass, title, intro, color, 
         <h1 className="legal-title">{title}</h1>
         <p className="legal-intro">{intro}</p>
         {children && <div className="page-hero-actions">{children}</div>}
+        {guide && <GuideLink slug={guide.slug} lang={guide.lang} />}
       </div>
       {art ? (
         <div className="page-hero-custom">{art}</div>

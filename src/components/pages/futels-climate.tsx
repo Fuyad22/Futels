@@ -16,6 +16,7 @@ export function FutelsClimatePage({ lang }: { lang: Lang }) {
       <main id="top" className="band band-light legal-sec clim-page">
         <div className="wrap">
           <ProductHero
+            guide={{ slug: "futels-climate", lang }}
             icon="futels-climate" name="Futels Climate" color="#2b6cb0"
             chip={copy.chip} chipClass="chip-in-development"
             title={copy.title}

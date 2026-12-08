@@ -86,6 +86,7 @@ export function FutelsDeveloperPage({ lang }: { lang: Lang }) {
       <main id="top" className="band band-light legal-sec fw-page">
         <div className="wrap">
           <ProductHero
+            guide={{ slug: "futels-developer", lang }}
             icon="futels-developer" name="Futels Developer" color="#d17f12"
             chip={bn ? "কাজ নিচ্ছি" : "Taking projects"} chipClass="chip-taking-projects"
             title={bn ? "আপনার কাজের ধরনে বানানো সফটওয়্যার" : "Software made for the way you work"}

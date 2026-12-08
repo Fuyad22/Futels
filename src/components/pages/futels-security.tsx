@@ -95,6 +95,7 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
       <main id="top" className="band band-light legal-sec sec-page">
         <div className="wrap">
           <ProductHero
+            guide={{ slug: "futels-security", lang }}
             icon="futels-security" name="Futels Security" color="#27365a"
             chip={bn ? "ফ্রি চেক" : "Free check"} chipClass="chip-in-development"
             title={t("Is your website safe?")}

@@ -22,7 +22,8 @@ our own transformer code, random starting weights. No other company's model is u
 | `scripts/prepare.py` | Text → tokenizer + token files (`pretrain`), or chat examples → token files (`chat`) |
 | `scripts/train.py` | Training: pretraining or chat fine-tuning, cosine learning rate, gradient accumulation, bf16 on GPU, resume, held-out evaluation, keeps the best checkpoint |
 | `scripts/generate.py` | Continue text, or chat |
-| `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m` and `base-1b` (**not yet run**) |
+| `scripts/gpu_run.sh` | One command for a GPU machine: install, build the corpus, train `small-110m-wiki`, write samples |
+| `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki` (the first GPU run, **not yet run on a GPU**), `small-110m` and `base-1b` (**not yet run**) |
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels |
 | `tests/test_model.py` | Correctness checks (below) |
 
@@ -109,6 +110,39 @@ and the United States." Making sense needs the full data and a bigger model, i.e
 2.2B tokens would be ideal; see below). It is enough to train `small-110m` for a first real
 version: a few passes over the data, watching the held-out loss for overfitting.
 
+### Train on a GPU (the first real model)
+
+`scripts/gpu_run.sh` does everything on a fresh GPU machine with one command: it installs the
+requirements, downloads Wikipedia, builds the token files, trains `configs/small-110m-wiki.json`,
+writes samples and packs the result into `out/small-110m-wiki-best.tar.gz`.
+
+```bash
+git clone https://github.com/Fuyad22/Futels.git && cd Futels/futels-lm
+tmux new -s train        # training keeps going if your SSH connection drops
+bash scripts/gpu_run.sh 2>&1 | tee run.log
+```
+
+- **What it trains:** 110M parameters, context 1,024 tokens, 1,600 steps of 262,144 tokens, which is
+  419M tokens or about 3 passes over the corpus. It runs in bf16 with `torch.compile`.
+- **Hardware:** one NVIDIA GPU with 24 GB of memory or more. On a smaller card, halve `batch_size`
+  and double `grad_accum` in the config. The training result stays the same.
+- **Time (estimate, not yet measured):** about 3.2 × 10¹⁷ operations, so roughly 1 hour on an
+  A100/H100-class GPU and 2–3 hours on a 24 GB card such as an L4 or A10G. Add about 10 minutes for
+  downloading and preparing the data. The log prints minutes elapsed and minutes left as it goes.
+- **Disk:** about 5 GB for PyTorch, 2 GB for the data and 1.3 GB per checkpoint.
+- **If it stops:** run the same command again. Finished steps are skipped, and training resumes
+  from its last checkpoint (saved every 100 steps).
+- **Watching progress:** at every evaluation the model continues the prompts in
+  `data/sample/eval_prompts.txt` (Bangla and English) and writes them to `samples.jsonl`, so you can
+  read the text getting better, not just a number.
+- **What to bring back:** `out/small-110m-wiki-best.tar.gz` (the best model, logs and samples). The
+  script prints the best held-out loss next to the word-count baseline (8.32) and the 23M CPU
+  check (6.13) for comparison.
+
+Checked on this CPU machine (no GPU), with `ALLOW_CPU=1`: the whole script runs end to end
+(a 20-step run of `wiki-cpu`), and the real `small-110m-wiki` model builds, compiles, trains,
+saves and samples for a few steps.
+
 ### Your own data
 
 - **Pretraining text:** put `.txt`/`.md` files (one document per file) or `.jsonl` files
@@ -177,8 +211,7 @@ What each step needs:
    openly licensed Bangla web corpora and public-domain books, each checked for its licence.
 2. **Chat examples.** Thousands of good Bangla/English conversations for the work Futels AI does
    (to-do lists from comments, business writing, exam questions), written or checked by people.
-3. **GPUs.** `small-110m` runs as is on one GPU (`--device cuda` is picked automatically; turn on
-   `"compile": true`). `base-1b` needs several GPUs, and `train.py` would first need multi-GPU
+3. **GPUs.** `small-110m` runs on one GPU: see [Train on a GPU](#train-on-a-gpu-the-first-real-model). `base-1b` needs several GPUs, and `train.py` would first need multi-GPU
    (DDP/FSDP) support, which it doesn't have yet.
 4. **Serving.** Vercel can't run this model. It would run on a GPU server (or a CPU server for the
    small sizes) behind an API that the Futels AI app calls.

@@ -4,6 +4,7 @@
   python scripts/train.py --config configs/tiny-cpu-sft.json --data data/tokens/chat \
       --init out/tiny --out out/tiny-chat
   python scripts/train.py ... --resume       # continue out/<name> from its last checkpoint
+  python scripts/train.py ... --prompts data/sample/eval_prompts.txt   # also write samples at each eval
 
 Chat data is recognised by its mask file; the loss then counts only the assistant's tokens.
 """
@@ -87,6 +88,8 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true", help="continue from --out/ckpt.pt")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--max-steps", type=int, help="override train.max_steps")
+    ap.add_argument("--prompts", help="text file, one prompt per line: at every evaluation the model continues "
+                    "each one and the results go to samples.jsonl, so you can read how it improves")
     args = ap.parse_args()
 
     raw = json.loads(Path(args.config).read_text())
@@ -143,6 +146,28 @@ def main() -> None:
     (out_dir / "data_meta.json").write_text(json.dumps(data.meta, indent=2))
     log = (out_dir / "log.jsonl").open("a")
     gen = torch.Generator().manual_seed(train_cfg["seed"] + start_step)
+    prompts = []
+    if args.prompts:
+        from futels_lm.tokenizer import FutelsTokenizer, normalize
+        sample_tok = FutelsTokenizer(tokenizer_path)
+        prompts = [normalize(p.strip()) for p in Path(args.prompts).read_text(encoding="utf-8").splitlines()
+                   if p.strip() and not p.startswith("#")]
+
+    def write_samples(done: int) -> None:
+        g = torch.random.get_rng_state()
+        torch.manual_seed(0)  # the same sampling noise at every evaluation, so samples are comparable
+        with open(out_dir / "samples.jsonl", "a", encoding="utf-8") as f:
+            for i, p in enumerate(prompts):
+                ids = sample_tok.encode(p)
+                x = torch.tensor([ids], dtype=torch.long, device=device)
+                with autocast():
+                    y = model.generate(x, 60, temperature=0.7, top_k=50, top_p=0.95, stop_ids={sample_tok.eot_id})
+                text = p + sample_tok.decode(y[0, len(ids):].tolist()).rstrip()
+                f.write(json.dumps({"step": done, "prompt": p, "text": text}, ensure_ascii=False) + "\n")
+                if i < 2:
+                    print(f"  sample: {text[:160]!r}")
+        torch.random.set_rng_state(g)
+        model.train()
     best_val = state["extra"].get("best_val", float("inf")) if state else float("inf")
 
     model.train()
@@ -152,13 +177,13 @@ def main() -> None:
         lr = lr_at(step, train_cfg)
         for g in optimizer.param_groups:
             g["lr"] = lr
-        loss_sum = 0.0
+        loss_sum = torch.zeros((), device=device)  # summed on the device: no GPU sync per micro-batch
         for _ in range(train_cfg["grad_accum"]):
             x, y, m = data.get_batch("train", train_cfg["batch_size"], gen)
             with autocast():
                 _, loss = fwd(x, y, loss_mask=m)
             (loss / train_cfg["grad_accum"]).backward()
-            loss_sum += loss.item()
+            loss_sum += loss.detach()
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), train_cfg["grad_clip"])
         optimizer.step()
         optimizer.zero_grad(set_to_none=True)
@@ -167,9 +192,11 @@ def main() -> None:
         if done % train_cfg["log_every"] == 0 or done == start_step + 1:
             dt = time.time() - t0
             tok_s = tokens_per_step * (done - start_step) / max(dt, 1e-9)
-            row = {"step": done, "loss": loss_sum / train_cfg["grad_accum"], "lr": lr,
-                   "grad_norm": float(norm), "tokens_per_sec": round(tok_s)}
-            print(f"step {done:>6} | loss {row['loss']:.4f} | lr {lr:.2e} | {tok_s:,.0f} tok/s")
+            eta = (train_cfg["max_steps"] - done) * dt / max(1, done - start_step)
+            row = {"step": done, "loss": loss_sum.item() / train_cfg["grad_accum"], "lr": lr,
+                   "grad_norm": float(norm), "tokens_per_sec": round(tok_s), "elapsed_s": round(dt)}
+            print(f"step {done:>6} | loss {row['loss']:.4f} | lr {lr:.2e} | {tok_s:,.0f} tok/s | "
+                  f"{dt / 60:.0f} min so far, about {eta / 60:.0f} min left")
             log.write(json.dumps(row) + "\n")
             log.flush()
         if done % train_cfg["eval_every"] == 0 or done == train_cfg["max_steps"]:
@@ -187,6 +214,8 @@ def main() -> None:
             if improved:
                 checkpoint.save(out_dir / "best", model, None, done, train_cfg, tokenizer_path, extra=extra)
                 (out_dir / "best" / "data_meta.json").write_text(json.dumps(data.meta, indent=2))
+            if prompts:
+                write_samples(done)
     log.close()
     print(f"done: latest weights in {out_dir}, lowest held-out loss ({best_val:.4f}) in {out_dir / 'best'}")
 

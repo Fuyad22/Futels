@@ -33,6 +33,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # The lock file is written by npm 11 (the version on the dev PC), which leaves out optional packages
+      # that npm 10 (Node 22's own) then reports as missing. Same npm here as there.
+      - run: npm install -g npm@11
       - run: npm ci
 
       - name: Lint

@@ -98,6 +98,13 @@ The tokenizer learned whole Bangla words (` দোকানের`, ` ওয়�
 one or two tokens each) and common English words, and turns 1,000 test articles of each
 language back into exactly the original text.
 
+A 35-minute CPU check on this corpus (`configs/wiki-cpu.json`, 23.2M parameters, about 2,000
+tokens per second, 1,000 steps = 4.1M tokens, 3% of the data): held-out loss fell steadily from
+10.4 to **6.13** (word-count baseline 8.32) and was still falling, with no sign of overfitting,
+unlike the tiny site corpus. It now writes Bangla and English with real words and grammar but no
+meaning yet, e.g. "ধান চাষের জন্য একটি কিছু গুরুত্বপূর্ণ ছিল।" and "The capital of the United States,
+and the United States." Making sense needs the full data and a bigger model, i.e. a GPU.
+
 141M tokens is all of Bangla Wikipedia, and it is still too little for `small-110m` (about
 2.2B tokens would be ideal; see below). It is enough to train `small-110m` for a first real
 version: a few passes over the data, watching the held-out loss for overfitting.

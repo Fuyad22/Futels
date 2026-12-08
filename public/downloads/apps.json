@@ -26,19 +26,19 @@
     },
     "com.futels.krishi": {
       "name": "Futels Agriculture",
-      "versionName": "0.1.5",
+      "versionName": "0.1.6",
       "minSdk": 24,
       "page": "/futels-agriculture",
       "notes": {
-        "en": "A fresh new look: a clearer weather card, a bigger leaf-check button, and simple tips for good leaf photos.",
-        "bn": "নতুন চেহারা: আবহাওয়া আরও পরিষ্কার, পাতার ছবি দিয়ে রোগ চেনার বড় বোতাম, আর ভালো ছবি তোলার সহজ টিপস।"
+        "en": "A new “How to use” guide tile in the Help section, and ফসলবন্ধু on Instagram (@futelsagriculture).",
+        "bn": "সাহায্য অংশে নতুন “ব্যবহারের গাইড”, যেখানে অ্যাপের প্রতিটা অংশ কীভাবে চালাবেন লেখা আছে। আর ইনস্টাগ্রামে ফসলবন্ধু (@futelsagriculture)।"
       },
       "apks": [
         {
           "file": "/updates/fosholbondhu.apk",
-          "versionCode": 6,
-          "size": 59136511,
-          "sha256": "bb9bdf8384a83f4f7b70049a8a5a824ab07db0592c47b8a0c90736fee62632d2",
+          "versionCode": 7,
+          "size": 59152355,
+          "sha256": "15d8b1719b1b4f920fe4e513b7379ee92c5fb72798853c42518c23538b3b8452",
           "abis": [
             "arm64-v8a",
             "armeabi-v7a",

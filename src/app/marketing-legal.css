@@ -87,3 +87,10 @@
 .futels-marketing .oops-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .futels-marketing .oops-links { margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .futels-marketing .oops-links a { color: #3c3b40; text-underline-offset: 4px; }
+
+/* an icon before the eyebrow (a product's help guide) */
+.futels-marketing .eyebrow-icon { display: flex; align-items: center; gap: 10px; }
+.futels-marketing .eyebrow-icon img {
+  width: 32px; height: 32px; border-radius: 9px; flex: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 4px 10px -6px rgba(20, 20, 30, 0.35);
+}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { hasBangla, href } from "@/lib/i18n-paths";
 import { connection } from "next/server";
+import { DOC_GUIDES } from "@/lib/docs";
 import { publishedNews } from "@/lib/news-store";
 import { siteUrl } from "@/lib/site-url";
 
@@ -28,6 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/contact", lastModified: bangla, changeFrequency: "yearly", priority: 0.8 },
     { path: "/news", lastModified: new Date(news[0]?.date ?? "2026-12-05"), changeFrequency: "weekly", priority: 0.7 },
     ...news.map((post) => ({ path: `/news/${post.slug}`, lastModified: new Date(post.date), changeFrequency: "yearly" as const, priority: 0.5 })),
+    { path: "/docs", lastModified: new Date(DOC_GUIDES.map((guide) => guide.updated).sort().at(-1) ?? "2026-12-08"), changeFrequency: "monthly", priority: 0.7 },
+    ...DOC_GUIDES.map((guide) => ({ path: `/docs/${guide.slug}`, lastModified: new Date(guide.updated), changeFrequency: "monthly" as const, priority: 0.6 })),
     { path: "/work", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
     // Futels Agriculture's web app is static files here; Education and AI have their own sitemaps.
     { path: "/futels-agriculture", lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },

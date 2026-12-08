@@ -49,6 +49,7 @@ export function LegalPage({
   intro,
   translatedFrom,
   art,
+  eyebrowIcon,
   children,
 }: {
   lang?: Lang;
@@ -60,6 +61,8 @@ export function LegalPage({
   translatedFrom?: string;
   /** The icon on the right of the page-top panel. */
   art?: PageArtIcon;
+  /** A small icon before the eyebrow, e.g. a product's icon on its help guide. */
+  eyebrowIcon?: string;
   children: ReactNode;
 }) {
   const bn = lang === "bn";
@@ -83,7 +86,15 @@ export function LegalPage({
         <div className="wrap">
           <header className="work-head legal-panel">
             {art && <PageArt icon={art} color={ART_COLOUR[art] ?? "#5c7c6e"} />}
-            <p className="eyebrow">{eyebrow}</p>
+            {eyebrowIcon ? (
+              <p className="eyebrow eyebrow-icon">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+                <img src={eyebrowIcon} alt="" width={32} height={32} />
+                {eyebrow}
+              </p>
+            ) : (
+              <p className="eyebrow">{eyebrow}</p>
+            )}
             <h1 className="legal-title">{title}</h1>
             {intro && <p className="legal-intro">{intro}</p>}
             {updated && (

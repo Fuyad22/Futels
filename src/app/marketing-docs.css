@@ -1,0 +1,71 @@
+/* Styles only the help guides use (components/pages/docs.tsx). A guide page also uses the policy-page layout
+   (marketing-legal.css, loaded by LegalPage). */
+
+/* a guide: links under the intro */
+.futels-marketing .docs-intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 18px; font-size: 15px; }
+.futels-marketing .docs-intro-links a { color: #56555a; text-decoration: none; }
+.futels-marketing .docs-intro-links a:hover { color: #121212; }
+.futels-marketing .docs-intro-links .docs-open {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+  background: #121212; color: #fff; font-weight: 500;
+}
+.futels-marketing .docs-intro-links .docs-open:hover { color: #fff; background: #000; }
+
+/* numbered steps: a round number beside each */
+.futels-marketing .legal-body ol.docs-steps { list-style: none; counter-reset: step; padding-left: 0; }
+.futels-marketing .legal-body ol.docs-steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 0 0 14px; }
+.futels-marketing .legal-body ol.docs-steps > li::before {
+  content: counter(step); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--soft); color: #121212; font-size: 14px; font-weight: 600;
+}
+
+/* questions: fold open one at a time */
+.futels-marketing .docs-faq { border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .docs-faq details { border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .docs-faq summary {
+  display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 600; cursor: pointer; list-style: none;
+}
+.futels-marketing .docs-faq summary::-webkit-details-marker { display: none; }
+.futels-marketing .docs-faq summary::after { content: "+"; flex: none; font-weight: 400; font-size: 20px; line-height: 1; color: #56555a; }
+.futels-marketing .docs-faq details[open] summary::after { content: "−"; }
+.futels-marketing .docs-faq details p { margin: 0 0 18px; }
+
+.futels-marketing .legal-body ul.docs-related { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.futels-marketing .legal-body ul.docs-related li { margin: 0; }
+.futels-marketing .docs-related a {
+  display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--soft); color: #121212; text-decoration: none; font-size: 14.5px;
+}
+.futels-marketing .docs-related a:hover { background: #e9e8ec; }
+
+/* the index */
+.futels-marketing .docs-head { margin-bottom: 8px; }
+.futels-marketing .docs-head .legal-intro { max-width: 40em; font-size: 18px; }
+.futels-marketing .docs-group { margin-top: 44px; }
+.futels-marketing .docs-group-title { margin: 0 0 16px; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: #56555a; }
+.futels-marketing .docs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.futels-marketing .docs-grid-start { grid-template-columns: minmax(0, 1fr); }
+.futels-marketing .docs-card {
+  display: flex; align-items: flex-start; gap: 16px; padding: 20px 22px; border-radius: 22px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07); color: #121212; text-decoration: none;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+.futels-marketing .docs-card:hover { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 14px 30px -18px rgba(20, 20, 30, 0.35); transform: translateY(-1px); }
+.futels-marketing .docs-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.futels-marketing .docs-card img { flex: none; width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07); }
+.futels-marketing .docs-card-text { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.futels-marketing .docs-card-name { font-weight: 600; font-size: 17px; }
+.futels-marketing .docs-card-summary { font-size: 15px; line-height: 1.5; color: #56555a; }
+.futels-marketing .docs-card-arrow { flex: none; margin-top: 4px; color: #9a999e; transition: transform 0.18s ease, color 0.18s ease; }
+.futels-marketing .docs-card:hover .docs-card-arrow { transform: translateX(3px); color: #121212; }
+.futels-marketing .docs-help { margin-top: 56px; padding: 28px 30px; border-radius: 24px; background: var(--soft); }
+.futels-marketing .docs-help h2 { margin: 0 0 8px; font-size: 20px; }
+.futels-marketing .docs-help p { margin: 0; color: #3d3c41; }
+
+@media (max-width: 720px) {
+  .futels-marketing .docs-grid { grid-template-columns: minmax(0, 1fr); }
+  .futels-marketing .docs-card { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .docs-card, .futels-marketing .docs-card-arrow { transition: none; }
+  .futels-marketing .docs-card:hover { transform: none; }
+}

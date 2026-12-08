@@ -1,6 +1,7 @@
 # Generated data, tokens and trained models stay out of git (they are large and rebuildable).
 data/raw/
 data/tokens/
+data/cache/
 out/
 __pycache__/
 *.pyc

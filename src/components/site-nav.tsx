@@ -10,6 +10,7 @@ const LINKS: NavLink[] = [
   { href: "/store", label: "Store" },
   { href: "/upcoming", label: "Upcoming" },
   { href: "/news", label: "News" },
+  { href: "/docs", label: "Guides" },
 ];
 
 /** The site's top bar in English or Bangla: translates here on the server, renders in NavBar. */

@@ -32,6 +32,7 @@ export const BN: Record<string, string> = {
   "Finance": "Finance",
   "Store": "স্টোর",
   "Help guides": "সাহায্য ও গাইড",
+  "Guides": "গাইড",
   "Upcoming": "আসছে",
   "Work": "আমাদের কাজ",
   "News": "খবর",

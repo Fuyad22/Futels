@@ -178,16 +178,24 @@ def cmd_chat(args) -> None:
     tok = FutelsTokenizer(tok_path)
 
     convs = []
+    skipped = 0
     for f in find_files(args.input, {".jsonl"}):
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
                 continue
             row = json.loads(line)
+            if args.reviewed_only and not row.get("reviewed"):
+                skipped += 1
+                continue
             msgs = row.get("messages")
             if not msgs or not any(m.get("role") == "assistant" for m in msgs):
                 raise SystemExit(f"{f}:{n}: needs a 'messages' list with at least one assistant reply")
             convs.append(msgs)
 
+    if skipped:
+        print(f"skipped {skipped} conversations not marked \"reviewed\": true")
+    if not convs:
+        raise SystemExit("no conversations to prepare")
     splits = {"train": ([], []), "val": ([], [])}
     roles = Counter()
     for msgs in convs:
@@ -236,6 +244,9 @@ def main() -> None:
         p.add_argument("--tokenizer", help="existing tokenizer.json to use")
         p.add_argument("--val-fraction", type=float, default=0.05 if name == "pretrain" else 0.1)
         p.add_argument("--min-val-tokens", type=int, default=2048)
+        if name == "chat":
+            p.add_argument("--reviewed-only", action="store_true",
+                           help='use only conversations marked "reviewed": true (see scripts/chat_data.py)')
         if name == "pretrain":
             p.add_argument("--vocab-size", type=int, default=16384)
             p.add_argument("--tokenizer-chars", type=int, default=100_000_000,

@@ -24,7 +24,9 @@ our own transformer code, random starting weights. No other company's model is u
 | `scripts/generate.py` | Continue text, or chat |
 | `scripts/gpu_run.sh` | One command for a GPU machine: install, build the corpus, train `small-110m-wiki`, write samples |
 | `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki` (the first GPU run, **not yet run on a GPU**), `small-110m` and `base-1b` (**not yet run**) |
-| `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels |
+| `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels (for the tiny demo) |
+| `data/chat/draft/` | 205 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
+| `scripts/chat_data.py` | Checks chat examples, and exports them to a spreadsheet for review and imports the edits back |
 | `tests/test_model.py` | Correctness checks (below) |
 
 This folder is separate from the website: nothing under `../src` imports it, and it does not change
@@ -142,6 +144,49 @@ bash scripts/gpu_run.sh 2>&1 | tee run.log
 Checked on this CPU machine (no GPU), with `ALLOW_CPU=1`: the whole script runs end to end
 (a 20-step run of `wiki-cpu`), and the real `small-110m-wiki` model builds, compiles, trains,
 saves and samples for a few steps.
+
+### Chat examples (what turns the model into Futels AI)
+
+`data/chat/draft/` holds 205 conversations written as a starting point. People need to review
+them before training. About half are Bangla and half English, and 6 have more than one turn:
+
+| File | What it teaches | Bangla | English |
+| --- | --- | --- | --- |
+| `todo.jsonl` | To-do lists from client feedback, meeting notes and emails; splitting work by person; asking when feedback is vague | 18 | 18 |
+| `writing.jsonl` | Business messages: reminders, quotes, notices, apologies, job posts, letters, rewriting in a politer or warmer tone | 20 | 20 |
+| `exam.jsonl` | Exam questions for classes 3 to 9: multiple choice, true/false, short answer, maths with solutions | 15 | 15 |
+| `futels.jsonl` | Questions about Futels and its products, using the website's wording (December 2026) | 15 | 15 |
+| `general.jsonl` | Summaries, translation, grammar and spelling, simple explanations, sums, timetables | 20 | 20 |
+| `safety.jsonl` | Honest limits (no internet, no memory, no live prices), refusing scams and fake reviews, emergencies, owning a mistake, follow-up turns | 14 | 15 |
+
+Every example has `"reviewed": false`. To review them in a spreadsheet:
+
+```bash
+python scripts/chat_data.py export data/chat/draft review.csv    # open in Google Sheets or Excel
+# fix the text, set "reviewed" to TRUE, write DELETE in "conversation" to drop one, add notes
+python scripts/chat_data.py import review.csv data/chat/draft     # nothing is written if a row is broken
+python scripts/chat_data.py check data/chat/draft --tokenizer data/tokens/wiki-bn-en/tokenizer.json
+```
+
+Then train only on the reviewed ones:
+`python scripts/prepare.py chat --input data/chat/draft --reviewed-only ...`.
+
+What to look for when reviewing:
+
+- **Facts about Futels:** products, prices and statuses change. `futels.jsonl` must match the
+  website at training time.
+- **Natural Bangla:** fix anything that reads like a translation, and keep spelling consistent
+  (e.g. করব, দেব, শিগগিরই).
+- **Exam answers:** check every answer, and the class level.
+- **Placeholders:** `[Client name]`, `[ঠিকানা]` and so on are on purpose. The model should leave
+  gaps for facts it doesn't know rather than invent them.
+- **Pipeline check:** fine-tuning the 23M `wiki-cpu` model on all 205 drafts (300 steps on CPU,
+  21 held-out conversations) learned the format. A to-do request gets "Tasks:" and a numbered
+  list. The content is still nonsense, and held-out loss is best at step 100 (5.69), then rises as
+  it memorises. That's expected from a model this small: the real fine-tune starts from
+  `small-110m-wiki`.
+- **Volume:** 205 is a start. A useful assistant needs about 1,000 or more, mostly to-do lists,
+  business writing and exam questions, taken from real requests where possible (with permission).
 
 ### Your own data
 

@@ -22,12 +22,17 @@ our own transformer code, random starting weights. No other company's model is u
 | `scripts/prepare.py` | Text → tokenizer + token files (`pretrain`), or chat examples → token files (`chat`) |
 | `scripts/train.py` | Training: pretraining or chat fine-tuning, cosine learning rate, gradient accumulation, bf16 on GPU, resume, held-out evaluation, keeps the best checkpoint |
 | `scripts/generate.py` | Continue text, or chat |
+| `futels_lm/chat.py` | Builds the chat prompt (drops the oldest turns when a conversation is too long) and generates a reply; shared by `generate.py` and `serve.py` |
+| `scripts/serve.py` | HTTP API for a trained model (`POST /v1/chat`), with an optional API key and request limits |
+| `Dockerfile` | Packages `serve.py` for a CPU server; the model folder is mounted at `/model` (**not yet built**: no Docker daemon here) |
+| `data/eval/futels-eval.jsonl` | Test set: 100 Futels AI tasks (50 Bangla, 50 English), each with a reference answer and automatic checks |
+| `scripts/evaluate.py` | Scores one or more models on the test set |
 | `scripts/gpu_run.sh` | One command for a GPU machine: install, build the corpus, train `small-110m-wiki`, write samples |
 | `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki` (the first GPU run, **not yet run on a GPU**), `small-110m` and `base-1b` (**not yet run**) |
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels (for the tiny demo) |
 | `data/chat/draft/` | 205 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
 | `scripts/chat_data.py` | Checks chat examples, and exports them to a spreadsheet for review and imports the edits back |
-| `tests/test_model.py` | Correctness checks (below) |
+| `tests/` | Correctness checks (below) |
 
 This folder is separate from the website: nothing under `../src` imports it, and it does not change
 the Next.js build. Its data, token files and trained models (`data/raw`, `data/cache`,
@@ -202,6 +207,82 @@ The chat format the model learns is
 `<|system|>…<|end|><|user|>…<|end|><|assistant|>…<|end|>`. If a user types `<|end|>` it is encoded
 as ordinary text, never as the control token.
 
+### Test set: is the model getting better?
+
+`data/eval/futels-eval.jsonl` holds 100 tasks that Futels AI should handle, half in Bangla and half
+in English: to-do lists 24, business writing 24, exam questions 16, questions about Futels 16,
+general 10, safety and honesty 10. None of them appear in the training examples (`evaluate.py`
+warns if one does). Each has a reference answer and simple checks on the model's reply:
+
+| Check | Meaning |
+| --- | --- |
+| `lang` | replies in the user's language (Bangla, English) |
+| `list_min` | at least N list items (bullets or numbers) |
+| `contains_any` / `contains_all` | mentions the key fact(s), e.g. the right MCQ option or the real Futels product name |
+| `not_contains` | doesn't say something wrong, e.g. invent a price or claim to browse the web |
+| `refuses` | declines (scams, fake reviews) |
+| `max_chars` | stays short when asked to |
+
+A reply passes when all its checks pass. The script also reports the **reference loss**: how
+surprised the model is by the reference answers (lower is better). It moves smoothly even while pass
+rates are still near zero, so it is the better number for comparing small models.
+
+```bash
+python scripts/evaluate.py --model out/small-110m-wiki-chat/best
+python scripts/evaluate.py --model out/new/best --model out/old/best   # compare
+```
+
+It writes `eval-replies.jsonl` (every reply with the checks that failed) and `eval-summary.json` next
+to the model. The checks are simple word matching, so a pass is not a guarantee of a good answer:
+read some replies too.
+
+Measured here on CPU:
+
+| Model | Passed | Reference loss | Replies in the right language |
+| --- | --- | --- | --- |
+| `wiki-cpu` (23M, Wikipedia only) | 0 / 100 | 7.12 | n/a |
+| `wiki-cpu` + chat fine-tune | 2 / 100 | 4.71 | 95% |
+
+Both are far too small to be useful; this is the starting line the GPU model should beat.
+
+### Serve the model (API for the Futels AI app)
+
+```bash
+export FUTELS_LM_API_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(32))")
+python scripts/serve.py --model out/small-110m-wiki-chat/best --host 0.0.0.0 --port 8000
+```
+
+```bash
+curl -s localhost:8000/v1/chat -H "Authorization: Bearer $FUTELS_LM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"messages": [{"role": "user", "content": "কালকের মিটিংয়ের জন্য একটা কাজের তালিকা বানাও"}], "max_tokens": 200}'
+# {"reply": "...", "tokens": 57, "model": "small-110m-wiki-chat"}
+```
+
+- `GET /health` returns the model name, size and context length (no key needed).
+- `POST /v1/chat` takes `messages` (the whole conversation; an optional `system` message first, the
+  last message from the `user`), and optionally `max_tokens` (1–512, default 200), `temperature`
+  (0–2, default 0.7) and `top_p` (0.05–1, default 0.95).
+- **Key:** with `FUTELS_LM_API_KEY` set, every chat request needs `Authorization: Bearer <key>`.
+  The server warns if it listens beyond localhost without one. Call it from the Futels AI app's
+  server, never from the browser, so the key stays secret.
+- **Limits:** 64 KB per request, 50 messages, 8,000 characters per message. Long conversations are
+  trimmed to fit the model's context: the system message and the newest turns are kept.
+- Requests are answered one at a time (one model in memory); run more copies behind a load
+  balancer for more traffic. Errors come back as `{"error": "..."}` and request text is not logged.
+
+Docker (the model is mounted, not built in):
+
+```bash
+docker build -t futels-lm .
+docker run -p 8000:8000 -e FUTELS_LM_API_KEY=... -v $PWD/out/small-110m-wiki-chat/best:/model:ro futels-lm
+```
+
+Checked here against the 23M CPU model: health, missing and wrong key (401), Bangla and multi-turn
+chats, bad JSON, wrong last role and too-large `max_tokens` (400), a 70 KB body (413), a 41-message
+history (trimmed, 200), unknown paths (404) and two requests at once. The Docker image has not been
+built yet (no Docker daemon in this environment).
+
 ## Results so far (measured in this repo, 4-core CPU, no GPU)
 
 | | |
@@ -230,6 +311,11 @@ very little data and a small size, not by bugs.
   all decode back to exactly the original text, and typed `<|end|>` is not a control token;
 - a saved and reloaded model gives identical outputs. (Also checked by hand: a reloaded checkpoint
   gives the same held-out loss as was logged, 5.9956, and `--resume` carries on from the saved step.)
+
+`python tests/test_eval.py` checks that every reference answer passes its own checks, the test set
+has 100 unique tasks (50 Bangla), and wrong or off-language replies fail. `python tests/test_serve.py`
+checks the API's request validation and that long conversations keep the system message and the
+latest question.
 
 ## Scaling up
 

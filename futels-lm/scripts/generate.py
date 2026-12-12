@@ -19,6 +19,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from futels_lm import checkpoint  # noqa: E402
+from futels_lm.chat import reply as chat_reply  # noqa: E402
 from futels_lm.tokenizer import normalize  # noqa: E402
 
 
@@ -51,15 +52,6 @@ def main() -> None:
         y = model.generate(x, max_new, args.temperature, args.top_k, args.top_p, stop)
         return tok.decode(y[0, len(ids):].tolist())
 
-    def chat_prompt(history: list[dict]) -> list[int]:
-        # Forget the oldest turns (keeping the system message) until the reply has room.
-        system = [m for m in history[:1] if m["role"] == "system"]
-        turns = history[len(system):]
-        while True:
-            ids = tok.prompt_ids(system + turns)
-            if len(ids) <= ctx - max_new or len(turns) <= 1:
-                return ids
-            turns = turns[2:] if len(turns) > 2 else turns[1:]
 
     if not args.chat:
         prompt = normalize(args.prompt or "")
@@ -86,7 +78,7 @@ def main() -> None:
             if not q:
                 continue
         history.append({"role": "user", "content": q})
-        reply = run(chat_prompt(history), {tok.end_id, tok.eot_id}).strip()
+        reply, _ = chat_reply(model, tok, history, max_new, args.temperature, args.top_k, args.top_p, args.device)
         print(reply)
         history.append({"role": "assistant", "content": reply})
 

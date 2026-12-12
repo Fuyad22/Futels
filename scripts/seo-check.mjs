@@ -42,8 +42,8 @@ for (const path of PAGES) {
     if (path === "/") {
       const graph = jsonLd(page.text);
       const org = graph.find((n) => n["@type"] === "Organization");
-      check("homepage Organization data", org?.name === "Futels", org ? "" : "missing");
-      check("homepage names Futels Technology", org?.alternateName?.includes?.("Futels Technology"), "");
+      check("homepage Organization data", org?.name === "Futels Technology", org ? org.name : "missing");
+      check("homepage also names Futels", org?.alternateName?.includes?.("Futels"), "");
       check("homepage founder is Fuyad Hassan", org?.founder?.name === "Fuyad Hassan", org?.founder?.name ?? "missing");
       check("homepage logo set", Boolean(org?.logo), org?.logo ?? "missing");
     }

@@ -13,9 +13,9 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: [
         "/dashboard", "/approvals", "/new$", "/new/", "/r/", "/api/", "/downloads/", "/updates/",
-        "/futels-education/app", "/futels-education/courses/my", "/futels-ai/api/",
+        "/futels-education/app", "/futels-education/courses/my",
       ],
     },
-    sitemap: [`${base}/sitemap.xml`, `${base}/futels-education/sitemap.xml`, `${base}/futels-ai/sitemap.xml`],
+    sitemap: [`${base}/sitemap.xml`, `${base}/futels-education/sitemap.xml`],
   };
 }

@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/futels-shield/privacy", lastModified: new Date("2026-11-13"), changeFrequency: "yearly", priority: 0.4 },
     { path: "/futels-security", lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/futels-climate", lastModified: new Date("2026-12-05"), changeFrequency: "daily", priority: 0.7 },
+    { path: "/futels-ai", lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.8 },
     { path: "/founder", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
     { path: "/contact", lastModified: bangla, changeFrequency: "yearly", priority: 0.8 },
     { path: "/news", lastModified: new Date(news[0]?.date ?? "2026-12-05"), changeFrequency: "weekly", priority: 0.7 },
@@ -32,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/docs", lastModified: new Date(DOC_GUIDES.map((guide) => guide.updated).sort().at(-1) ?? "2026-12-08"), changeFrequency: "monthly", priority: 0.7 },
     ...DOC_GUIDES.map((guide) => ({ path: `/docs/${guide.slug}`, lastModified: new Date(guide.updated), changeFrequency: "monthly" as const, priority: 0.6 })),
     { path: "/work", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
-    // Futels Agriculture's web app is static files here; Education and AI have their own sitemaps.
+    // Futels Agriculture's web app is static files here; Education has its own sitemap.
     { path: "/futels-agriculture", lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/trust", lastModified: bangla, changeFrequency: "monthly", priority: 0.6 },
     { path: "/privacy", lastModified: bangla, changeFrequency: "yearly", priority: 0.4 },

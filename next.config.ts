@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { contentSecurityPolicy as contentSecurityPolicyFor } from "./src/lib/csp-policy";
-import { AI_ORIGIN, EDUCATION_ORIGIN } from "./src/lib/zones";
+import { EDUCATION_ORIGIN } from "./src/lib/zones";
 
 // Sent with every response. The /trust page describes these, so keep it in sync.
 const securityHeaders = [
@@ -22,9 +22,9 @@ const securityHeaders = [
 // by hash and drops 'unsafe-inline'. Education, AI (their own apps) and Agriculture (Flutter) keep the headers above.
 const contentSecurityPolicy = contentSecurityPolicyFor();
 
-// Futels Education and Futels AI are separate Next.js apps ("zones", see src/lib/zones.ts)
-// served at www.futels.com/futels-education and /futels-ai: their basePath is that path, and
-// these rewrites forward it, pages and assets alike, to their own deployments.
+// Futels Education is a separate Next.js app (a "zone", see src/lib/zones.ts) served at
+// www.futels.com/futels-education: its basePath is that path, and these rewrites forward it, pages and
+// assets alike, to its own deployment. Futels AI (/futels-ai) is a page of this site.
 // Futels Agriculture's farmer app is Flutter, built to static files in public/futels-agriculture
 // by futels-agriculture/app/tool/publish_web.sh. Files there are served as they are; the bare
 // path needs its index.html.
@@ -42,14 +42,16 @@ const nextConfig: NextConfig = {
     "/updates/[file]": ["./apk/**"],
   },
   async redirects() {
-    return [{ source: "/index", destination: "/", permanent: true }];
+    return [
+      { source: "/index", destination: "/", permanent: true },
+      // Futels AI used to be a separate app with its own pages (/futels-ai/chat, …). It is one page now.
+      { source: "/futels-ai/:path+", destination: "/futels-ai", permanent: false },
+    ];
   },
   async rewrites() {
     return [
       { source: "/futels-education", destination: `${EDUCATION_ORIGIN}/futels-education` },
       { source: "/futels-education/:path+", destination: `${EDUCATION_ORIGIN}/futels-education/:path+` },
-      { source: "/futels-ai", destination: `${AI_ORIGIN}/futels-ai` },
-      { source: "/futels-ai/:path+", destination: `${AI_ORIGIN}/futels-ai/:path+` },
       { source: "/futels-agriculture", destination: "/futels-agriculture/index.html" },
     ];
   },
@@ -59,7 +61,7 @@ const nextConfig: NextConfig = {
       // Everything except the other apps' paths gets the full policy (it replaces the
       // frame-ancestors-only one above; later rules win).
       {
-        source: "/((?!futels-agriculture|futels-education|futels-ai).*)",
+        source: "/((?!futels-agriculture|futels-education).*)",
         headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy }],
       },
       // The farmer app may ask for the phone's location (for the local weather forecast) on its

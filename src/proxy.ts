@@ -51,7 +51,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
     return NextResponse.redirect(new URL(`${pathname === "/bn" ? "/" : pathname.slice(3)}${search}`, request.url), 308);
   }
 
-  // Link prefetches inside Futels Education and Futels AI ("segment prefetches", marked by the
+  // Link prefetches inside Futels Education ("segment prefetches", marked by the
   // next-router-segment-prefetch header) came back 404 through the next.config.ts rewrites:
   // Vercel answered them from this app instead of forwarding them. Forwarded from here, the
   // app gets the request exactly as the browser sent it. Only these requests reach this
@@ -67,16 +67,14 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 export const config = {
   matcher: [
     // Everything except Next internals, static files and the other apps served
-    // under futels.com (/futels-education, /futels-ai, /futels-agriculture),
+    // under futels.com (/futels-education, /futels-agriculture),
     // which run their own Clerk middleware or have no accounts. App files under /downloads DO run it: they
     // need a login (see src/app/downloads). /updates is for the apps' own Update button and needs none.
-    "/((?!_next|updates/|futels-education|futels-ai|futels-agriculture|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/((?!_next|updates/|futels-education|futels-agriculture|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     "/(api|trpc)(.*)",
     // Segment prefetches for the other apps only (see above). Written out in full: Next reads
     // this config at build time and won't follow a shared constant.
     { source: "/futels-education", has: [{ type: "header", key: "next-router-segment-prefetch" }] },
     { source: "/futels-education/:path*", has: [{ type: "header", key: "next-router-segment-prefetch" }] },
-    { source: "/futels-ai", has: [{ type: "header", key: "next-router-segment-prefetch" }] },
-    { source: "/futels-ai/:path*", has: [{ type: "header", key: "next-router-segment-prefetch" }] },
   ],
 };

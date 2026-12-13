@@ -68,7 +68,6 @@ export const PRODUCT_LINES: Product[] = [
     summary: "Small AI helpers for daily office work.",
     description:
       "Small AI helpers that save you time at work. For example, turn a long client chat into a clear to-do list.",
-    // A separate app served at /futels-ai (a plain <a> on the card, not next/link).
     cta: { label: "Try Futels AI", href: "/futels-ai" },
   },
   {

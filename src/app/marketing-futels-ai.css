@@ -1,0 +1,142 @@
+/* Styles only the Futels AI page uses (components/pages/futels-ai.tsx and components/ai-chat.tsx).
+   Each model has its own colour: Padma deep blue, Meghna teal, Teesta sky, Shapla the water-lily pink. */
+.futels-marketing .ai-page {
+  overflow: hidden;
+  --ai-padma: #2f4ea8; --ai-meghna: #1f8a7a; --ai-teesta: #2a8fd4; --ai-shapla: #d9468c; --ai-none: #b9b7bd;
+}
+.futels-marketing .ai-app { display: grid; gap: 18px; margin: 8px 0 72px; }
+
+/* tasks */
+.futels-marketing .ai-tasks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.futels-marketing .ai-task {
+  display: grid; gap: 4px; padding: 14px 16px; text-align: left; cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 18px; background: #fff; font: inherit; color: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
+}
+.futels-marketing .ai-task:hover { transform: translateY(-1px); border-color: rgba(0, 0, 0, 0.18); }
+.futels-marketing .ai-task.is-on { background: #121212; border-color: #121212; color: #fff; }
+.futels-marketing .ai-task-label { font-weight: 600; font-size: 15.5px; }
+.futels-marketing .ai-task-hint { font-size: 13px; line-height: 1.4; opacity: 0.7; }
+
+/* models */
+.futels-marketing .ai-models { border: 0; margin: 0; padding: 0; min-width: 0; }
+.futels-marketing .ai-models-title { padding: 0; margin: 0 0 10px; font-weight: 600; font-size: 15px; color: #3a393e; }
+.futels-marketing .ai-model-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.futels-marketing .ai-model {
+  --c: var(--ai-none);
+  position: relative; display: grid; gap: 6px; align-content: start; padding: 16px 16px 14px; cursor: pointer;
+  border: 1.5px solid rgba(0, 0, 0, 0.08); border-radius: 20px; background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
+}
+.futels-marketing .ai-model[data-model="padma"] { --c: var(--ai-padma); }
+.futels-marketing .ai-model[data-model="meghna"] { --c: var(--ai-meghna); }
+.futels-marketing .ai-model[data-model="teesta"] { --c: var(--ai-teesta); }
+.futels-marketing .ai-model[data-model="shapla"] { --c: var(--ai-shapla); }
+.futels-marketing .ai-model::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 20px 20px 0 0; background: var(--c); opacity: 0.25; transition: opacity 0.2s ease; }
+.futels-marketing .ai-model:hover { transform: translateY(-1px); }
+.futels-marketing .ai-model.is-on { border-color: var(--c); box-shadow: 0 18px 36px -26px var(--c); }
+.futels-marketing .ai-model.is-on::before { opacity: 1; }
+.futels-marketing .ai-model.is-off { cursor: not-allowed; opacity: 0.6; }
+.futels-marketing .ai-model.is-off:hover { transform: none; }
+.futels-marketing .ai-model input { position: absolute; opacity: 0; pointer-events: none; }
+.futels-marketing .ai-model:has(input:focus-visible) { outline: 2px solid var(--c); outline-offset: 2px; }
+.futels-marketing .ai-model-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.futels-marketing .ai-model-name { font-size: 21px; font-weight: 700; color: var(--c); letter-spacing: -0.01em; }
+.futels-marketing .ai-model-engine { font-size: 12.5px; color: #6b6a70; }
+.futels-marketing .ai-model-tagline { font-size: 14px; line-height: 1.45; color: #2c2b2f; }
+.futels-marketing .ai-model-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.futels-marketing .ai-model-tags span { padding: 3px 9px; border-radius: 999px; background: var(--soft); font-size: 12px; color: #4a494e; }
+.futels-marketing .ai-model-meters { display: flex; gap: 14px; margin-top: 2px; }
+.futels-marketing .ai-meter { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: #6b6a70; }
+.futels-marketing .ai-meter-label { margin-right: 3px; }
+.futels-marketing .ai-dot { width: 7px; height: 7px; border-radius: 50%; background: #e2e0dc; }
+.futels-marketing .ai-dot.is-on { background: var(--c); }
+
+/* chat */
+.futels-marketing .ai-chat {
+  display: grid; grid-template-rows: auto minmax(260px, 1fr) auto auto auto; border-radius: 28px; background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.07); box-shadow: 0 24px 48px -32px rgba(10, 10, 10, 0.3); overflow: hidden;
+}
+.futels-marketing .ai-chat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+.futels-marketing .ai-chat-model { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.futels-marketing .ai-chat-model span:last-child { color: #8a888d; font-size: 13px; }
+.futels-marketing .ai-chat-badge { width: 12px; height: 12px; border-radius: 50%; background: var(--ai-none); }
+.futels-marketing .ai-chat-badge.is-padma { background: var(--ai-padma); }
+.futels-marketing .ai-chat-badge.is-meghna { background: var(--ai-meghna); }
+.futels-marketing .ai-chat-badge.is-teesta { background: var(--ai-teesta); }
+.futels-marketing .ai-chat-badge.is-shapla { background: var(--ai-shapla); }
+.futels-marketing .ai-ghost { height: 34px; padding: 0 14px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 999px; background: #fff; font: inherit; font-size: 13.5px; cursor: pointer; }
+.futels-marketing .ai-ghost:hover { background: var(--soft); }
+.futels-marketing .ai-log { max-height: min(60vh, 560px); min-height: 260px; overflow-y: auto; padding: 20px; display: grid; align-content: start; gap: 16px; }
+.futels-marketing .ai-empty { display: grid; gap: 12px; color: #5b5a60; font-size: 15px; }
+.futels-marketing .ai-empty p { margin: 0; }
+.futels-marketing .ai-examples { display: grid; gap: 8px; }
+.futels-marketing .ai-example {
+  padding: 11px 14px; text-align: left; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 14px; background: var(--soft);
+  font: inherit; font-size: 14px; line-height: 1.45; color: #2c2b2f; cursor: pointer; transition: background 0.2s ease;
+}
+.futels-marketing .ai-example:hover:not(:disabled) { background: var(--soft-2); }
+.futels-marketing .ai-example:disabled { cursor: not-allowed; opacity: 0.6; }
+.futels-marketing .ai-turn { display: grid; gap: 4px; max-width: 85%; }
+.futels-marketing .ai-turn-user { justify-self: end; }
+.futels-marketing .ai-turn-who { font-size: 12px; color: #8a888d; }
+.futels-marketing .ai-turn-user .ai-turn-who { justify-self: end; }
+.futels-marketing .ai-bubble { padding: 12px 15px; border-radius: 18px; background: var(--soft); font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.futels-marketing .ai-turn-user .ai-bubble { background: #121212; color: #fff; border-bottom-right-radius: 6px; }
+.futels-marketing .ai-turn-assistant .ai-bubble { border-bottom-left-radius: 6px; }
+.futels-marketing .ai-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+.futels-marketing .ai-typing i { width: 6px; height: 6px; border-radius: 50%; background: #8a888d; animation: ai-blink 1.2s infinite ease-in-out; }
+.futels-marketing .ai-typing i:nth-child(2) { animation-delay: 0.15s; }
+.futels-marketing .ai-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ai-blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .futels-marketing .ai-typing i { animation: none; opacity: 0.6; } }
+.futels-marketing .ai-login { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 20px 12px; padding: 14px 16px; border-radius: 16px; background: rgba(139, 108, 246, 0.1); font-size: 14.5px; }
+.futels-marketing .ai-login .pill { height: 40px; padding: 0 18px; font-size: 14px; margin-left: auto; }
+.futels-marketing .ai-error { margin: 0 20px 12px; color: #b4232c; font-size: 14px; }
+.futels-marketing .ai-form { display: flex; gap: 10px; align-items: flex-end; padding: 12px 14px 6px; border-top: 1px solid rgba(0, 0, 0, 0.06); }
+.futels-marketing .ai-form textarea {
+  flex: 1; min-width: 0; min-height: 52px; max-height: 220px; padding: 14px 16px; resize: vertical;
+  border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 18px; font: inherit; font-size: 15px; line-height: 1.5; background: #fff;
+}
+.futels-marketing .ai-form textarea:focus { outline: 2px solid #8b6cf6; outline-offset: 1px; }
+.futels-marketing .ai-form .pill { height: 52px; flex: none; }
+.futels-marketing .ai-form .pill:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+.futels-marketing .ai-note { margin: 0; padding: 4px 20px 14px; font-size: 12.5px; color: #8a888d; }
+
+/* names */
+.futels-marketing .ai-names-intro { max-width: 680px; margin: -8px 0 20px; color: #5b5a60; line-height: 1.6; }
+.futels-marketing .ai-names-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.futels-marketing .ai-name-card { padding: 20px; border-radius: 22px; background: var(--soft); }
+.futels-marketing .ai-name-card h3 { margin: 0 0 8px; font-size: 24px; }
+.futels-marketing .ai-name-card.is-padma h3 { color: var(--ai-padma); }
+.futels-marketing .ai-name-card.is-meghna h3 { color: var(--ai-meghna); }
+.futels-marketing .ai-name-card.is-teesta h3 { color: var(--ai-teesta); }
+.futels-marketing .ai-name-card.is-shapla h3 { color: var(--ai-shapla); }
+.futels-marketing .ai-name-card p { margin: 0; line-height: 1.55; color: #3a393e; font-size: 14.5px; }
+.futels-marketing .ai-name-card .ai-name-engine { margin-top: 10px; font-size: 12.5px; color: #8a888d; }
+.futels-marketing .ai-own { margin-top: 64px; }
+
+/* questions */
+.futels-marketing .ai-faq { margin-top: 64px; max-width: 760px; }
+.futels-marketing .ai-faq details { border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .ai-faq details:last-child { border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.futels-marketing .ai-faq summary { padding: 18px 0; font-size: 17px; font-weight: 500; cursor: pointer; }
+.futels-marketing .ai-faq p { margin: 0 0 18px; color: #5b5a60; line-height: 1.6; }
+
+@media (max-width: 960px) {
+  .futels-marketing .ai-model-grid, .futels-marketing .ai-names-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .futels-marketing .ai-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  /* Compact model cards on phones (name, engine, speed), so the chat stays near the top. */
+  .futels-marketing .ai-model-grid { gap: 8px; }
+  .futels-marketing .ai-model { padding: 12px 12px 10px; gap: 4px; }
+  .futels-marketing .ai-model-name { font-size: 18px; }
+  .futels-marketing .ai-model-engine { font-size: 11.5px; }
+  .futels-marketing .ai-model-tagline, .futels-marketing .ai-model-tags { display: none; }
+  .futels-marketing .ai-model-meters { flex-direction: column; gap: 4px; }
+  .futels-marketing .ai-names-grid { grid-template-columns: minmax(0, 1fr); }
+  .futels-marketing .ai-task-hint { display: none; }
+  .futels-marketing .ai-turn { max-width: 100%; }
+  .futels-marketing .ai-log { padding: 14px; }
+}

@@ -172,7 +172,7 @@ const internal = (u) => u.startsWith(ORIGIN) || u.startsWith("/");
 const pathOf = (u) => new URL(u, ORIGIN).pathname;
 // Other apps on futels.com are separate deployments (proxied); their pages are checked by their
 // own tests, so here they only need to answer.
-const OTHER_APP = /^\/(futels-education|futels-ai|futels-agriculture)(\/|$)/;
+const OTHER_APP = /^\/(futels-education|futels-agriculture)(\/|$)/;
 // Parts that read data the local test server deliberately doesn't have (no database, no upload
 // secrets): they answer 404/503 there by design. Checked only against a real site (--base).
 const NEEDS_DATABASE = /\/api\/climate\/(air|push)(\?|$)/;
@@ -301,8 +301,8 @@ async function journeys(tab) {
     await tab.send("Fetch.disable");
   }
 
-  // Link prefetches inside the Education and AI apps go through futels.com (src/proxy.ts).
-  for (const path of ["/futels-ai/chat", "/futels-education/en"]) {
+  // Link prefetches inside the Education app go through futels.com (src/proxy.ts).
+  for (const path of ["/futels-education/en"]) {
     const r = await fetch(`${BASE}${path}?_rsc=e2e`, { headers: { RSC: "1", "Next-Router-Prefetch": "1", "Next-Router-Segment-Prefetch": "/_tree" } });
     check(r.status === 200, `prefetch of ${path} through futels.com answered ${r.status}`);
   }

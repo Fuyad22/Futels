@@ -612,35 +612,41 @@ export const DOC_GUIDES: DocGuide[] = [
     icon: "futels-ai",
     group: "apps",
     summary: {
-      en: "Chat, a writing helper, client chat to to-do list, and exam questions, in Bangla and English.",
-      bn: "চ্যাট, লেখার সহকারী, ক্লায়েন্টের কথা থেকে কাজের তালিকা আর পরীক্ষার প্রশ্ন, বাংলা ও ইংরেজিতে।",
+      en: "Chat, business writing, client chat to to-do list, and exam questions, in Bangla and English. Choose the AI: Padma, Meghna, Teesta or Shapla.",
+      bn: "চ্যাট, ব্যবসার লেখা, ক্লায়েন্টের কথা থেকে কাজের তালিকা আর পরীক্ষার প্রশ্ন, বাংলা ও ইংরেজিতে। AI বেছে নিন: পদ্মা, মেঘনা, তিস্তা বা শাপলা।",
     },
     description: {
-      en: "How to use Futels AI: chat in Bangla or English, write business messages, turn client feedback into a to-do list, make exam questions, choose an AI model, and what happens to what you type.",
-      bn: "Futels AI ব্যবহারের নিয়ম: বাংলা বা ইংরেজিতে চ্যাট, ব্যবসার লেখা, ক্লায়েন্টের মতামত থেকে কাজের তালিকা, পরীক্ষার প্রশ্ন বানানো, AI মডেল বাছাই, আর আপনার লেখা কোথায় যায়।",
+      en: "How to use Futels AI: choose a task and a model (Padma, Meghna, Teesta or Shapla), chat in Bangla or English, write business messages, turn client feedback into a to-do list, make exam questions, and what happens to what you type.",
+      bn: "Futels AI ব্যবহারের নিয়ম: কাজ আর মডেল বাছাই (পদ্মা, মেঘনা, তিস্তা বা শাপলা), বাংলা বা ইংরেজিতে চ্যাট, ব্যবসার লেখা, ক্লায়েন্টের মতামত থেকে কাজের তালিকা, পরীক্ষার প্রশ্ন, আর আপনার লেখা কোথায় যায়।",
     },
     open: { label: { en: "Open Futels AI", bn: "Futels AI খুলুন" }, href: "/futels-ai" },
-    updated: "2026-12-08",
+    updated: "2026-12-13",
     en: [
       {
         title: "What it is",
         text: [
-          "[Futels AI](/futels-ai) is a set of small AI helpers for everyday work. It runs in your browser, works in Bangla and English, and needs no account. It is free while in early access.",
+          "[Futels AI](/futels-ai) is AI for everyday work, in Bangla and English. It runs in your browser. You need a free Futels account to send messages, and it is free while in early access, with a daily limit.",
         ],
       },
       {
-        title: "The tools",
+        title: "Choose a task",
         list: [
-          "Chat: ask anything and keep talking. You can stop an answer, copy it or ask for a new one.",
-          "Writer: write a business message, post or letter. Choose the format, tone and language, try an example, and step back to earlier versions.",
-          "Feedback to to-do: paste a long client chat or a list of comments and get a clear to-do list.",
-          "Exam questions: paste a lesson or name a topic and get multiple-choice questions with answers, ready to print.",
+          "Chat: ask anything and keep talking.",
+          "Writer: business messages, social media posts, notices and letters, ready to send.",
+          "To-do list: paste a client chat, email or meeting notes and get a clear to-do list, with questions for anything vague.",
+          "Exam questions: name a class and topic, or paste a lesson, and get questions with the answers at the end.",
         ],
       },
       {
         title: "Choose a model",
-        text: [
-          "The menu at the top lets you choose which AI model answers. If the one you chose is busy or unavailable, another one answers instead, and the tool tells you which.",
+        list: [
+          "Padma: the strongest, for long writing and hard questions (Claude Opus 5.5, by Anthropic).",
+          "Meghna: fast and smart, a good choice for most work (Claude Sonnet 5.5, by Anthropic).",
+          "Teesta: the fastest, for quick answers and translation (Claude Haiku 5.5, by Anthropic).",
+          "Shapla: Futels LM, the model we are training ourselves. Still small and learning. It shows as “Coming soon” until it is switched on.",
+        ],
+        after: [
+          "You can switch model or task at any time, even in the middle of a chat. Your last choice of model is remembered in your browser.",
         ],
       },
       {
@@ -654,14 +660,15 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "What happens to what you type",
         text: [
-          "To make an answer, what you type is sent to the AI service behind the model you chose (for example Google’s Gemini). Your chat history is kept only in this browser, not on our servers: clearing the browser’s data removes it.",
+          "To make an answer, what you type is sent to the model you chose: Anthropic for Padma, Meghna and Teesta, our own server for Shapla. We don’t save your chats: a chat is gone when you leave the page or start a new chat.",
           "Don’t paste passwords, bank details or other people’s private information. AI can be confidently wrong, so check facts, figures and exam answers before you use them.",
         ],
       },
       {
         title: "Questions",
         faq: [
-          ["It says there are too many requests.", "To keep the service free, each network can send only a limited number of requests in an hour. Wait a little and try again."],
+          ["It says I’ve sent a lot of messages.", "Each account can send a limited number of messages in ten minutes and in a day. Wait a little and try again."],
+          ["It asks me to log in.", "Every answer costs us money, so sending messages needs a free Futels account. Log in or sign up, then come back to the page."],
           ["Can I use it on my phone?", "Yes. It works in any modern phone browser."],
         ],
       },
@@ -670,22 +677,28 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "Futels AI কী",
         text: [
-          "[Futels AI](/futels-ai) হলো প্রতিদিনের কাজের জন্য কয়েকটা ছোট AI সহকারী। ব্রাউজারেই চলে, বাংলা আর ইংরেজি দুটোই বোঝে, অ্যাকাউন্ট লাগে না। শুরুর সময়ে বিনামূল্যে।",
+          "[Futels AI](/futels-ai) হলো প্রতিদিনের কাজের AI, বাংলা আর ইংরেজিতে। ব্রাউজারেই চলে। মেসেজ পাঠাতে একটা ফ্রি Futels অ্যাকাউন্ট লাগে। শুরুর সময়ে বিনামূল্যে, দিনে একটা সীমা আছে।",
         ],
       },
       {
-        title: "যে টুলগুলো আছে",
+        title: "কাজ বাছাই",
         list: [
-          "চ্যাট: যা খুশি জিজ্ঞেস করুন, কথা চালিয়ে যান। উত্তর মাঝপথে থামাতে, কপি করতে বা নতুন করে চাইতে পারেন।",
-          "লেখক: ব্যবসার মেসেজ, পোস্ট বা চিঠি লিখিয়ে নিন। ধরন, সুর আর ভাষা বেছে নিন, উদাহরণ দেখুন, আগের সংস্করণে ফিরে যান।",
-          "মতামত থেকে কাজের তালিকা: ক্লায়েন্টের লম্বা চ্যাট বা মন্তব্য পেস্ট করুন, গোছানো কাজের তালিকা পাবেন।",
-          "পরীক্ষার প্রশ্ন: পাঠ পেস্ট করুন বা বিষয়ের নাম লিখুন, উত্তরসহ বহুনির্বাচনী প্রশ্ন পাবেন, প্রিন্ট করার মতো।",
+          "চ্যাট: যা খুশি জিজ্ঞেস করুন, কথা চালিয়ে যান।",
+          "লেখক: ব্যবসার মেসেজ, সোশ্যাল মিডিয়া পোস্ট, নোটিশ আর চিঠি, পাঠানোর মতো করে।",
+          "কাজের তালিকা: ক্লায়েন্টের চ্যাট, ইমেইল বা মিটিংয়ের নোট পেস্ট করুন, গোছানো কাজের তালিকা পাবেন, অস্পষ্ট বিষয়ে প্রশ্নসহ।",
+          "পরীক্ষার প্রশ্ন: শ্রেণি আর বিষয় লিখুন বা পাঠ পেস্ট করুন, শেষে উত্তরসহ প্রশ্ন পাবেন।",
         ],
       },
       {
         title: "মডেল বাছাই",
-        text: [
-          "ওপরের মেনু থেকে বেছে নিন কোন AI মডেল উত্তর দেবে। বেছে নেওয়া মডেল ব্যস্ত বা বন্ধ থাকলে অন্য একটা উত্তর দেয়, আর টুল জানিয়ে দেয় কোনটা দিল।",
+        list: [
+          "পদ্মা: সবচেয়ে শক্তিশালী, বড় লেখা আর কঠিন প্রশ্নের জন্য (Claude Opus 5.5, Anthropic-এর)।",
+          "মেঘনা: দ্রুত আর বুদ্ধিমান, বেশিরভাগ কাজের জন্য ভালো (Claude Sonnet 5.5, Anthropic-এর)।",
+          "তিস্তা: সবচেয়ে দ্রুত, ছোট উত্তর আর অনুবাদের জন্য (Claude Haiku 5.5, Anthropic-এর)।",
+          "শাপলা: Futels LM, যে মডেল আমরা নিজেরা ট্রেনিং দিচ্ছি। এখনো ছোট, শিখছে। চালু না হওয়া পর্যন্ত “শীঘ্রই আসছে” দেখায়।",
+        ],
+        after: [
+          "যেকোনো সময়, চ্যাটের মাঝখানেও, মডেল বা কাজ বদলাতে পারেন। শেষবার বেছে নেওয়া মডেল আপনার ব্রাউজারে মনে থাকে।",
         ],
       },
       {
@@ -699,14 +712,15 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "আপনার লেখা কোথায় যায়",
         text: [
-          "উত্তর বানাতে আপনার লেখা আপনার বেছে নেওয়া মডেলের AI সেবার কাছে যায় (যেমন Google-এর Gemini)। চ্যাটের ইতিহাস শুধু এই ব্রাউজারেই থাকে, আমাদের সার্ভারে না। ব্রাউজারের ডেটা মুছলে সেটাও মুছে যায়।",
+          "উত্তর বানাতে আপনার লেখা আপনার বেছে নেওয়া মডেলের কাছে যায়: পদ্মা, মেঘনা আর তিস্তার জন্য Anthropic-এ, শাপলার জন্য আমাদের নিজের সার্ভারে। আমরা চ্যাট জমা রাখি না: পেজ ছাড়লে বা নতুন চ্যাট শুরু করলে চ্যাট মুছে যায়।",
           "পাসওয়ার্ড, ব্যাংকের তথ্য বা অন্যের ব্যক্তিগত তথ্য পেস্ট করবেন না। AI আত্মবিশ্বাস নিয়েও ভুল বলতে পারে, তাই তথ্য, হিসাব আর পরীক্ষার উত্তর ব্যবহারের আগে মিলিয়ে নিন।",
         ],
       },
       {
         title: "প্রশ্ন",
         faq: [
-          ["“অনেক বেশি অনুরোধ” দেখাচ্ছে।", "সেবাটা ফ্রি রাখতে এক ঘণ্টায় একটা নেটওয়ার্ক থেকে কতগুলো অনুরোধ পাঠানো যাবে, তার সীমা আছে। একটু পরে আবার চেষ্টা করুন।"],
+          ["“অনেক মেসেজ পাঠিয়েছেন” দেখাচ্ছে।", "প্রতিটি অ্যাকাউন্ট দশ মিনিটে আর দিনে নির্দিষ্ট সংখ্যক মেসেজ পাঠাতে পারে। একটু পরে আবার চেষ্টা করুন।"],
+          ["লগ ইন করতে বলছে।", "প্রতিটি উত্তরে আমাদের খরচ হয়, তাই মেসেজ পাঠাতে একটা ফ্রি Futels অ্যাকাউন্ট লাগে। লগ ইন বা সাইন আপ করে পেজে ফিরে আসুন।"],
           ["ফোনে চলে?", "হ্যাঁ, যেকোনো আধুনিক ফোনের ব্রাউজারে চলে।"],
         ],
       },

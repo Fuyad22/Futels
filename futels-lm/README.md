@@ -28,6 +28,7 @@ our own transformer code, random starting weights. No other company's model is u
 | `data/eval/futels-eval.jsonl` | Test set: 100 Futels AI tasks (50 Bangla, 50 English), each with a reference answer and automatic checks |
 | `scripts/evaluate.py` | Scores one or more models on the test set |
 | `scripts/gpu_run.sh` | One command for a GPU machine: install, build the corpus, train `small-110m-wiki`, write samples |
+| `scripts/modal_train.py` | Runs `gpu_run.sh` on a [Modal](https://modal.com) GPU, keeping data and checkpoints in a Modal Volume (**not yet run**) |
 | `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki` (the first GPU run, **not yet run on a GPU**), `small-110m` and `base-1b` (**not yet run**) |
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels (for the tiny demo) |
 | `data/chat/draft/` | 205 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
@@ -118,6 +119,24 @@ and the United States." Making sense needs the full data and a bigger model, i.e
 version: a few passes over the data, watching the held-out loss for overfitting.
 
 ### Train on a GPU (the first real model)
+
+**On Modal** (pay per second of GPU, nothing to set up on a server). On your own computer:
+
+```bash
+pip install modal
+modal setup
+cd futels-lm
+modal run scripts/modal_train.py --max-steps 20
+modal run --detach scripts/modal_train.py
+modal volume get futels-lm-runs out/small-110m-wiki-best.tar.gz .
+```
+
+The first command logs you in. The `--max-steps 20` run is a cheap check that everything works (it also
+downloads Wikipedia and builds the token files once; they are kept for the real run). `--detach` keeps the
+real run going after you close the terminal; follow it on modal.com/apps. Re-running resumes from the last
+checkpoint. The log is at `out/run.log` on the volume (`modal volume get futels-lm-runs out/run.log .`).
+
+**On any GPU machine:**
 
 `scripts/gpu_run.sh` does everything on a fresh GPU machine with one command: it installs the
 requirements, downloads Wikipedia, builds the token files, trains `configs/small-110m-wiki.json`,

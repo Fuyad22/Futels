@@ -30,11 +30,20 @@ export type Check = {
 export type ScanResult = {
   host: string;
   finalUrl: string;
+  /** The status the page answered with (200, 403, 500…). */
+  httpStatus: number;
   scannedAt: string;
   score: number;
   grade: "A" | "B" | "C" | "D" | "F";
   checks: Check[];
 };
+
+/** A check's text in one language, with the {placeholders} filled in. `t` is translator(lang) from lib/i18n.ts. */
+export function checkText(check: Check, t: (en: string) => string): { title: string; detail: string; fix?: string } {
+  const fill = (text: string) => t(text).replace(/\{(\w+)\}/g, (_, key: string) => String(check.vars?.[key] ?? `{${key}}`));
+  return { title: fill(check.title), detail: fill(check.detail), ...(check.fix ? { fix: fill(check.fix) } : {}) };
+}
+
 export class ScanError extends Error {
   constructor(public code: "bad-url" | "private" | "unreachable" | "timeout") {
     super(code);
@@ -643,5 +652,5 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
   const hardFail = checks.some((c) => c.status === "fail" && ["https", "certificate", "tls", "forms"].includes(c.id));
   const grade: ScanResult["grade"] = hardFail ? "F" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : score >= 40 ? "D" : "F";
 
-  return { host, finalUrl: page.url.href, scannedAt: new Date().toISOString(), score, grade, checks };
+  return { host, finalUrl: page.url.href, httpStatus: page.status, scannedAt: new Date().toISOString(), score, grade, checks };
 }

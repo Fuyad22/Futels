@@ -4,7 +4,7 @@ import { translator } from "@/lib/i18n";
 import { isRateLimited } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
 import { CAPTCHA_FAILED, verifyTurnstile } from "@/lib/turnstile";
-import { ScanError, scanWebsite, type CheckGroup, type CheckStatus, type ScanResult } from "@/lib/security-scan";
+import { ScanError, checkText, scanWebsite, type CheckGroup, type CheckStatus, type ScanResult } from "@/lib/security-scan";
 
 export type ShownCheck = { id: string; group: CheckGroup; status: CheckStatus; title: string; detail: string; fix?: string };
 export type SecurityCheckState =
@@ -53,16 +53,6 @@ export async function securityCheckAction(_previous: SecurityCheckState, formDat
     return fail(ERRORS.unreachable);
   }
 
-  // Translate, then fill in the {placeholders}.
-  const fill = (text: string, vars?: Record<string, string | number>) =>
-    t(text).replace(/\{(\w+)\}/g, (_, key: string) => String(vars?.[key] ?? `{${key}}`));
-  const checks = result.checks.map((c) => ({
-    id: c.id,
-    group: c.group,
-    status: c.status,
-    title: fill(c.title, c.vars),
-    detail: fill(c.detail, c.vars),
-    ...(c.fix ? { fix: fill(c.fix, c.vars) } : {}),
-  }));
+  const checks = result.checks.map((c) => ({ id: c.id, group: c.group, status: c.status, ...checkText(c, t) }));
   return { status: "done", url, host: result.host, finalUrl: result.finalUrl, scannedAt: result.scannedAt, score: result.score, grade: result.grade, checks, at: Date.now() };
 }

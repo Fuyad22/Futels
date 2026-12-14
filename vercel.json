@@ -2,5 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "regions": ["bom1"],
-  "crons": [{ "path": "/api/cron/climate-warnings", "schedule": "0 1 * * *" }]
+  "crons": [
+    { "path": "/api/cron/climate-warnings", "schedule": "0 1 * * *" },
+    { "path": "/api/cron/site-watch", "schedule": "30 2 * * *" }
+  ]
 }

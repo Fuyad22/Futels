@@ -13,11 +13,12 @@ const LINKS = [
   { href: "/approvals", label: "Approvals", key: "approvals" },
   { href: "/dashboard/security", label: "Security", key: "security" },
   { href: "/admin/news", label: "News admin", key: "admin" },
+  { href: "/admin/security", label: "Website watch", key: "watch" },
 ] as const;
 
 export type AppSection = (typeof LINKS)[number]["key"] | "new";
 
-/** Header for signed-in pages: logo, section links (News admin for admins only, see lib/admin.ts), new request (when
+/** Header for signed-in pages: logo, section links (News admin and Website watch for admins only, see lib/admin.ts), new request (when
  * approvals is live), and the account menu (Clerk). */
 export function AppHeader({ user, current }: { user: CurrentUser; current: AppSection }) {
   return (
@@ -27,7 +28,7 @@ export function AppHeader({ user, current }: { user: CurrentUser; current: AppSe
           <Wordmark size={19} />
         </Link>
         <nav aria-label="Account" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">
-          {LINKS.filter((link) => (APPROVALS_LIVE || link.key !== "approvals") && (link.key !== "admin" || isAdmin(user))).map((link) => (
+          {LINKS.filter((link) => (APPROVALS_LIVE || link.key !== "approvals") && ((link.key !== "admin" && link.key !== "watch") || isAdmin(user))).map((link) => (
             <Link
               key={link.key}
               href={link.href}

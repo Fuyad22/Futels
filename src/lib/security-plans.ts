@@ -3,7 +3,8 @@
 // Prices are in Taka per month and are ONE place to change. They are placeholders until the owner sets them.
 // Checkout stays off (same switch as the Store, see PAYMENTS_LIVE in store.ts): until online payment works, a plan's
 // button is "Ask to start" and goes to the contact form, so nobody is shown a Subscribe button that can't take money.
-// The monitoring itself is not built yet, so the page says "Early access" and promises only what is listed here.
+// The checks and the alert emails run from lib/site-watch-run.ts (customers are added in /admin/security). Still by
+// hand: the monthly report and Guard's monthly fix. So the page says "Early access".
 import { PAYMENTS_LIVE, type Bilingual } from "./store";
 
 export type SecurityPlan = {

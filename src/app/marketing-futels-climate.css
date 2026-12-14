@@ -163,8 +163,13 @@
   .futels-marketing .clim-high-card { padding: 16px; border-radius: 20px; }
   .futels-marketing .clim-high-value { font-size: 22px; }
   .futels-marketing .clim-updated { margin-left: 0; width: 100%; }
-  .futels-marketing .clim-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
-  .futels-marketing .clim-seg button { padding: 0 6px; font-size: 13.5px; }
+  /* The metric row has up to six labels, too many to share a phone's width without running into
+     each other (and longer in Bangla), so it scrolls sideways and every label keeps its full width. */
+  .futels-marketing .clim-seg { display: flex; width: 100%; scroll-padding-inline: 4px; }
+  .futels-marketing .clim-seg button { padding: 0 14px; font-size: 13.5px; }
+  /* The three day tabs share the width evenly, and scroll too if a name is ever too long to fit. */
+  .futels-marketing .clim-seg-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); }
+  .futels-marketing .clim-seg-days button { padding: 0 10px; }
   .futels-marketing .clim-table th, .futels-marketing .clim-table td { padding: 10px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {

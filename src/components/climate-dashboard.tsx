@@ -293,7 +293,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       <div className="clim-bar">
         <div className="clim-seg" role="tablist" aria-label={copy.metrics.high}>
           {metrics.map((m) => (
-            <button key={m} type="button" role="tab" aria-selected={metric === m} className={metric === m ? "is-on" : ""} onClick={() => setMetric(m)}>
+            <button key={m} type="button" role="tab" aria-selected={metric === m} className={metric === m ? "is-on" : ""} onClick={(e) => { setMetric(m); e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
               {copy.metrics[m]}
             </button>
           ))}

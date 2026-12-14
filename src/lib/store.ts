@@ -25,6 +25,8 @@ export type StoreApp = {
   priceBdt: number;
   /** The price for a year, in Taka, if there is one. */
   yearlyBdt?: number;
+  /** A paid app people can start using before they pay, e.g. "First month free": shown on the card, and the button opens the app. */
+  trial?: Bilingual;
   /** Still being built and tested: shown as "Early access". */
   early: boolean;
   icon: "shield" | "leaf" | "sparkle" | "cap" | "lock";
@@ -110,8 +112,11 @@ export const STORE_APPS: StoreApp[] = [
     slug: "futels-education",
     name: "Futels Education",
     platforms: ["android", "web"],
-    priceBdt: 0,
-    early: true,
+    // The same prices as the Education home page and the printed sales sheet (brand/sales).
+    priceBdt: 1000,
+    yearlyBdt: 10000,
+    trial: { en: "First month free", bn: "প্রথম মাস ফ্রি" },
+    early: false,
     icon: "cap",
     tone: "soft",
     tagline: {
@@ -163,8 +168,9 @@ export function priceLabel(app: StoreApp, bn: boolean): { main: string; yearly?:
   return { main, yearly };
 }
 
-/** What a card's main button does. A paid app's button is "Subscribe" (a request to us) until payments are live. */
+/** What a card's main button does. A paid app's button is "Subscribe" (a request to us) until payments are live,
+ * unless it starts with a free trial: then the button opens the app, because nothing is charged yet. */
 export function getAction(app: StoreApp): { label: Bilingual; href: string; download?: boolean } {
-  if (isFree(app) || PAYMENTS_LIVE) return app.get;
+  if (isFree(app) || app.trial || PAYMENTS_LIVE) return app.get;
   return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: "/contact?topic=product" };
 }

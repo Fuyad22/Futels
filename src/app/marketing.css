@@ -250,6 +250,7 @@
   background: rgba(92, 124, 110, 0.14); color: #3f5d50;
   font-family: var(--font-bengali), var(--font-google-sans), sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
 }
+.futels-marketing .panel-tag.tag-available { background: #2f6b50; color: #ffffff; }
 .futels-marketing .panel-tag.tag-planned { background: rgba(0, 0, 0, 0.06); color: #56555a; }
 .futels-marketing .panel-tag.tag-taking-projects { background: rgba(201, 122, 34, 0.15); color: #8a5314; }
 .futels-marketing .nav-scrim {
@@ -1476,6 +1477,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 }
 /* status chips: easier to read */
 .futels-marketing .chip-in-development { background: #dfeae4; color: #2f4d40; }
+.futels-marketing .chip-available { background: #2f6b50; color: #ffffff; }
 .futels-marketing .chip-planned { background: #ececee; color: #45444a; }
 .futels-marketing .chip-taking-projects { background: #f6e3cb; color: #7a4710; }
 /* ===== app pages: text on the left, a real phone screen on the right (Fable design pass) ===== */
@@ -1570,7 +1572,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 /* cards: soft surface, no outline */
 .futels-marketing .work-card { border: 0; background: var(--soft); box-shadow: none; border-radius: 30px; }
 .futels-marketing .work-card:hover { background: #efede8; }
-.futels-marketing .work-card .work-status-code, .futels-marketing .work-card .work-tags span, .futels-marketing .work-card .store-price { background: #ffffff; }
+.futels-marketing .work-card .work-status-code, .futels-marketing .work-card .work-tags span, .futels-marketing .work-card .store-price-free { background: #ffffff; }
 .futels-marketing .sec-what-card { border: 0; background: var(--soft); box-shadow: none; }
 .futels-marketing .contact-card, .futels-marketing .contact-form-card { border-color: transparent; }
 /* progress: the timeline runs across the page */

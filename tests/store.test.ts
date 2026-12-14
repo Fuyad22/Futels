@@ -44,6 +44,13 @@ describe("Futels Store listings", () => {
     expect(getAction(STORE_APPS[0])).toBe(STORE_APPS[0].get);
   });
 
+  it("opens a paid app that starts with a free trial, and shows Futels Education's price", () => {
+    const education = STORE_APPS.find((a) => a.slug === "futels-education")!;
+    expect(education.trial).toBeDefined();
+    expect(getAction(education)).toBe(education.get);
+    expect(priceLabel(education, false)).toEqual({ main: "৳1,000 / month", yearly: "or ৳10,000 / year" });
+  });
+
   it("shows a paid app's price per month, and per year when there is one", () => {
     const monthly: StoreApp = { ...STORE_APPS[0], priceBdt: 499 };
     expect(priceLabel(monthly, false)).toEqual({ main: "৳499 / month", yearly: undefined });

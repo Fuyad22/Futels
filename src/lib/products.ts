@@ -1,9 +1,10 @@
 // The Futels lineup, shared by the homepage cards, the nav menu and the footer.
 // Statuses must stay honest: nothing is marked available until it is.
 
-export type ProductStatus = "in-development" | "planned" | "taking-projects";
+export type ProductStatus = "available" | "in-development" | "planned" | "taking-projects";
 
 export const STATUS_LABEL: Record<ProductStatus, string> = {
+  available: "Available",
   "in-development": "In development",
   planned: "Planned",
   "taking-projects": "Taking projects",
@@ -75,7 +76,7 @@ export const PRODUCT_LINES: Product[] = [
     key: "education",
     name: "Futels Education",
     brand: "Education",
-    status: "in-development",
+    status: "available",
     href: "/#product-education",
     summary: "Courses, and tools for schools and coaching centres.",
     description:

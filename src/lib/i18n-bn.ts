@@ -56,6 +56,7 @@ export const BN: Record<string, string> = {
   "4": "৪",
 
   // ---- product statuses and products
+  "Available": "চালু আছে",
   "In development": "তৈরি হচ্ছে",
   "Planned": "আসছে",
   "Taking projects": "কাজ নিচ্ছি",

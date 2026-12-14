@@ -23,7 +23,7 @@ const strings = (p, fields) => {
   const re = new RegExp(`\\b(?:${fields.join("|")}):\\s*\\n?\\s*"((?:[^"\\\\]|\\\\.)*)"`, "g");
   for (const m of src.matchAll(re)) keys.add(JSON.parse(`"${m[1]}"`));
 };
-strings("src/lib/products.ts", ["summary", "description", "label", '"in-development"', "planned", '"taking-projects"']);
+strings("src/lib/products.ts", ["summary", "description", "label", '"in-development"', "available", "planned", '"taking-projects"']);
 strings("src/lib/work.ts", ["kind", "status", "summary", "label"]);
 strings("src/lib/web-services.ts", ["name", "summary", "title", "body"]);
 strings("src/lib/news.ts", ["title", "summary", "topic", "label"]);

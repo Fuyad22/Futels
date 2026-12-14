@@ -15,7 +15,7 @@ type App = { name: string; href: string; icon: string; status: string; summary: 
 // (public/icons/products), the same ones the home page, the Store and the Android apps wear.
 const APPS: App[] = [
   { name: "Futels AI", href: "/futels-ai", icon: "futels-ai", status: "Early access", summary: "Chat, business writing, to-do lists from client feedback and exam questions, in Bangla and English." },
-  { name: "Futels Education", href: "/futels-education", icon: "futels-education", status: "Early access", summary: "Free Bangla courses, and tools for schools and coaching centres." },
+  { name: "Futels Education", href: "/futels-education", icon: "futels-education", status: "Available", summary: "Free Bangla courses, and tools for schools and coaching centres." },
   { name: "Futels Agriculture", href: "/futels-agriculture", icon: "futels-agriculture", status: "Early access", summary: "A Bangla app for farmers: weather, rice diseases and crop prices." },
 ];
 

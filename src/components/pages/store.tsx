@@ -99,6 +99,9 @@ function AppCard({ app, lang, origin }: { app: StoreApp; lang: Lang; origin?: st
         {platformLabel(app, bn)}
         {app.early && <span className="store-early">{bn ? "শুরুর সময়" : "Early access"}</span>}
       </p>
+      {!free && (app.trial || price.yearly) && (
+        <p className="store-terms">{[app.trial?.[lang], price.yearly].filter(Boolean).join(" · ")}</p>
+      )}
       <p className="work-summary">{app.tagline[lang]}</p>
       <ul className="work-highlights">
         {app.points.map((point) => <li key={point.en}>{point[lang]}</li>)}

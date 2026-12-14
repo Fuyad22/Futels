@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { ClimateDashboard } from "@/components/climate-dashboard";
 import { ProductHero } from "@/components/product-hero";
 import { SiteFooter } from "@/components/site-footer";
@@ -10,6 +11,8 @@ import "@/app/marketing-futels-climate.css";
 /** Futels Climate: today's weather for all 64 districts on one map (the dashboard loads it in the browser). */
 export function FutelsClimatePage({ lang }: { lang: Lang }) {
   const copy = CLIMATE_COPY[lang];
+  // The browser starts on the forecast with the page itself, instead of waiting for the dashboard's code.
+  preload("/api/climate", { as: "fetch", crossOrigin: "anonymous" });
   return (
     <div className="futels-marketing" lang={lang}>
       <SiteNav lang={lang} />

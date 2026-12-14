@@ -492,7 +492,7 @@ export const DOC_GUIDES: DocGuide[] = [
       bn: "Futels Climate ব্যবহারের নিয়ম: জেলার ম্যাপ পড়া, কোনো জেলার ৭ দিনের পূর্বাভাস, বাতাসের মান আর ১৯৮১ থেকে জলবায়ু দেখা, ৬৪ জেলা খোঁজা, আর সতর্কতার নোটিফিকেশন চালু করা।",
     },
     open: { label: { en: "Open Futels Climate", bn: "Futels Climate খুলুন" }, href: "/futels-climate" },
-    updated: "2026-12-08",
+    updated: "2026-12-15",
     en: [
       {
         title: "What it shows",
@@ -514,8 +514,9 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "One district in detail",
         steps: [
-          "Tap a district on the map, or find it in the table of all 64 districts below the map (there is a search box).",
-          "The panel shows its weather now and for the next 7 days, its air quality with advice for the day, and any alerts.",
+          "Tap the district’s name at the top to choose another one, tap a district on the map, or find it in the table of all 64 districts further down (there is a search box).",
+          "The sky at the top shows its weather right now, with one line of advice. It changes with the weather and the time of day: sun, clouds, fog, rain, thunder, or the moon and stars at night. The round button in the corner stops the movement.",
+          "Below it are the next 7 days and the air quality. Tap a day to see that day’s weather at the top; tap Back to right now to return.",
           "Scroll down to its climate: this week against normal, the year month by month (1991–2020 averages) and a stripe for every year since 1981.",
         ],
       },
@@ -569,8 +570,9 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "একটা জেলা খুঁটিয়ে দেখুন",
         steps: [
-          "ম্যাপে জেলাটায় চাপুন, অথবা ম্যাপের নিচে ৬৪ জেলার তালিকায় খুঁজে নিন (খোঁজার ঘর আছে)।",
-          "পাশের অংশে দেখাবে এখনকার আর সামনের ৭ দিনের আবহাওয়া, বাতাসের মান ও সেদিনের পরামর্শ, আর কোনো সতর্কতা থাকলে সেটা।",
+          "ওপরে জেলার নামে চাপ দিয়ে অন্য জেলা বেছে নিন, ম্যাপে জেলাটায় চাপুন, অথবা নিচে ৬৪ জেলার তালিকায় খুঁজে নিন (খোঁজার ঘর আছে)।",
+          "ওপরের আকাশে দেখাবে এখনকার আবহাওয়া, সাথে এক লাইনের পরামর্শ। আবহাওয়া আর সময় বুঝে আকাশটা বদলায়: রোদ, মেঘ, কুয়াশা, বৃষ্টি, বজ্রপাত, আর রাতে চাঁদ-তারা। কোনার গোল বোতামে চাপ দিলে নড়াচড়া থেমে যাবে।",
+          "তার নিচে সামনের ৭ দিন আর বাতাসের মান। কোনো দিনে চাপ দিলে ওপরে সেই দিনের আবহাওয়া দেখাবে; “এখনকার আবহাওয়া দেখুন” চাপলে আবার এখনকার অবস্থায় ফিরবে।",
           "নিচে নামলে জেলার জলবায়ু: এই সপ্তাহ স্বাভাবিকের তুলনায় কেমন, মাসে মাসে বছরটা কেমন (১৯৯১–২০২০ সালের গড়), আর ১৯৮১ থেকে প্রতি বছরের একটা করে রঙের দাগ।",
         ],
       },

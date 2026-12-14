@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { ClimateCopy } from "@/lib/climate/copy";
-import { DISTRICTS, DIVISIONS, type District } from "@/lib/climate/districts";
+import { DISTRICTS, DIVISIONS, type District, type DivisionKey } from "@/lib/climate/districts";
 import { ALERT_KINDS, strongestAlerts } from "@/lib/climate/alerts";
 import type { AlertKind } from "@/lib/climate/levels";
 import { ClimateNotify } from "@/components/climate-notify";
@@ -10,14 +10,16 @@ import { DISTRICT_PATHS, MAP, project } from "@/lib/climate/map-paths";
 import type { AirData, ClimateData, ClimateNormals, DayForecast, DistrictClimate } from "@/lib/climate/types";
 import { AIR_COLOURS, airLevel } from "@/lib/climate/air";
 import { normalOn } from "@/lib/climate/normals";
+import { adviceOf, conditionOf, skyOf, sunElevation, type Condition } from "@/lib/climate/sky";
 import { ClimateHistory } from "@/components/climate-history";
+import { ClimateSky, useSkyMotion } from "@/components/climate-sky";
 import type { Lang } from "@/lib/i18n-paths";
 
-// Futels Climate: the forecast for all 64 districts (from /api/climate, cached for half an hour) on a district
-// map, with the chosen district's week, the day's extremes, a few alerts and a searchable table.
+// Futels Climate: the forecast for all 64 districts (from /api/climate, cached for half an hour). The top is a
+// living sky that follows the chosen district's weather and time of day (lib/climate/sky.ts), with its week and the
+// district map in front of it; below come the day's extremes, a few alerts and a searchable table.
 
 type Metric = "high" | "low" | "rain" | "now" | "anom" | "air";
-type Condition = keyof ClimateCopy["conditions"];
 const STORE_KEY = "futels-climate-district";
 const subscribeNothing = () => () => {};
 function readSaved(): string | null {
@@ -27,18 +29,6 @@ function readSaved(): string | null {
   } catch {
     return null; // private mode or blocked storage: start with Dhaka
   }
-}
-
-/** The MET Norway symbol, in the few kinds the page draws. */
-function conditionOf(symbol: string): Condition {
-  if (symbol.includes("thunder")) return "thunder";
-  if (symbol.startsWith("heavy")) return "heavyrain";
-  if (symbol.startsWith("light") && /rain|sleet|snow/.test(symbol)) return "lightrain";
-  if (/rain|sleet|snow/.test(symbol)) return "rain";
-  if (symbol.startsWith("fog")) return "fog";
-  if (symbol.startsWith("cloudy")) return "cloudy";
-  if (symbol.startsWith("partlycloudy") || symbol.startsWith("fair")) return "partly";
-  return "clear";
 }
 
 // Colour scales. Temperatures use one fixed scale all year, so a colour always means the same heat.
@@ -120,6 +110,8 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const [dateChoice, setDateChoice] = useState<string | null>(null);
   // Today in Bangladesh by this device's clock, taken when the forecast arrives (names "Today", "Tomorrow").
   const [today, setToday] = useState("");
+  // The same moment in ms: it tells the sky whether it is day, dusk or night.
+  const [nowMs, setNowMs] = useState(0);
   // The district chosen last time on this device (read after the page has loaded, so the built page matches).
   const saved = useSyncExternalStore(subscribeNothing, readSaved, () => null);
   const [picked, setPicked] = useState<string | null>(null);
@@ -127,7 +119,10 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const [hovered, setHovered] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{ by: keyof ClimateCopy["columns"]; desc: boolean }>({ by: "district", desc: false });
-  const detailRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  // A day tapped in the week: the sky and the big number show that day instead of right now.
+  const [dayPick, setDayPick] = useState<string | null>(null);
+  const [motion, toggleMotion] = useSkyMotion();
   // The districts' climate (1991-2020 normals and every year since 1981): a static file, loaded once.
   const [normals, setNormals] = useState<ClimateNormals | null>(null);
   useEffect(() => {
@@ -150,6 +145,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((json: ClimateData) => {
         setToday(dhakaDateOf(Date.now()));
+        setNowMs(Date.now());
         setData(json);
       })
       .catch(() => setFailed(true));
@@ -169,8 +165,9 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
     } catch {
       /* not saved; fine */
     }
-    if (scroll) detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll) toStage();
   };
+  const toStage = () => stageRef.current?.scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
 
   const num = useMemo(() => {
     const f0 = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
@@ -287,31 +284,38 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const selAir = airDays.length ? airOn(selected, airDays[0]) : null;
   const [fx, fy] = project(focus.lat, focus.lon);
 
+  // What the sky shows: the chosen day, or right now.
+  const shownDay = dayPick ? dayOf(selData, dayPick) : undefined;
+  const condition = selData ? conditionOf(shownDay ? shownDay.symbol : selData.now.symbol) : null;
+  const scene = useMemo(() => {
+    const d = byKey.get(selected);
+    const town = DISTRICTS.find((x) => x.key === selected);
+    if (!d || !town || !nowMs) return null;
+    const day = dayPick ? dayOf(d, dayPick) : undefined;
+    return day
+      ? skyOf({ condition: conditionOf(day.symbol), temp: day.max, wind: day.wind, sun: day.night ? -30 : 45 })
+      : skyOf({ condition: conditionOf(d.now.symbol), temp: d.now.temp, wind: d.now.wind, sun: sunElevation(nowMs, town.lat, town.lon) });
+  }, [byKey, selected, dayPick, nowMs]);
+  const first = selData?.days[0];
+  const advice = !selData || !condition ? null
+    : shownDay ? adviceOf({ condition, high: shownDay.max, low: shownDay.min, wind: shownDay.wind, rain: shownDay.rain })
+    : adviceOf({ condition, high: selData.now.temp, low: selData.now.temp, wind: selData.now.wind, rain: first?.date === today ? first.rain : 0 });
+  const bigTemp = shownDay ? shownDay.max ?? shownDay.min : selData?.now.temp ?? null;
+  const facts: [string, string][] = !selData ? []
+    : shownDay
+      ? [
+          [copy.columns.low, shownDay.min === null ? "–" : `${num(shownDay.min)} ${copy.unitC}`],
+          [copy.rain, `${num(shownDay.rain)} ${copy.unitMm}`],
+          [copy.wind, `${num(shownDay.wind)} ${copy.unitKmh}`],
+        ]
+      : [
+          [copy.feels, `${num(selData.now.feels)} ${copy.unitC}`],
+          [copy.humidity, `${num(selData.now.humidity)}%`],
+          [copy.wind, `${num(selData.now.wind)} ${copy.unitKmh}`],
+        ];
+
   return (
     <section className="clim" aria-busy={!data && !failed}>
-      {/* controls */}
-      <div className="clim-bar">
-        <div className="clim-seg" role="tablist" aria-label={copy.metrics.high}>
-          {metrics.map((m) => (
-            <button key={m} type="button" role="tab" aria-selected={metric === m} className={metric === m ? "is-on" : ""} onClick={() => setMetric(m)}>
-              {copy.metrics[m]}
-            </button>
-          ))}
-        </div>
-        {metric !== "now" && dayTabs.length > 0 && (
-          <div className="clim-seg clim-seg-days" role="tablist">
-            {dayTabs.map((date) => (
-              <button key={date} type="button" role="tab" aria-selected={activeDate === date} className={activeDate === date ? "is-on" : ""} onClick={() => setDateChoice(date)}>
-                {dayName(date)}
-              </button>
-            ))}
-          </div>
-        )}
-        <p className="clim-updated">
-          {data ? <>{copy.updated}: {updated}</> : failed ? null : copy.loading}
-        </p>
-      </div>
-
       {failed && (
         <div className="clim-failed" role="alert">
           <p>{copy.failed}</p>
@@ -320,78 +324,79 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       )}
       {data && data.missing.length > 0 && <p className="clim-note">{copy.partial}</p>}
 
-      <div className="clim-main">
-        {/* the map */}
-        <div className="clim-map-card">
-          <div className="clim-map-box">
-          <svg
-            className={data ? "clim-map" : "clim-map is-loading"}
-            viewBox={`-6 -6 ${MAP.w + 12} ${MAP.h + 12}`}
-            role="img"
-            aria-label={copy.mapLabel.replace("{metric}", metricLabel)}
-            onMouseLeave={() => setHovered(null)}
-          >
-            {DISTRICTS.map((d) => (
-              <path
-                key={d.key}
-                d={DISTRICT_PATHS[d.key]}
-                fill={data ? colourOf(d.key) : "#ebe9e5"}
-                className={d.key === selected ? "is-selected" : d.key === hovered ? "is-hover" : undefined}
-                onMouseEnter={() => setHovered(d.key)}
-                onClick={() => choose(d.key)}
-              >
-                <title>{name(d)}</title>
-              </path>
-            ))}
-            {/* the selected district's outline again, on top, so its border isn't hidden by its neighbours */}
-            <path d={DISTRICT_PATHS[selected]} className="clim-map-outline" />
-            {data && (
-              <g className="clim-pin" transform={`translate(${fx} ${fy})`}>
-                <circle r="5" />
-              </g>
-            )}
-          </svg>
-          {data && (
-            <div className="clim-tip" style={{ "--xf": (fx + 6) / (MAP.w + 12), "--yf": (fy + 6) / (MAP.h + 12) } as CSSProperties} aria-live="polite">
-              <strong>{name(focus)}</strong>
-              <span>
-                {focusValue === null
-                  ? copy.noData
-                  : metric === "anom"
-                    ? `${signed(focusValue)} ${unit}`
-                    : metric === "air"
-                      ? `${num(focusValue)} ${unit} · ${copy.air.levels[airLevel(focusValue)]}`
-                      : `${num(focusValue)} ${unit}`}
-              </span>
+      <div className={`clim-stage${motion ? "" : " is-still"}`} ref={stageRef}>
+        <ClimateSky scene={scene} motion={motion} stage={stageRef} />
+
+        {/* the chosen district, in front of its own sky */}
+        <div className="clim-top">
+          <div className="clim-top-bar">
+            <div className="clim-place">
+              <h2 className="clim-place-name">{name(sel)}</h2>
+              <svg className="clim-place-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg>
+              <select aria-label={copy.changeDistrict} value={selected} onChange={(e) => choose(e.target.value)}>
+                {(Object.keys(DIVISIONS) as DivisionKey[]).map((division) => (
+                  <optgroup key={division} label={DIVISIONS[division][lang]}>
+                    {DISTRICTS.filter((d) => d.division === division).map((d) => (
+                      <option key={d.key} value={d.key}>{name(d)}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
             </div>
-          )}
+            <button type="button" className="clim-motion" onClick={toggleMotion} aria-label={motion ? copy.motionOff : copy.motionOn} title={motion ? copy.motionOff : copy.motionOn}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={motion ? "M8.5 6v12M15.5 6v12" : "M8 5.5v13l10.5-6.5z"} /></svg>
+            </button>
           </div>
-          <Legend metric={metric} unit={unit} num={num} temps={data ? temps : null} normalWord={copy.anomNormal} airLevels={copy.air.levels} />
-          {metric === "air" && <p className="clim-air-note">{copy.air.note}</p>}
+          <p className="clim-place-div">{DIVISIONS[sel.division][lang]}</p>
+
+          <div className="clim-top-main">
+            {selData && condition && bigTemp !== null ? (
+              // The key replays the small entrance when the place or the day changes.
+              <div className="clim-now" key={`${selected}${shownDay?.date ?? ""}`}>
+                <p className="clim-now-line">
+                  <span className="clim-now-temp">{num(bigTemp)}°</span>
+                  <span className="clim-now-text">
+                    <span className="clim-now-when">{shownDay ? dayName(shownDay.date) : copy.metrics.now}</span>
+                    <span className="clim-now-cond">
+                      <WeatherIcon condition={condition} night={scene?.phase === "night"} />
+                      {copy.conditions[condition]}
+                    </span>
+                  </span>
+                </p>
+                {advice && <p className="clim-advice">{copy.advice[advice]}</p>}
+                {shownDay && (
+                  <button type="button" className="clim-back" onClick={() => setDayPick(null)}>{copy.backToNow}</button>
+                )}
+              </div>
+            ) : (
+              <div className={`clim-now${data || failed ? "" : " is-waiting"}`}>
+                <p className="clim-advice">{data || failed ? copy.noData : copy.loading}</p>
+              </div>
+            )}
+            <dl className="clim-facts">
+              {(facts.length ? facts : ([[copy.feels, "–"], [copy.humidity, "–"], [copy.wind, "–"]] as [string, string][])).map(([label, value]) => (
+                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
+          </div>
         </div>
 
-        {/* the chosen district */}
-        <div className="clim-detail" ref={detailRef}>
-          <div className="clim-detail-head">
-            <div>
-              <h2 className="clim-detail-name">{name(sel)}</h2>
-              <p className="clim-detail-div">{DIVISIONS[sel.division][lang]}</p>
-            </div>
-            {selData && <WeatherIcon condition={conditionOf(selData.now.symbol)} label={copy.conditions[conditionOf(selData.now.symbol)]} night={selData.now.symbol.endsWith("_night")} big />}
-          </div>
-          {selData ? (
-            <>
-              <p className="clim-now">
-                <span className="clim-now-temp">{num(selData.now.temp)}°</span>
-                <span className="clim-now-text">
-                  {copy.metrics.now} · {copy.conditions[conditionOf(selData.now.symbol)]}
-                </span>
-              </p>
-              <dl className="clim-facts">
-                <div><dt>{copy.feels}</dt><dd>{num(selData.now.feels)} {copy.unitC}</dd></div>
-                <div><dt>{copy.humidity}</dt><dd>{num(selData.now.humidity)}%</dd></div>
-                <div><dt>{copy.wind}</dt><dd>{num(selData.now.wind)} {copy.unitKmh}</dd></div>
-              </dl>
+        <div className="clim-main">
+          {/* the chosen district's week: tap a day to see its sky */}
+          <div className="clim-detail" data-ledge>
+            <h3 className="clim-panel-title">{name(sel)} · {copy.next7}</h3>
+            {!failed && <p className="clim-panel-hint">{copy.tapDay}</p>}
+            {selData ? (
+              <ol className="clim-week">
+                {selData.days.map((day) => (
+                  <WeekRow key={day.date} day={day} label={shortDay(day.date)} copy={copy} num={num} on={shownDay?.date === day.date} onPick={() => setDayPick(shownDay?.date === day.date ? null : day.date)} />
+                ))}
+              </ol>
+            ) : data || failed ? (
+              <p className="clim-detail-empty">{copy.noData}</p>
+            ) : (
+              <div className="clim-week-wait" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <span key={i} />)}</div>
+            )}
               {selAir !== null && (
                 <div className={`clim-air level-${airLevel(selAir)}`}>
                   <span className="clim-air-dot" style={{ background: AIR_COLOURS[airLevel(selAir)] }} aria-hidden="true" />
@@ -404,17 +409,90 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
                   </div>
                 </div>
               )}
-              <h3 className="clim-week-title">{copy.next7}</h3>
-              <ol className="clim-week">
-                {selData.days.map((day) => (
-                  <WeekRow key={day.date} day={day} label={shortDay(day.date)} copy={copy} num={num} />
+          </div>
+
+          {/* the map */}
+          <div className="clim-map-card" data-ledge>
+          <div className="clim-bar">
+            <div className="clim-seg" role="tablist" aria-label={copy.metrics.high}>
+              {metrics.map((m) => (
+                <button key={m} type="button" role="tab" aria-selected={metric === m} className={metric === m ? "is-on" : ""} onClick={() => setMetric(m)}>
+                  {copy.metrics[m]}
+                </button>
+              ))}
+            </div>
+            {metric !== "now" && dayTabs.length > 0 && (
+              <div className="clim-seg clim-seg-days" role="tablist">
+                {dayTabs.map((date) => (
+                  <button key={date} type="button" role="tab" aria-selected={activeDate === date} className={activeDate === date ? "is-on" : ""} onClick={() => setDateChoice(date)}>
+                    {dayName(date)}
+                  </button>
                 ))}
-              </ol>
-            </>
-          ) : (
-            <p className="clim-detail-empty">{data ? copy.noData : copy.loading}</p>
-          )}
+              </div>
+            )}
+          </div>
+            <div className="clim-map-box">
+            <svg
+              className={data ? "clim-map" : "clim-map is-loading"}
+              viewBox={`-6 -6 ${MAP.w + 12} ${MAP.h + 12}`}
+              role="img"
+              aria-label={copy.mapLabel.replace("{metric}", metricLabel)}
+              onMouseLeave={() => setHovered(null)}
+            >
+              {DISTRICTS.map((d) => (
+                <path
+                  key={d.key}
+                  d={DISTRICT_PATHS[d.key]}
+                  fill={data ? colourOf(d.key) : "#ebe9e5"}
+                  className={d.key === selected ? "is-selected" : d.key === hovered ? "is-hover" : undefined}
+                  onMouseEnter={() => setHovered(d.key)}
+                  onClick={() => choose(d.key)}
+                >
+                  <title>{name(d)}</title>
+                </path>
+              ))}
+              {/* the selected district's outline again, on top, so its border isn't hidden by its neighbours */}
+              <path d={DISTRICT_PATHS[selected]} className="clim-map-outline" />
+              {/* right now: each division town's weather, as small pictures on the map */}
+              {data && metric === "now" && DISTRICTS.filter((d) => d.key === d.division && d.key !== focusKey).map((d) => {
+                const c = byKey.get(d.key);
+                if (!c) return null;
+                const [x, y] = project(d.lat, d.lon);
+                return (
+                  <g key={d.key} className="clim-map-town" transform={`translate(${x} ${y})`}>
+                    <circle r="25" />
+                    <g transform="translate(-18 -18) scale(1.4)"><WeatherIcon condition={conditionOf(c.now.symbol)} night={c.now.symbol.endsWith("_night")} /></g>
+                  </g>
+                );
+              })}
+              {data && (
+                <g className="clim-pin" transform={`translate(${fx} ${fy})`}>
+                  <circle r="5" />
+                </g>
+              )}
+            </svg>
+            {data && (
+              <div className="clim-tip" style={{ "--xf": (fx + 6) / (MAP.w + 12), "--yf": (fy + 6) / (MAP.h + 12) } as CSSProperties} aria-live="polite">
+                <strong>{name(focus)}</strong>
+                <span>
+                  {focusValue === null
+                    ? copy.noData
+                    : metric === "anom"
+                      ? `${signed(focusValue)} ${unit}`
+                      : metric === "air"
+                        ? `${num(focusValue)} ${unit} · ${copy.air.levels[airLevel(focusValue)]}`
+                        : `${num(focusValue)} ${unit}`}
+                </span>
+              </div>
+            )}
+            </div>
+            <Legend metric={metric} unit={unit} num={num} temps={data ? temps : null} normalWord={copy.anomNormal} airLevels={copy.air.levels} />
+            {metric === "air" && <p className="clim-air-note">{copy.air.note}</p>}
+            <button type="button" className="clim-up" onClick={toStage}>↑ {copy.seeWeather.replace("{name}", name(sel))}</button>
+          </div>
         </div>
+
+        <p className="clim-updated">{data ? <>{copy.updated}: {updated}</> : null}</p>
       </div>
 
       {/* the chosen district's climate: its normal year and its long-term record */}
@@ -599,26 +677,30 @@ function Legend({ metric, unit, num, temps, normalWord, airLevels }: {
   );
 }
 
-function WeekRow({ day, label, copy, num }: { day: DayForecast; label: string; copy: ClimateCopy; num: (n: number) => string }) {
+function WeekRow({ day, label, copy, num, on, onPick }: {
+  day: DayForecast; label: string; copy: ClimateCopy; num: (n: number) => string; on: boolean; onPick: () => void;
+}) {
   const condition = conditionOf(day.symbol);
   // The bar spans the night's low to the day's high on a 6–41 °C track, like a phone's weather app.
   const pos = (v: number) => Math.max(0, Math.min(100, ((v - 6) / 35) * 100));
   const lo = day.min ?? day.max, hi = day.max ?? day.min;
   return (
-    <li className="clim-day">
-      <span className="clim-day-name">{label}</span>
-      <WeatherIcon condition={condition} label={copy.conditions[condition]} night={day.night} />
-      <span className="clim-day-rain">{day.rain >= 0.5 ? `${num(day.rain)} ${copy.unitMm}` : ""}</span>
-      <span className="clim-day-min">{day.min !== null ? `${num(day.min)}°` : "–"}</span>
-      <span className="clim-day-track" aria-hidden="true">
-        {lo !== null && hi !== null && (
-          <span
-            className="clim-day-range"
-            style={{ left: `${pos(Math.min(lo, hi))}%`, width: `${Math.max(4, pos(Math.max(lo, hi)) - pos(Math.min(lo, hi)))}%`, background: `linear-gradient(90deg, ${scale(TEMP_STOPS, Math.min(lo, hi))}, ${scale(TEMP_STOPS, Math.max(lo, hi))})` }}
-          />
-        )}
-      </span>
-      <span className="clim-day-max">{day.max !== null ? `${num(day.max)}°` : "–"}</span>
+    <li>
+      <button type="button" className={on ? "clim-day is-on" : "clim-day"} aria-pressed={on} onClick={onPick}>
+        <span className="clim-day-name">{label}</span>
+        <WeatherIcon condition={condition} label={copy.conditions[condition]} night={day.night} />
+        <span className="clim-day-rain">{day.rain >= 0.5 ? `${num(day.rain)} ${copy.unitMm}` : ""}</span>
+        <span className="clim-day-min">{day.min !== null ? `${num(day.min)}°` : "–"}</span>
+        <span className="clim-day-track" aria-hidden="true">
+          {lo !== null && hi !== null && (
+            <span
+              className="clim-day-range"
+              style={{ left: `${pos(Math.min(lo, hi))}%`, width: `${Math.max(4, pos(Math.max(lo, hi)) - pos(Math.min(lo, hi)))}%`, background: `linear-gradient(90deg, ${scale(TEMP_STOPS, Math.min(lo, hi))}, ${scale(TEMP_STOPS, Math.max(lo, hi))})` }}
+            />
+          )}
+        </span>
+        <span className="clim-day-max">{day.max !== null ? `${num(day.max)}°` : "–"}</span>
+      </button>
     </li>
   );
 }
@@ -636,9 +718,9 @@ function Highlight({ label, d, value, tone, name, onPick }: {
   );
 }
 
-/** Small weather pictures, drawn with strokes on a 24×24 grid. */
-function WeatherIcon({ condition, label, big, night }: { condition: Condition; label: string; big?: boolean; night?: boolean }) {
-  const sun = night ? <path className="wi-moon" d="M15.5 4.5a7.5 7.5 0 1 0 4 12.6A6.2 6.2 0 0 1 15.5 4.5Z" /> : <><circle cx="12" cy="12" r="4.2" className="wi-sun" /><path className="wi-sun" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></>;
+/** Small weather pictures, drawn with strokes on a 24×24 grid; the CSS moves their parts. Without a label the words are next to it. */
+function WeatherIcon({ condition, label, night }: { condition: Condition; label?: string; night?: boolean }) {
+  const sun = night ? <path className="wi-moon" d="M15.5 4.5a7.5 7.5 0 1 0 4 12.6A6.2 6.2 0 0 1 15.5 4.5Z" /> : <><circle cx="12" cy="12" r="4.2" className="wi-sun" /><path className="wi-sun wi-rays" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></>;
   const cloud = (y = 0) => <path className="wi-cloud" transform={`translate(0 ${y})`} d="M7.5 18h9.2a3.8 3.8 0 0 0 .3-7.6 5.2 5.2 0 0 0-9.9 1.4A3.1 3.1 0 0 0 7.5 18Z" />;
   const drops = (n: number) => <path className="wi-rain" d={n === 1 ? "M12 19.5l-.8 2" : n === 2 ? "M10 19.5l-.8 2M14.5 19.5l-.8 2" : "M8.5 19.5l-.8 2M12.2 19.5l-.8 2M15.9 19.5l-.8 2"} />;
   let body;
@@ -669,8 +751,8 @@ function WeatherIcon({ condition, label, big, night }: { condition: Condition; l
       break;
   }
   return (
-    <svg className={big ? "wi wi-big" : "wi"} viewBox="0 0 24 24" role="img" aria-label={label}>
-      <title>{label}</title>
+    <svg className="wi" width="26" height="26" viewBox="0 0 24 24" {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
+      {label && <title>{label}</title>}
       {body}
     </svg>
   );

@@ -12,6 +12,7 @@
 #   OUT        output folder              (default out/<config name>)
 #   MAX_STEPS  stop after this many steps (default: the config's max_steps)
 #   EN_ARTICLES English Wikipedia articles to add (default 40000)
+#   TIME_LIMIT minutes of training before saving and stopping; run again to continue (default: none)
 #   ALLOW_CPU=1  run without a GPU (only for checking this script; training would take months)
 set -euo pipefail
 
@@ -47,8 +48,12 @@ if [ "${ALLOW_CPU:-0}" != 1 ] && ! "$PY" -c "import torch, sys; sys.exit(0 if to
 fi
 
 step "2/5 Download Wikipedia (Bangla: all; English: $EN_ARTICLES articles)"
-[ -s data/raw/wikipedia-bn/sources.json ] || "$PY" scripts/download_wikipedia.py --lang bn
-[ -s data/raw/wikipedia-en/sources.json ] || "$PY" scripts/download_wikipedia.py --lang en --max-articles "$EN_ARTICLES"
+if [ -s "$DATA/meta.json" ]; then
+  echo "token files already built; download not needed"
+else
+  [ -s data/raw/wikipedia-bn/sources.json ] || "$PY" scripts/download_wikipedia.py --lang bn
+  [ -s data/raw/wikipedia-en/sources.json ] || "$PY" scripts/download_wikipedia.py --lang en --max-articles "$EN_ARTICLES"
+fi
 
 step "3/5 Tokenizer and token files"
 [ -s "$DATA/meta.json" ] || "$PY" scripts/prepare.py pretrain \
@@ -57,6 +62,7 @@ step "3/5 Tokenizer and token files"
 step "4/5 Train ($CONFIG -> $OUT)"
 args=(--config "$CONFIG" --data "$DATA" --out "$OUT" --prompts data/sample/eval_prompts.txt)
 [ -n "${MAX_STEPS:-}" ] && args+=(--max-steps "$MAX_STEPS")
+[ -n "${TIME_LIMIT:-}" ] && args+=(--time-limit "$TIME_LIMIT")
 [ -s "$OUT/ckpt.pt" ] && args+=(--resume)
 "$PY" scripts/train.py "${args[@]}"
 

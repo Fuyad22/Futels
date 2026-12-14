@@ -88,6 +88,8 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true", help="continue from --out/ckpt.pt")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--max-steps", type=int, help="override train.max_steps")
+    ap.add_argument("--time-limit", type=float, help="minutes: save a checkpoint and stop once training has run this "
+                    "long, so a machine with a session limit (Kaggle: 12 hours) can --resume later")
     ap.add_argument("--prompts", help="text file, one prompt per line: at every evaluation the model continues "
                     "each one and the results go to samples.jsonl, so you can read how it improves")
     args = ap.parse_args()
@@ -106,9 +108,13 @@ def main() -> None:
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
     use_bf16 = device.startswith("cuda") and torch.cuda.is_bf16_supported()
+    # GPUs without bf16 (T4, V100) use fp16 with loss scaling; fp32 alone would be several times slower.
+    use_fp16 = device.startswith("cuda") and not use_bf16
+    half = torch.bfloat16 if use_bf16 else torch.float16
+    scaler = torch.amp.GradScaler("cuda", enabled=use_fp16)
 
     def autocast():
-        return torch.autocast("cuda", dtype=torch.bfloat16) if use_bf16 else contextlib.nullcontext()
+        return torch.autocast("cuda", dtype=half) if (use_bf16 or use_fp16) else contextlib.nullcontext()
 
     start_step = 0
     state = None
@@ -140,7 +146,7 @@ def main() -> None:
     n_params = model.num_params()
     tokens_per_step = train_cfg["batch_size"] * train_cfg["grad_accum"] * model.cfg.context_length
     print(f"model: {n_params / 1e6:.2f}M parameters | {tokens_per_step} tokens per step | device {device}"
-          f"{' (bf16)' if use_bf16 else ''} | {'chat' if data.is_chat else 'pretraining'} data")
+          f"{' (bf16)' if use_bf16 else ' (fp16)' if use_fp16 else ''} | {'chat' if data.is_chat else 'pretraining'} data")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "data_meta.json").write_text(json.dumps(data.meta, indent=2))
@@ -182,10 +188,12 @@ def main() -> None:
             x, y, m = data.get_batch("train", train_cfg["batch_size"], gen)
             with autocast():
                 _, loss = fwd(x, y, loss_mask=m)
-            (loss / train_cfg["grad_accum"]).backward()
+            scaler.scale(loss / train_cfg["grad_accum"]).backward()
             loss_sum += loss.detach()
+        scaler.unscale_(optimizer)
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), train_cfg["grad_clip"])
-        optimizer.step()
+        scaler.step(optimizer)  # skips the step if fp16 gradients overflowed
+        scaler.update()
         optimizer.zero_grad(set_to_none=True)
 
         done = step + 1
@@ -199,7 +207,8 @@ def main() -> None:
                   f"{dt / 60:.0f} min so far, about {eta / 60:.0f} min left")
             log.write(json.dumps(row) + "\n")
             log.flush()
-        if done % train_cfg["eval_every"] == 0 or done == train_cfg["max_steps"]:
+        out_of_time = args.time_limit is not None and time.time() - t0 > args.time_limit * 60
+        if done % train_cfg["eval_every"] == 0 or done == train_cfg["max_steps"] or out_of_time:
             ev = evaluate(fwd, data, train_cfg, autocast)
             improved = ev["val_loss"] < best_val
             best_val = min(best_val, ev["val_loss"])
@@ -216,6 +225,9 @@ def main() -> None:
                 (out_dir / "best" / "data_meta.json").write_text(json.dumps(data.meta, indent=2))
             if prompts:
                 write_samples(done)
+        if out_of_time:
+            print(f"time limit of {args.time_limit:g} min reached at step {done}: run again with --resume to continue")
+            break
     log.close()
     print(f"done: latest weights in {out_dir}, lowest held-out loss ({best_val:.4f}) in {out_dir / 'best'}")
 

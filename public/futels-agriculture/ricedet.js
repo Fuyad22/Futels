@@ -66,6 +66,63 @@
     return null;
   }
 
+  // True for a HEIC/HEIF photo (many Android phones can save their photos this way).
+  // Chrome can't open these, so they're read with libheif instead (see decodeHeif).
+  function isHeif(b) {
+    if (b.length < 16 || String.fromCharCode(b[4], b[5], b[6], b[7]) !== "ftyp") return false;
+    const brands = ["heic", "heix", "hevc", "hevx", "heim", "heis", "mif1", "msf1"];
+    const boxEnd = Math.min(b.length, ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) >>> 0);
+    for (let i = 8; i + 4 <= boxEnd; i += 4) {
+      if (i === 12) continue; // the minor version, not a brand
+      if (brands.includes(String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]))) return true;
+    }
+    return false;
+  }
+
+  // libheif (heif/libheif-bundle.js, about 2 MB), loaded only the first time a HEIC
+  // photo needs it.
+  let heifLib = null;
+  function loadHeif() {
+    if (!heifLib) {
+      heifLib = (async () => {
+        if (!window.libheif) await loadScript(new URL("heif/libheif-bundle.js", base).href);
+        let lib = window.libheif;
+        if (typeof lib === "function") lib = lib();
+        if (lib && !lib.HeifDecoder && typeof lib.then === "function") lib = await lib;
+        if (!lib || !lib.HeifDecoder) throw new Error("libheif did not load");
+        return lib;
+      })().catch((e) => {
+        heifLib = null;
+        throw e;
+      });
+    }
+    return heifLib;
+  }
+
+  // Decodes a HEIC photo into a canvas, upright (libheif applies the photo's rotation).
+  async function decodeHeif(bytes) {
+    const lib = await loadHeif();
+    const decoder = new lib.HeifDecoder();
+    const images = decoder.decode(bytes);
+    try {
+      const image = images && images[0];
+      if (!image) throw new Error("no image in the HEIC file");
+      const width = image.get_width(), height = image.get_height();
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      const pixels = ctx.createImageData(width, height);
+      await new Promise((resolve, reject) =>
+        image.display(pixels, (shown) => (shown ? resolve() : reject(new Error("HEIC could not be decoded")))));
+      ctx.putImageData(pixels, 0, 0);
+      return { src: canvas, width, height, done: () => { canvas.width = canvas.height = 0; } };
+    } finally {
+      for (const image of images || []) if (image && image.free) image.free();
+      if (decoder.free) decoder.free();
+    }
+  }
+
   // Turns the photo into something a canvas can draw. A phone camera's photo is 12 to 50
   // megapixels: decoded whole it takes 50 to 200 MB, which low-end phones don't have
   // spare, so the browser is asked to decode it already shrunk (`shorter`: about this many
@@ -104,6 +161,45 @@
     }
   }
 
+  // Opens the photo the phone handed over, about `shorter` px on its shorter side where
+  // the browser can shrink it while decoding. A HEIC photo the browser can't open is read
+  // with libheif; if that fails too, the error is still PHOTO_UNREADABLE.
+  async function openPhoto(bytes, shorter) {
+    try {
+      return await decode(new Blob([bytes]), storedSize(bytes), shorter);
+    } catch (e) {
+      if (!isHeif(bytes)) throw e;
+      try {
+        return await decodeHeif(bytes);
+      } catch (heifError) {
+        console.warn("HEIC photo could not be read", heifError);
+        throw e;
+      }
+    }
+  }
+
+  // A JPEG copy of the photo for the app to show (longer side at most `longest` px), or
+  // null if the photo can't be opened. The app can't show HEIC photos itself, and a small
+  // copy saves memory.
+  async function preview(bytes, longest = 1280) {
+    try {
+      if (!bytes || !bytes.length) return null;
+      const photo = await openPhoto(bytes, Math.round(longest * 0.75));
+      const scale = Math.min(1, longest / Math.max(photo.width, photo.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(photo.width * scale));
+      canvas.height = Math.max(1, Math.round(photo.height * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(photo.src, 0, 0, canvas.width, canvas.height);
+      photo.done();
+      const jpeg = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+      return jpeg ? new Uint8Array(await jpeg.arrayBuffer()) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   // Same preparation as in training. Training never saw full-size photos: each was first
   // shrunk to a `cache` px (shorter side) JPEG (ricedet/classify.py, prepare), so do that
   // too, then shorter side to `resize`, centre crop `input`, ImageNet mean/std, channels
@@ -111,7 +207,7 @@
   async function toTensor(bytes, meta) {
     if (!bytes || !bytes.length) throw new Error("PHOTO_UNREADABLE"); // an empty file from the phone
     // Decoded at about twice the cached size, then shrunk as before.
-    const photo = await decode(new Blob([bytes]), storedSize(bytes), 2 * (meta.cache || 288));
+    const photo = await openPhoto(bytes, 2 * (meta.cache || 288));
     const shrink = Math.min(1, (meta.cache || 288) / Math.min(photo.width, photo.height));
     const cached = document.createElement("canvas");
     cached.width = Math.round(photo.width * shrink);
@@ -173,5 +269,5 @@
     return { classes: meta.classes, probs: exp.map((v) => v / sum) };
   }
 
-  window.futelsRice = { classify, warmUp: () => load().then(() => true), inAppBrowser, openInChrome };
+  window.futelsRice = { classify, preview, warmUp: () => load().then(() => true), inAppBrowser, openInChrome };
 })();

@@ -382,14 +382,14 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
         </div>
 
         <div className="clim-main">
-          {/* the chosen district's week: tap a day to see its sky */}
+          {/* the chosen district's week: tap a day to see its sky (today in the afternoon has no high left, so it shows right now) */}
           <div className="clim-detail" data-ledge>
             <h3 className="clim-panel-title">{name(sel)} · {copy.next7}</h3>
             {!failed && <p className="clim-panel-hint">{copy.tapDay}</p>}
             {selData ? (
               <ol className="clim-week">
                 {selData.days.map((day) => (
-                  <WeekRow key={day.date} day={day} label={shortDay(day.date)} copy={copy} num={num} on={shownDay?.date === day.date} onPick={() => setDayPick(shownDay?.date === day.date ? null : day.date)} />
+                  <WeekRow key={day.date} day={day} label={shortDay(day.date)} copy={copy} num={num} on={shownDay?.date === day.date} onPick={() => setDayPick(shownDay?.date === day.date || (day.date === today && day.max === null) ? null : day.date)} />
                 ))}
               </ol>
             ) : data || failed ? (

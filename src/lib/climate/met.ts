@@ -125,21 +125,25 @@ export function summarise(json: MetResponse): Omit<DistrictClimate, "key"> {
   const t0 = Date.parse(steps[0].time);
   const today = dhakaDate(t0);
   const afternoonAhead = dhakaHour(t0) < 14;
+  // Today keeps its daytime weather (the hours of daylight still ahead) until 6 pm; only then does it show the night.
+  const evening = dhakaHour(t0) >= 18;
   const out: DayForecast[] = [];
   for (const [date, d] of [...days.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     if (date < today || out.length >= DAYS) continue;
     const max = Number.isFinite(d.max) && (date > today || afternoonAhead) ? round1(d.max) : null;
     const min = Number.isFinite(d.min) ? round1(d.min) : null;
     if (max === null && min === null) continue;
-    const night = !d.day || (date === today && !afternoonAhead && d.night !== "");
+    const night = !d.day || (date === today && evening && d.night !== "");
+    const symbol = (night ? d.night : d.day) || d.day || d.night || now.symbol;
     out.push({
       date,
       max,
       min,
       rain: round1(d.rain),
       wind: Math.round(d.wind),
-      symbol: (night ? d.night : d.day) || d.day || d.night || now.symbol,
-      night: night || undefined,
+      symbol,
+      // After sunset (about 5 pm in winter) MET Norway already draws the last daytime hour as night.
+      night: night || (date === today && symbol.endsWith("_night")) || undefined,
     });
   }
   return { now, days: out };

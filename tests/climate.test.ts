@@ -72,6 +72,19 @@ describe("Futels Climate", () => {
     }
   });
 
+  it("shows today's daytime weather until 6 pm, then the night", () => {
+    type Met = Parameters<typeof summarise>[0];
+    const steps = (dhaka as Met).properties.timeseries;
+    const from = (utc: string) => summarise({ properties: { ...(dhaka as Met).properties, timeseries: steps.slice(steps.findIndex((s) => s.time === utc)) } }).days[0];
+    // 2 pm and 4 pm: still the day's weather, not tonight's clear sky with a moon.
+    expect(from("2026-12-05T08:00:00Z")).toMatchObject({ date: "2026-12-05", symbol: "fair_day" });
+    expect(from("2026-12-05T08:00:00Z").night).toBeUndefined();
+    expect(from("2026-12-05T10:00:00Z")).toMatchObject({ date: "2026-12-05", symbol: "fair_day" });
+    expect(from("2026-12-05T10:00:00Z").night).toBeUndefined();
+    // 8 pm: tonight.
+    expect(from("2026-12-05T14:00:00Z")).toMatchObject({ date: "2026-12-05", symbol: "clearsky_night", night: true });
+  });
+
   it("flags days at Futels' levels", () => {
     expect(levelOf("heat", 35.9)).toBe(0);
     expect(levelOf("heat", 36)).toBe(1);

@@ -93,3 +93,23 @@ export const BB_LINKS = {
   unclaimed: "https://www.bb.org.bd/en/index.php/services/bank_unclaimed_links",
   hotline: "16236",
 };
+
+/** Questions people ask about Futels Finance, answered plainly. */
+export const FINANCE_FAQ = [
+  {
+    q: "Are the calculators free?",
+    a: "Yes. Use them as often as you like. They work on your phone, and nothing you type is sent or saved.",
+  },
+  {
+    q: "Do you give investment advice?",
+    a: "No. We help you plan your business’s money and set up simple books. We don’t tell anyone where to invest, and for tax returns or audits you’ll need a licensed accountant or tax adviser.",
+  },
+  {
+    q: "How much does a finance plan cost?",
+    a: "It depends on the size of the business and the work it needs. We tell you the price before we start, and asking is free.",
+  },
+  {
+    q: "What should I bring?",
+    a: "Whatever you have: sales records, a list of your costs, bank statements, or just your notebook. We can start from a notebook.",
+  },
+];

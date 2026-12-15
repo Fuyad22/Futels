@@ -1,4 +1,5 @@
 import "server-only";
+import { fetchPage } from "./fetch-page";
 
 // Today's market prices for Futels Agriculture's farmer app (the app's "আজকের বাজারদর" section).
 //
@@ -137,33 +138,20 @@ export let lastProblem: string | null = null;
 function why(e: unknown): string {
   if (!(e instanceof Error)) return String(e);
   const cause = (e as { cause?: { code?: string; message?: string } }).cause;
-  return [e.name, cause?.code ?? cause?.message].filter(Boolean).join(": ").slice(0, 160);
-}
-
-async function fetchPage(url: string): Promise<string> {
-  const res = await fetch(url, {
-    headers: { "User-Agent": "Futels Agriculture (+https://www.futels.com/futels-agriculture)", "Accept-Language": "bn" },
-    signal: AbortSignal.timeout(12_000),
-    cache: "no-store",
-  });
-  if (!res.ok) throw new Error(`status ${res.status}`);
-  return res.text();
+  const code = (e as { code?: string }).code;
+  return [e.name, code ?? cause?.code ?? cause?.message ?? e.message].filter(Boolean).join(": ").slice(0, 160);
 }
 
 async function loadDam(): Promise<MarketPrices | null> {
   let html: string;
   try {
-    html = await fetchPage(SOURCE_URL);
-  } catch (first) {
-    // Some government servers send an incomplete certificate chain, which Node refuses though browsers accept it.
-    // The same page over plain http is the fallback; the prices are public and nothing is sent.
-    try {
-      html = await fetchPage(SOURCE_URL.replace("https://", "http://"));
-    } catch (second) {
-      lastProblem = `fetch: https ${why(first)}; http ${why(second)}`;
-      console.error("[krishi/market-prices]", lastProblem);
-      return null;
-    }
+    html = await fetchPage(SOURCE_URL, {
+      headers: { "User-Agent": "Futels Agriculture (+https://www.futels.com/futels-agriculture)", "Accept-Language": "bn" },
+    });
+  } catch (e) {
+    lastProblem = `fetch: ${why(e)}`;
+    console.error("[krishi/market-prices]", lastProblem);
+    return null;
   }
   const data = parseDamHome(html);
   if (!data) {

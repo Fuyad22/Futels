@@ -29,6 +29,9 @@
         if (meta.version) model.searchParams.set("v", meta.version);
         const session = await ort.InferenceSession.create(model.href, {
           executionProviders: ["wasm"],
+          // Lower peak memory: phones with little RAM close the tab when it runs out.
+          enableCpuMemArena: false,
+          enableMemPattern: false,
         });
         return { meta, session };
       })().catch((e) => {
@@ -39,26 +42,65 @@
     return ready;
   }
 
-  // Turns the photo into something a canvas can draw. Some phones' browsers can't read a
-  // photo with createImageBitmap (the in-app browsers of Instagram and Facebook hand over
-  // photos it rejects), so an <img> is tried next. If neither can read it, the error says
-  // PHOTO_UNREADABLE, which the app shows as "this photo couldn't be opened".
-  async function decode(blob) {
-    try {
-      const bitmap = await createImageBitmap(blob, { imageOrientation: "from-image" });
-      return { src: bitmap, width: bitmap.width, height: bitmap.height, done: () => bitmap.close && bitmap.close() };
-    } catch (first) {
-      const url = URL.createObjectURL(blob);
-      try {
-        const img = new Image();
-        img.src = url;
-        await img.decode();
-        if (!img.naturalWidth) throw first;
-        return { src: img, width: img.naturalWidth, height: img.naturalHeight, done: () => URL.revokeObjectURL(url) };
-      } catch {
-        URL.revokeObjectURL(url);
-        throw new Error("PHOTO_UNREADABLE");
+  // The width and height a JPEG or PNG file says it has (before any EXIF rotation), read
+  // from its first bytes without decoding the picture; null for other formats.
+  function storedSize(bytes) {
+    const b = bytes;
+    if (b.length > 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+      const at = (i) => ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0;
+      return { width: at(16), height: at(20) };
+    }
+    if (b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) return null;
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) return null;
+      const m = b[i + 1];
+      if (m === 0xff) { i++; continue; } // fill byte
+      if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; } // no length
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+        return { height: (b[i + 5] << 8) | b[i + 6], width: (b[i + 7] << 8) | b[i + 8] };
       }
+      if (m === 0xd9 || m === 0xda) return null; // image data reached without a size
+      i += 2 + ((b[i + 2] << 8) | b[i + 3]);
+    }
+    return null;
+  }
+
+  // Turns the photo into something a canvas can draw. A phone camera's photo is 12 to 50
+  // megapixels: decoded whole it takes 50 to 200 MB, which low-end phones don't have
+  // spare, so the browser is asked to decode it already shrunk (`shorter`: about this many
+  // px on the shorter side) where it can. Some phones' browsers can't read a photo with
+  // createImageBitmap (the in-app browsers of Instagram and Facebook hand over photos it
+  // rejects), so an <img> is tried next. If neither can read it, the error says
+  // PHOTO_UNREADABLE, which the app shows as "this photo couldn't be opened".
+  async function decode(blob, size, shorter) {
+    const tries = [];
+    if (size && shorter && Math.min(size.width, size.height) > shorter * 1.5) {
+      // Only the width is given, so the browser keeps the proportions whether or not it
+      // turns the photo upright first; either way the shorter side stays >= `shorter`.
+      const resizeWidth = Math.round(size.width * shorter / Math.min(size.width, size.height));
+      tries.push({ imageOrientation: "from-image", resizeWidth, resizeQuality: "high" });
+    }
+    tries.push({ imageOrientation: "from-image" });
+    let first = null;
+    for (const options of tries) {
+      try {
+        const bitmap = await createImageBitmap(blob, options);
+        return { src: bitmap, width: bitmap.width, height: bitmap.height, done: () => bitmap.close && bitmap.close() };
+      } catch (e) {
+        first = first || e;
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      if (!img.naturalWidth) throw first;
+      return { src: img, width: img.naturalWidth, height: img.naturalHeight, done: () => URL.revokeObjectURL(url) };
+    } catch {
+      URL.revokeObjectURL(url);
+      throw new Error("PHOTO_UNREADABLE");
     }
   }
 
@@ -68,7 +110,8 @@
   // first. Skipping the cached copy changed the top answer on 4 of 5 test photos.
   async function toTensor(bytes, meta) {
     if (!bytes || !bytes.length) throw new Error("PHOTO_UNREADABLE"); // an empty file from the phone
-    const photo = await decode(new Blob([bytes]));
+    // Decoded at about twice the cached size, then shrunk as before.
+    const photo = await decode(new Blob([bytes]), storedSize(bytes), 2 * (meta.cache || 288));
     const shrink = Math.min(1, (meta.cache || 288) / Math.min(photo.width, photo.height));
     const cached = document.createElement("canvas");
     cached.width = Math.round(photo.width * shrink);

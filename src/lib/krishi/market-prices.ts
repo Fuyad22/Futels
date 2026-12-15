@@ -131,21 +131,60 @@ const KEEP_MS = 3 * 60 * 60_000;
 let kept: { at: number; data: MarketPrices } | null = null;
 let running: Promise<MarketPrices | null> | null = null;
 
-async function loadDam(): Promise<MarketPrices | null> {
-  const res = await fetch(SOURCE_URL, {
+/** Why the last read failed, in a few words (no page content), for the route's 503 answer and the server log. */
+export let lastProblem: string | null = null;
+
+function why(e: unknown): string {
+  if (!(e instanceof Error)) return String(e);
+  const cause = (e as { cause?: { code?: string; message?: string } }).cause;
+  return [e.name, cause?.code ?? cause?.message].filter(Boolean).join(": ").slice(0, 160);
+}
+
+async function fetchPage(url: string): Promise<string> {
+  const res = await fetch(url, {
     headers: { "User-Agent": "Futels Agriculture (+https://www.futels.com/futels-agriculture)", "Accept-Language": "bn" },
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(12_000),
     cache: "no-store",
   });
-  if (!res.ok) return null;
-  return parseDamHome(await res.text());
+  if (!res.ok) throw new Error(`status ${res.status}`);
+  return res.text();
+}
+
+async function loadDam(): Promise<MarketPrices | null> {
+  let html: string;
+  try {
+    html = await fetchPage(SOURCE_URL);
+  } catch (first) {
+    // Some government servers send an incomplete certificate chain, which Node refuses though browsers accept it.
+    // The same page over plain http is the fallback; the prices are public and nothing is sent.
+    try {
+      html = await fetchPage(SOURCE_URL.replace("https://", "http://"));
+    } catch (second) {
+      lastProblem = `fetch: https ${why(first)}; http ${why(second)}`;
+      console.error("[krishi/market-prices]", lastProblem);
+      return null;
+    }
+  }
+  const data = parseDamHome(html);
+  if (!data) {
+    const text = pageText(html);
+    lastProblem = `parse: ${html.length} bytes, ${[...text.matchAll(HEADING)].length} headings, বাজারদর ${text.includes("বাজারদর") ? "present" : "absent"}`;
+    console.error("[krishi/market-prices]", lastProblem);
+    return null;
+  }
+  lastProblem = null;
+  return data;
 }
 
 /** The latest prices, or null when DAM's page can't be read right now. */
 export async function getMarketPrices(): Promise<MarketPrices | null> {
   if (kept && Date.now() - kept.at < KEEP_MS) return kept.data;
   running ??= loadDam()
-    .catch(() => null)
+    .catch((e) => {
+      lastProblem = `error: ${why(e)}`;
+      console.error("[krishi/market-prices]", lastProblem);
+      return null;
+    })
     .then((data) => {
       if (data) kept = { at: Date.now(), data };
       return data;

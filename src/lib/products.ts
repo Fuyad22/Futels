@@ -11,7 +11,7 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
 };
 
 export type Product = {
-  key: "approvals" | "finance" | "ai" | "education" | "developer" | "web" | "agriculture" | "climate" | "security";
+  key: "approvals" | "finance" | "ai" | "education" | "developer" | "web" | "agriculture" | "climate" | "library" | "security";
   name: string;
   /** The word after "Futels" in the product's logo lockup. */
   brand: string;
@@ -132,6 +132,17 @@ export const PRODUCT_LINES: Product[] = [
     description:
       "Today’s heat, tonight’s cold, rain and wind for all 64 districts of Bangladesh on one map, each district’s next 7 days, and its climate since 1981. Free.",
     cta: { label: "See Futels Climate", href: "/futels-climate" },
+  },
+  {
+    key: "library",
+    name: "Futels Library",
+    brand: "Library",
+    status: "in-development",
+    href: "/futels-library",
+    summary: "Free books, Bangla classics, research and theses.",
+    description:
+      "Find any book and read the free ones right here: Bangla classics, research papers and theses from around the world, and NCTB school textbooks. Free, no account.",
+    cta: { label: "See Futels Library", href: "/futels-library" },
   },
   {
     key: "security",

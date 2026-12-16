@@ -1,0 +1,136 @@
+/* Styles only the Futels Library page uses (components/library.tsx, components/pages/futels-library.tsx).
+   Soft panels like the rest of the site; the books' own covers bring the colour. */
+.futels-marketing .lib { --lib-ink: #121212; --lib-muted: #6b6a70; --lib-line: rgba(0, 0, 0, 0.08); --lib-accent: #a8402f; margin: 4px 0 72px; }
+@keyframes lib-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* shelves */
+.futels-marketing .lib-tabs { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--soft); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.futels-marketing .lib-tabs::-webkit-scrollbar { display: none; }
+.futels-marketing .lib-tabs button {
+  flex: none; height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: 15px; font-weight: 500; color: #4a494e; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.futels-marketing .lib-tabs button:hover { color: var(--lib-ink); }
+.futels-marketing .lib-tabs button.is-on { background: #fff; color: var(--lib-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 16px -10px rgba(0, 0, 0, 0.35); }
+.futels-marketing .lib-tabs button:focus-visible, .futels-marketing .lib button:focus-visible, .futels-marketing .lib a:focus-visible { outline: 2px solid var(--lib-ink); outline-offset: 2px; }
+
+/* the search box */
+.futels-marketing .lib-search { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 7px 7px 7px 20px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--lib-line), 0 18px 40px -28px rgba(0, 0, 0, 0.45); transition: box-shadow 0.2s ease; }
+.futels-marketing .lib-search:focus-within { box-shadow: 0 0 0 2px var(--lib-ink), 0 18px 40px -28px rgba(0, 0, 0, 0.45); }
+.futels-marketing .lib-search svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--lib-muted); stroke-width: 2; stroke-linecap: round; }
+.futels-marketing .lib-search input { flex: 1; min-width: 0; height: 48px; border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--lib-ink); outline: none; }
+.futels-marketing .lib-search input::-webkit-search-cancel-button { cursor: pointer; }
+.futels-marketing .lib-search button { flex: none; height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--lib-ink); color: #fff; font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; transition: transform 0.15s ease; }
+.futels-marketing .lib-search button:active { transform: scale(0.97); }
+
+/* filters */
+.futels-marketing .lib-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.futels-marketing .lib-filter-gap { width: 8px; }
+.futels-marketing .lib-toggle { height: 36px; padding: 0 15px; border: 1px solid var(--lib-line); border-radius: 999px; background: #fff; font: inherit; font-size: 14px; color: #3d3c41; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.futels-marketing .lib-toggle:hover { border-color: rgba(0, 0, 0, 0.2); }
+.futels-marketing .lib-toggle.is-on { background: var(--lib-ink); border-color: var(--lib-ink); color: #fff; }
+
+/* before a search */
+.futels-marketing .lib-start { margin-top: 28px; padding: 28px; border-radius: 28px; background: var(--soft); animation: lib-rise 0.4s var(--ease-out); }
+.futels-marketing .lib-start p { margin: 0; max-width: 62ch; font-size: 16.5px; line-height: 1.6; color: #3d3c41; }
+.futels-marketing .lib-ideas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px !important; }
+.futels-marketing .lib-ideas span { font-size: 14px; color: var(--lib-muted); }
+.futels-marketing .lib-ideas button { height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; font: inherit; font-size: 14.5px; color: var(--lib-ink); cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); transition: transform 0.15s ease, box-shadow 0.2s ease; }
+.futels-marketing .lib-ideas button:hover { box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.4); transform: translateY(-1px); }
+
+/* results */
+.futels-marketing .lib-results { margin-top: 26px; }
+.futels-marketing .lib-count { margin: 0 0 16px; font-size: 14.5px; color: var(--lib-muted); }
+.futels-marketing .lib-failed { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 16px; padding: 18px 22px; border-radius: 22px; background: #fbefe9; color: #6d2a12; }
+.futels-marketing .lib-failed p { margin: 0; }
+.futels-marketing .lib-failed button, .futels-marketing .lib-more { height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--lib-ink); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.futels-marketing .lib-more { display: block; margin: 28px auto 0; }
+.futels-marketing .lib-more:disabled { opacity: 0.6; cursor: default; }
+
+/* book cards */
+.futels-marketing .lib-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 28px 20px; margin: 0; padding: 0; list-style: none; }
+.futels-marketing .lib-book { display: flex; flex-direction: column; min-width: 0; animation: lib-rise 0.4s var(--ease-out) both; }
+.futels-marketing .lib-cover { position: relative; aspect-ratio: 2 / 3; border-radius: 6px 14px 14px 6px; overflow: hidden; background: var(--soft-2); box-shadow: inset 4px 0 0 rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08), 0 18px 30px -18px rgba(0, 0, 0, 0.55); transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease; }
+.futels-marketing .lib-book:hover .lib-cover { transform: translateY(-3px); box-shadow: inset 4px 0 0 rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08), 0 26px 36px -18px rgba(0, 0, 0, 0.6); }
+.futels-marketing .lib-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.futels-marketing .lib-cover-plain { display: flex; align-items: center; justify-content: center; height: 100%; padding: 18px 16px 18px 22px; background: linear-gradient(160deg, #b5523c, #7d2b1f); color: #fff3e8; font-size: 16px; font-weight: 600; line-height: 1.35; text-align: center; }
+.futels-marketing .lib-cover-plain span { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.futels-marketing .lib-badge { position: absolute; left: 8px; bottom: 8px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.94); color: #3d3c41; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.futels-marketing .lib-badge-public { background: #1f7a4d; color: #fff; }
+.futels-marketing .lib-badge-borrow { background: #fff3d6; color: #6b4a00; }
+.futels-marketing .lib-book-title { margin: 12px 0 0; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--lib-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.futels-marketing .lib-book-by { margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--lib-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.futels-marketing .lib-book-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 12px; }
+.futels-marketing .lib-btn { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--lib-line); border-radius: 999px; background: #fff; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--lib-ink); text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, transform 0.15s ease; }
+.futels-marketing .lib-btn:hover { background: var(--soft); }
+.futels-marketing .lib-btn:active { transform: scale(0.97); }
+.futels-marketing .lib-btn-main { background: var(--lib-ink); border-color: var(--lib-ink); color: #fff; }
+.futels-marketing .lib-btn-main:hover { background: #2c2c30; }
+.futels-marketing .lib-btn-quiet { border-color: transparent; background: transparent; color: var(--lib-muted); padding: 0 8px; }
+
+/* Bangla works and papers */
+.futels-marketing .lib-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.futels-marketing .lib-row { display: grid; gap: 4px; width: 100%; padding: 18px 22px; border: 0; border-radius: 22px; background: var(--soft); font: inherit; text-align: left; cursor: pointer; transition: background-color 0.2s ease, transform 0.2s var(--ease-out); animation: lib-rise 0.4s var(--ease-out) both; }
+.futels-marketing .lib-row:hover { background: var(--soft-2); transform: translateY(-1px); }
+.futels-marketing .lib-row-title { font-size: 17.5px; font-weight: 600; color: var(--lib-ink); line-height: 1.4; }
+.futels-marketing .lib-row-text { font-size: 14.5px; line-height: 1.55; color: #55545a; }
+.futels-marketing .lib-row-go { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--lib-accent); }
+.futels-marketing .lib-paper { padding: 20px 22px; border-radius: 22px; background: var(--soft); animation: lib-rise 0.4s var(--ease-out) both; }
+.futels-marketing .lib-type { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 600; color: var(--lib-accent); }
+.futels-marketing .lib-paper-title { margin: 10px 0 0; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--lib-ink); }
+.futels-marketing .lib-paper-meta { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--lib-muted); }
+
+/* textbooks */
+.futels-marketing .lib-school { margin-top: 24px; padding: 30px; border-radius: 28px; background: var(--soft); animation: lib-rise 0.4s var(--ease-out); }
+.futels-marketing .lib-school h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.futels-marketing .lib-school p { max-width: 62ch; margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #3d3c41; }
+.futels-marketing .lib-school ol { margin: 18px 0 22px; padding-left: 22px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; }
+.futels-marketing .lib-school .lib-btn { height: 46px; padding: 0 22px; font-size: 15px; }
+.futels-marketing .lib-school-warn { margin-top: 18px !important; padding: 14px 18px; border-radius: 16px; background: #fff3d6; color: #5a3f00 !important; font-size: 14.5px !important; }
+
+/* where it comes from */
+.futels-marketing .lib-about { max-width: 72ch; margin: 0 0 40px; }
+.futels-marketing .lib-about h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.futels-marketing .lib-about p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--lib-muted); }
+
+/* the reader */
+html.lib-reading { overflow: hidden; }
+.lib-reader { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #fbf8f2; color: #1d1b18; display: flex; flex-direction: column; }
+.lib-reader:not([open]) { display: none; }
+.lib-reader::backdrop { background: rgba(0, 0, 0, 0.5); }
+.lib-reader[open] { animation: lib-rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.lib-reader-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 22px; padding-top: max(10px, env(safe-area-inset-top)); border-bottom: 1px solid rgba(0, 0, 0, 0.08); background: rgba(251, 248, 242, 0.94); }
+.lib-reader-title { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-reader-size { display: inline-flex; gap: 4px; }
+.lib-reader-size button, .lib-reader-close { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #1d1b18; cursor: pointer; }
+.lib-reader-size button:hover, .lib-reader-close:hover { background: rgba(0, 0, 0, 0.06); }
+.lib-reader-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lib-reader button:focus-visible, .lib-reader a:focus-visible { outline: 2px solid #1d1b18; outline-offset: 2px; }
+.lib-reader-frame { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.lib-reader-frame iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+.lib-reader-frame .lib-reader-note { margin: 0; padding: 10px 22px max(10px, env(safe-area-inset-bottom)); }
+.lib-reader-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.lib-text { max-width: 40em; margin: 0 auto; padding: 36px 24px 64px; line-height: 1.85; font-family: "Tiro Bangla", "Noto Serif Bengali", "Kalpurush", serif; }
+.lib-text p { margin: 0 0 1em; white-space: pre-line; }
+.lib-chapters { margin-top: 1.5em; font-family: inherit; }
+.lib-chapters h2 { font-size: 1.15em; margin: 0 0 0.5em; }
+.lib-chapters ol { margin: 0; padding-left: 1.4em; display: grid; gap: 0.15em; }
+.lib-chapters button, .lib-turn button { padding: 0.3em 0; border: 0; background: none; font: inherit; color: #8a3324; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(138, 51, 36, 0.35); text-underline-offset: 4px; }
+.lib-turn { display: flex; justify-content: space-between; gap: 16px; margin: 2em 0 1em; padding-top: 1.2em; border-top: 1px solid rgba(0, 0, 0, 0.1); font-family: system-ui, sans-serif; font-size: 16px; }
+.lib-turn button { text-decoration: none; font-weight: 600; min-height: 44px; }
+.lib-reader-note { margin: 2em 0 0; font-family: system-ui, sans-serif; font-size: 13px !important; line-height: 1.5; color: #6b6a70; }
+.lib-reader-note a { color: #8a3324; }
+
+@media (max-width: 640px) {
+  .futels-marketing .lib-search { padding-left: 14px; }
+  .futels-marketing .lib-search svg { display: none; }
+  .futels-marketing .lib-search button { padding: 0 18px; }
+  .futels-marketing .lib-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .futels-marketing .lib-start, .futels-marketing .lib-school { padding: 22px 20px; border-radius: 24px; }
+  .futels-marketing .lib-row, .futels-marketing .lib-paper { padding: 16px 18px; }
+  .lib-text { padding: 26px 20px 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .lib *, .lib-reader { animation: none !important; transition: none !important; }
+}

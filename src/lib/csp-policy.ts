@@ -18,6 +18,11 @@ const googleScripts = "https://www.googletagmanager.com";
 const googleConnect = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
 const googleImages = "https://www.googletagmanager.com https://*.google-analytics.com";
 
+// Futels Library: book covers from Open Library (which sends some on to the Internet Archive's servers), and the
+// Internet Archive's book reader in a frame.
+const libraryImages = "https://covers.openlibrary.org https://archive.org https://*.archive.org";
+const libraryFrames = "https://archive.org";
+
 const common = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
@@ -36,18 +41,18 @@ export function contentSecurityPolicy(inlineScriptHashes?: string[]): string {
     return [
       "default-src 'self'",
       `script-src 'self' https://challenges.cloudflare.com ${googleScripts} ${inlineScriptHashes.join(" ")}`, // Cloudflare: the forms' Turnstile check
-      `img-src 'self' data: blob: ${googleImages}`,
+      `img-src 'self' data: blob: ${googleImages} ${libraryImages}`,
       `connect-src 'self' https://formspree.io ${googleConnect}`, // Formspree: the contact form's copy, sent from the browser
-      "frame-src https://challenges.cloudflare.com",
+      `frame-src https://challenges.cloudflare.com ${libraryFrames}`,
       ...common,
     ].join("; ");
   }
   return [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline' ${clerk} https://cdn.protect.clerk.com https://challenges.cloudflare.com ${googleScripts}${dev ? " 'unsafe-eval'" : ""}`,
-    `img-src 'self' data: blob: https://img.clerk.com ${googleImages}`,
+    `img-src 'self' data: blob: https://img.clerk.com ${googleImages} ${libraryImages}`,
     `connect-src 'self' ${clerk} https://clerk-telemetry.com https://*.protect.clerk.com https://*.protect.clerk.com:* https://formspree.io ${googleConnect}${dev ? " ws:" : ""}`,
-    "frame-src https://challenges.cloudflare.com",
+    `frame-src https://challenges.cloudflare.com ${libraryFrames}`,
     ...common,
   ].join("; ");
 }

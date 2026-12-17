@@ -7,7 +7,7 @@ const texts = (sections: DocSection[]) =>
   sections.flatMap((s) => [s.title, ...(s.text ?? []), ...(s.after ?? []), ...(s.steps ?? []), ...(s.list ?? []), ...(s.faq ?? []).flat()]);
 
 // Pages of this site that a guide may link to, besides those with a Bangla version.
-const OTHER_PAGES = ["/signup", "/login", "/futels-education", "/futels-ai", "/futels-agriculture"];
+const OTHER_PAGES = ["/signup", "/login", "/futels-education", "/futels-ai", "/futels-agriculture/app"];
 const guidePaths = DOC_GUIDES.map((guide) => `/docs/${guide.slug}`);
 
 describe("help guides", () => {

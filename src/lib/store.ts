@@ -89,7 +89,7 @@ export const STORE_APPS: StoreApp[] = [
     ],
     facts: { en: "ফসলবন্ধু · 56 MB · Android, or in your browser", bn: "ফসলবন্ধু · 56 MB · অ্যান্ড্রয়েডে, অথবা ব্রাউজারে" },
     get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: "/downloads/fosholbondhu.apk", download: true },
-    more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-agriculture" },
+    more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-agriculture/app" },
   },
   {
     slug: "futels-ai",

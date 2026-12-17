@@ -153,7 +153,7 @@ export const BUILT_IN_NEWS: BuiltInNewsPost[] = [
       "It is still a test version and it can be wrong. The app says so, and farmers should confirm a disease with a local agriculture officer before spending money on treatment.",
     ],
     topic: "Futels Agriculture",
-    link: { label: "Open ফসলবন্ধু", href: "/futels-agriculture" },
+    link: { label: "Open ফসলবন্ধু", href: "/futels-agriculture/app" },
   },
   {
     slug: "one-futels-account",
@@ -181,7 +181,7 @@ export const BUILT_IN_NEWS: BuiltInNewsPost[] = [
       "It is an early version. We are working with farmers to learn what helps most in the field.",
     ],
     topic: "Futels Agriculture",
-    link: { label: "Open ফসলবন্ধু", href: "/futels-agriculture" },
+    link: { label: "Open ফসলবন্ধু", href: "/futels-agriculture/app" },
   },
   {
     slug: "futels-ai-early-access",

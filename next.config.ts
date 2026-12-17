@@ -25,9 +25,9 @@ const contentSecurityPolicy = contentSecurityPolicyFor();
 // Futels Education and Futels AI are separate Next.js apps ("zones", see src/lib/zones.ts)
 // served at www.futels.com/futels-education and /futels-ai: their basePath is that path, and
 // these rewrites forward it, pages and assets alike, to their own deployments.
-// Futels Agriculture's farmer app is Flutter, built to static files in public/futels-agriculture
+// Futels Agriculture's farmer app is Flutter, built to static files in public/futels-agriculture/app
 // by futels-agriculture/app/tool/publish_web.sh. Files there are served as they are; the bare
-// path needs its index.html.
+// path needs its index.html. /futels-agriculture itself is the product page (src/app/futels-agriculture).
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -50,7 +50,7 @@ const nextConfig: NextConfig = {
       { source: "/futels-education/:path+", destination: `${EDUCATION_ORIGIN}/futels-education/:path+` },
       { source: "/futels-ai", destination: `${AI_ORIGIN}/futels-ai` },
       { source: "/futels-ai/:path+", destination: `${AI_ORIGIN}/futels-ai/:path+` },
-      { source: "/futels-agriculture", destination: "/futels-agriculture/index.html" },
+      { source: "/futels-agriculture/app", destination: "/futels-agriculture/app/index.html" },
     ];
   },
   async headers() {
@@ -59,12 +59,12 @@ const nextConfig: NextConfig = {
       // Everything except the other apps' paths gets the full policy (it replaces the
       // frame-ancestors-only one above; later rules win).
       {
-        source: "/((?!futels-agriculture|futels-education|futels-ai).*)",
+        source: "/((?!futels-agriculture/app|futels-education|futels-ai).*)",
         headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy }],
       },
       // The farmer app may ask for the phone's location (for the local weather forecast) on its
       // own pages only; everywhere else it stays off. Later rules override earlier ones.
-      ...["/futels-agriculture", "/futels-agriculture/:path*"].map((source) => ({
+      ...["/futels-agriculture/app", "/futels-agriculture/app/:path*"].map((source) => ({
         source,
         headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), browsing-topics=()" }],
       })),

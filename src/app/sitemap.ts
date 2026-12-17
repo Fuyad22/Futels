@@ -33,8 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/docs", lastModified: new Date(DOC_GUIDES.map((guide) => guide.updated).sort().at(-1) ?? "2026-12-08"), changeFrequency: "monthly", priority: 0.7 },
     ...DOC_GUIDES.map((guide) => ({ path: `/docs/${guide.slug}`, lastModified: new Date(guide.updated), changeFrequency: "monthly" as const, priority: 0.6 })),
     { path: "/work", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
-    // Futels Agriculture's web app is static files here; Education and AI have their own sitemaps.
-    { path: "/futels-agriculture", lastModified: new Date("2026-10-23"), changeFrequency: "monthly", priority: 0.7 },
+    // Futels Agriculture's product page (its web app at /futels-agriculture/app points here as canonical); Education and AI have their own sitemaps.
+    { path: "/futels-agriculture", lastModified: new Date("2026-12-17"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/trust", lastModified: bangla, changeFrequency: "monthly", priority: 0.6 },
     { path: "/privacy", lastModified: bangla, changeFrequency: "yearly", priority: 0.4 },
     { path: "/terms", lastModified: bangla, changeFrequency: "yearly", priority: 0.4 },

@@ -172,7 +172,7 @@ const internal = (u) => u.startsWith(ORIGIN) || u.startsWith("/");
 const pathOf = (u) => new URL(u, ORIGIN).pathname;
 // Other apps on futels.com are separate deployments (proxied); their pages are checked by their
 // own tests, so here they only need to answer.
-const OTHER_APP = /^\/(futels-education|futels-ai|futels-agriculture)(\/|$)/;
+const OTHER_APP = /^\/(futels-education|futels-ai|futels-agriculture\/app)(\/|$)/;
 // Parts that read data the local test server deliberately doesn't have (no database, no upload
 // secrets): they answer 404/503 there by design. Checked only against a real site (--base).
 const NEEDS_DATABASE = /\/api\/climate\/(air|push)(\?|$)/;

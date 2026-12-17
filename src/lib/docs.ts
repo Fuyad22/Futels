@@ -361,7 +361,7 @@ export const DOC_GUIDES: DocGuide[] = [
       en: "How to use ফসলবন্ধু (Futels Agriculture): open it in a browser or install it on Android, set your location for weather, use the rice disease guide and the leaf photo check, and keep a crop price notebook.",
       bn: "ফসলবন্ধু (Futels Agriculture) ব্যবহারের নিয়ম: ব্রাউজারে খোলা বা অ্যান্ড্রয়েডে ইনস্টল, আবহাওয়ার জন্য জায়গা ঠিক করা, ধানের রোগের গাইড আর পাতার ছবি দেখে রোগ চেনা, আর ফসলের দামের খাতা।",
     },
-    open: { label: { en: "Open ফসলবন্ধু", bn: "ফসলবন্ধু খুলুন" }, href: "/futels-agriculture" },
+    open: { label: { en: "Open ফসলবন্ধু", bn: "ফসলবন্ধু খুলুন" }, href: "/futels-agriculture/app" },
     updated: "2026-12-08",
     en: [
       {
@@ -373,7 +373,7 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "Open it",
         list: [
-          "In any browser: open [ফসলবন্ধু](/futels-agriculture). Nothing to install and no account.",
+          "In any browser: open [ফসলবন্ধু](/futels-agriculture/app). Nothing to install and no account.",
           "On Android: download the app from the [Futels Store](/store) (you need a free Futels account to download it), then install it as described in [Start here](/docs/getting-started).",
         ],
       },
@@ -429,7 +429,7 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "কীভাবে খুলবেন",
         list: [
-          "যেকোনো ব্রাউজারে: [ফসলবন্ধু](/futels-agriculture) খুলুন। কিছু ইনস্টল করতে হয় না, অ্যাকাউন্টও লাগে না।",
+          "যেকোনো ব্রাউজারে: [ফসলবন্ধু](/futels-agriculture/app) খুলুন। কিছু ইনস্টল করতে হয় না, অ্যাকাউন্টও লাগে না।",
           "অ্যান্ড্রয়েডে: [Futels স্টোর](/store) থেকে অ্যাপ নামান (নামাতে ফ্রি Futels অ্যাকাউন্ট লাগে), তারপর [শুরু এখান থেকে](/docs/getting-started) গাইডে লেখা নিয়মে ইনস্টল করুন।",
         ],
       },

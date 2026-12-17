@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getMarketPrices, lastProblem } from "@/lib/krishi/market-prices";
 
 // Futels Agriculture's "আজকের বাজারদর": the Department of Agricultural Marketing's daily Dhaka retail and wholesale
-// prices (lib/krishi/market-prices.ts), for the farmer app at /futels-agriculture and its Android build. One answer
+// prices (lib/krishi/market-prices.ts), for the farmer app at /futels-agriculture/app and its Android build. One answer
 // for everyone with no parameters, so Vercel's CDN keeps one copy: 3 hours, and served for a day longer while a fresh
 // one is fetched. A failure is never cached, so the app keeps showing the copy it saved, with that copy's date.
 //

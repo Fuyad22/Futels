@@ -67,10 +67,10 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 export const config = {
   matcher: [
     // Everything except Next internals, static files and the other apps served
-    // under futels.com (/futels-education, /futels-ai, /futels-agriculture),
+    // under futels.com (/futels-education, /futels-ai, the farmer app at /futels-agriculture/app),
     // which run their own Clerk middleware or have no accounts. App files under /downloads DO run it: they
     // need a login (see src/app/downloads). /updates is for the apps' own Update button and needs none.
-    "/((?!_next|updates/|futels-education|futels-ai|futels-agriculture|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/((?!_next|updates/|futels-education|futels-ai|futels-agriculture/app|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     "/(api|trpc)(.*)",
     // Segment prefetches for the other apps only (see above). Written out in full: Next reads
     // this config at build time and won't follow a shared constant.

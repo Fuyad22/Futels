@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/site-footer";
 import { GuideLink } from "@/components/guide-link";
+import { ScrollFrames } from "@/components/scroll-frames";
 import { SiteNav } from "@/components/site-nav";
 import { SHIELD_APK } from "@/lib/shield";
 import type { Lang } from "@/lib/i18n";
@@ -14,6 +15,13 @@ const FEATURE_ICONS = [
   <><rect x="6.5" y="3" width="11" height="18" rx="2.5" /><path d="M10.5 18h3M9.5 10.5l1.8 1.8 3.2-3.3" /></>,
   <><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5" /></>,
 ];
+
+/** The glass shield scene (rendered in Blender): wide frames for computers, portrait crops for phones. */
+const SHIELD_FRAMES = {
+  desktop: { path: "/media/shield-scroll/d", count: 120, width: 1440, height: 900 },
+  phone: { path: "/media/shield-scroll/p", count: 60, width: 800, height: 1000 },
+};
+const SHIELD_CUTOFFS = [0, 0.26, 0.76];
 
 /** Futels Shield: what the Android app does and where to get it, in Bangla (/futels-shield) or English (/en/futels-shield). */
 export function FutelsShieldPage({ lang }: { lang: Lang }) {
@@ -75,6 +83,29 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
               <figcaption>{bn ? "আসল অ্যাপের স্ক্রিন, নমুনা মেসেজ দিয়ে" : "A real app screen, with a sample message"}</figcaption>
             </figure>
           </header>
+
+          {/* Scroll scene: scams fly in from every side and break on the glass shield, then the tick lights up. */}
+          <ScrollFrames
+            id="shield-story"
+            label={bn ? "Futels Shield কীভাবে রক্ষা করে, ছোট অ্যানিমেশনে" : "How Futels Shield protects you, as a short animation"}
+            desktop={SHIELD_FRAMES.desktop}
+            phone={SHIELD_FRAMES.phone}
+            cutoffs={SHIELD_CUTOFFS}
+            beats={
+              bn
+                ? [
+                    { title: "প্রতারণা আসে চারদিক থেকে।", text: "ভুয়া বিকাশ-নগদ লিংক, পিন বা ওটিপি চাওয়া মেসেজ, অচেনা নম্বরের কল।" },
+                    { title: "Shield চিনিয়ে দেয়, আটকে দেয়।", text: "মেসেজ বা লিংক দিলেই বলে দেয় নিরাপদ নাকি বিপজ্জনক। ব্লক করা নম্বরের কল বাজার আগেই কেটে যায়।" },
+                    { title: "সব থাকে আপনার ফোনেই।", text: "অ্যাপের ইন্টারনেট অনুমতিই নেই। অ্যাকাউন্ট লাগে না, বিজ্ঞাপন নেই, টাকাও লাগে না।" },
+                  ]
+                : [
+                    { title: "Scams come from every side.", text: "Fake bKash and Nagad links, messages asking for your PIN or OTP, calls from unknown numbers." },
+                    { title: "Shield spots them and stops them.", text: "Give it a message or link and it tells you if it is safe or dangerous. Calls from numbers you block end before they ring." },
+                    { title: "Everything stays on your phone.", text: "The app has no internet permission. No account, no ads, and it is free." },
+                  ]
+            }
+            cta={{ label: bn ? "অ্যাপ নামান" : "Get the app", href: "#shield-get" }}
+          />
 
           {/* Four features, two by two, each with its own icon (a row of three left the fourth alone). */}
           <div className="work-grid shield-features">

@@ -1,7 +1,12 @@
-# Futels LM
+# Qavor
 
 A Bangla/English language model for Futels AI, **built and trained from scratch**: our own tokenizer,
 our own transformer code, random starting weights. No other company's model is used or downloaded.
+
+**The name:** Qavor (said "KAH-vor") is a made-up word, chosen to be unique worldwide; it was
+called Futels LM before. Public names, by size: **Qavor Mini** (`small-110m`), **Qavor**
+(`base-1b`) and **Qavor Chat** (a chat fine-tune that powers Futels AI), shown as "Qavor by Futels".
+The name has not been checked as a trademark yet.
 
 > **Where this stands:** the full pipeline works and is tested. The only model trained so far is a
 > 4-million-parameter demo, trained for 4 minutes on a laptop-class CPU using the text of our own
@@ -13,16 +18,16 @@ our own transformer code, random starting weights. No other company's model is u
 
 | Path | What it is |
 | --- | --- |
-| `futels_lm/model.py` | The transformer: decoder-only, RMSNorm, rotary positions (RoPE), SwiGLU, tied embeddings, KV cache for fast generation |
-| `futels_lm/tokenizer.py` | Byte-level BPE tokenizer trained on our text. Keeps Bangla vowel signs and conjuncts inside words; NFC-normalised |
-| `futels_lm/data.py` | Token files (memory-mapped) and batches |
-| `futels_lm/checkpoint.py` | Save and load a model folder (`ckpt.pt` + `tokenizer.json`) |
+| `qavor/model.py` | The transformer: decoder-only, RMSNorm, rotary positions (RoPE), SwiGLU, tied embeddings, KV cache for fast generation |
+| `qavor/tokenizer.py` | Byte-level BPE tokenizer trained on our text. Keeps Bangla vowel signs and conjuncts inside words; NFC-normalised |
+| `qavor/data.py` | Token files (memory-mapped) and batches |
+| `qavor/checkpoint.py` | Save and load a model folder (`ckpt.pt` + `tokenizer.json`) |
 | `scripts/download_wikipedia.py` | Downloads Bangla (and other) Wikipedia as training text, checksum-checked, with its licence recorded |
 | `scripts/extract_site_text.py` | Collects the Bangla and English sentences on futels.com (from `../src`) as a demo corpus |
 | `scripts/prepare.py` | Text → tokenizer + token files (`pretrain`), or chat examples → token files (`chat`) |
 | `scripts/train.py` | Training: pretraining or chat fine-tuning, cosine learning rate, gradient accumulation, bf16 on GPU, resume, held-out evaluation, keeps the best checkpoint |
 | `scripts/generate.py` | Continue text, or chat |
-| `futels_lm/chat.py` | Builds the chat prompt (drops the oldest turns when a conversation is too long) and generates a reply; shared by `generate.py` and `serve.py` |
+| `qavor/chat.py` | Builds the chat prompt (drops the oldest turns when a conversation is too long) and generates a reply; shared by `generate.py` and `serve.py` |
 | `scripts/serve.py` | HTTP API for a trained model (`POST /v1/chat`), with an optional API key and request limits |
 | `Dockerfile` | Packages `serve.py` for a CPU server; the model folder is mounted at `/model` (**not yet built**: no Docker daemon here) |
 | `data/eval/futels-eval.jsonl` | Test set: 100 Futels AI tasks (50 Bangla, 50 English), each with a reference answer and automatic checks |
@@ -43,7 +48,7 @@ the Next.js build. Its data, token files and trained models (`data/raw`, `data/c
 Python 3.10 or newer.
 
 ```bash
-cd futels-lm
+cd qavor
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python tests/test_model.py
@@ -124,7 +129,7 @@ requirements, downloads Wikipedia, builds the token files, trains `configs/small
 writes samples and packs the result into `out/small-110m-wiki-best.tar.gz`.
 
 ```bash
-git clone https://github.com/Fuyad22/Futels.git && cd Futels/futels-lm
+git clone https://github.com/Fuyad22/Futels.git && cd Futels/qavor
 tmux new -s train        # training keeps going if your SSH connection drops
 bash scripts/gpu_run.sh 2>&1 | tee run.log
 ```
@@ -248,12 +253,12 @@ Both are far too small to be useful; this is the starting line the GPU model sho
 ### Serve the model (API for the Futels AI app)
 
 ```bash
-export FUTELS_LM_API_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(32))")
+export QAVOR_API_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(32))")
 python scripts/serve.py --model out/small-110m-wiki-chat/best --host 0.0.0.0 --port 8000
 ```
 
 ```bash
-curl -s localhost:8000/v1/chat -H "Authorization: Bearer $FUTELS_LM_API_KEY" \
+curl -s localhost:8000/v1/chat -H "Authorization: Bearer $QAVOR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"messages": [{"role": "user", "content": "কালকের মিটিংয়ের জন্য একটা কাজের তালিকা বানাও"}], "max_tokens": 200}'
 # {"reply": "...", "tokens": 57, "model": "small-110m-wiki-chat"}
@@ -263,7 +268,7 @@ curl -s localhost:8000/v1/chat -H "Authorization: Bearer $FUTELS_LM_API_KEY" \
 - `POST /v1/chat` takes `messages` (the whole conversation; an optional `system` message first, the
   last message from the `user`), and optionally `max_tokens` (1–512, default 200), `temperature`
   (0–2, default 0.7) and `top_p` (0.05–1, default 0.95).
-- **Key:** with `FUTELS_LM_API_KEY` set, every chat request needs `Authorization: Bearer <key>`.
+- **Key:** with `QAVOR_API_KEY` set, every chat request needs `Authorization: Bearer <key>`.
   The server warns if it listens beyond localhost without one. Call it from the Futels AI app's
   server, never from the browser, so the key stays secret.
 - **Limits:** 64 KB per request, 50 messages, 8,000 characters per message. Long conversations are
@@ -274,8 +279,8 @@ curl -s localhost:8000/v1/chat -H "Authorization: Bearer $FUTELS_LM_API_KEY" \
 Docker (the model is mounted, not built in):
 
 ```bash
-docker build -t futels-lm .
-docker run -p 8000:8000 -e FUTELS_LM_API_KEY=... -v $PWD/out/small-110m-wiki-chat/best:/model:ro futels-lm
+docker build -t qavor .
+docker run -p 8000:8000 -e QAVOR_API_KEY=... -v $PWD/out/small-110m-wiki-chat/best:/model:ro qavor
 ```
 
 Checked here against the 23M CPU model: health, missing and wrong key (401), Bangla and multi-turn

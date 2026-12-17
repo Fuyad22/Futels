@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from futels_lm.chat import fit_prompt  # noqa: E402
-from futels_lm.tokenizer import train_tokenizer  # noqa: E402
+from qavor.chat import fit_prompt  # noqa: E402
+from qavor.tokenizer import train_tokenizer  # noqa: E402
 from serve import BadRequest, parse_chat_request  # noqa: E402
 
 

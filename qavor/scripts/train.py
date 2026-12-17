@@ -1,4 +1,4 @@
-"""Train Futels LM: pretraining on plain text, or chat fine-tuning (SFT) on prepared chat data.
+"""Train Qavor: pretraining on plain text, or chat fine-tuning (SFT) on prepared chat data.
 
   python scripts/train.py --config configs/tiny-cpu.json --data data/tokens/pretrain --out out/tiny
   python scripts/train.py --config configs/tiny-cpu-sft.json --data data/tokens/chat \
@@ -23,9 +23,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from futels_lm import checkpoint  # noqa: E402
-from futels_lm.data import TokenData  # noqa: E402
-from futels_lm.model import FutelsLM, ModelConfig  # noqa: E402
+from qavor import checkpoint  # noqa: E402
+from qavor.data import TokenData  # noqa: E402
+from qavor.model import Qavor, ModelConfig  # noqa: E402
 
 TRAIN_DEFAULTS = {
     "batch_size": 16,  # sequences per micro-batch
@@ -121,7 +121,7 @@ def main() -> None:
         print(f"fine-tuning from {args.init} (step {init_state['step']})")
         tokenizer_path = Path(args.init) / "tokenizer.json"
     else:
-        model = FutelsLM(ModelConfig(**raw["model"])).to(device)
+        model = Qavor(ModelConfig(**raw["model"])).to(device)
 
     data = TokenData(data_dir, model.cfg.context_length, device)
     if data.meta["vocab_size"] > model.cfg.vocab_size:
@@ -148,8 +148,8 @@ def main() -> None:
     gen = torch.Generator().manual_seed(train_cfg["seed"] + start_step)
     prompts = []
     if args.prompts:
-        from futels_lm.tokenizer import FutelsTokenizer, normalize
-        sample_tok = FutelsTokenizer(tokenizer_path)
+        from qavor.tokenizer import QavorTokenizer, normalize
+        sample_tok = QavorTokenizer(tokenizer_path)
         prompts = [normalize(p.strip()) for p in Path(args.prompts).read_text(encoding="utf-8").splitlines()
                    if p.strip() and not p.startswith("#")]
 

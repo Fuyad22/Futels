@@ -18,9 +18,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from futels_lm import checkpoint  # noqa: E402
-from futels_lm.chat import reply as chat_reply  # noqa: E402
-from futels_lm.tokenizer import normalize  # noqa: E402
+from qavor import checkpoint  # noqa: E402
+from qavor.chat import reply as chat_reply  # noqa: E402
+from qavor.tokenizer import normalize  # noqa: E402
 
 
 def main() -> None:

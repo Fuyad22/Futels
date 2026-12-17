@@ -51,7 +51,7 @@ def _new_tokenizer() -> Tokenizer:
     return tok
 
 
-def train_tokenizer(texts: Iterable[str], vocab_size: int, out_path: str | Path) -> "FutelsTokenizer":
+def train_tokenizer(texts: Iterable[str], vocab_size: int, out_path: str | Path) -> "QavorTokenizer":
     tok = _new_tokenizer()
     trainer = trainers.BpeTrainer(
         vocab_size=vocab_size,
@@ -63,10 +63,10 @@ def train_tokenizer(texts: Iterable[str], vocab_size: int, out_path: str | Path)
     tok.train_from_iterator(texts, trainer=trainer)
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     tok.save(str(out_path))
-    return FutelsTokenizer(out_path)
+    return QavorTokenizer(out_path)
 
 
-class FutelsTokenizer:
+class QavorTokenizer:
     def __init__(self, path: str | Path) -> None:
         self.tok = Tokenizer.from_file(str(path))
         # Text that merely looks like "<|end|>" (e.g. typed by a user) is encoded as ordinary text;

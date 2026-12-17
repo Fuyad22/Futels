@@ -99,8 +99,8 @@ def cmd_check(args) -> None:
           f"{sum(1 for *_, r in rows if r.get('reviewed'))} reviewed, "
           f"{sum(1 for *_, r in rows if len(r.get('messages', [])) > 2)} with more than one turn")
     if args.tokenizer:
-        from futels_lm.tokenizer import FutelsTokenizer
-        tok = FutelsTokenizer(args.tokenizer)
+        from qavor.tokenizer import QavorTokenizer
+        tok = QavorTokenizer(args.tokenizer)
         lens = sorted(len(tok.chat_ids(r["messages"])[0]) for *_, r in rows)
         print(f"tokens per conversation: median {lens[len(lens) // 2]}, longest {lens[-1]}, "
               f"total {sum(lens):,} ({sum(1 for x in lens if x > args.context)} longer than {args.context})")

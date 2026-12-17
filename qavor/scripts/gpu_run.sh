@@ -3,7 +3,7 @@
 # and write samples. Safe to run again: finished steps are skipped and training resumes from its
 # last checkpoint (saved every 100 steps).
 #
-#   git clone https://github.com/Fuyad22/Futels.git && cd Futels/futels-lm
+#   git clone https://github.com/Fuyad22/Futels.git && cd Futels/qavor
 #   tmux new -s train            # so training survives a dropped SSH connection
 #   bash scripts/gpu_run.sh 2>&1 | tee run.log
 #

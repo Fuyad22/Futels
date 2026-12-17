@@ -7,11 +7,11 @@ from pathlib import Path
 
 import torch
 
-from .model import FutelsLM, ModelConfig
-from .tokenizer import FutelsTokenizer
+from .model import Qavor, ModelConfig
+from .tokenizer import QavorTokenizer
 
 
-def save(out_dir: Path, model: FutelsLM, optimizer, step: int, train_cfg: dict, tokenizer_path: Path, extra=None):
+def save(out_dir: Path, model: Qavor, optimizer, step: int, train_cfg: dict, tokenizer_path: Path, extra=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     state = {
         "model_config": model.cfg.to_dict(),
@@ -32,8 +32,8 @@ def load(model_dir: str | Path, device: str = "cpu"):
     """Returns (model, tokenizer, raw checkpoint dict)."""
     model_dir = Path(model_dir)
     state = torch.load(model_dir / "ckpt.pt", map_location=device, weights_only=False)
-    model = FutelsLM(ModelConfig(**state["model_config"]))
+    model = Qavor(ModelConfig(**state["model_config"]))
     model.load_state_dict(state["model"])
     model.to(device)
-    tok = FutelsTokenizer(model_dir / "tokenizer.json")
+    tok = QavorTokenizer(model_dir / "tokenizer.json")
     return model, tok, state

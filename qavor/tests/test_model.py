@@ -10,9 +10,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from futels_lm import checkpoint  # noqa: E402
-from futels_lm.model import FutelsLM, ModelConfig  # noqa: E402
-from futels_lm.tokenizer import train_tokenizer  # noqa: E402
+from qavor import checkpoint  # noqa: E402
+from qavor.model import Qavor, ModelConfig  # noqa: E402
+from qavor.tokenizer import train_tokenizer  # noqa: E402
 
 SMALL = dict(vocab_size=300, context_length=32, n_layers=2, n_heads=2, d_model=32)
 
@@ -26,9 +26,9 @@ BANGLA = [
 ]
 
 
-def make_model(seed: int = 0, **over) -> FutelsLM:
+def make_model(seed: int = 0, **over) -> Qavor:
     torch.manual_seed(seed)
-    return FutelsLM(ModelConfig(**{**SMALL, **over})).eval()
+    return Qavor(ModelConfig(**{**SMALL, **over})).eval()
 
 
 def test_causal_mask():

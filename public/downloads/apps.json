@@ -1,6 +1,25 @@
 {
   "schema": 1,
   "apps": {
+    "com.futels.climate": {
+      "name": "Futels Climate",
+      "versionName": "0.1.0",
+      "minSdk": 24,
+      "page": "/futels-climate",
+      "notes": {
+        "en": "First release: home screen widgets with your district’s weather, air quality and warnings, in Bangla or English.",
+        "bn": "প্রথম সংস্করণ: হোম স্ক্রিনের উইজেটে আপনার জেলার আবহাওয়া, বাতাসের মান আর সতর্কতা, বাংলা বা ইংরেজিতে।"
+      },
+      "apks": [
+        {
+          "file": "/updates/futels-climate.apk",
+          "versionCode": 1,
+          "size": 417336,
+          "sha256": "5c686141d1e87065e5ec66b6c371195cb144ad79a0dccf3e2e7e98c6f4c98987",
+          "abis": []
+        }
+      ]
+    },
     "com.futels.education": {
       "name": "Futels Education",
       "versionName": "0.1.0",

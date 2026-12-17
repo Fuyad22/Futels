@@ -29,7 +29,7 @@ export type StoreApp = {
   trial?: Bilingual;
   /** Still being built and tested: shown as "Early access". */
   early: boolean;
-  icon: "shield" | "leaf" | "sparkle" | "cap" | "lock";
+  icon: "shield" | "leaf" | "sparkle" | "cap" | "lock" | "cloud";
   tone: "ink" | "sage" | "brass" | "soft";
   tagline: Bilingual;
   /** Two or three short points. */
@@ -41,6 +41,9 @@ export type StoreApp = {
   /** An optional second link. */
   more?: { label: Bilingual; href: string };
 };
+
+/** The Futels Climate widget app (apk/futels-climate.apk). Keep in step with the file and scripts/app-releases.json. */
+export const CLIMATE_APK = { file: "/updates/futels-climate.apk", version: "0.1.0", size: "0.4 MB", sizeBn: "০.৪ MB" };
 
 export const STORE_APPS: StoreApp[] = [
   {
@@ -107,6 +110,30 @@ export const STORE_APPS: StoreApp[] = [
     ],
     facts: { en: "Runs in your browser, nothing to install", bn: "ব্রাউজারেই চলে, কিছু ইনস্টল করতে হয় না" },
     get: { label: { en: "Open Futels AI", bn: "Futels AI খুলুন" }, href: "/futels-ai" },
+  },
+  {
+    slug: "futels-climate",
+    name: "Futels Climate",
+    platforms: ["android", "web"],
+    priceBdt: 0,
+    early: true,
+    icon: "cloud",
+    tone: "soft",
+    tagline: {
+      en: "Your district’s weather, air quality and warnings, right on your phone’s home screen.",
+      bn: "আপনার জেলার আবহাওয়া, বাতাসের মান আর সতর্কতা, সরাসরি ফোনের হোম স্ক্রিনে।",
+    },
+    points: [
+      { en: "A home screen widget, in Bangla or English", bn: "হোম স্ক্রিনে উইজেট, বাংলা বা ইংরেজিতে" },
+      { en: "Warnings for heat, cold nights, heavy rain and bad air", bn: "তীব্র গরম, ঠান্ডা রাত, ভারী বৃষ্টি আর খারাপ বাতাসের সতর্কতা" },
+      { en: "No account and no location needed", bn: "অ্যাকাউন্ট বা লোকেশন লাগে না" },
+    ],
+    facts: {
+      en: `Version ${CLIMATE_APK.version} · ${CLIMATE_APK.size} · Android 7 or newer`,
+      bn: `সংস্করণ ${CLIMATE_APK.version} · ${CLIMATE_APK.sizeBn} · অ্যান্ড্রয়েড ৭ বা নতুন`,
+    },
+    get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: CLIMATE_APK.file, download: true },
+    more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-climate" },
   },
   {
     slug: "futels-education",

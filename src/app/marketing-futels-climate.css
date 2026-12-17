@@ -317,3 +317,6 @@
   .futels-marketing .clim-month-label { font-size: 15px; }
   .futels-marketing .clim-axis { font-size: 14px; }
 }
+
+/* Under the hero's Android button. */
+.futels-marketing .clim-app-note { flex-basis: 100%; max-width: 520px; margin: 2px 0 0; color: var(--clim-muted, #6b6a70); font-size: 14px; line-height: 1.55; }

@@ -4,6 +4,7 @@ import { ProductHero } from "@/components/product-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { CLIMATE_COPY } from "@/lib/climate/copy";
+import { CLIMATE_APK } from "@/lib/store";
 import type { Lang } from "@/lib/i18n";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-climate.css";
@@ -24,7 +25,10 @@ export function FutelsClimatePage({ lang }: { lang: Lang }) {
             chip={copy.chip} chipClass="chip-in-development"
             title={copy.title}
             intro={copy.intro}
-          />
+          >
+            <a className="pill pill-dark pill-lg" href={CLIMATE_APK.file} download>{copy.app} (APK)</a>
+            <p className="clim-app-note">{copy.appNote.replace("{size}", lang === "bn" ? CLIMATE_APK.sizeBn : CLIMATE_APK.size)}</p>
+          </ProductHero>
 
           <ClimateDashboard lang={lang} copy={copy} />
 

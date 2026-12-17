@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 /** One set of pre-rendered frames: `${path}/0001.webp` … `${path}/${count}.webp`. */
 export type FrameSet = { path: string; count: number; width: number; height: number };
@@ -24,6 +24,8 @@ export function ScrollFrames({
   beats,
   cutoffs,
   cta,
+  intro,
+  className,
 }: {
   id: string;
   /** Accessible name for the scene (the canvas itself is decorative). */
@@ -34,6 +36,9 @@ export function ScrollFrames({
   /** Scroll progress (0–1) at which each beat starts; the first is 0. */
   cutoffs: number[];
   cta?: { label: string; href: string };
+  /** Optional first beat with its own content (e.g. the page's title when the scene is the page top). */
+  intro?: ReactNode;
+  className?: string;
 }) {
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -203,19 +208,24 @@ export function ScrollFrames({
   }, [desktop, phone, cutoffs]);
 
   return (
-    <section ref={rootRef} className="sx" aria-label={label} id={id}>
+    <section ref={rootRef} className={className ? `sx ${className}` : "sx"} aria-label={label} id={id}>
       <div className="sx-stage">
         <div className="sx-media" aria-hidden="true">
           <picture>
             <source media={PHONE} srcSet={frameUrl(phone, 0)} width={phone.width} height={phone.height} />
-            <img ref={posterRef} className="sx-poster" src={frameUrl(desktop, 0)} alt="" width={desktop.width} height={desktop.height} />
+            <img ref={posterRef} className="sx-poster" src={frameUrl(desktop, 0)} alt="" width={desktop.width} height={desktop.height} fetchPriority={intro ? "high" : undefined} />
           </picture>
           <canvas ref={canvasRef} className="sx-canvas" />
         </div>
         <div className="sx-copy wrap">
           <div className="sx-beats">
+            {intro ? (
+              <div className="sx-beat sx-intro" data-beat={0} data-on="">
+                {intro}
+              </div>
+            ) : null}
             {beats.map((b, i) => (
-              <div key={b.title} className="sx-beat" data-beat={i} data-on={i === 0 ? "" : undefined}>
+              <div key={b.title} className="sx-beat" data-beat={i + (intro ? 1 : 0)} data-on={i === 0 && !intro ? "" : undefined}>
                 <h2 className="sx-title">{b.title}</h2>
                 <p className="sx-text">{b.text}</p>
                 {cta && i === beats.length - 1 ? (

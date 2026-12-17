@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import "@/app/marketing-scroll-frames.css";
 
 /** One set of pre-rendered frames: `${path}/0001.webp` … `${path}/${count}.webp`. */
 export type FrameSet = { path: string; count: number; width: number; height: number };
-export type ScrollBeat = { title: string; text: string };
+export type ScrollBeat = { title: string; text: string; icon?: string };
 
 const frameUrl = (set: FrameSet, i: number) => `${set.path}/${String(i + 1).padStart(4, "0")}.webp`;
 const PHONE = "(max-width: 760px)";
@@ -226,6 +227,8 @@ export function ScrollFrames({
             ) : null}
             {beats.map((b, i) => (
               <div key={b.title} className="sx-beat" data-beat={i + (intro ? 1 : 0)} data-on={i === 0 && !intro ? "" : undefined}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG (the product's app icon) */}
+                {b.icon ? <img className="sx-beat-icon" src={b.icon} alt="" width={52} height={52} loading="lazy" /> : null}
                 <h2 className="sx-title">{b.title}</h2>
                 <p className="sx-text">{b.text}</p>
                 {cta && i === beats.length - 1 ? (

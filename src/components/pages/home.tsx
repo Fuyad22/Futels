@@ -7,6 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { Particles } from "@/components/particles";
+import { ScrollFrames } from "@/components/scroll-frames";
 import { PaymentCard } from "@/components/payment-card";
 import { RiceLeaf } from "@/components/rice-leaf";
 import { ArrowRightIcon, CapIcon, CardIcon, CheckIcon, CodeIcon, LeafIcon, ShieldIcon, SparkleIcon } from "@/components/icons";
@@ -22,6 +23,14 @@ const order = (n: number) => ({ "--d": n }) as CSSProperties;
 
 // The home page leads with the two main products, each shown with its app icon.
 const MAIN_PRODUCTS = [{ key: "ai" }, { key: "education" }] as const;
+/** The hero scene: wide frames for computers, portrait crops for phones; the products in the order the tile shows them. */
+const HOME_FRAMES = {
+  desktop: { path: "/media/home-scroll/d", count: 210, width: 1920, height: 1200 },
+  phone: { path: "/media/home-scroll/p", count: 105, width: 936, height: 1080 },
+};
+const HOME_SCENE_PRODUCTS = ["ai", "agriculture", "education", "finance", "web", "security", "climate"] as const;
+/** Each product's line appears as its symbol swaps in, edge-on (frame 28 + 22 per product, of 210); the closing line at frame 182. */
+const HOME_CUTOFFS = [0, ...HOME_SCENE_PRODUCTS.map((_, i) => (27 + 22 * i) / 209), 181 / 209];
 const productLine = (key: Product["key"]) => PRODUCT_LINES.find((product) => product.key === key)!;
 
 /** "Futels Education" as on the sub-brand's own logo: Futels in ink, the product name in grey. */
@@ -87,40 +96,45 @@ export function HomePage({ lang }: { lang: Lang }) {
       <SiteNav lang={lang} />
 
       <main id="top">
-        {/* hero */}
-        <section className="band band-light hero-sec">
-          <Particles />
-          <div className="wrap hero-center">
-            <p className="hero-chip">
-              <span className="live-dot" aria-hidden="true" />
-              <span className="chip-studio">{t("Software company")}</span>
-              <span className="chip-sep" aria-hidden="true" />
-              {t("Made in Bangladesh")}
-            </p>
-            <h1 className="hero-title">
-              {/* In English one word is set apart (italic serif in a soft pill). Bangla has no real italic, so its headline stays plain. */}
-              {bn ? (
-                <>
-                  <span className="line"><span>দৈনন্দিন কাজের</span></span>{" "}
-                  <span className="line"><span>জন্য সফটওয়্যার।</span></span>
-                </>
-              ) : (
-                <>
-                  <span className="line"><span>Software for</span></span>{" "}
-                  <span className="line"><span><em className="hero-accent">everyday</em> work.</span></span>
-                </>
-              )}
-            </h1>
-            <p className="hero-sub">{t("Ready-to-use software for schools, farms and businesses, and AI that understands Bangla, trained for your work.")}</p>
-            <div className="hero-ctas">
-              <a className="pill pill-dark pill-lg" href="#tools" data-magnetic>
-                {t("See our products")}
-                <ArrowRightIcon />
-              </a>
-              <a className="pill pill-soft pill-lg" href={to("/contact")} data-magnetic>{t("Contact us")}</a>
-            </div>
-          </div>
-        </section>
+        {/* hero: the 3D scene. A glass tile turns through the Futels mark and seven products as you scroll, then
+            settles into a cluster of all seven (Blender frames, brand/home-3d). "See our products" skips past it. */}
+        <ScrollFrames
+          id="hero"
+          className="sx-top sx-home"
+          label={bn ? "Futels-এর প্রোডাক্টগুলো, ছোট অ্যানিমেশনে" : "Futels products, as a short animation"}
+          desktop={HOME_FRAMES.desktop}
+          phone={HOME_FRAMES.phone}
+          cutoffs={HOME_CUTOFFS}
+          intro={
+            <>
+              <p className="hero-chip">
+                <span className="live-dot" aria-hidden="true" />
+                <span className="chip-studio">{t("Software company")}</span>
+                <span className="chip-sep" aria-hidden="true" />
+                {t("Made in Bangladesh")}
+              </p>
+              <h1 className="sx-title sx-h1">{t("Software for everyday work.")}</h1>
+              <p className="sx-text">{t("Ready-to-use software for schools, farms and businesses, and AI that understands Bangla, trained for your work.")}</p>
+              <div className="hero-ctas">
+                <a className="pill pill-dark pill-lg" href="#tools" data-magnetic>
+                  {t("See our products")}
+                  <ArrowRightIcon />
+                </a>
+                <a className="pill pill-soft pill-lg" href={to("/contact")} data-magnetic>{t("Contact us")}</a>
+              </div>
+            </>
+          }
+          beats={[
+            ...HOME_SCENE_PRODUCTS.map((key) => {
+              const product = productLine(key);
+              return { title: product.name, text: t(product.description), icon: `/icons/products/futels-${key}.svg` };
+            }),
+            bn
+              ? { title: "সব তৈরি বাংলাদেশে, আপনার কাজের জন্য।", text: "নিচে প্রতিটা প্রোডাক্টের বিস্তারিত দেখুন।" }
+              : { title: "All made in Bangladesh, for your work.", text: "See each product in detail below." },
+          ]}
+          cta={{ label: t("See our products"), href: "#tools" }}
+        />
 
         {/* what Futels does */}
         <section className="band band-light intro-sec" aria-label={t("What Futels does")}>

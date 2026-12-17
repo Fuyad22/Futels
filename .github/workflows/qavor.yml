@@ -1,0 +1,57 @@
+# Qavor (the language model in qavor/): on every change to it, unit tests, the whole pipeline end to
+# end on a tiny CPU model (corpus, tokenizer, pretrain, chat fine-tune, test set, run report, API),
+# and the serving image built and called. A red ✗ means something in the model code broke.
+name: Qavor model
+
+on:
+  push:
+    branches: [main]
+    paths: ["qavor/**", ".github/workflows/qavor.yml"]
+  pull_request:
+    paths: ["qavor/**", ".github/workflows/qavor.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qavor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: qavor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            qavor/requirements.lock
+            qavor/requirements-dev.txt
+
+      - name: Set up (tested versions, CPU PyTorch)
+        run: make setup TORCH_INDEX=https://download.pytorch.org/whl/cpu
+      - name: Unit tests
+        run: make test
+      - name: Pipeline end to end (tiny CPU model)
+        run: make smoke
+
+      - name: Serving image
+        run: |
+          docker build -t qavor .
+          docker run -d --name qavor -p 8000:8000 -e QAVOR_API_KEY=ci-key \
+            -v "$PWD/out/smoke/chat/best:/model:ro" qavor
+          for _ in $(seq 60); do curl -fs localhost:8000/health && break; sleep 2; done
+          echo
+          curl -fsS -X POST localhost:8000/v1/chat -H "Authorization: Bearer ci-key" \
+            -H "Content-Type: application/json" \
+            -d '{"messages":[{"role":"user","content":"hello"}],"max_tokens":10}'
+      - name: Serving image logs
+        if: always()
+        run: docker logs qavor 2>&1 | tail -50 || true

@@ -1,0 +1,8 @@
+# Exact versions that were tested together (CPU, Python 3.12/3.13). Install these for anything that
+# must be repeatable: CI, the training image, a GPU run. requirements*.txt keep the allowed ranges.
+# Only direct dependencies are pinned: PyTorch's own dependencies differ between its CPU and CUDA
+# builds, so pip resolves them for the machine.
+torch==2.16.0
+tokenizers==0.23.3
+numpy==2.5.5
+pyarrow==26.0.1

@@ -7,9 +7,10 @@
 # mounted, not copied in, so the image stays small and a new model needs no rebuild.
 FROM python:3.12-slim
 
-# CPU-only PyTorch (much smaller than the default CUDA build).
-RUN pip install --no-cache-dir "torch>=2.15.0" --index-url https://download.pytorch.org/whl/cpu \
- && pip install --no-cache-dir "tokenizers>=0.20,<1" "numpy>=1.26"
+# The tested versions (requirements.lock), with the CPU-only PyTorch build (much smaller than CUDA).
+COPY requirements.lock /tmp/requirements.lock
+RUN pip install --no-cache-dir "$(grep '^torch==' /tmp/requirements.lock)" --index-url https://download.pytorch.org/whl/cpu \
+ && pip install --no-cache-dir $(grep -E '^(tokenizers|numpy)==' /tmp/requirements.lock)
 
 WORKDIR /app
 COPY qavor/ qavor/

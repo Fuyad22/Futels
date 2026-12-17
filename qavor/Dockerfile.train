@@ -1,0 +1,30 @@
+# GPU training image: the tested versions (requirements.lock) and the code, ready to run
+# scripts/gpu_run.sh. Data and results live in mounted folders, so they survive the container.
+#
+#   docker build -f Dockerfile.train -t qavor-train .                 # or: make docker-train
+#   docker run --gpus all \
+#     -v $PWD/work/raw:/qavor/data/raw -v $PWD/work/tokens:/qavor/data/tokens -v $PWD/work/out:/qavor/out \
+#     qavor-train
+#
+# PyPI's PyTorch 2.16 is built for CUDA 13.2. If the host's driver is older (nvidia-smi shows the highest
+# CUDA it supports), build with e.g. --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu128
+# Settings of gpu_run.sh (CONFIG, MAX_STEPS, EVAL_LIMIT, ...) are passed with -e NAME=value.
+FROM python:3.12-slim
+
+# torch.compile (Triton) compiles a small C launcher, so it needs a C compiler.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends gcc libc6-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /qavor
+ARG TORCH_INDEX=
+COPY requirements.lock requirements-dev.txt ./
+RUN if [ -n "$TORCH_INDEX" ]; then \
+      pip install --no-cache-dir "$(grep '^torch==' requirements.lock)" --index-url "$TORCH_INDEX"; \
+    fi \
+ && pip install --no-cache-dir -r requirements.lock -r requirements-dev.txt
+
+COPY . .
+ENV SKIP_VENV=1 PYTHONUNBUFFERED=1
+VOLUME ["/qavor/data/raw", "/qavor/data/tokens", "/qavor/out"]
+CMD ["bash", "scripts/gpu_run.sh"]

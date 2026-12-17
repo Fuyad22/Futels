@@ -1,0 +1,27 @@
+{
+  "name": "wiki-cpu",
+  "date": "2026-12",
+  "git_commit": null,
+  "hardware": "CPU (4 cores)",
+  "source": "Recorded by hand from the README; the run's files were not kept, so there is no tokenizer hash.",
+  "config": "configs/wiki-cpu.json",
+  "config_values": null,
+  "parameters": 23200000,
+  "data": {
+    "name": "wiki-bn-en",
+    "kind": "pretrain",
+    "tokenizer_sha256": null,
+    "vocab_size": 32768,
+    "train_tokens": 141000000,
+    "val_tokens": 754000
+  },
+  "training": {"last_step": 1000, "elapsed_minutes": 35, "tokens_per_sec": 2000},
+  "validation": {
+    "best_val_loss": 6.125,
+    "best_step": 1000,
+    "train_loss_at_best": null,
+    "last_val_loss": 6.125,
+    "unigram_baseline_val_loss": 8.32
+  },
+  "test_set": {"passed": 0, "items": 100, "reference_loss": 7.12, "by_category": null}
+}

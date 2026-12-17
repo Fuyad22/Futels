@@ -14,6 +14,28 @@ The name has not been checked as a trademark yet.
 > That is expected at this size. A model people can actually use needs the data and GPUs described
 > under [Scaling up](#scaling-up).
 
+## Engineering setup
+
+| | Command | What it does |
+| --- | --- | --- |
+| Environment | `make setup` | `.venv` with the tested versions in `requirements.lock` plus pytest. CPU-only machine: `make setup TORCH_INDEX=https://download.pytorch.org/whl/cpu` |
+| Unit tests | `make test` | pytest on `tests/`: model, tokenizer, test-set scoring, API validation, run report |
+| End to end | `make smoke` | `scripts/smoke.sh`: corpus → tokenizer → pretrain → chat fine-tune → generate → test set → run report → API with key, on a tiny model, about 2 minutes on CPU |
+| CI | automatic | `.github/workflows/qavor.yml` runs `make test`, `make smoke` and builds and calls the serving image on every change under `qavor/`. `qavor-train-image.yml` builds the GPU training image and runs the tests inside it when it or the pinned versions change |
+| GPU training | `make train` | `scripts/gpu_run.sh`: data, training with held-out validation, samples, the 100-task test set, run report |
+| Training image | `make docker-train` | `Dockerfile.train`: the same run in a container (`docker run --gpus all ...`, see the file) |
+| Compare runs | `make report RUN=out/<run>` | `scripts/report.py`: records a run (config, git commit, hardware, best held-out loss, test-set score) and compares it with `runs/*.json`, only against runs that use the same tokenizer |
+| Serving | `make serve`, `make docker-serve` | Chat API (`POST /v1/chat`); the image is tested in CI |
+
+`runs/` is the results history and is kept in git. A GPU run writes its record to
+`out/<run>/report/<run>.json`; commit it to `runs/` so the next run is compared with it. It holds one
+record so far: the 23M-parameter CPU check (`wiki-cpu`), typed in from the figures below.
+
+**Versions:** `requirements.lock` pins the direct dependencies that were tested together (PyTorch
+2.16.0, tokenizers 0.23.3, numpy 2.5.5, pyarrow 26.0.1). PyTorch's own dependencies are not pinned,
+because they differ between its CPU and CUDA builds. `requirements*.txt` keep the allowed ranges.
+`tokenizers` must stay below 1.0: version 1.0 removed the `trainers` module the tokenizer uses.
+
 ## What's here
 
 | Path | What it is |
@@ -29,10 +51,14 @@ The name has not been checked as a trademark yet.
 | `scripts/generate.py` | Continue text, or chat |
 | `qavor/chat.py` | Builds the chat prompt (drops the oldest turns when a conversation is too long) and generates a reply; shared by `generate.py` and `serve.py` |
 | `scripts/serve.py` | HTTP API for a trained model (`POST /v1/chat`), with an optional API key and request limits |
-| `Dockerfile` | Packages `serve.py` for a CPU server; the model folder is mounted at `/model` (**not yet built**: no Docker daemon here) |
+| `Dockerfile` | Packages `serve.py` for a CPU server; the model folder is mounted at `/model` (built and called in CI) |
 | `data/eval/futels-eval.jsonl` | Test set: 100 Futels AI tasks (50 Bangla, 50 English), each with a reference answer and automatic checks |
 | `scripts/evaluate.py` | Scores one or more models on the test set |
-| `scripts/gpu_run.sh` | One command for a GPU machine: install, build the corpus, train `small-110m-wiki`, write samples |
+| `scripts/gpu_run.sh` | One command for a GPU machine: install, build the corpus, train `small-110m-wiki`, write samples, score the test set, write the run report |
+| `scripts/report.py` | Records a training run and compares it with earlier runs in `runs/` |
+| `scripts/smoke.sh` | The whole pipeline end to end on a tiny CPU model (CI runs it) |
+| `Dockerfile.train` | GPU training image: the tested versions and the code, runs `gpu_run.sh` |
+| `Makefile` | One entry point: `make help` |
 | `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki` (the first GPU run, **not yet run on a GPU**), `small-110m` and `base-1b` (**not yet run**) |
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels (for the tiny demo) |
 | `data/chat/draft/` | 205 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
@@ -49,9 +75,9 @@ Python 3.10 or newer.
 
 ```bash
 cd qavor
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python tests/test_model.py
+make setup TORCH_INDEX=https://download.pytorch.org/whl/cpu   # leave TORCH_INDEX out on a CUDA machine
+make check                                                    # unit tests + the end-to-end smoke run
+. .venv/bin/activate                                          # for the commands below
 ```
 
 Demo, start to finish (about 5 minutes on a 4-core CPU):
@@ -83,7 +109,6 @@ loss) and `out/<name>/log.jsonl`.
 ### The real corpus: Wikipedia in Bangla and English
 
 ```bash
-pip install -r requirements-data.txt
 python scripts/download_wikipedia.py                              # all of Bangla Wikipedia
 python scripts/download_wikipedia.py --lang en --max-articles 40000   # an English sample
 python scripts/prepare.py pretrain --input data/raw/wikipedia-bn data/raw/wikipedia-en \
@@ -125,14 +150,27 @@ version: a few passes over the data, watching the held-out loss for overfitting.
 ### Train on a GPU (the first real model)
 
 `scripts/gpu_run.sh` does everything on a fresh GPU machine with one command: it installs the
-requirements, downloads Wikipedia, builds the token files, trains `configs/small-110m-wiki.json`,
-writes samples and packs the result into `out/small-110m-wiki-best.tar.gz`.
+tested versions, downloads Wikipedia, builds the token files, trains `configs/small-110m-wiki.json`
+(with held-out validation), writes samples, scores the 100-task test set, writes the run report and
+packs the result into `out/small-110m-wiki-best.tar.gz`.
 
 ```bash
 git clone https://github.com/Fuyad22/Futels.git && cd Futels/qavor
 tmux new -s train        # training keeps going if your SSH connection drops
-bash scripts/gpu_run.sh 2>&1 | tee run.log
+make train               # = bash scripts/gpu_run.sh, logged to run.log
 ```
+
+Or in the training image, on any machine with Docker and the NVIDIA container toolkit:
+
+```bash
+make docker-train
+docker run --gpus all -v $PWD/work/raw:/qavor/data/raw -v $PWD/work/tokens:/qavor/data/tokens \
+  -v $PWD/work/out:/qavor/out qavor-train
+```
+
+- **CUDA driver:** PyPI's PyTorch 2.16 is built for CUDA 13.2. If `nvidia-smi` shows a lower CUDA
+  version, add `TORCH_INDEX=https://download.pytorch.org/whl/cu128` (to `make train` or
+  `make docker-train`). The script stops early if PyTorch can't see the GPU.
 
 - **What it trains:** 110M parameters, context 1,024 tokens, 1,600 steps of 262,144 tokens, which is
   419M tokens or about 3 passes over the corpus. It runs in bf16 with `torch.compile`.
@@ -147,13 +185,15 @@ bash scripts/gpu_run.sh 2>&1 | tee run.log
 - **Watching progress:** at every evaluation the model continues the prompts in
   `data/sample/eval_prompts.txt` (Bangla and English) and writes them to `samples.jsonl`, so you can
   read the text getting better, not just a number.
-- **What to bring back:** `out/small-110m-wiki-best.tar.gz` (the best model, logs and samples). The
-  script prints the best held-out loss next to the word-count baseline (8.32) and the 23M CPU
-  check (6.13) for comparison.
+- **What to bring back:** `out/small-110m-wiki-best.tar.gz` (the best model, logs, samples, test-set
+  replies and scores, and the run report). The script prints the best held-out loss next to the
+  word-count baseline (8.32), and the report compares it with `runs/wiki-cpu.json` (6.125). Commit
+  `out/small-110m-wiki/report/small-110m-wiki.json` to `runs/`.
 
-Checked on this CPU machine (no GPU), with `ALLOW_CPU=1`: the whole script runs end to end
+Checked earlier on a CPU machine (no GPU), with `ALLOW_CPU=1`: the whole script runs end to end
 (a 20-step run of `wiki-cpu`), and the real `small-110m-wiki` model builds, compiles, trains,
-saves and samples for a few steps.
+saves and samples for a few steps. The test-set and report steps (6/6) were added later and are
+checked by `make smoke`, not yet by a full `gpu_run.sh` run.
 
 ### Chat examples (what turns the model into Futels AI)
 
@@ -306,7 +346,10 @@ very little data and a small size, not by bugs.
 
 ## Tests
 
-`python tests/test_model.py` checks that:
+`make test` runs all of them with pytest; `make smoke` then runs the whole pipeline end to end, and
+CI runs both on every change under `qavor/`.
+
+`tests/test_model.py` checks that:
 
 - changing later tokens never changes earlier outputs (the model can't see the future);
 - generation with the KV cache gives the same numbers as without it;
@@ -317,10 +360,12 @@ very little data and a small size, not by bugs.
 - a saved and reloaded model gives identical outputs. (Also checked by hand: a reloaded checkpoint
   gives the same held-out loss as was logged, 5.9956, and `--resume` carries on from the saved step.)
 
-`python tests/test_eval.py` checks that every reference answer passes its own checks, the test set
-has 100 unique tasks (50 Bangla), and wrong or off-language replies fail. `python tests/test_serve.py`
+`tests/test_eval.py` checks that every reference answer passes its own checks, the test set
+has 100 unique tasks (50 Bangla), and wrong or off-language replies fail. `tests/test_serve.py`
 checks the API's request validation and that long conversations keep the system message and the
-latest question.
+latest question. `tests/test_report.py` checks that a run report picks the lowest held-out loss,
+compares only runs on the same tokenizer, flags a worse run, and that every record in `runs/` is
+valid.
 
 ## Scaling up
 

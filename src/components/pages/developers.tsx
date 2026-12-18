@@ -169,7 +169,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
               <article className="dev-plugin">
                 <p className="dev-tag">MCP</p>
                 <h3>{bn ? "AI অ্যাপের কানেক্টর" : "AI assistant connector"}</h3>
-                <p>{bn ? "Claude, Cursor, VS Code বা নিজের AI এজেন্টকে বলুন “কাল সিলেটে বৃষ্টি হবে?” বা “এই এসএমএসটা কি প্রতারণা?”, উত্তর আসবে Futels থেকে। API কী লাগবে।" : "Ask Claude, Cursor, VS Code or your own agent “Will it rain in Sylhet tomorrow?” or “Is this SMS a scam?” and the answer comes from Futels. Needs an API key."}</p>
+                <p>{bn ? "ChatGPT, Claude, Cursor বা নিজের AI এজেন্টকে বলুন “কাল সিলেটে বৃষ্টি হবে?” বা “এই এসএমএসটা কি প্রতারণা?”, উত্তর আসবে Futels থেকে। ChatGPT আর claude.ai-তে Futels অ্যাকাউন্টে লগইন করলেই হয়। পেইড প্ল্যান লাগবে।" : "Ask ChatGPT, Claude, Cursor or your own agent “Will it rain in Sylhet tomorrow?” or “Is this SMS a scam?” and the answer comes from Futels. In ChatGPT and claude.ai you just sign in with your Futels account. Needs a paid plan."}</p>
                 <a className="pill pill-soft" href="#mcp">{bn ? "যোগ করার নিয়ম" : "How to add it"}</a>
               </article>
             </div>
@@ -265,7 +265,21 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
             <h3 id="mcp">{bn ? "AI অ্যাপে যোগ করুন (MCP)" : "Add to an AI app (MCP)"}</h3>
             <p>
               {bn ? "Futels একটা রিমোট MCP সার্ভার: " : "Futels is a remote MCP server: "}<code>{ORIGIN}/api/mcp</code>{" "}
-              {bn ? "(Streamable HTTP)। যেসব অ্যাপে হেডার দেওয়া যায় সেগুলোতে কাজ করে: Claude Code, Claude Desktop, Cursor, VS Code আর নিজের এজেন্ট। প্রতিটা টুল REST-এর সমান ইউনিট খরচ করে।" : "(Streamable HTTP). It works in apps that let you add a header: Claude Code, Claude Desktop, Cursor, VS Code and your own agents. Each tool costs the same units as its REST endpoint."}
+              {bn ? "(Streamable HTTP)। প্রতিটা টুল REST-এর সমান ইউনিট খরচ করে।" : "(Streamable HTTP). Each tool costs the same units as its REST endpoint."}
+            </p>
+            <p>
+              <strong>{bn ? "ChatGPT আর claude.ai: " : "ChatGPT and claude.ai: "}</strong>
+              {bn
+                ? "কানেক্টর যোগ করার জায়গায় (claude.ai-তে Settings › Connectors › Add custom connector; ChatGPT-তে Settings › Apps & Connectors, Developer mode চালু করে) ঠিকানা দিন "
+                : "where the app adds connectors (claude.ai: Settings › Connectors › Add custom connector; ChatGPT: Settings › Apps & Connectors, with Developer mode on), enter "}
+              <code>{ORIGIN}/api/mcp</code>
+              {bn
+                ? "। Futels-এর লগইন পেজ খুলবে: যে ইমেইলে কী বানানো হয়েছে সেটা দিয়ে লগইন করুন, কোন কী ব্যবহার হবে বেছে নিন, তারপর “Allow”। কী কপি-পেস্ট করতে হয় না। বন্ধ করতে অ্যাপ থেকে কানেক্টর সরিয়ে দিন, বা কী বন্ধ করলেও বন্ধ হয়ে যায়।"
+                : ". A Futels sign-in page opens: sign in with the email address your key was made for, pick which key to use, and choose “Allow”. No key to copy. To disconnect, remove the connector in the app; turning the key off ends it too."}
+            </p>
+            <p>
+              <strong>{bn ? "হেডার দেওয়া যায় এমন অ্যাপ: " : "Apps that take a header: "}</strong>
+              {bn ? "Claude Code, Claude Desktop, Cursor, VS Code আর নিজের এজেন্টে সরাসরি API কী দিন:" : "in Claude Code, Claude Desktop, Cursor, VS Code and your own agents, give the API key directly:"}
             </p>
             <div className="dev-two">
               <Code label="Claude Code">{MCP_CLAUDE}</Code>

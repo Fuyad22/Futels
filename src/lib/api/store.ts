@@ -51,6 +51,19 @@ export async function findKeyByHash(hash: string): Promise<ApiKey | null> {
   return doc ? toKey(doc) : null;
 }
 
+export async function findKeyById(id: string): Promise<ApiKey | null> {
+  const _id = toId(id);
+  if (!_id) return null;
+  const doc = await (await collections()).keys.findOne({ _id });
+  return doc ? toKey(doc) : null;
+}
+
+/** The keys a person may connect an AI app with: those made for one of their confirmed email addresses. */
+export async function keysForEmails(emails: string[]): Promise<ApiKey[]> {
+  if (!emails.length) return [];
+  return (await (await collections()).keys.find({ email: { $in: emails } }, { projection: { hash: 0 } }).sort({ createdAt: -1 }).toArray()).map((doc) => toKey({ ...doc, hash: "" }));
+}
+
 export async function insertKey(key: Omit<ApiKey, "id">): Promise<string> {
   const { insertedId } = await (await collections()).keys.insertOne({ ...key, _id: new ObjectId() });
   return insertedId.toHexString();

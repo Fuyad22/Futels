@@ -4,7 +4,9 @@ import { isDatabaseConfigured } from "@/lib/mongodb";
 import { isRateLimited } from "@/lib/rate-limit";
 import { hashKey, keyFromHeaders, looksLikeKey } from "./keys";
 import { planOf, resetsAt, usageDay, type Plan } from "./plans";
-import { addUsage, findKeyByHash, returnUsage, type ApiKey } from "./store";
+import { isOAuthToken } from "./oauth";
+import { keyIdForAccess } from "./oauth-store";
+import { addUsage, findKeyByHash, findKeyById, returnUsage, type ApiKey } from "./store";
 
 // Every paid API call goes through here: checks the key, counts the units, and answers with the limit headers.
 // Keys are paid only; a missing, wrong, stopped or expired key gets 401/403 with a short reason a developer can act on.
@@ -14,7 +16,7 @@ export const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "Authorization, X-API-Key, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Expose-Headers": "X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After",
+  "Access-Control-Expose-Headers": "X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After, WWW-Authenticate",
 } as const;
 
 const DOCS = "https://www.futels.com/developers";
@@ -29,10 +31,17 @@ export function errorResponse({ status, code, message }: ApiError, extra: Record
 const seen = new Map<string, { key: ApiKey | null; until: number }>();
 const SEEN_MS = 60_000;
 
-async function lookUp(hash: string): Promise<ApiKey | null> {
+async function lookUp(hash: string, oauth: string | null): Promise<ApiKey | null> {
   const hit = seen.get(hash);
   if (hit && hit.until > Date.now()) return hit.key;
-  const key = await findKeyByHash(hash);
+  let key: ApiKey | null;
+  if (oauth) {
+    // An AI app's sign-in token acts for the API key the person picked when allowing it (lib/api/oauth.ts).
+    const keyId = await keyIdForAccess(oauth);
+    key = keyId ? await findKeyById(keyId) : null;
+  } else {
+    key = await findKeyByHash(hash);
+  }
   seen.set(hash, { key, until: Date.now() + SEEN_MS });
   if (seen.size > 2000) seen.delete(seen.keys().next().value as string);
   return key;
@@ -40,26 +49,39 @@ async function lookUp(hash: string): Promise<ApiKey | null> {
 
 export type Allowed = { key: ApiKey; plan: Plan; headers: Record<string, string> };
 
-/** Checks the key and spends `units`. Returns the key and headers to send, or an error answer to send instead. */
-export async function guard(headers: Headers, units: number): Promise<Allowed | { error: ApiError; headers?: Record<string, string> }> {
+/** Who is calling: the key (or the key an AI app's sign-in token acts for) if it may be used now, without counting anything. */
+export async function identify(headers: Headers): Promise<{ key: ApiKey; plan: Plan } | { error: ApiError }> {
   const raw = keyFromHeaders(headers);
   if (!raw) return { error: { status: 401, code: "missing_key", message: "Send your API key as 'Authorization: Bearer ftl_live_…'. Keys come with a paid plan." } };
-  if (!looksLikeKey(raw)) return { error: { status: 401, code: "invalid_key", message: "That isn't a Futels API key. Keys start with ftl_live_ and have 32 letters and digits after it." } };
+  const oauth = isOAuthToken(raw) ? raw : null;
+  if (!oauth && !looksLikeKey(raw)) return { error: { status: 401, code: "invalid_key", message: "That isn't a Futels API key. Keys start with ftl_live_ and have 32 letters and digits after it." } };
   if (!isDatabaseConfigured()) return { error: { status: 503, code: "unavailable", message: "The API is not available right now. Please try again shortly." } };
 
   let key: ApiKey | null;
   try {
-    key = await lookUp(hashKey(raw));
+    key = await lookUp(hashKey(raw), oauth);
   } catch {
     return { error: { status: 503, code: "unavailable", message: "The API is not available right now. Please try again shortly." } };
   }
-  if (!key) return { error: { status: 401, code: "invalid_key", message: "This API key doesn't exist. Check it was copied in full." } };
+  if (!key) {
+    return oauth
+      ? { error: { status: 401, code: "invalid_token", message: "This sign-in has expired or was ended. Connect Futels again." } }
+      : { error: { status: 401, code: "invalid_key", message: "This API key doesn't exist. Check it was copied in full." } };
+  }
   if (!key.active) return { error: { status: 403, code: "key_disabled", message: "This API key has been turned off. Contact Futels to turn it back on." } };
   if (key.paidUntil && key.paidUntil.getTime() < Date.now()) {
     return { error: { status: 403, code: "plan_expired", message: "The paid period for this key has ended. Renew the plan to keep using it." } };
   }
   const plan = planOf(key.plan);
   if (!plan) return { error: { status: 403, code: "key_disabled", message: "This key has no plan. Contact Futels." } };
+  return { key, plan };
+}
+
+/** Checks the key (or an AI app's sign-in token) and spends `units`. Returns the key and headers to send, or an error answer to send instead. */
+export async function guard(headers: Headers, units: number): Promise<Allowed | { error: ApiError; headers?: Record<string, string> }> {
+  const who = await identify(headers);
+  if ("error" in who) return who;
+  const { key, plan } = who;
 
   if (isRateLimited(`api-burst:${key.id}`, plan.perSecond, 1000)) {
     return { error: { status: 429, code: "too_fast", message: `Your plan allows ${plan.perSecond} calls a second. Slow down a little and try again.` }, headers: { "Retry-After": "1" } };

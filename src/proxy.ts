@@ -11,7 +11,7 @@ import { zoneOrigin } from "@/lib/zones";
 // The signed-in pages show a loading outline while they are prepared (dashboard/loading.tsx). A signed-out
 // visitor is sent to /login from here, at once, so they never see that outline first.
 const CLERK_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
-const isPrivatePage = createRouteMatcher(["/dashboard(.*)", "/admin(.*)", "/approvals(.*)", "/new", "/new/(.*)"]);
+const isPrivatePage = createRouteMatcher(["/dashboard(.*)", "/admin(.*)", "/approvals(.*)", "/new", "/new/(.*)", "/oauth/authorize"]);
 const clerk = clerkMiddleware(
   async (auth, request) => {
     if (!isPrivatePage(request)) return;
@@ -58,7 +58,11 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   // branch (see the matcher), so ordinary page loads in those apps never wait on the proxy.
   // The paid API and the AI connector use their own keys (lib/api), never a Clerk session; the weather box
   // (app/embed) is shown inside other websites and has no accounts.
-  if (pathname.startsWith("/api/v1") || pathname === "/api/mcp" || pathname.startsWith("/embed/")) return NextResponse.next();
+  // The OAuth endpoints for AI apps (app/oauth, app/.well-known) are called by those apps' servers, also cookie-free;
+  // only the consent page (/oauth/authorize) needs the person's session.
+  if (pathname.startsWith("/api/v1") || pathname === "/api/mcp" || pathname.startsWith("/embed/") || pathname.startsWith("/.well-known/oauth-") || ["/oauth/token", "/oauth/register", "/oauth/revoke"].includes(pathname)) {
+    return NextResponse.next();
+  }
 
   const zone = zoneOrigin(request.nextUrl.pathname);
   if (zone) return NextResponse.rewrite(new URL(request.nextUrl.pathname + request.nextUrl.search, zone));

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { assertAdmin, signedInAdmin } from "@/lib/admin";
 import { hashKey, newApiKey, shownPart } from "./keys";
+import { revokeForKey } from "./oauth-store";
 import { isPlanId } from "./plans";
 import { deleteKey, insertKey, updateKey } from "./store";
 
@@ -83,5 +84,7 @@ export async function changePlanAction(id: string, plan: string): Promise<void> 
 export async function deleteKeyAction(id: string): Promise<void> {
   await assertAdmin();
   await deleteKey(id);
+  // AI apps signed in with this key lose access too.
+  await revokeForKey(id).catch(() => {});
   revalidatePath("/admin/api");
 }

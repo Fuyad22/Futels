@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { CORS, guard, isApiError, preflight } from "@/lib/api/guard";
+import { CORS, guard, identify, isApiError, preflight } from "@/lib/api/guard";
+import { keyFromHeaders } from "@/lib/api/keys";
+import { wwwAuthenticate } from "@/lib/api/oauth";
 import { usageDay } from "@/lib/api/plans";
 import { OPERATIONS, operation } from "@/lib/api/services";
 import { returnUsage } from "@/lib/api/store";
@@ -8,7 +10,9 @@ import { returnUsage } from "@/lib/api/store";
 // take a remote MCP server with a header (Claude Code, Claude Desktop, Cursor, VS Code, custom agents) add
 //   https://www.futels.com/api/mcp   with   Authorization: Bearer ftl_live_…
 // and can then use the same operations as the REST API (lib/api/services.ts), at the same cost in units.
-// Listing the tools needs no key (so apps can show what's on offer); using one does.
+// ChatGPT, claude.ai and other apps that can't send a header sign in with OAuth instead (lib/api/oauth.ts): a
+// request with no key, or with a sign-in token that has run out, gets 401 and a WWW-Authenticate header that
+// tells the app where to sign in.
 
 export const maxDuration = 60;
 
@@ -74,7 +78,18 @@ async function handle(message: Rpc, headers: Headers): Promise<object | null> {
   }
 }
 
+function unauthorized(request: NextRequest, message: string, expired: boolean) {
+  return NextResponse.json(fail(null, -32001, message), {
+    status: 401,
+    headers: { ...CORS, "Cache-Control": "no-store", "WWW-Authenticate": wwwAuthenticate(request.nextUrl.origin, expired ? "invalid_token" : undefined) },
+  });
+}
+
 export async function POST(request: NextRequest) {
+  if (!keyFromHeaders(request.headers)) return unauthorized(request, "Sign in with Futels, or send 'Authorization: Bearer ftl_live_…'.", false);
+  const who = await identify(request.headers);
+  if ("error" in who && who.error.status === 401) return unauthorized(request, who.error.message, who.error.code === "invalid_token");
+
   let body: unknown;
   try {
     const raw = await request.text();

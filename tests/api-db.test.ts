@@ -119,18 +119,21 @@ describe.skipIf(!uri)("paid API with a database", async () => {
     expect((await response.json()).error.code).toBe("key_disabled");
   });
 
-  it("the AI connector lists tools without a key and runs them with one", async () => {
-    const init = await (await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } }, ""))).json();
-    expect(init.result.serverInfo.name).toBe("futels");
-    expect((await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", method: "notifications/initialized" }, ""))).status).toBe(202);
-    const list = await (await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", id: 2, method: "tools/list" }, ""))).json();
-    expect(list.result.tools.map((t: { name: string }) => t.name)).toContain("check_scam");
-
-    const noKey = await (await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "check_scam", arguments: { text: "hi" } } }, ""))).json();
-    expect(noKey.result.isError).toBe(true);
+  it("the AI connector asks for sign-in without a key and runs tools with one", async () => {
+    // No key: 401 with WWW-Authenticate, which is what makes ChatGPT and claude.ai start "Sign in with Futels".
+    const anon = await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } }, ""));
+    expect(anon.status).toBe(401);
+    expect(anon.headers.get("www-authenticate")).toContain("resource_metadata=");
+    const badKey = await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", id: 1, method: "tools/list" }, "ftl_live_" + "x".repeat(32)));
+    expect(badKey.status).toBe(401);
 
     const made = await make({ name: "MCP Co" });
     if (made.status !== "made") throw new Error("not made");
+    const init = await (await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } }, made.key))).json();
+    expect(init.result.serverInfo.name).toBe("futels");
+    expect((await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", method: "notifications/initialized" }, made.key))).status).toBe(202);
+    const list = await (await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", id: 2, method: "tools/list" }, made.key))).json();
+    expect(list.result.tools.map((t: { name: string }) => t.name)).toContain("check_scam");
     const call = await (await mcp.POST(post("/api/mcp", { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "check_scam", arguments: { text: "আপনার পিন দিন bkash-help.top" } } }, made.key))).json();
     expect(call.result.isError).toBeUndefined();
     expect(JSON.parse(call.result.content[0].text).verdict).toBe("dangerous");

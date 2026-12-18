@@ -56,6 +56,10 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   // Vercel answered them from this app instead of forwarding them. Forwarded from here, the
   // app gets the request exactly as the browser sent it. Only these requests reach this
   // branch (see the matcher), so ordinary page loads in those apps never wait on the proxy.
+  // The paid API and the AI connector use their own keys (lib/api), never a Clerk session; the weather box
+  // (app/embed) is shown inside other websites and has no accounts.
+  if (pathname.startsWith("/api/v1") || pathname === "/api/mcp" || pathname.startsWith("/embed/")) return NextResponse.next();
+
   const zone = zoneOrigin(request.nextUrl.pathname);
   if (zone) return NextResponse.rewrite(new URL(request.nextUrl.pathname + request.nextUrl.search, zone));
   // Without Clerk's keys (the automatic tests on GitHub run without secrets) Clerk would fail every request.

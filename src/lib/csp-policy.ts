@@ -20,6 +20,7 @@ const googleImages = "https://www.googletagmanager.com https://*.google-analytic
 
 // Futels Library: book covers from Open Library (which sends some on to the Internet Archive's servers), and the
 // Internet Archive's book reader in a frame.
+// futels.com's own frames: the weather box preview on /developers (src/app/embed).
 const libraryImages = "https://covers.openlibrary.org https://archive.org https://*.archive.org";
 const libraryFrames = "https://archive.org";
 
@@ -43,7 +44,7 @@ export function contentSecurityPolicy(inlineScriptHashes?: string[]): string {
       `script-src 'self' https://challenges.cloudflare.com ${googleScripts} ${inlineScriptHashes.join(" ")}`, // Cloudflare: the forms' Turnstile check
       `img-src 'self' data: blob: ${googleImages} ${libraryImages}`,
       `connect-src 'self' https://formspree.io ${googleConnect}`, // Formspree: the contact form's copy, sent from the browser
-      `frame-src https://challenges.cloudflare.com ${libraryFrames}`,
+      `frame-src 'self' https://challenges.cloudflare.com ${libraryFrames}`,
       ...common,
     ].join("; ");
   }
@@ -52,7 +53,7 @@ export function contentSecurityPolicy(inlineScriptHashes?: string[]): string {
     `script-src 'self' 'unsafe-inline' ${clerk} https://cdn.protect.clerk.com https://challenges.cloudflare.com ${googleScripts}${dev ? " 'unsafe-eval'" : ""}`,
     `img-src 'self' data: blob: https://img.clerk.com ${googleImages} ${libraryImages}`,
     `connect-src 'self' ${clerk} https://clerk-telemetry.com https://*.protect.clerk.com https://*.protect.clerk.com:* https://formspree.io ${googleConnect}${dev ? " ws:" : ""}`,
-    `frame-src https://challenges.cloudflare.com ${libraryFrames}`,
+    `frame-src 'self' https://challenges.cloudflare.com ${libraryFrames}`,
     ...common,
   ].join("; ");
 }

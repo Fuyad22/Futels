@@ -6,6 +6,7 @@ export const CONTACT_TOPICS = {
   finance: "Finance planning or tools",
   product: "A Futels product",
   security: "A security check",
+  api: "Futels API or plugins (paid plan)",
   support: "Help with my account",
   other: "Something else",
 } as const;

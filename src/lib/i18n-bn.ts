@@ -577,6 +577,7 @@ export const BN: Record<string, string> = {
   "Improve my current website": "এখনকার ওয়েবসাইট ভালো করা",
   "A Futels product": "Futels-এর কোনো অ্যাপ",
   "A security check": "নিরাপত্তা পরীক্ষা",
+  "Futels API or plugins (paid plan)": "Futels API বা প্লাগইন (পেইড প্ল্যান)",
   "Help with my account": "অ্যাকাউন্ট নিয়ে সাহায্য",
   "Something else": "অন্য কিছু",
 

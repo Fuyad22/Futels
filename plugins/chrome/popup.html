@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Futels Shield</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icons/48.png" alt="" width="28" height="28">
+  <h1>Futels <span>Shield</span></h1>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<section id="page" hidden>
+  <p class="label" data-t="thisPage"></p>
+  <div id="page-result"></div>
+</section>
+
+<section>
+  <label class="label" for="text" data-t="pasteLabel"></label>
+  <textarea id="text" rows="4" data-ph="pastePh"></textarea>
+  <button id="check" type="button" class="primary" data-t="check"></button>
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<section id="weather">
+  <div class="row">
+    <p class="label" data-t="weather"></p>
+    <select id="district" aria-label="District"></select>
+  </div>
+  <div id="weather-body" aria-live="polite"></div>
+</section>
+
+<footer>
+  <span data-t="offline"></span>
+  <a href="https://www.futels.com/futels-shield" target="_blank" rel="noopener" data-t="more"></a>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

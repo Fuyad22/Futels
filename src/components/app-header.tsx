@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/dashboard/security", label: "Security", key: "security" },
   { href: "/admin/news", label: "News admin", key: "admin" },
   { href: "/admin/security", label: "Website watch", key: "watch" },
+  { href: "/admin/api", label: "API keys", key: "api" },
 ] as const;
 
 export type AppSection = (typeof LINKS)[number]["key"] | "new";
@@ -28,7 +29,7 @@ export function AppHeader({ user, current }: { user: CurrentUser; current: AppSe
           <Wordmark size={19} />
         </Link>
         <nav aria-label="Account" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">
-          {LINKS.filter((link) => (APPROVALS_LIVE || link.key !== "approvals") && ((link.key !== "admin" && link.key !== "watch") || isAdmin(user))).map((link) => (
+          {LINKS.filter((link) => (APPROVALS_LIVE || link.key !== "approvals") && ((link.key !== "admin" && link.key !== "watch" && link.key !== "api") || isAdmin(user))).map((link) => (
             <Link
               key={link.key}
               href={link.href}

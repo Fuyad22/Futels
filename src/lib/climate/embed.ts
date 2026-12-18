@@ -85,7 +85,7 @@ ${strip.length ? `<ul class="days">${strip.join("")}</ul>` : ""}`;
 <html lang="${o.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>${esc(place)} · Futels Climate</title>
 <style>
-@font-face{font-family:"Tiro Bangla";src:url(/embed/tiro-bangla.woff2) format("woff2");font-display:swap;unicode-range:U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:"Tiro Bangla";src:url(/embed/tiro-bangla.woff2) format("woff2");font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:transparent}
 body{font:15px/1.35 ${bn ? '"Tiro Bangla",' : ""}system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:${dark ? "#f3f3f5" : "#141416"}}

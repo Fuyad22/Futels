@@ -43,15 +43,22 @@ writeFileSync(join(chrome, "engine.js"), `// Built from src/lib/shield-engine.ts
 
 const { DISTRICTS } = await load("src/lib/climate/districts.ts");
 const { CLIMATE_COPY } = await load("src/lib/climate/copy.ts");
-const sky = js("src/lib/climate/sky.ts");
-const conditionOf = sky.slice(sky.indexOf("export function conditionOf"), sky.indexOf("\n}\n", sky.indexOf("export function conditionOf")) + 3);
+// Taken as a function, not cut out of the source text: a text search broke on Windows line endings and shipped a
+// data.js without it.
+const { conditionOf } = await load("src/lib/climate/sky.ts");
 writeFileSync(
   join(chrome, "data.js"),
   `// Built from src/lib/climate by scripts/build-plugins.mjs. Don't edit here.\n` +
     `export const DISTRICTS = ${JSON.stringify(DISTRICTS.map(({ key, en, bn }) => ({ key, en, bn })))};\n` +
     `export const CONDITIONS = ${JSON.stringify({ en: CLIMATE_COPY.en.conditions, bn: CLIMATE_COPY.bn.conditions })};\n` +
-    conditionOf,
+    `export ${conditionOf.toString()}\n`,
 );
+// The popup imports these by name; a missing one stops the whole popup, so fail the build instead.
+for (const [file, names] of [["engine.js", ["analyze", "ADVICE"]], ["data.js", ["DISTRICTS", "CONDITIONS", "conditionOf"]]]) {
+  const mod = await import(`data:text/javascript;base64,${readFileSync(join(chrome, file)).toString("base64")}`);
+  const missing = names.filter((name) => !(name in mod));
+  if (missing.length) throw new Error(`${file} is missing ${missing.join(", ")}`);
+}
 mkdirSync(join(chrome, "icons"), { recursive: true });
 const svg = readFileSync(join(root, "public", "icons", "products", "futels-shield.svg"));
 for (const size of [16, 32, 48, 128]) await sharp(svg, { density: 384 }).resize(size, size).png().toFile(join(chrome, "icons", `${size}.png`));

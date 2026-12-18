@@ -12,7 +12,7 @@ function PrivacyEn() {
       lang="en"
       eyebrow="Legal"
       title="Privacy policy"
-      updated="5 December 2026"
+      updated="19 December 2026"
       intro="What Futels collects, why we collect it, and what you can ask us to do with it. In plain English."
     >
       <h2>Who we are</h2>
@@ -71,6 +71,24 @@ function PrivacyEn() {
         location. We use them only to send that district&rsquo;s weather warnings. Turning notifications off, or
         blocking them in your browser, deletes them. Futels Climate&rsquo;s forecasts come from MET Norway, which never
         receives anything about you.
+      </p>
+
+      <h2 id="chrome-extension">Futels Shield for Chrome</h2>
+      <p>
+        The Futels Shield extension checks the address of the page you have open and any message or link you paste into
+        it. That check runs entirely inside your browser: the text, the page address and the result are never sent to us
+        or anyone else. To show the weather, it downloads the same public forecast for all 64 districts that anyone sees
+        on futels.com; it sends nothing about you, and the district you pick and your language stay in your browser. The
+        extension has no account, no analytics and no ads, and it doesn&rsquo;t read the pages you visit.
+      </p>
+
+      <h2 id="api">Futels API and the AI connector</h2>
+      <p>
+        For a paid API key we keep the name and email address it was made for, its plan, and how many calls it used each
+        day (for 400 days). If you connect an AI app such as ChatGPT or Claude with &ldquo;Sign in with Futels&rdquo;, we
+        keep which app you allowed, which key it uses and your account&rsquo;s ID, so the app can keep working; the app
+        never sees your email or your key. What you send to the API is used to answer that call and isn&rsquo;t stored,
+        except website security checks, which are kept for five minutes so a repeat check is quick.
       </p>
 
       <h2>Cookies</h2>
@@ -170,7 +188,7 @@ function PrivacyBn() {
       lang="bn"
       eyebrow="আইনি"
       title="গোপনীয়তা নীতি"
-      updated="৫ ডিসেম্বর ২০২৬"
+      updated="১৯ ডিসেম্বর ২০২৬"
       intro="Futels কী তথ্য নেয়, কেন নেয়, আর সেই তথ্য নিয়ে আপনি আমাদের কী করতে বলতে পারেন। সহজ ভাষায়।"
       translatedFrom="/privacy"
     >
@@ -225,6 +243,22 @@ function PrivacyBn() {
         ব্রাউজারের পুশ সেবা, যেমন Google বা Mozilla), আপনার বেছে নেওয়া জেলা, ভাষা, আর কোন সতর্কতা আগে পাঠানো হয়েছে। এর বাইরে
         কিছু না: নাম, ইমেইল, ফোন নম্বর বা অবস্থান নয়। এগুলো শুধু ওই জেলার আবহাওয়ার সতর্কতা পাঠাতে ব্যবহার হয়। নোটিফিকেশন বন্ধ করলে
         বা ব্রাউজারে আটকে দিলে এগুলো মুছে যায়। Futels Climate-এর পূর্বাভাস আসে MET Norway থেকে, যারা আপনার সম্পর্কে কিছুই পায় না।
+      </p>
+
+      <h2 id="chrome-extension">Chrome-এর জন্য Futels Shield</h2>
+      <p>
+        Futels Shield এক্সটেনশন আপনার খোলা পাতার ঠিকানা আর আপনি যে মেসেজ বা লিংক পেস্ট করেন সেটা যাচাই করে। এই যাচাই পুরোটা আপনার
+        ব্রাউজারের ভেতরেই হয়: লেখা, পাতার ঠিকানা বা ফলাফল আমাদের বা অন্য কারো কাছে কখনো যায় না। আবহাওয়া দেখাতে এটা ৬৪ জেলার সেই
+        সাধারণ পূর্বাভাস নামায় যা futels.com-এ সবাই দেখে; আপনার সম্পর্কে কিছু পাঠায় না, আর আপনার বেছে নেওয়া জেলা ও ভাষা আপনার
+        ব্রাউজারেই থাকে। এক্সটেনশনে কোনো অ্যাকাউন্ট, অ্যানালিটিক্স বা বিজ্ঞাপন নেই, আর আপনি কোন পাতায় যান তা এটা পড়ে না।
+      </p>
+
+      <h2 id="api">Futels API আর AI কানেক্টর</h2>
+      <p>
+        পেইড API কী-র জন্য আমরা রাখি কী-টা যার নামে ও যে ইমেইলে বানানো, তার প্ল্যান, আর প্রতিদিন কতগুলো কল হয়েছে (৪০০ দিন)। ChatGPT বা
+        Claude-এর মতো AI অ্যাপ “Sign in with Futels” দিয়ে যুক্ত করলে আমরা রাখি কোন অ্যাপকে অনুমতি দিয়েছেন, সেটা কোন কী ব্যবহার করে, আর
+        আপনার অ্যাকাউন্টের আইডি, যাতে অ্যাপটা চলতে পারে; অ্যাপটা আপনার ইমেইল বা কী দেখতে পায় না। API-তে যা পাঠান তা শুধু সেই কলের উত্তর
+        দিতে ব্যবহার হয়, রাখা হয় না; শুধু ওয়েবসাইট নিরাপত্তা যাচাই পাঁচ মিনিট রাখা হয়, যাতে আবার যাচাই করলে দ্রুত হয়।
       </p>
 
       <h2>কুকি</h2>

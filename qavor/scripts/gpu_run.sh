@@ -15,6 +15,10 @@
 #   ALLOW_CPU=1  run without a GPU (only for checking this script; training would take months)
 #   SKIP_VENV=1  use the Python and packages already installed (the training image, Dockerfile.train)
 #   EVAL_LIMIT   test-set tasks to score after training (default: all 100)
+#   KEEP_TORCH   1 = keep the PyTorch the machine already has, 0 = install requirements.lock's.
+#                Default: keep it if it can already see a GPU (AMD ROCm images, NVIDIA images), because
+#                PyPI's build is CUDA-only and would replace a working ROCm PyTorch.
+#   COMPILE=0    train without torch.compile (if compiling fails on a new GPU or driver)
 #   TORCH_INDEX  where to get PyTorch, for a CUDA driver older than PyPI's build needs (PyPI's torch
 #                2.16 is built for CUDA 13.2; nvidia-smi shows the highest CUDA the driver supports),
 #                e.g. TORCH_INDEX=https://download.pytorch.org/whl/cu128
@@ -37,23 +41,38 @@ if [ "${SKIP_VENV:-0}" != 1 ]; then
     "$PY" -m venv --system-site-packages .venv
   fi
   .venv/bin/python -m pip install -q --upgrade pip
-  # The tested versions (requirements.lock); a PyTorch already in the image is kept if it matches.
-  if [ -n "${TORCH_INDEX:-}" ]; then
-    .venv/bin/python -m pip install -q "$(grep '^torch==' requirements.lock)" --index-url "$TORCH_INDEX"
+  if [ "${KEEP_TORCH:-auto}" = auto ]; then
+    if .venv/bin/python -c "import torch, sys; sys.exit(0 if torch.cuda.is_available() else 1)" 2>/dev/null; then
+      KEEP_TORCH=1
+    else
+      KEEP_TORCH=0
+    fi
   fi
-  .venv/bin/python -m pip install -q -r requirements.lock
+  if [ "$KEEP_TORCH" = 1 ]; then
+    echo "keeping the machine's PyTorch; installing the other tested versions"
+    grep -v '^torch==' requirements.lock > .venv/requirements-no-torch.txt
+    .venv/bin/python -m pip install -q -r .venv/requirements-no-torch.txt
+  else
+    # The tested versions (requirements.lock).
+    if [ -n "${TORCH_INDEX:-}" ]; then
+      .venv/bin/python -m pip install -q "$(grep '^torch==' requirements.lock)" --index-url "$TORCH_INDEX"
+    fi
+    .venv/bin/python -m pip install -q -r requirements.lock
+  fi
   PY=.venv/bin/python
 fi
 "$PY" - <<'EOF'
 import torch
 gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none"
-print(f"torch {torch.__version__}, GPU: {gpu}")
+backend = f"ROCm {torch.version.hip}" if torch.version.hip else f"CUDA {torch.version.cuda}"
+print(f"torch {torch.__version__} ({backend}), GPU: {gpu}")
 if torch.cuda.is_available():
     free, total = torch.cuda.mem_get_info()
     print(f"GPU memory: {total / 2**30:.0f} GB, bf16: {torch.cuda.is_bf16_supported()}")
 EOF
 if [ "${ALLOW_CPU:-0}" != 1 ] && ! "$PY" -c "import torch, sys; sys.exit(0 if torch.cuda.is_available() else 1)"; then
-  echo "No GPU visible to PyTorch. Check nvidia-smi and that the PyTorch build matches the CUDA driver." >&2
+  echo "No GPU visible to PyTorch. Check nvidia-smi (NVIDIA) or rocm-smi (AMD), and that the PyTorch build" >&2
+  echo "matches the GPU: an AMD GPU needs a ROCm build of PyTorch, e.g. the one in AMD's ROCm images." >&2
   exit 1
 fi
 
@@ -68,6 +87,7 @@ step "3/6 Tokenizer and token files"
 step "4/6 Train ($CONFIG -> $OUT)"
 args=(--config "$CONFIG" --data "$DATA" --out "$OUT" --prompts data/sample/eval_prompts.txt)
 [ -n "${MAX_STEPS:-}" ] && args+=(--max-steps "$MAX_STEPS")
+[ "${COMPILE:-1}" = 0 ] && args+=(--no-compile)
 [ -s "$OUT/ckpt.pt" ] && args+=(--resume)
 "$PY" scripts/train.py "${args[@]}"
 

@@ -88,6 +88,7 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true", help="continue from --out/ckpt.pt")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--max-steps", type=int, help="override train.max_steps")
+    ap.add_argument("--no-compile", action="store_true", help="don't use torch.compile (overrides train.compile)")
     ap.add_argument("--prompts", help="text file, one prompt per line: at every evaluation the model continues "
                     "each one and the results go to samples.jsonl, so you can read how it improves")
     args = ap.parse_args()
@@ -96,6 +97,8 @@ def main() -> None:
     train_cfg = {**TRAIN_DEFAULTS, **raw.get("train", {})}
     if args.max_steps is not None:
         train_cfg["max_steps"] = args.max_steps
+    if args.no_compile:
+        train_cfg["compile"] = False
     out_dir = Path(args.out)
     data_dir = Path(args.data)
     tokenizer_path = data_dir / "tokenizer.json"

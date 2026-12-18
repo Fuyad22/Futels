@@ -1,0 +1,5 @@
+*
+!qavor/
+!scripts/serve.py
+!requirements.lock
+qavor/__pycache__/

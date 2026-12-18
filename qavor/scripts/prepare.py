@@ -24,8 +24,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from futels_lm.data import write_tokens  # noqa: E402
-from futels_lm.tokenizer import FutelsTokenizer, read_text_files, train_tokenizer  # noqa: E402
+from qavor.data import write_tokens  # noqa: E402
+from qavor.tokenizer import QavorTokenizer, read_text_files, train_tokenizer  # noqa: E402
 
 TEXT_SUFFIXES = {".txt", ".md", ".jsonl"}
 
@@ -92,7 +92,7 @@ def cmd_pretrain(args) -> None:
     tok_path = out / "tokenizer.json"
     if args.tokenizer:
         shutil.copyfile(args.tokenizer, tok_path)
-        tok = FutelsTokenizer(tok_path)
+        tok = QavorTokenizer(tok_path)
     else:
         # The tokenizer only ever sees training documents: an even sample of about
         # --tokenizer-chars characters across all files (so every language is represented).
@@ -175,7 +175,7 @@ def cmd_chat(args) -> None:
     out.mkdir(parents=True, exist_ok=True)
     tok_path = out / "tokenizer.json"
     shutil.copyfile(args.tokenizer, tok_path)
-    tok = FutelsTokenizer(tok_path)
+    tok = QavorTokenizer(tok_path)
 
     convs = []
     skipped = 0

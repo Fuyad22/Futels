@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import torch
 
-from .model import FutelsLM
-from .tokenizer import FutelsTokenizer
+from .model import Qavor
+from .tokenizer import QavorTokenizer
 
 
-def fit_prompt(tok: FutelsTokenizer, messages: list[dict], context_length: int, max_new: int) -> list[int]:
+def fit_prompt(tok: QavorTokenizer, messages: list[dict], context_length: int, max_new: int) -> list[int]:
     """Prompt ids for the conversation, dropping the oldest turns (never a leading system message)
     until the reply has room for max_new tokens. If even the last message is too long, its start
     is cut off."""
@@ -24,8 +24,8 @@ def fit_prompt(tok: FutelsTokenizer, messages: list[dict], context_length: int, 
 
 @torch.no_grad()
 def reply(
-    model: FutelsLM,
-    tok: FutelsTokenizer,
+    model: Qavor,
+    tok: QavorTokenizer,
     messages: list[dict],
     max_new_tokens: int = 200,
     temperature: float = 0.7,

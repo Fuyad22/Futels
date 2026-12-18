@@ -1,4 +1,4 @@
-"""Futels LM: a decoder-only transformer written from scratch in PyTorch.
+"""Qavor: a decoder-only transformer written from scratch in PyTorch.
 
 The design follows current small open models: pre-norm blocks with RMSNorm, rotary position
 embeddings (RoPE), a SwiGLU feed-forward layer, no biases, and input/output embeddings that share
@@ -122,7 +122,7 @@ class Block(nn.Module):
         return x + self.ff(self.norm2(x))
 
 
-class FutelsLM(nn.Module):
+class Qavor(nn.Module):
     def __init__(self, cfg: ModelConfig) -> None:
         super().__init__()
         self.cfg = cfg

@@ -28,7 +28,7 @@ import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from futels_lm import checkpoint  # noqa: E402
+from qavor import checkpoint  # noqa: E402
 
 BANGLA = re.compile(r"[ঀ-৿]")
 LATIN = re.compile(r"[A-Za-z]")

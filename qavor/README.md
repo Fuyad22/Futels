@@ -190,6 +190,37 @@ docker run --gpus all -v $PWD/work/raw:/qavor/data/raw -v $PWD/work/tokens:/qavo
   word-count baseline (8.32), and the report compares it with `runs/wiki-cpu.json` (6.125). Commit
   `out/small-110m-wiki/report/small-110m-wiki.json` to `runs/`.
 
+#### On AMD Developer Cloud (MI300X)
+
+Members of AMD's AI Developer Program can request free AMD Developer Cloud credits (Member Perks →
+Request Cloud Credits). One MI300X has 192 GB of GPU memory, far more than this run needs.
+
+1. Create a machine with **one MI300X** and a **ROCm image that includes PyTorch** (the Quick Start
+   images do). An AMD GPU needs PyTorch's ROCm build: PyPI's PyTorch is CUDA-only.
+2. On the machine, check that PyTorch sees the GPU:
+   ```bash
+   rocm-smi
+   python3 -c "import torch; print(torch.__version__, 'ROCm', torch.version.hip, 'GPU:', torch.cuda.is_available())"
+   ```
+   If PyTorch is in a separate environment (conda or a venv), activate it first, or pass
+   `PYTHON=/path/to/python` to the next step.
+3. Run training as above:
+   ```bash
+   git clone https://github.com/Fuyad22/Futels.git && cd Futels/qavor
+   tmux new -s train
+   make train
+   ```
+   `gpu_run.sh` sees that the machine's PyTorch can already use the GPU and keeps it
+   (`KEEP_TORCH=auto`), installing only the other pinned packages. ROCm PyTorch uses the same
+   `torch.cuda` interface, so the training code needs no changes; bf16 is used on MI300X.
+4. If `torch.compile` fails on the ROCm version, run `COMPILE=0 make train`. It is slower but
+   trains the same model.
+5. Copy `out/small-110m-wiki-best.tar.gz` to your computer (`scp`), then **delete** the machine
+   so it stops using credits.
+
+Not yet run on an AMD GPU: the ROCm path is written against PyTorch's ROCm support and checked
+here only on CPU (both `KEEP_TORCH` settings run end to end).
+
 Checked earlier on a CPU machine (no GPU), with `ALLOW_CPU=1`: the whole script runs end to end
 (a 20-step run of `wiki-cpu`), and the real `small-110m-wiki` model builds, compiles, trains,
 saves and samples for a few steps. The test-set and report steps (6/6) were added later and are

@@ -43,7 +43,7 @@ export type StoreApp = {
 };
 
 /** The Futels Climate widget app (apk/futels-climate.apk). Keep in step with the file and scripts/app-releases.json. */
-export const CLIMATE_APK = { file: "/updates/futels-climate.apk", version: "0.1.0", size: "0.4 MB", sizeBn: "০.৪ MB" };
+export const CLIMATE_APK = { file: "/updates/futels-climate.apk", version: "0.1.1", size: "0.4 MB", sizeBn: "০.৪ MB" };
 
 export const STORE_APPS: StoreApp[] = [
   {

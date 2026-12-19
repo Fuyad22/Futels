@@ -28,8 +28,8 @@
       "futels-climate.apk"
     ],
     "notes": {
-      "en": "First release: home screen widgets with your district’s weather, air quality and warnings, in Bangla or English.",
-      "bn": "প্রথম সংস্করণ: হোম স্ক্রিনের উইজেটে আপনার জেলার আবহাওয়া, বাতাসের মান আর সতর্কতা, বাংলা বা ইংরেজিতে।"
+      "en": "The widget now stays up to date: it refreshes every minute while you use your phone, and every 15 minutes in the background.",
+      "bn": "উইজেট এখন সবসময় হালনাগাদ থাকে: ফোন ব্যবহারের সময় প্রতি মিনিটে, আর বাকি সময় প্রতি ১৫ মিনিটে নতুন তথ্য আনে।"
     }
   }
 }

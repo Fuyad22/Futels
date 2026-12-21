@@ -190,6 +190,20 @@ docker run --gpus all -v $PWD/work/raw:/qavor/data/raw -v $PWD/work/tokens:/qavo
   word-count baseline (8.32), and the report compares it with `runs/wiki-cpu.json` (6.125). Commit
   `out/small-110m-wiki/report/small-110m-wiki.json` to `runs/`.
 
+#### On Kaggle's free GPU (T4 or P100)
+
+Kaggle gives verified accounts about 30 free GPU hours a week, in sessions of up to 12 hours. Its GPUs
+have 16 GB and no bf16, so use `configs/small-110m-wiki-16gb.json` (half the batch, twice the
+accumulation: the same model) and `train.py` trains in fp16 with loss scaling (`QAVOR_FP16=0` for fp32).
+
+1. Sign in at kaggle.com and verify your phone number (Settings), which GPUs and internet need.
+2. **Create → New Notebook → File → Import Notebook**, and upload `kaggle/qavor_first_run.ipynb`.
+3. In the side panel: Accelerator **GPU T4 x2** (one is used) or **P100**, Internet **on**.
+4. **Save Version → Save & Run All (Commit)**: it runs in the background, estimate 4–7 hours.
+5. The **Output** tab then has `small-110m-wiki-16gb-best.tar.gz`, `run.log` and the run report.
+
+Not yet run on a T4 or P100: fp16 training is checked here only on CPU (where it is off).
+
 #### On AMD Developer Cloud (MI300X)
 
 Members of AMD's AI Developer Program can request free AMD Developer Cloud credits (Member Perks →

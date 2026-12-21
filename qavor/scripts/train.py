@@ -15,6 +15,7 @@ import argparse
 import contextlib
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -109,9 +110,14 @@ def main() -> None:
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
     use_bf16 = device.startswith("cuda") and torch.cuda.is_bf16_supported()
+    # Older GPUs without bf16 (Kaggle's and Colab's free T4 and P100) train in fp16 instead: about 4x faster
+    # than fp32 there. fp16 can overflow, so the loss is scaled (GradScaler); QAVOR_FP16=0 trains in fp32.
+    use_fp16 = device.startswith("cuda") and not use_bf16 and os.environ.get("QAVOR_FP16", "1") != "0"
+    amp_dtype = torch.bfloat16 if use_bf16 else torch.float16
+    scaler = torch.amp.GradScaler("cuda", enabled=use_fp16)
 
     def autocast():
-        return torch.autocast("cuda", dtype=torch.bfloat16) if use_bf16 else contextlib.nullcontext()
+        return torch.autocast("cuda", dtype=amp_dtype) if (use_bf16 or use_fp16) else contextlib.nullcontext()
 
     start_step = 0
     state = None
@@ -143,7 +149,7 @@ def main() -> None:
     n_params = model.num_params()
     tokens_per_step = train_cfg["batch_size"] * train_cfg["grad_accum"] * model.cfg.context_length
     print(f"model: {n_params / 1e6:.2f}M parameters | {tokens_per_step} tokens per step | device {device}"
-          f"{' (bf16)' if use_bf16 else ''} | {'chat' if data.is_chat else 'pretraining'} data")
+          f"{' (bf16)' if use_bf16 else ' (fp16)' if use_fp16 else ''} | {'chat' if data.is_chat else 'pretraining'} data")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "data_meta.json").write_text(json.dumps(data.meta, indent=2))
@@ -185,10 +191,12 @@ def main() -> None:
             x, y, m = data.get_batch("train", train_cfg["batch_size"], gen)
             with autocast():
                 _, loss = fwd(x, y, loss_mask=m)
-            (loss / train_cfg["grad_accum"]).backward()
+            scaler.scale(loss / train_cfg["grad_accum"]).backward()
             loss_sum += loss.detach()
+        scaler.unscale_(optimizer)  # so clipping sees the real gradients (does nothing without fp16)
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), train_cfg["grad_clip"])
-        optimizer.step()
+        scaler.step(optimizer)  # skips the step if fp16 overflowed, then lowers the scale
+        scaler.update()
         optimizer.zero_grad(set_to_none=True)
 
         done = step + 1

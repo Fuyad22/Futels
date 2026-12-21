@@ -14,7 +14,7 @@ export function GET() {
     {
       name: "Futels API",
       version: "1",
-      docs: "https://www.futels.com/developers",
+      docs: "https://www.futels.com/developers/docs",
       auth: "Authorization: Bearer ftl_live_… (keys come with a paid plan)",
       ai_connector: "https://www.futels.com/api/mcp",
       endpoints: [

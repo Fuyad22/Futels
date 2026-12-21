@@ -23,7 +23,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <Link href="/" className="mb-8 transition-opacity hover:opacity-80" aria-label="Futels home"><Wordmark size={22} /></Link>
       <div className={card}>{children}</div>
       <p className="mt-6 max-w-[460px] text-center text-[12.5px] leading-relaxed text-muted">
-        <Link href="/developers#mcp" className="underline underline-offset-4">How connecting works</Link> · <Link href="/privacy" className="underline underline-offset-4">Privacy</Link>
+        <Link href="/developers/docs#mcp" className="underline underline-offset-4">How connecting works</Link> · <Link href="/privacy" className="underline underline-offset-4">Privacy</Link>
       </p>
     </main>
   );

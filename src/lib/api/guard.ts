@@ -19,7 +19,7 @@ export const CORS = {
   "Access-Control-Expose-Headers": "X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After, WWW-Authenticate",
 } as const;
 
-const DOCS = "https://www.futels.com/developers";
+const DOCS = "https://www.futels.com/developers/docs#errors";
 
 export type ApiError = { status: number; code: string; message: string };
 

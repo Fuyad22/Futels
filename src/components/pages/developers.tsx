@@ -1,12 +1,15 @@
+import { CodeBlock } from "@/components/docs/code-block";
 import { ProductHero } from "@/components/product-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { href, type Lang } from "@/lib/i18n";
 import { API_PLANS, COST } from "@/lib/api/plans";
 import { PATHS } from "@/lib/api/paths";
+import { highlight, type Lang as CodeLang } from "@/lib/docs-highlight";
 import { taka } from "@/lib/store";
 import "@/app/marketing.css";
 import "@/app/marketing-developers.css";
+import "@/app/marketing-api-docs.css";
 
 // futels.com/developers: the paid Futels API, the AI connector and the plugins, with the docs a developer needs.
 // Code stays in English in both languages; the words around it are in the page's language.
@@ -24,26 +27,6 @@ const PRODUCTS: { icon: string; name: string; text: Words; tools: string[] }[] =
   { icon: "futels-security", name: "Futels Security", text: w("Check any public website's HTTPS, certificate, security headers, cookies and email protection. Score, grade and what to fix.", "যেকোনো ওয়েবসাইটের HTTPS, সার্টিফিকেট, সিকিউরিটি হেডার, কুকি আর ইমেইল সুরক্ষা যাচাই। স্কোর, গ্রেড আর কী ঠিক করতে হবে।"), tools: ["check_website_security"] },
   { icon: "futels-library", name: "Futels Library", text: w("Search books (and which are free to read), Bangla classics, and research papers and theses.", "বই খুঁজুন (কোনগুলো ফ্রি পড়া যায় সহ), বাংলা ক্লাসিক, গবেষণাপত্র আর থিসিস।"), tools: ["search_books", "search_bangla_classics", "search_papers"] },
   { icon: "futels-agriculture", name: "Futels Agriculture", text: w("Today's Dhaka retail and wholesale prices of rice, vegetables, fish and meat from DAM.", "কৃষি বিপণন অধিদপ্তরের আজকের ঢাকার খুচরা ও পাইকারি দাম: চাল, সবজি, মাছ, মাংস।"), tools: ["get_market_prices"] },
-];
-
-const ENDPOINTS: { tool: string; params: string; text: Words }[] = [
-  { tool: "get_weather", params: "district (optional)", text: w("Now, the coming days and warnings. Without district: all 64.", "এখন, সামনের দিনগুলো আর সতর্কতা। জেলা না দিলে ৬৪টাই।") },
-  { tool: "get_air_quality", params: "district (optional)", text: w("Daily PM2.5 and its level.", "প্রতিদিনের PM2.5 আর তার মাত্রা।") },
-  { tool: "list_districts", params: "", text: w("Keys, names and positions of the 64 districts.", "৬৪ জেলার কী, নাম আর অবস্থান।") },
-  { tool: "check_scam", params: '{"text", "lang"}', text: w("Scam check of a message or link. Not stored.", "মেসেজ বা লিংকের প্রতারণা যাচাই। কিছু জমা রাখা হয় না।") },
-  { tool: "check_website_security", params: '{"url", "lang"}', text: w("Outside security check of a website. 20 units.", "ওয়েবসাইটের বাইরে থেকে নিরাপত্তা যাচাই। ২০ ইউনিট।") },
-  { tool: "search_books", params: "q, page, free, bangla", text: w("Books from Open Library.", "Open Library-র বই।") },
-  { tool: "search_bangla_classics", params: "q, page", text: w("Bangla literature on Wikisource.", "উইকিসংকলনের বাংলা সাহিত্য।") },
-  { tool: "search_papers", params: "q, page, kind, bangladesh", text: w("Research and theses from OpenAlex.", "OpenAlex-এর গবেষণা আর থিসিস।") },
-  { tool: "get_market_prices", params: "", text: w("Today's Dhaka food prices.", "আজকের ঢাকার খাবারের দাম।") },
-];
-
-const ERRORS: [string, string, Words][] = [
-  ["400", "bad_parameter, unknown_parameter, missing_parameter, bad_json", w("Something in the request is wrong; the message says what. Not counted.", "রিকোয়েস্টে কিছু ভুল আছে, মেসেজে বলা থাকে কী। গোনা হয় না।")],
-  ["401", "missing_key, invalid_key", w("No key, or not a real one.", "কী নেই, বা কী-টা সঠিক নয়।")],
-  ["403", "key_disabled, plan_expired", w("The key is turned off or the paid period ended.", "কী বন্ধ, বা পেইড সময় শেষ।")],
-  ["429", "too_fast, daily_limit", w("Too many calls a second, or today's units are used up. See Retry-After.", "এক সেকেন্ডে বেশি কল, বা আজকের ইউনিট শেষ। Retry-After দেখুন।")],
-  ["502 / 503", "upstream_failed, unavailable", w("A data source didn't answer. Try again shortly. Not counted.", "কোনো তথ্যের উৎস সাড়া দেয়নি। একটু পরে আবার চেষ্টা করুন। গোনা হয় না।")],
 ];
 
 const FAQ: [Words, Words][] = [
@@ -81,26 +64,15 @@ const EMBED = `<iframe src="${ORIGIN}/embed/climate?district=sylhet&lang=bn&days
   title="আবহাওয়া: Futels Climate" loading="lazy"
   style="width:100%;max-width:440px;height:232px;border:0;border-radius:20px"></iframe>`;
 
-const MCP_CLAUDE = `claude mcp add --transport http futels ${ORIGIN}/api/mcp \\
-  --header "Authorization: Bearer ftl_live_YOUR_KEY"`;
+function guessLang(code: string): CodeLang {
+  if (code.startsWith("<")) return "html";
+  if (code.startsWith("{")) return "json";
+  if (code.startsWith("curl") || code.startsWith("claude")) return "shell";
+  return "js";
+}
 
-const MCP_JSON = `{
-  "mcpServers": {
-    "futels": {
-      "type": "http",
-      "url": "${ORIGIN}/api/mcp",
-      "headers": { "Authorization": "Bearer ftl_live_YOUR_KEY" }
-    }
-  }
-}`;
-
-function Code({ children, label }: { children: string; label: string }) {
-  return (
-    <figure className="dev-code">
-      <figcaption>{label}</figcaption>
-      <pre tabIndex={0}><code>{children}</code></pre>
-    </figure>
-  );
+function Code({ children, label, bn }: { children: string; label: string; bn: boolean }) {
+  return <CodeBlock samples={[{ label, code: children, tokens: highlight(children, guessLang(children)) }]} title={label} copyLabel={bn ? "কপি" : "Copy"} copiedLabel={bn ? "কপি হয়েছে" : "Copied"} />;
 }
 
 export function DevelopersPage({ lang }: { lang: Lang }) {
@@ -123,7 +95,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
               : "One key for Futels Climate, Shield, Security, Library and Agriculture: a simple REST API, a connector for AI apps like Claude and ChatGPT, and plugins for websites, WordPress and Chrome. Made for Bangladesh, with answers in Bangla and English."}
           >
             <a className="pill pill-dark pill-lg" href={buy}>{bn ? "API কী কিনতে চাই" : "Ask to buy a key"}</a>
-            <a className="pill pill-soft pill-lg" href="#docs">{bn ? "ডকুমেন্টেশন" : "Read the docs"}</a>
+            <a className="pill pill-soft pill-lg" href={to("/developers/docs")}>{bn ? "ডকুমেন্টেশন" : "Read the docs"}</a>
           </ProductHero>
 
           <section aria-labelledby="dev-what">
@@ -149,7 +121,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
                   <p className="dev-tag dev-tag-free">{bn ? "ফ্রি" : "Free"}</p>
                   <h3>{bn ? "যেকোনো ওয়েবসাইটে আবহাওয়ার বক্স" : "Weather box for any website"}</h3>
                   <p>{bn ? "নিউজ সাইট, স্কুল, দোকান: নিচের কোডটা পেস্ট করুন, যেকোনো জেলার আবহাওয়া দেখাবে। district, lang (bn/en), theme (light/dark), days (০-৬) বদলাতে পারেন।" : "News sites, schools, shops: paste this code to show any district's weather. Change district, lang (bn/en), theme (light/dark) and days (0-6)."}</p>
-                  <Code label="HTML">{EMBED}</Code>
+                  <Code bn={bn} label="HTML">{EMBED}</Code>
                 </div>
                 <iframe className="dev-embed-preview" src={`/embed/climate?district=sylhet&lang=${lang}&days=4`} title={bn ? "আবহাওয়ার বক্সের নমুনা" : "Weather box preview"} loading="lazy" />
               </article>
@@ -170,7 +142,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
                 <p className="dev-tag">MCP</p>
                 <h3>{bn ? "AI অ্যাপের কানেক্টর" : "AI assistant connector"}</h3>
                 <p>{bn ? "ChatGPT, Claude, Cursor বা নিজের AI এজেন্টকে বলুন “কাল সিলেটে বৃষ্টি হবে?” বা “এই এসএমএসটা কি প্রতারণা?”, উত্তর আসবে Futels থেকে। ChatGPT আর claude.ai-তে Futels অ্যাকাউন্টে লগইন করলেই হয়। পেইড প্ল্যান লাগবে।" : "Ask ChatGPT, Claude, Cursor or your own agent “Will it rain in Sylhet tomorrow?” or “Is this SMS a scam?” and the answer comes from Futels. In ChatGPT and claude.ai you just sign in with your Futels account. Needs a paid plan."}</p>
-                <a className="pill pill-soft" href="#mcp">{bn ? "যোগ করার নিয়ম" : "How to add it"}</a>
+                <a className="pill pill-soft" href={`${to("/developers/docs")}#mcp`}>{bn ? "যোগ করার নিয়ম" : "How to add it"}</a>
               </article>
             </div>
           </section>
@@ -202,90 +174,22 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
 
           <section id="docs" className="dev-docs" aria-labelledby="dev-docs-title">
             <h2 id="dev-docs-title" className="fw-section-title">{bn ? "ডকুমেন্টেশন" : "Documentation"}</h2>
-
-            <h3>{bn ? "শুরু করুন" : "Quick start"}</h3>
-            <p>
-              {bn ? "ঠিকানা " : "Base address "}<code>{ORIGIN}/api/v1</code>.{" "}
-              {bn ? "প্রতিটা রিকোয়েস্টে আপনার কী পাঠান: " : "Send your key with every request: "}<code>Authorization: Bearer ftl_live_…</code>{" "}
-              {bn ? "(অথবা " : "(or "}<code>X-API-Key</code>{bn ? ")। কী গোপন রাখুন: সার্ভার থেকে কল করুন, ব্রাউজারের কোডে বা গিটহাবে রাখবেন না।" : "). Keep it secret: call from your server, never put it in browser code or on GitHub."}
+            <p className="dev-lead">
+              {bn ? "মূল ঠিকানা " : "Base URL "}<code>{ORIGIN}/api/v1</code>.{" "}
+              {bn ? "প্রতিটা রিকোয়েস্টে কী পাঠান " : "Send your key with every request as "}<code>Authorization: Bearer ftl_live_…</code>
+              {bn ? "। প্রতিটা ঠিকানার প্যারামিটার, উত্তর, সীমা আর ভুলের তালিকা পুরো ডকুমেন্টেশনে।" : ". Every endpoint's parameters and answers, the limits and the error codes are in the full documentation."}
             </p>
             <div className="dev-two">
-              <Code label={bn ? "প্রতারণা যাচাই (curl)" : "Scam check (curl)"}>{CURL}</Code>
-              <Code label={bn ? "উত্তর" : "Answer"}>{ANSWER}</Code>
+              <Code bn={bn} label={bn ? "প্রতারণা যাচাই (curl)" : "Scam check (curl)"}>{CURL}</Code>
+              <Code bn={bn} label={bn ? "উত্তর" : "Answer"}>{ANSWER}</Code>
             </div>
-            <Code label={bn ? "আবহাওয়া (JavaScript)" : "Weather (JavaScript)"}>{JS}</Code>
-
-            <h3>{bn ? "সব ঠিকানা" : "Endpoints"}</h3>
-            <div className="dev-table-wrap">
-              <table className="dev-table">
-                <thead>
-                  <tr><th>{bn ? "ঠিকানা" : "Endpoint"}</th><th>{bn ? "যা পাঠাবেন" : "Parameters"}</th><th>{bn ? "কী দেয়" : "What it gives"}</th></tr>
-                </thead>
-                <tbody>
-                  {ENDPOINTS.map((e) => (
-                    <tr key={e.tool}>
-                      <td><code>{PATHS[e.tool].replace(/\?.*$/, "")}</code></td>
-                      <td><code>{e.params || "—"}</code></td>
-                      <td>{t(e.text)}</td>
-                    </tr>
-                  ))}
-                  <tr>
-                    <td><code>GET /api/v1/usage</code></td>
-                    <td><code>—</code></td>
-                    <td>{bn ? "আপনার প্ল্যান আর আজ ও গত ৩০ দিনের ব্যবহার। ফ্রি।" : "Your plan and usage today and over 30 days. Free."}</td>
-                  </tr>
-                </tbody>
-              </table>
+            <Code bn={bn} label={bn ? "আবহাওয়া (JavaScript)" : "Weather (JavaScript)"}>{JS}</Code>
+            <div className="dev-doc-links">
+              <a href={to("/developers/docs")}><strong>{bn ? "পুরো ডকুমেন্টেশন" : "Full documentation"}</strong><span>{bn ? "শুরু, অথেন্টিকেশন, সীমা, ভুল" : "Quickstart, auth, limits, errors"}</span></a>
+              <a href={`${to("/developers/docs")}#weather`}><strong>{bn ? "API রেফারেন্স" : "API reference"}</strong><span>{bn ? "cURL, JavaScript, Python-এ নমুনা" : "Samples in cURL, JavaScript, Python"}</span></a>
+              <a href={`${to("/developers/docs")}#mcp`}><strong>{bn ? "AI কানেক্টর" : "AI connector"}</strong><span>ChatGPT, Claude, Cursor</span></a>
+              <a href={`${to("/developers/docs")}#changelog`}><strong>{bn ? "পরিবর্তনের তালিকা" : "Changelog"}</strong><span>{bn ? "নতুন কী এলো" : "What's new"}</span></a>
             </div>
-            <p className="dev-small">
-              {bn ? "GET-এ প্যারামিটার যায় ঠিকানায় (?district=sylhet), POST-এ JSON বডিতে। জেলা লিখতে পারেন কী (" : "GET takes parameters in the address (?district=sylhet), POST in a JSON body. A district can be its key ("}
-              <code>coxsbazar</code>{bn ? "), ইংরেজি নাম বা বাংলা নামে। পুরো তালিকা ও বিবরণ: " : "), English or Bangla name. The full list, machine-readable: "}
-              <a href="/api/v1">/api/v1</a>.
-            </p>
-
-            <h3>{bn ? "সীমা" : "Limits"}</h3>
-            <p>
-              {bn ? "প্রতিটা উত্তরে থাকে " : "Every answer has "}<code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>{bn ? " আর " : " and "}<code>X-RateLimit-Reset</code>{" "}
-              {bn ? "(কখন আবার শুরু হবে, Unix সেকেন্ড)। ভুল রিকোয়েস্ট আর উৎসের সমস্যায় ইউনিট কাটা হয় না।" : "(when the count starts again, in Unix seconds). Bad requests and source failures cost nothing."}
-            </p>
-
-            <h3>{bn ? "ভুল হলে" : "Errors"}</h3>
-            <p>{bn ? "ভুল হলে উত্তর হয় " : "Errors look like "}<code>{`{"error": {"code": "daily_limit", "message": "…", "docs": "…"}}`}</code></p>
-            <div className="dev-table-wrap">
-              <table className="dev-table">
-                <thead><tr><th>HTTP</th><th>code</th><th>{bn ? "মানে" : "Means"}</th></tr></thead>
-                <tbody>
-                  {ERRORS.map(([status, codes, text]) => (
-                    <tr key={status}><td>{status}</td><td><code>{codes}</code></td><td>{t(text)}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <h3 id="mcp">{bn ? "AI অ্যাপে যোগ করুন (MCP)" : "Add to an AI app (MCP)"}</h3>
-            <p>
-              {bn ? "Futels একটা রিমোট MCP সার্ভার: " : "Futels is a remote MCP server: "}<code>{ORIGIN}/api/mcp</code>{" "}
-              {bn ? "(Streamable HTTP)। প্রতিটা টুল REST-এর সমান ইউনিট খরচ করে।" : "(Streamable HTTP). Each tool costs the same units as its REST endpoint."}
-            </p>
-            <p>
-              <strong>{bn ? "ChatGPT আর claude.ai: " : "ChatGPT and claude.ai: "}</strong>
-              {bn
-                ? "কানেক্টর যোগ করার জায়গায় (claude.ai-তে Settings › Connectors › Add custom connector; ChatGPT-তে Settings › Apps & Connectors, Developer mode চালু করে) ঠিকানা দিন "
-                : "where the app adds connectors (claude.ai: Settings › Connectors › Add custom connector; ChatGPT: Settings › Apps & Connectors, with Developer mode on), enter "}
-              <code>{ORIGIN}/api/mcp</code>
-              {bn
-                ? "। Futels-এর লগইন পেজ খুলবে: যে ইমেইলে কী বানানো হয়েছে সেটা দিয়ে লগইন করুন, কোন কী ব্যবহার হবে বেছে নিন, তারপর “Allow”। কী কপি-পেস্ট করতে হয় না। বন্ধ করতে অ্যাপ থেকে কানেক্টর সরিয়ে দিন, বা কী বন্ধ করলেও বন্ধ হয়ে যায়।"
-                : ". A Futels sign-in page opens: sign in with the email address your key was made for, pick which key to use, and choose “Allow”. No key to copy. To disconnect, remove the connector in the app; turning the key off ends it too."}
-            </p>
-            <p>
-              <strong>{bn ? "হেডার দেওয়া যায় এমন অ্যাপ: " : "Apps that take a header: "}</strong>
-              {bn ? "Claude Code, Claude Desktop, Cursor, VS Code আর নিজের এজেন্টে সরাসরি API কী দিন:" : "in Claude Code, Claude Desktop, Cursor, VS Code and your own agents, give the API key directly:"}
-            </p>
-            <div className="dev-two">
-              <Code label="Claude Code">{MCP_CLAUDE}</Code>
-              <Code label={bn ? "Cursor / VS Code / অন্য অ্যাপ (JSON)" : "Cursor / VS Code / other apps (JSON)"}>{MCP_JSON}</Code>
-            </div>
-            <p className="dev-small">{bn ? "টুল: " : "Tools: "}{ENDPOINTS.map((e) => e.tool).join(", ")}.</p>
           </section>
 
           <section className="sec-faq" aria-labelledby="dev-faq">

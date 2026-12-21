@@ -73,3 +73,10 @@
   .futels-marketing .sec-faq .fw-section-title { grid-row: auto; margin-bottom: 12px; }
   .futels-marketing .sec-faq details, .futels-marketing .sec-faq details:last-child { grid-column: 1; }
 }
+
+/* links into the full docs (/developers/docs) */
+.futels-marketing .dev-doc-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 22px; }
+.futels-marketing .dev-doc-links a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid rgba(0, 0, 0, 0.08); color: #121212; text-decoration: none; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+.futels-marketing .dev-doc-links a:hover { border-color: rgba(0, 0, 0, 0.2); transform: translateY(-1px); box-shadow: 0 12px 30px -20px rgba(10, 10, 10, 0.35); }
+.futels-marketing .dev-doc-links strong { font-size: 15.5px; }
+.futels-marketing .dev-doc-links span { font-size: 13.5px; color: #6b6a70; }

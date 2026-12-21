@@ -35,7 +35,7 @@ export function serverMetadata(origin: string) {
     revocation_endpoint_auth_methods_supported: ["none", "client_secret_post", "client_secret_basic"],
     scopes_supported: [SCOPE],
     authorization_response_iss_parameter_supported: true,
-    service_documentation: `${base}/developers#mcp`,
+    service_documentation: `${base}/developers/docs#mcp`,
   };
 }
 
@@ -46,7 +46,7 @@ export function resourceMetadata(origin: string) {
     scopes_supported: [SCOPE],
     bearer_methods_supported: ["header"],
     resource_name: "Futels",
-    resource_documentation: `${issuer(origin)}/developers#mcp`,
+    resource_documentation: `${issuer(origin)}/developers/docs#mcp`,
   };
 }
 

@@ -348,6 +348,8 @@ def main() -> None:
     ap.add_argument("--langs", default="bn,en")
     ap.add_argument("--docs", type=int, default=400, help="web documents per language for bits per byte")
     ap.add_argument("--limit", type=int, help="at most this many questions per test (quick checks)")
+    ap.add_argument("--drop-cache", action="store_true",
+                    help="delete each Hugging Face model's downloaded files once it is scored (saves disk)")
     args = ap.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     tasks = [t for t in args.tasks.split(",") if t]
@@ -394,10 +396,22 @@ def main() -> None:
             save()
             if m is not None:
                 m.release()
+            if args.drop_cache and not name.startswith("qavor:"):
+                drop_cache(name)
 
     md = table(results, langs)
     out.with_suffix(".md").write_text(md, encoding="utf-8")
     print("\n" + md)
+
+
+def drop_cache(repo_id: str) -> None:
+    """Deletes a model's files from the Hugging Face cache (several models of 5-16 GB each add up)."""
+    import shutil
+    from huggingface_hub import constants
+    folder = Path(constants.HF_HUB_CACHE) / ("models--" + repo_id.replace("/", "--"))
+    if folder.exists():
+        shutil.rmtree(folder, ignore_errors=True)
+        print(f"   deleted the downloaded files of {repo_id}", flush=True)
 
 
 def table(results: dict, langs: list[str]) -> str:

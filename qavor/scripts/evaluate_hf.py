@@ -27,11 +27,11 @@ from collections import defaultdict
 from pathlib import Path
 
 import torch
-import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import hf_chat  # noqa: E402
+from hf_loss import HeadlessLoss  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("qavor_evaluate", Path(__file__).with_name("evaluate.py"))
@@ -91,20 +91,20 @@ def reference_losses(model, tok, items: list[dict], end: str, batch: int) -> lis
             raise SystemExit(f"{it['id']}: the reference answer is not found in the rendered conversation")
         encoded.append(enc)
     out = []
-    for i in range(0, len(encoded), batch):
-        part = encoded[i : i + batch]
-        n = max(len(a) for a, _ in part)
-        ids = torch.full((len(part), n), pad, dtype=torch.long)
-        labels = torch.full((len(part), n), -100, dtype=torch.long)
-        mask = torch.zeros((len(part), n), dtype=torch.long)
-        for r, (a, b) in enumerate(part):
-            ids[r, : len(a)], labels[r, : len(b)], mask[r, : len(a)] = torch.tensor(a), torch.tensor(b), 1
-        logits = model(input_ids=ids.to(where), attention_mask=mask.to(where)).logits.float()
-        y = labels[:, 1:].to(logits.device)
-        nll = F.cross_entropy(logits[:, :-1].transpose(1, 2), y, ignore_index=-100, reduction="none")
-        for r, it in enumerate(items[i : i + batch]):
-            m = y[r] != -100
-            out.append((float(nll[r][m].sum()), int(m.sum()), len((it["reference"].strip() + end).encode("utf-8"))))
+    with HeadlessLoss(model) as hl:  # no full logits: scripts/hf_loss.py
+        for i in range(0, len(encoded), batch):
+            part = encoded[i : i + batch]
+            n = max(len(a) for a, _ in part)
+            ids = torch.full((len(part), n), pad, dtype=torch.long)
+            labels = torch.full((len(part), n), -100, dtype=torch.long)
+            mask = torch.zeros((len(part), n), dtype=torch.long)
+            for r, (a, b) in enumerate(part):
+                ids[r, : len(a)], labels[r, : len(b)], mask[r, : len(a)] = torch.tensor(a), torch.tensor(b), 1
+            _, per_row, learned = hl.nll(model, {"input_ids": ids.to(where), "attention_mask": mask.to(where),
+                                                 "labels": labels})
+            for r, it in enumerate(items[i : i + batch]):
+                out.append((float(per_row[r]), int(learned[r]),
+                            len((it["reference"].strip() + end).encode("utf-8"))))
     return out
 
 

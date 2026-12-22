@@ -106,3 +106,42 @@ def test_a_test_prompt_in_the_training_data_stops_training(tmp_path):
     r = run("scripts/sft_lora.py", "--base", "unused", "--out", tmp_path / "out", "--built-on", "X",
             "--built-on-bn", "X", "--aya-bn", "0", "--aya-en", "0", "--chat", leak)
     assert r.returncode != 0 and "eval-futels-en-08" in r.stderr
+
+
+@pytest.mark.parametrize("cap", [None, 3.0])
+def test_the_loss_without_full_logits_matches_the_models_own(cap):
+    """scripts/hf_loss.py: the same loss and gradients as the model's own loss, in several chunks, with a tied
+    output layer and with Gemma's final soft-cap; the output layer and the soft-cap come back afterwards."""
+    import torch
+    from transformers import Gemma3ForCausalLM, Gemma3TextConfig
+
+    from hf_loss import HeadlessLoss
+
+    torch.manual_seed(0)
+    model = Gemma3ForCausalLM(Gemma3TextConfig(
+        vocab_size=300, hidden_size=32, intermediate_size=64, num_hidden_layers=2, num_attention_heads=2,
+        num_key_value_heads=1, head_dim=16, final_logit_softcapping=cap, sliding_window=8,
+        max_position_embeddings=64)).eval()
+    ids = torch.randint(0, 300, (3, 17))
+    mask = torch.ones_like(ids)
+    mask[2, 12:] = 0
+    labels = ids.clone()
+    labels[:, :5] = -100
+    labels[2, 12:] = -100
+    batch = {"input_ids": ids, "attention_mask": mask, "labels": labels}
+
+    expected = model(**batch).loss
+    expected.backward()
+    want = {k: p.grad.clone() for k, p in model.named_parameters() if p.grad is not None}
+    model.zero_grad()
+    with HeadlessLoss(model) as hl:
+        hl.chunk = 4  # several chunks
+        total, per_row, learned = hl.nll(model, batch)
+        (total / learned.sum()).backward()
+    assert torch.allclose(total / learned.sum(), expected, atol=1e-5)
+    assert torch.allclose(per_row.sum(), total) and learned.tolist() == [12, 12, 7]
+    for k, p in model.named_parameters():
+        if k in want:
+            assert torch.allclose(p.grad, want[k], atol=1e-5), k
+    assert model.config.final_logit_softcapping == cap
+    assert model(input_ids=ids).logits.shape == (3, 17, 300)

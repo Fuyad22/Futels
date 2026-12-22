@@ -43,6 +43,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import hf_chat  # noqa: E402
+from hf_loss import HeadlessLoss  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 AYA = "CohereLabs/aya_dataset"
@@ -260,8 +261,8 @@ def main() -> None:
         return torch.autocast("cuda", dtype=dtype, enabled=device == "cuda" and dtype != torch.float32)
 
     if dtype == torch.float16 and args.dtype == "auto":
-        with torch.no_grad(), amp():
-            loss = model(**to_dev(collate(train, list(range(min(2, len(train)))), pad_id, token_types))).loss
+        with HeadlessLoss(model) as probe, torch.no_grad(), amp():
+            loss, _, _ = probe.nll(model, to_dev(collate(train, list(range(min(2, len(train)))), pad_id, token_types)))
         if not torch.isfinite(loss):
             print("the model overflows in float16: computing in float32 instead (slower)", flush=True)
             del model
@@ -284,7 +285,14 @@ def main() -> None:
           f"{n_train / 1e6:.1f}M trainable parameters | compute {str(dtype).replace('torch.', '')} | "
           f"{'4-bit' if four_bit else '16-bit' if device == 'cuda' else 'float32'} base on {device}", flush=True)
 
-    # --- training
+    # --- training: the loss is computed without the full logits (scripts/hf_loss.py)
+    hl = HeadlessLoss(model).__enter__()
+
+    def batch_loss(batch: dict) -> tuple[torch.Tensor, int]:
+        total_nll, _, learned = hl.nll(model, batch)
+        n = int(learned.sum())
+        return total_nll / max(1, n), n
+
     per_epoch = math.ceil(len(batch_order(train, args.batch, random.Random(0))) / args.accum)
     total = args.max_steps or max(1, math.ceil(per_epoch * args.epochs))
     warm = max(1, int(0.03 * total))
@@ -306,11 +314,10 @@ def main() -> None:
         for i in range(0, len(val), args.batch):
             batch = to_dev(collate(val, list(range(i, min(i + args.batch, len(val)))), pad_id, token_types))
             with amp():
-                loss = model(**batch).loss
-            n = int((batch["labels"][:, 1:] != -100).sum())
-            if torch.isfinite(loss):
-                nll += float(loss) * n
-                count += n
+                total_nll, _, learned = hl.nll(model, batch)
+            if torch.isfinite(total_nll):
+                nll += float(total_nll)
+                count += int(learned.sum())
         model.train()
         return nll / max(1.0, count)
 
@@ -327,7 +334,9 @@ def main() -> None:
         for group in batch_order(train, args.batch, rng):
             batch = to_dev(collate(train, group, pad_id, token_types))
             with amp():
-                loss = model(**batch).loss
+                loss, n = batch_loss(batch)
+            if n == 0:
+                continue
             if not torch.isfinite(loss):
                 bad += 1
                 if bad > 20:
@@ -363,6 +372,7 @@ def main() -> None:
         log.write(json.dumps(ev) + "\n")
         log.flush()
 
+    hl.__exit__(None, None, None)  # the output layer back in place before saving
     model.save_pretrained(out / "adapter")
     tok.save_pretrained(out / "adapter")
     (out / "adapter" / "futels.json").write_text(json.dumps(

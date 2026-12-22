@@ -68,7 +68,7 @@ backend = f"ROCm {torch.version.hip}" if torch.version.hip else f"CUDA {torch.ve
 print(f"torch {torch.__version__} ({backend}), GPU: {gpu}")
 if torch.cuda.is_available():
     free, total = torch.cuda.mem_get_info()
-    print(f"GPU memory: {total / 2**30:.0f} GB, bf16: {torch.cuda.is_bf16_supported()}")
+    print(f"GPU memory: {total / 2**30:.0f} GB, bf16: {torch.cuda.get_device_capability()[0] >= 8}")
 EOF
 if [ "${ALLOW_CPU:-0}" != 1 ] && ! "$PY" -c "import torch, sys; sys.exit(0 if torch.cuda.is_available() else 1)"; then
   echo "No GPU visible to PyTorch. Check nvidia-smi (NVIDIA) or rocm-smi (AMD), and that the PyTorch build" >&2
@@ -77,8 +77,10 @@ if [ "${ALLOW_CPU:-0}" != 1 ] && ! "$PY" -c "import torch, sys; sys.exit(0 if to
 fi
 
 step "2/6 Download Wikipedia (Bangla: all; English: $EN_ARTICLES articles)"
+if [ -s "$DATA/meta.json" ]; then echo "token files already built; skipping the download"; else
 [ -s data/raw/wikipedia-bn/sources.json ] || "$PY" scripts/download_wikipedia.py --lang bn
 [ -s data/raw/wikipedia-en/sources.json ] || "$PY" scripts/download_wikipedia.py --lang en --max-articles "$EN_ARTICLES"
+fi
 
 step "3/6 Tokenizer and token files"
 [ -s "$DATA/meta.json" ] || "$PY" scripts/prepare.py pretrain \

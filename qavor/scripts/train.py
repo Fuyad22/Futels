@@ -109,7 +109,10 @@ def main() -> None:
     if device.startswith("cuda"):
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
-    use_bf16 = device.startswith("cuda") and torch.cuda.is_bf16_supported()
+    # Real bf16 needs an Ampere-or-newer GPU (compute capability 8.0+). PyTorch also reports bf16 on older GPUs
+    # such as the T4, where it is emulated and several times slower (and torch.compile skips it), so check the
+    # hardware instead of torch.cuda.is_bf16_supported().
+    use_bf16 = device.startswith("cuda") and torch.cuda.get_device_capability()[0] >= 8
     # Older GPUs without bf16 (Kaggle's and Colab's free T4 and P100) train in fp16 instead: about 4x faster
     # than fp32 there. fp16 can overflow, so the loss is scaled (GradScaler); QAVOR_FP16=0 trains in fp32.
     use_fp16 = device.startswith("cuda") and not use_bf16 and os.environ.get("QAVOR_FP16", "1") != "0"

@@ -48,20 +48,20 @@ export function FutelsAgriculturePage({ lang }: { lang: Lang }) {
     ? [
         { shot: "weather", title: "আপনার এলাকার আবহাওয়া", text: "ইউনিয়ন বা ওয়ার্ড ধরে আজকের আর সামনের ৭ দিনের আবহাওয়া, সাথে খেতের কাজের পরামর্শ।" },
         { shot: "diseases", title: "ধানের রোগ চেনার গাইড", text: "কোন রোগে পাতা কেমন দেখায়, কত দ্রুত ছড়ায় আর কী করবেন, সহজ ভাষায়।" },
-        { shot: "photo", title: "পাতার ছবি দেখে রোগ চেনা", text: "ছবি তুলুন, সম্ভাব্য রোগের নাম দেখুন। ছবি আপনার ফোনেই থাকে, কোথাও পাঠানো হয় না।", tag: "পরীক্ষামূলক, ভুলও হতে পারে" },
+        { shot: "photo", title: "পাতার ছবি দেখে রোগ চেনা", text: "ছবি তুলুন, কয়েকটি সম্ভাব্য রোগ আর তাদের লক্ষণ দেখে মিলিয়ে নিন। ছবি আপনার ফোনেই থাকে, কোথাও পাঠানো হয় না।", tag: "পরীক্ষামূলক, ভুলও হতে পারে" },
         { shot: "prices", title: "আজকের বাজারদর", text: "কৃষি বিপণন অধিদপ্তরের আজকের দাম দেখুন, আর নিজের বিক্রির দাম খাতায় লিখে রাখুন।" },
       ]
     : [
         { shot: "weather", title: "Weather for your area", text: "Today and the next 7 days for your union or ward, with advice for work in the field." },
         { shot: "diseases", title: "A guide to rice diseases", text: "How each disease looks on the leaf, how fast it spreads and what to do, in plain words." },
-        { shot: "photo", title: "Check a leaf from a photo", text: "Take a photo and see which disease it may be. The photo stays on your phone and is never sent anywhere.", tag: "Being tested, can be wrong" },
+        { shot: "photo", title: "Check a leaf from a photo", text: "Take a photo and see a few diseases it may be, with the signs to compare. The photo stays on your phone and is never sent anywhere.", tag: "Being tested, can be wrong" },
         { shot: "prices", title: "Today’s market prices", text: "Today’s prices from the Department of Agricultural Marketing, and a notebook for the prices you sell at." },
       ];
   const steps = bn
     ? [
         ["এলাকা বেছে নিন", "ফোনের অবস্থান দিন, অথবা তালিকা থেকে জেলা বেছে নিন।"],
         ["আবহাওয়া আর পরামর্শ দেখুন", "বৃষ্টি, ঝড় বা গরমের আগেই খেতের কাজ ঠিক করে নিন।"],
-        ["দরকার হলে পাতার ছবি দিন", "পাতায় দাগ দেখলে ছবি তুলে সম্ভাব্য রোগ আর করণীয় দেখুন।"],
+        ["দরকার হলে পাতার ছবি দিন", "পাতায় দাগ দেখলে ছবি তুলে সম্ভাব্য রোগগুলো আর করণীয় দেখুন।"],
       ]
     : [
         ["Choose your area", "Share your phone’s location, or pick your district from the list."],
@@ -71,13 +71,13 @@ export function FutelsAgriculturePage({ lang }: { lang: Lang }) {
   const know = bn
     ? [
         ["ছবি ফোনেই থাকে", "পাতার ছবি ফোনের ভেতরেই পরীক্ষা হয়, কোথাও পাঠানো হয় না।"],
-        ["ছবি দেখে চেনা পরীক্ষামূলক", "উত্তর ভুলও হতে পারে। শুধু এর ভিত্তিতে ওষুধ দেবেন না।"],
+        ["ছবি দেখে চেনা পরীক্ষামূলক", "অ্যাপ একটি রোগের নাম বলে না, কয়েকটি সম্ভাবনা দেখায়। শুধু এর ভিত্তিতে ওষুধ দেবেন না।"],
         ["নিশ্চিত হতে ১৬১২৩", "কৃষি কল সেন্টার ১৬১২৩ বা উপজেলা কৃষি অফিসে যোগাযোগ করুন।"],
         ["বিনামূল্যে", "অ্যাপ চালাতে কোনো টাকা বা অ্যাকাউন্ট লাগে না।"],
       ]
     : [
         ["Photos stay on your phone", "The leaf photo is checked on the phone itself and never sent anywhere."],
-        ["The photo check is being tested", "Its answer can be wrong. Don’t give medicine based on it alone."],
+        ["The photo check is being tested", "It doesn’t name one disease, it shows a few it may be. Don’t give medicine based on it alone."],
         ["To be sure, call 16123", "Call the agriculture call centre on 16123, or ask your upazila agriculture office."],
         ["Free", "Using the app needs no money and no account."],
       ];

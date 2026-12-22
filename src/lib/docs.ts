@@ -362,7 +362,7 @@ export const DOC_GUIDES: DocGuide[] = [
       bn: "ফসলবন্ধু (Futels Agriculture) ব্যবহারের নিয়ম: ব্রাউজারে খোলা বা অ্যান্ড্রয়েডে ইনস্টল, আবহাওয়ার জন্য জায়গা ঠিক করা, ধানের রোগের গাইড আর পাতার ছবি দেখে রোগ চেনা, আর ফসলের দামের খাতা।",
     },
     open: { label: { en: "Open ফসলবন্ধু", bn: "ফসলবন্ধু খুলুন" }, href: "/futels-agriculture/app" },
-    updated: "2026-12-08",
+    updated: "2026-12-22",
     en: [
       {
         title: "What it is",
@@ -398,10 +398,10 @@ export const DOC_GUIDES: DocGuide[] = [
         title: "Check a leaf photo (web version)",
         steps: [
           "On the home screen or in the রোগ (disease) tab, tap the leaf photo card. Take or choose a clear photo of one rice leaf, close up, in daylight.",
-          "The app says which disease the leaf looks most like, or that the leaf looks healthy. If it isn’t sure, it says so instead of guessing.",
+          "The app shows a few diseases your leaf may have, each with the sign to look for. Compare them with your leaf and tap one to read its guide. The rest of the guide is listed underneath, because the real disease may not be among them.",
         ],
         after: [
-          "The photo is checked inside your browser and is never uploaded. The check knows rice leaves only, and it is still being tested on farmers’ own photos, so treat its answer as a hint and confirm with an agriculture officer before you spend money on medicine. The Android app doesn’t have the photo check yet.",
+          "The app does not name one disease, because on photos from fields it has not seen it names the right one only about a quarter of the time, and it is wrong just as confidently as it is right. Treat the list as a place to start, and ask an agriculture officer before you spend money on medicine. The photo is checked inside your browser and is never uploaded. The Android app doesn’t have the photo check yet.",
         ],
       },
       {
@@ -454,10 +454,10 @@ export const DOC_GUIDES: DocGuide[] = [
         title: "পাতার ছবি দেখে রোগ চেনা (ওয়েব সংস্করণে)",
         steps: [
           "হোম পাতায় বা “রোগ” ট্যাবে পাতার ছবির কার্ডে চাপুন। দিনের আলোয় কাছ থেকে একটা ধানের পাতার পরিষ্কার ছবি তুলুন বা বেছে নিন।",
-          "অ্যাপ বলবে পাতাটা কোন রোগের মতো দেখাচ্ছে, নাকি সুস্থ। নিশ্চিত না হলে আন্দাজ না করে সেটাই বলে দেয়।",
+          "অ্যাপ কয়েকটি সম্ভাব্য রোগ দেখাবে, সাথে প্রতিটির চেনার লক্ষণ। নিজের পাতার সাথে মিলিয়ে দেখুন, আর যেটা মেলে তাতে চেপে পুরো গাইড পড়ুন। নিচে বাকি রোগগুলোও থাকে, কারণ আসল রোগটা তালিকায় না-ও থাকতে পারে।",
         ],
         after: [
-          "ছবিটা আপনার ব্রাউজারের ভেতরেই দেখা হয়, কোথাও আপলোড হয় না। এটা শুধু ধানের পাতা চেনে, আর কৃষকের নিজের তোলা ছবিতে এখনো পরীক্ষা চলছে। তাই উত্তরটাকে একটা ইঙ্গিত হিসেবে নিন, ওষুধে টাকা খরচের আগে কৃষি কর্মকর্তার সাথে মিলিয়ে নিন। অ্যান্ড্রয়েড অ্যাপে ছবি দেখে চেনার সুবিধা এখনো আসেনি।",
+          "অ্যাপ একটি রোগের নাম বলে দেয় না। নতুন খেতের ছবিতে এটি চারবারে একবারের মতো ঠিক বলে, আর ভুল উত্তরও সমান জোর দিয়ে বলে। তাই তালিকাটা শুধু খোঁজ শুরু করার জায়গা, ওষুধে টাকা খরচের আগে কৃষি কর্মকর্তার সাথে মিলিয়ে নিন। ছবিটা আপনার ব্রাউজারের ভেতরেই দেখা হয়, কোথাও আপলোড হয় না। অ্যান্ড্রয়েড অ্যাপে ছবি দেখে চেনার সুবিধা এখনো আসেনি।",
         ],
       },
       {

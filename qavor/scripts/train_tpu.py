@@ -403,7 +403,8 @@ def main(argv: list[str] | None = None) -> int:
         w = sources[name].val_windows(tc["eval_windows"], T + 1)
         w = w[: (len(w) // n_dev) * n_dev]
         if len(w) == 0:
-            raise SystemExit(f"{name}: val.bin has fewer than {n_dev} windows of {T + 1} tokens")
+            raise SystemExit(f"{name}: fewer than {n_dev} held-out windows of {T + 1} tokens (one per device): "
+                             f"raise train.eval_windows (now {tc['eval_windows']}) or use a longer val.bin")
         val_sets[name] = w
 
     def evaluate(params) -> dict:

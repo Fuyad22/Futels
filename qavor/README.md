@@ -494,9 +494,26 @@ a low cost per reply.
 | --- | --- | --- |
 | What | Our own model from scratch: own tokenizer, own code, random start | An open model (Apache 2.0) fine-tuned for Bangla and Futels' tasks |
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
-| Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Chosen with `scripts/bench_bn.py` from Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) |
+| Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Data notebooks and a TPU setup check running on Kaggle (22 December 2026) | Benchmark running on Kaggle; fine-tuning notebook ready |
+| Status | Training data ready (four Kaggle notebooks); first pretraining session queued for the TPU | First fine-tuning run on Kaggle |
+
+### Benchmark: where Qavor stands (22 December 2026)
+
+Full table and method: `runs/bench/2026-12-22.md` (`kaggle/qavor_bench.ipynb`, 2 × T4). Bangla columns, 400
+questions per test (scores within about ±5 points are ties; chance is 25%):
+
+| Model | Parameters | Bits per byte (lower is better) | Belebele | MMLU | Characters per token |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gemma 4 E4B | 7,463M | **0.330** | **67.5** | **54.8** | 3.94 |
+| Qwen3-4B-Base | 4,023M | 0.481 | 66.2 | 53.2 | 0.94 |
+| Qwen3.5-4B-Base | 4,206M | 0.475 | 52.2 | 52.5 | 2.12 |
+| Qavor Mini (ours) | 110M | 0.584 | 23.0 | 23.5 | **4.22** |
+| Qwen3.5-0.8B-Base | 752M | 0.603 | 40.5 | 39.8 | 2.12 |
+
+Gemma 4 E4B is the best open model on Bangla, so it is Track B's base. Qavor Mini already predicts Bangla text
+better than Qwen3.5-0.8B with a seventh of the parameters, but at 110M parameters and 0.42B tokens of Wikipedia
+it cannot yet answer questions (chance level); Qavor Mini 2 is the step that should change that.
 
 ### The 49k tokenizer: Bangla in fewer tokens
 

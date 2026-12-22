@@ -501,12 +501,15 @@ vocabulary five times smaller.
 
 ### Pretraining on Kaggle's TPU
 
-1. **Data (CPU, free):** run `kaggle/qavor_data_bn.ipynb` (Bangla web text, FineWeb-2) and
-   `kaggle/qavor_data_en.ipynb` (English web text, FineWeb-Edu, and Bangla Wikipedia). Each writes
-   up to about 18 GB of token files (Kaggle keeps at most 20 GB of output per notebook) with a
-   `meta.json` recording the source, its licence (ODC-By for FineWeb, CC BY-SA for Wikipedia) and the
-   counts. One FineWeb-Edu file is never used for training: the benchmark's English text comes from it.
-2. **Pretraining (TPU v5e-8):** attach both outputs to `kaggle/qavor_tpu_pretrain.ipynb` and run it.
+1. **Data (CPU, free):** run the four data notebooks at the same time: `kaggle/qavor_data_bn_a.ipynb`
+   (Bangla web text, FineWeb-2 files 1-2, and Bangla Wikipedia), `qavor_data_bn_b` (FineWeb-2 files 3-5),
+   `qavor_data_en_a` and `qavor_data_en_b` (English web text, FineWeb-Edu files 1-7 and 8-13). Kaggle's 4
+   CPU cores tokenize roughly 0.3-0.4M tokens a second, and a notebook may keep at most 20 GB of output,
+   so one notebook per language would take too long. Each part writes token files with a `meta.json`
+   recording the source, its licence (ODC-By for FineWeb, CC BY-SA for Wikipedia), the files it holds
+   and the counts; the trainer joins the parts of a source and refuses parts that repeat a file. One
+   FineWeb-Edu file is never used for training: the benchmark's English text comes from it.
+2. **Pretraining (TPU v5e-8):** attach the four outputs to `kaggle/qavor_tpu_pretrain.ipynb` and run it.
    It first compiles the training step and prints the memory it needs per chip, then trains
    `configs/mini-350m-tpu.json` (55% Bangla web, 5% Bangla Wikipedia, 40% English web) and stops
    itself with everything saved before Kaggle's 9-hour limit. To continue, attach the notebook's own

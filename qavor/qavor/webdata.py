@@ -7,6 +7,8 @@ scripts/web_tokens.py writes one folder per source (Bangla web, English web, Ban
   train-00000.bin    uint16 token ids, documents joined by <|endoftext|>; several shards
   val.bin            held-out documents, never trained on
 
+A source may also be split over several such folders (made in parts); TokenSource joins them.
+
 Numpy only (no torch, no jax), so the TPU trainer and the tests can both use it. Batches depend only
 on (seed, step): a run that stops and resumes sees exactly the windows it would have seen anyway.
 """
@@ -22,11 +24,39 @@ TOKEN_DTYPE = np.uint16
 
 
 class TokenSource:
-    def __init__(self, path: str | Path) -> None:
-        self.dir = Path(path)
-        self.meta = json.loads((self.dir / "meta.json").read_text())
-        self.name = self.meta.get("name", self.dir.name)
-        self.train = [np.memmap(self.dir / f, dtype=TOKEN_DTYPE, mode="r") for f in self.meta["train_files"]]
+    """One source's tokens, from one folder or several: scripts/web_tokens.py can be run in parts (one
+    Kaggle notebook per group of files), each part writing its own folder. Give the folders as a list or
+    as one comma-separated string. Held-out text comes from the first folder in sorted order."""
+
+    def __init__(self, paths: str | Path | list) -> None:
+        if isinstance(paths, (str, Path)):
+            paths = [p for p in str(paths).split(",") if p.strip()]
+        self.dirs = sorted(Path(p) for p in paths)
+        if not self.dirs:
+            raise ValueError("no folders given")
+        self.dir = self.dirs[0]
+        metas = [json.loads((d / "meta.json").read_text()) for d in self.dirs]
+        names = {m.get("name", d.name) for m, d in zip(metas, self.dirs)}
+        if len(names) > 1:
+            raise ValueError(f"{', '.join(map(str, self.dirs))} hold different sources: {sorted(names)}")
+        if len({m.get("tokenizer_sha256") for m in metas}) > 1:
+            raise ValueError(f"the parts of {names.pop()} were tokenized with different tokenizers")
+        seen: set = set()
+        for d, m in zip(self.dirs, metas):
+            twice = seen & set(m.get("files_done", []))
+            if twice:
+                raise ValueError(f"{d} repeats files another part already holds: {sorted(twice)}")
+            seen |= set(m.get("files_done", []))
+        self.name = names.pop()
+        self.meta = dict(metas[0])
+        if len(metas) > 1:
+            for key in ("train_tokens", "train_docs", "train_bytes"):
+                self.meta[key] = sum(m.get(key) or 0 for m in metas)
+            self.meta["files_done"] = sorted(seen)
+            self.meta["parts"] = [{"dir": str(d), **{k: m.get(k) for k in ("train_tokens", "files_done", "complete")}}
+                                  for d, m in zip(self.dirs, metas)]
+        self.train = [np.memmap(d / f, dtype=TOKEN_DTYPE, mode="r") for d, m in zip(self.dirs, metas)
+                      for f in m["train_files"]]
         self.lengths = np.array([len(m) for m in self.train], dtype=np.int64)
         self.val = np.memmap(self.dir / self.meta["val_file"], dtype=TOKEN_DTYPE, mode="r")
         if not self.train or self.lengths.sum() == 0:

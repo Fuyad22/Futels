@@ -107,3 +107,27 @@ def test_batches_depend_only_on_the_step(setup):
     m1, m2 = Mixture(srcs, {"a": 0.6, "b": 0.4}, 7), Mixture(srcs, {"a": 0.6, "b": 0.4}, 7)
     assert np.array_equal(m1.batch(3, 8, 33), m2.batch(3, 8, 33))
     assert not np.array_equal(m1.batch(3, 8, 33), m1.batch(4, 8, 33))
+
+
+def test_a_source_made_in_parts(setup, tmp_path):
+    tmp, cfg, a, b = setup
+    tok = a / "tokenizer.json"
+    p1 = make_source(tmp_path / "part1" / "a", "a", tok, 3)
+    p2 = make_source(tmp_path / "part2" / "a", "a", tok, 4)
+
+    def set_files(p, files):
+        m = json.loads((p / "meta.json").read_text())
+        m["files_done"] = files
+        (p / "meta.json").write_text(json.dumps(m))
+
+    set_files(p1, ["file0"])
+    set_files(p2, ["file1"])
+    src = TokenSource(f"{p2},{p1}")  # joined in sorted order, whatever order they are given in
+    assert src.dirs == [p1, p2] and src.train_tokens == 40_000 and src.meta["train_tokens"] == 40_000
+    assert np.array_equal(np.asarray(src.val), np.fromfile(p1 / "val.bin", dtype=np.uint16))
+    assert src.sample_windows(np.random.default_rng(0), 4, 33).shape == (4, 33)
+    set_files(p2, ["file0"])
+    with pytest.raises(ValueError, match="repeats"):
+        TokenSource([p1, p2])
+    with pytest.raises(ValueError, match="different sources"):
+        TokenSource([p1, b])

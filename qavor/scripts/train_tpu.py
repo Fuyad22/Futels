@@ -319,7 +319,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
     ap.add_argument("--data", action="append", default=[], metavar="NAME=DIR",
-                    help="a token folder from scripts/web_tokens.py; repeat for each source in data.mixture")
+                    help="token folder(s) from scripts/web_tokens.py, comma-separated if a source was made in parts; "
+                         "repeat for each source in data.mixture")
     ap.add_argument("--out", required=True)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--resume-from")

@@ -21,6 +21,7 @@ For en-web and bn-wiki a fixed set of documents, chosen by a hash of their text,
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import json
 import multiprocessing as mp
@@ -163,7 +164,9 @@ def _encode(texts: list[str]):
     """-> (uint16 ids with <|endoftext|> after each document, UTF-8 bytes of the texts, documents)."""
     eot = _TOK.token_to_id("<|endoftext|>")
     parts = []
-    for enc in _TOK.encode_batch(texts, add_special_tokens=False):
+    # encode_batch_fast skips the character offsets: the same ids, about 30% faster.
+    encode = getattr(_TOK, "encode_batch_fast", _TOK.encode_batch)
+    for enc in encode(texts, add_special_tokens=False):
         parts.append(np.asarray(enc.ids, dtype=np.uint16))
         parts.append(np.array([eot], dtype=np.uint16))
     ids = np.concatenate(parts) if parts else np.zeros(0, np.uint16)
@@ -197,6 +200,18 @@ class ShardWriter:
         self.n = 0
 
 
+def ordered_map(pool, func, items, window: int):
+    """Like pool.imap, but with at most `window` items in flight. pool.imap reads its input as fast as it
+    can, and reading text is much faster than tokenizing it, so on a big file it would fill memory."""
+    pending: collections.deque = collections.deque()
+    for item in items:
+        pending.append(pool.apply_async(func, (item,)))
+        if len(pending) >= window:
+            yield pending.popleft().get()
+    while pending:
+        yield pending.popleft().get()
+
+
 def batched(it, n):
     batch = []
     for x in it:
@@ -226,6 +241,7 @@ def cmd_tokens(args) -> None:
         files = files[int(lo) : int(hi or lo) + 1]
     max_tokens = int(float(args.max_tokens)) if args.max_tokens else None
     workers = args.workers or os.cpu_count() or 1
+    window = 4 * workers  # batches being tokenized at once (each about 512 documents)
     tmp = Path(tempfile.mkdtemp(prefix="qavor-dl-"))
     t0 = time.time()
     meta = {"name": args.source, "repo": src["repo"], "language": src["language"], "licence": src["licence"],
@@ -250,7 +266,7 @@ def cmd_tokens(args) -> None:
                         break
                 if len(docs) >= args.val_docs:
                     break
-            for ids, nbytes, _ in pool.imap(_encode, batched(docs, 256)):
+            for ids, nbytes, _ in ordered_map(pool, _encode, batched(docs, 256), window):
                 val.add(ids)
                 val_bytes += nbytes
             val_docs = len(docs)
@@ -270,7 +286,7 @@ def cmd_tokens(args) -> None:
                         continue
                     yield t
 
-            for ids, nbytes, ndocs in pool.imap(_encode, batched(keep(texts), 512), chunksize=1):
+            for ids, nbytes, ndocs in ordered_map(pool, _encode, batched(keep(texts), 512), window):
                 train.add(ids)
                 train_docs += ndocs
                 train_bytes += nbytes
@@ -287,7 +303,7 @@ def cmd_tokens(args) -> None:
                 break
         train.flush()
         if held:
-            for ids, nbytes, _ in pool.imap(_encode, batched(held, 256)):
+            for ids, nbytes, _ in ordered_map(pool, _encode, batched(held, 256), window):
                 val.add(ids)
                 val_bytes += nbytes
             val_docs = len(held)

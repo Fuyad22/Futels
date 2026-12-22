@@ -3,7 +3,7 @@ import { adminEmails, isAdmin } from "@/lib/admin";
 import { localizeNews, slugify, sortNews, toParagraphs, type NewsPost } from "@/lib/news";
 import { newsEmail } from "@/lib/news-email";
 import { imageType, isAllowedLink, parseNewsForm } from "@/lib/news-form";
-import { builtInNews, uploadedImageId } from "@/lib/news-store";
+import { builtInNews, correctedBody, uploadedImageId } from "@/lib/news-store";
 
 const form = (values: Record<string, string>) => (name: string) => values[name] ?? "";
 
@@ -129,6 +129,19 @@ describe("news posts", () => {
     expect(posts.every((p) => p.status === "published" && p.title.en)).toBe(true);
     // Most of them have Bangla already.
     expect(posts.filter((p) => p.title.bn).length).toBeGreaterThan(posts.length / 2);
+  });
+
+  it("reads a stored paragraph that is no longer right as what it says now", () => {
+    const now = builtInNews().find((p) => p.slug === "futels-ai-early-access")!.body;
+    const stored = {
+      en: [...now.en.slice(0, -1), "Chats stay in your own browser. AI can make mistakes, so check important answers before you use them."],
+      bn: [...now.bn.slice(0, -1), "আপনার চ্যাট থাকে আপনার নিজের ব্রাউজারেই। AI ভুল করতে পারে, তাই জরুরি উত্তর ব্যবহারের আগে একবার মিলিয়ে নিন।"],
+    };
+    expect(stored).not.toEqual(now);
+    expect(correctedBody(stored)).toEqual(now);
+    // Everything else stays as it was written, and a post without Bangla stays without it.
+    expect(correctedBody(now)).toEqual(now);
+    expect(correctedBody({ en: ["One"], bn: [] })).toEqual({ en: ["One"], bn: [] });
   });
 
   it("only treats its own uploads as uploads", () => {

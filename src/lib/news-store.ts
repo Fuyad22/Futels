@@ -43,7 +43,32 @@ export function builtInToPost(post: BuiltInNewsPost): NewsPost {
 
 export const builtInNews = (): NewsPost[] => sortNews(BUILT_IN_NEWS.map(builtInToPost));
 
-const toPost = ({ _id, ...rest }: NewsDoc): NewsPost => ({ ...rest, id: _id.toHexString() });
+// The built-in posts were copied into the database once, so correcting one in lib/news.ts doesn't reach the stored copy.
+// A stored paragraph that is no longer right is read as what it says now, on the site and in the dashboard (saving the
+// post there stores it). `now` is the English; its Bangla is in the dictionary. After adding one, raise the number in the
+// cache key of loadPublished.
+const CORRECTIONS = [
+  {
+    // 23 December 2026: chats don't only stay in the browser, they go to the company that runs the model to be answered.
+    en: "Chats stay in your own browser. AI can make mistakes, so check important answers before you use them.",
+    bn: "আপনার চ্যাট থাকে আপনার নিজের ব্রাউজারেই। AI ভুল করতে পারে, তাই জরুরি উত্তর ব্যবহারের আগে একবার মিলিয়ে নিন।",
+    now: "Your chat history is saved only in your own browser. To be answered, what you type goes to the company that runs the AI model, such as Google, so leave out private details. AI can make mistakes, so check important answers before you use them.",
+  },
+];
+
+/** A stored post's text, with the paragraphs in CORRECTIONS as they are now. */
+export function correctedBody(body: NewsPost["body"]): NewsPost["body"] {
+  const bn = translator("bn");
+  return {
+    en: body.en.map((p) => CORRECTIONS.find((c) => c.en === p)?.now ?? p),
+    bn: body.bn.map((p) => {
+      const correction = CORRECTIONS.find((c) => c.bn === p);
+      return correction ? bn(correction.now) : p;
+    }),
+  };
+}
+
+const toPost = ({ _id, ...rest }: NewsDoc): NewsPost => ({ ...rest, body: correctedBody(rest.body), id: _id.toHexString() });
 
 let ready: Promise<void> | null = null;
 
@@ -81,7 +106,7 @@ const loadPublished = unstable_cache(
     const docs = await (await newsPosts()).find({ status: "published" }).toArray();
     return sortNews(docs.map(toPost));
   },
-  ["news-published-v1"],
+  ["news-published-v2"],
   { tags: [NEWS_TAG] },
 );
 

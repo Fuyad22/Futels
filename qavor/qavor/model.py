@@ -8,35 +8,14 @@ weights. Nothing here is loaded from another model; every weight starts random.
 from __future__ import annotations
 
 import math
-from dataclasses import asdict, dataclass
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from .config import ModelConfig
 
-@dataclass
-class ModelConfig:
-    vocab_size: int = 16384
-    context_length: int = 512
-    n_layers: int = 6
-    n_heads: int = 6
-    d_model: int = 384
-    # Hidden size of the SwiGLU layer; 0 means about 8/3 * d_model, rounded up to a multiple of 64.
-    d_ff: int = 0
-    dropout: float = 0.0
-    rope_base: float = 10000.0
-
-    def __post_init__(self) -> None:
-        if self.d_model % self.n_heads:
-            raise ValueError("d_model must be divisible by n_heads")
-        if (self.d_model // self.n_heads) % 2:
-            raise ValueError("head size (d_model / n_heads) must be even for rotary embeddings")
-        if not self.d_ff:
-            self.d_ff = 64 * math.ceil(8 * self.d_model / 3 / 64)
-
-    def to_dict(self) -> dict:
-        return asdict(self)
+__all__ = ["ModelConfig", "Qavor", "sample_next"]
 
 
 class RMSNorm(nn.Module):
@@ -70,21 +49,32 @@ class Attention(nn.Module):
     def __init__(self, cfg: ModelConfig) -> None:
         super().__init__()
         self.n_heads = cfg.n_heads
-        self.head_dim = cfg.d_model // cfg.n_heads
-        self.qkv = nn.Linear(cfg.d_model, 3 * cfg.d_model, bias=False)
+        self.n_kv_heads = cfg.n_kv_heads
+        self.head_dim = cfg.head_dim
+        self.kv_dim = cfg.kv_dim
+        # One matrix makes queries, keys and values: d_model + 2 * kv_dim outputs (3 * d_model without
+        # grouped-query attention, the layout every earlier checkpoint has).
+        self.qkv = nn.Linear(cfg.d_model, cfg.d_model + 2 * cfg.kv_dim, bias=False)
         self.proj = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
         self.dropout = cfg.dropout
 
     def forward(self, x, cos, sin, cache=None):
         b, t, c = x.shape
-        q, k, v = self.qkv(x).split(c, dim=2)
-        q, k, v = (z.view(b, t, self.n_heads, self.head_dim).transpose(1, 2) for z in (q, k, v))
+        q, k, v = self.qkv(x).split([c, self.kv_dim, self.kv_dim], dim=2)
+        q = q.view(b, t, self.n_heads, self.head_dim).transpose(1, 2)
+        k = k.view(b, t, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        v = v.view(b, t, self.n_kv_heads, self.head_dim).transpose(1, 2)
         q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin)
         if cache is not None:
             if cache.get("k") is not None:
                 k = torch.cat([cache["k"], k], dim=2)
                 v = torch.cat([cache["v"], v], dim=2)
-            cache["k"], cache["v"] = k, v
+            cache["k"], cache["v"] = k, v  # the cache keeps only the n_kv_heads heads
+        if self.n_kv_heads != self.n_heads:
+            # Query head h uses key/value head h // group (the same grouping as Llama's repeat_kv).
+            group = self.n_heads // self.n_kv_heads
+            k = k.repeat_interleave(group, dim=1)
+            v = v.repeat_interleave(group, dim=1)
         past = k.size(2) - t
         if past == 0:
             y = F.scaled_dot_product_attention(
@@ -132,7 +122,7 @@ class Qavor(nn.Module):
         self.norm = RMSNorm(cfg.d_model)
         self.head = nn.Linear(cfg.d_model, cfg.vocab_size, bias=False)
         self.head.weight = self.embed.weight  # weight tying
-        cos, sin = rope_tables(cfg.d_model // cfg.n_heads, cfg.context_length, cfg.rope_base)
+        cos, sin = rope_tables(cfg.head_dim, cfg.context_length, cfg.rope_base)
         self.register_buffer("rope_cos", cos, persistent=False)
         self.register_buffer("rope_sin", sin, persistent=False)
         self.apply(self._init)

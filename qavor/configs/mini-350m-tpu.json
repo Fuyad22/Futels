@@ -1,0 +1,10 @@
+{
+  "_note": "Qavor Mini 2: about 316M parameters, trained from scratch on a Kaggle TPU v5e-8 (8 chips). 24 layers, grouped-query attention (16 query heads, 4 key/value heads), 2,048-token context, the 49k Bangla/English tokenizer. Each step sees 256 x 2,048 = 524,288 tokens; 20,000 steps is about 10.5B tokens. The learning rate holds after warm-up and falls over the last 20% (wsd), so the run can be extended later from pre_decay/.",
+  "model": {"vocab_size": 49152, "context_length": 2048, "n_layers": 24, "n_heads": 16, "n_kv_heads": 4, "d_model": 1024,
+            "rope_base": 100000.0},
+  "train": {"global_batch": 256, "micro_batch": 32, "max_steps": 20000, "lr": 2e-3, "min_lr": 2e-4, "warmup_steps": 1000,
+            "schedule": "wsd", "decay_fraction": 0.2, "weight_decay": 0.1, "grad_clip": 1.0,
+            "eval_every": 500, "eval_windows": 64, "log_every": 20, "save_every": 1000,
+            "remat": "dots", "loss_chunks": 4, "z_loss": 1e-4, "compute_dtype": "bfloat16"},
+  "data": {"mixture": {"bn-web": 0.55, "bn-wiki": 0.05, "en-web": 0.40}}
+}

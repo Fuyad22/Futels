@@ -1,18 +1,19 @@
 # Qavor
 
 A Bangla/English language model for Futels AI, **built and trained from scratch**: our own tokenizer,
-our own transformer code, random starting weights. No other company's model is used or downloaded.
+our own transformer code, random starting weights. No other company's model goes into it (other open
+models are downloaded only to compare scores with ours, by `scripts/bench_bn.py`).
 
 **The name:** Qavor (said "KAH-vor") is a made-up word, chosen to be unique worldwide; it was
 called Futels LM before. Public names, by size: **Qavor Mini** (`small-110m`), **Qavor**
 (`base-1b`) and **Qavor Chat** (a chat fine-tune that powers Futels AI), shown as "Qavor by Futels".
 The name has not been checked as a trademark yet.
 
-> **Where this stands:** the full pipeline works and is tested. The only model trained so far is a
-> 4-million-parameter demo, trained for 4 minutes on a laptop-class CPU using the text of our own
-> website. It writes broken sentences and can only repeat the 30 example answers it was shown.
-> That is expected at this size. A model people can actually use needs the data and GPUs described
-> under [Scaling up](#scaling-up).
+> **Where this stands (22 December 2026):** the full pipeline works and is tested. The first real
+> model, Qavor Mini (110M parameters, Bangla and English Wikipedia), is training on Kaggle's free GPU.
+> The code for the next, much bigger runs on Kaggle's free TPU is ready and tested on CPU: see
+> [Two tracks](#two-tracks-december-2026). The earlier 4-million-parameter CPU demo (below) writes
+> broken sentences, as expected at that size.
 
 ## Engineering setup
 
@@ -35,6 +36,9 @@ record so far: the 23M-parameter CPU check (`wiki-cpu`), typed in from the figur
 2.16.0, tokenizers 0.23.3, numpy 2.5.5, pyarrow 26.0.1). PyTorch's own dependencies are not pinned,
 because they differ between its CPU and CUDA builds. `requirements*.txt` keep the allowed ranges.
 `tokenizers` must stay below 1.0: version 1.0 removed the `trainers` module the tokenizer uses.
+`requirements-dev.txt` adds pytest and the tested versions of JAX (CPU), optax and transformers, so
+the TPU trainer and the Hugging Face export are tested in CI too; `requirements-tpu.txt` is for a TPU
+machine.
 
 ## What's here
 
@@ -63,6 +67,13 @@ because they differ between its CPU and CUDA builds. `requirements*.txt` keep th
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels (for the tiny demo) |
 | `data/chat/draft/` | 205 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
 | `scripts/chat_data.py` | Checks chat examples, and exports them to a spreadsheet for review and imports the edits back |
+| `qavor/config.py` | The model's shape (`ModelConfig`), shared by the PyTorch and JAX code |
+| `qavor/jax_model.py`, `qavor/webdata.py`, `scripts/train_tpu.py` | Training on a TPU with JAX: see [Two tracks](#two-tracks-december-2026) |
+| `scripts/web_tokens.py` | Bangla and English web text from Hugging Face → tokenizer and token files, with each source's licence recorded |
+| `tokenizers/qavor-49k/` | The 49k-token Bangla/English tokenizer for the TPU runs |
+| `scripts/export_hf.py` | A Qavor model → Hugging Face Llama format, checked to give the same outputs |
+| `scripts/bench_bn.py` | Bangla benchmark for Qavor and other models (bits per byte, Belebele, Global-MMLU) |
+| `kaggle/` | Notebooks for Kaggle: the GPU run, the TPU data and pretraining runs, the benchmark |
 | `tests/` | Correctness checks (below) |
 
 This folder is separate from the website: nothing under `../src` imports it, and it does not change
@@ -412,6 +423,14 @@ latest question. `tests/test_report.py` checks that a run report picks the lowes
 compares only runs on the same tokenizer, flags a worse run, and that every record in `runs/` is
 valid.
 
+`tests/test_jax_model.py` checks that the JAX model gives the same outputs and loss as the PyTorch
+model (with and without grouped-query attention), that weights convert both ways exactly, and that
+recomputing layers does not change the gradients. `tests/test_train_tpu.py` runs the TPU trainer on 8
+simulated devices: a run stopped and resumed ends where an uninterrupted one does, PyTorch reads its
+models and gets the same held-out loss, and each step's batch depends only on the step.
+`tests/test_export_hf.py` checks that the Hugging Face export tokenizes identically and gives the
+same outputs.
+
 ## Scaling up
 
 These are **estimates**, worked out from the measured speed above and the usual rule that training
@@ -437,13 +456,84 @@ What each step needs:
    openly licensed Bangla web corpora and public-domain books, each checked for its licence.
 2. **Chat examples.** Thousands of good Bangla/English conversations for the work Futels AI does
    (to-do lists from comments, business writing, exam questions), written or checked by people.
-3. **GPUs.** `small-110m` runs on one GPU: see [Train on a GPU](#train-on-a-gpu-the-first-real-model). `base-1b` needs several GPUs, and `train.py` would first need multi-GPU
-   (DDP/FSDP) support, which it doesn't have yet.
+3. **GPUs or TPUs.** `small-110m` runs on one GPU: see [Train on a GPU](#train-on-a-gpu-the-first-real-model). Bigger models need several chips: `scripts/train_tpu.py`
+   splits a model across all 8 chips of Kaggle's free TPU (see [Two tracks](#two-tracks-december-2026)).
 4. **Serving.** Vercel can't run this model. It would run on a GPU server (or a CPU server for the
    small sizes) behind an API that the Futels AI app calls.
 5. **Safety and evaluation.** Before any user sees it: a Bangla/English test set for Futels' tasks,
    checks for harmful output, and the existing "AI can make mistakes" notice.
 
-A cheaper route to a good model, if the goal ever shifts: start from an open model and fine-tune it
-with this same data and chat format. That is not "from scratch", so it is not what this folder
-does.
+A quicker route to a good model is to start from an open model and fine-tune it with this same data
+and chat format. That is not "from scratch": it is Track B below, kept apart from Qavor and labelled
+with the model it is built on.
+
+## Two tracks (December 2026)
+
+The aim: the best Bangla model for its size, and a Bangla assistant that holds its own against
+international models. Matching GPT, Gemini or Claude across the board would take around a million
+times more computing than any free route offers, so the target is Bangla quality at small sizes, at
+a low cost per reply.
+
+| | Track A: Qavor (this folder) | Track B: built on an open model |
+| --- | --- | --- |
+| What | Our own model from scratch: own tokenizer, own code, random start | An open model (Apache 2.0) fine-tuned for Bangla and Futels' tasks |
+| Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
+| Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Chosen with `scripts/bench_bn.py` from Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) |
+| Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
+| Status | Code ready and tested on CPU; data and the first TPU run next | Base model being chosen |
+
+### The 49k tokenizer: Bangla in fewer tokens
+
+`tokenizers/qavor-49k/tokenizer.json` has 49,152 tokens, trained (`scripts/web_tokens.py tokenizer`)
+on 110M characters of Bangla web text, 20M of Bangla Wikipedia and 70M of English web text.
+Characters per token on held-out text (more is better: fewer tokens means cheaper and faster replies,
+and more text fits in the model's context):
+
+| Tokenizer | Vocabulary | Bangla (FineWeb-2 test split, 400 documents) | English (FineWeb-Edu, an unused file, 400 documents) |
+| --- | ---: | ---: | ---: |
+| **Qavor 49k** | 49,152 | **4.71** | 4.39 |
+| Gemma 4 | 262,144 | 3.91 | 4.74 |
+| Qwen3.5 | 248,070 | 2.13 | 4.67 |
+| GPT-2 | 50,257 | 0.51 | 4.63 |
+
+The same Bangla text takes Qavor 17% fewer tokens than Gemma 4 and 55% fewer than Qwen3.5, with a
+vocabulary five times smaller.
+
+### Pretraining on Kaggle's TPU
+
+1. **Data (CPU, free):** run `kaggle/qavor_data_bn.ipynb` (Bangla web text, FineWeb-2) and
+   `kaggle/qavor_data_en.ipynb` (English web text, FineWeb-Edu, and Bangla Wikipedia). Each writes
+   up to about 18 GB of token files (Kaggle keeps at most 20 GB of output per notebook) with a
+   `meta.json` recording the source, its licence (ODC-By for FineWeb, CC BY-SA for Wikipedia) and the
+   counts. One FineWeb-Edu file is never used for training: the benchmark's English text comes from it.
+2. **Pretraining (TPU v5e-8):** attach both outputs to `kaggle/qavor_tpu_pretrain.ipynb` and run it.
+   It first compiles the training step and prints the memory it needs per chip, then trains
+   `configs/mini-350m-tpu.json` (55% Bangla web, 5% Bangla Wikipedia, 40% English web) and stops
+   itself with everything saved before Kaggle's 9-hour limit. To continue, attach the notebook's own
+   last version as well and run it again: training resumes at the saved step with the same data
+   order.
+3. **Benchmark (2 × T4):** `kaggle/qavor_bench.ipynb` scores the Qavor runs attached to it next to
+   the open models, all measured the same way.
+
+How the trainer works (`scripts/train_tpu.py`, `qavor/jax_model.py`, `qavor/webdata.py`): the same
+network as the PyTorch model, written in JAX; weights and optimizer state are split across the 8
+chips (FSDP), layers are recomputed in the backward pass to save memory, the loss is computed in
+chunks so the 49k-token output layer fits, and the learning rate warms up, holds, then decays over
+the last 20% (`pre_decay/` keeps the state before the decay, so a run can later be extended). It
+logs the held-out loss and bits per byte for each source, keeps the best model in PyTorch-readable
+safetensors, and each step's batch depends only on the step number, so a resumed run sees exactly
+the data an uninterrupted one would.
+
+**Estimates, to be replaced with measured numbers after the first TPU run:** Qavor Mini 2 at about
+200,000 tokens per second, about 5-6B tokens per 9-hour session, so its 10.5B tokens take two or three
+sessions; Qavor (1.16B) at about 65,000 tokens per second, so its 26B tokens take about 5-6 weeks of
+Kaggle's free TPU time.
+
+To try the trainer on a CPU (8 simulated devices). `tpu-tiny-cpu` expects a 4,096-token tokenizer, so make one
+first with `scripts/web_tokens.py tokenizer --vocab-size 4096`, then token files with `scripts/web_tokens.py tokens`:
+
+```bash
+XLA_FLAGS=--xla_force_host_platform_device_count=8 JAX_PLATFORMS=cpu \
+  python scripts/train_tpu.py --config configs/tpu-tiny-cpu.json --out out/tpu-tiny \
+  --data bn-web=data/tokens/bn-web --data bn-wiki=data/tokens/bn-wiki
+```

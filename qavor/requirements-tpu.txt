@@ -1,0 +1,6 @@
+# For scripts/train_tpu.py on a TPU machine (Kaggle's TPU image already has JAX for TPUs):
+#   pip install -U "jax[tpu]" -r requirements-tpu.txt
+optax>=0.2.4
+ml_dtypes>=0.5
+safetensors>=0.4
+numpy>=1.26

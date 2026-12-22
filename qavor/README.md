@@ -10,10 +10,11 @@ called Futels LM before. Public names, by size: **Qavor Mini** (`small-110m`), *
 The name has not been checked as a trademark yet.
 
 > **Where this stands (22 December 2026):** the full pipeline works and is tested. The first real
-> model, Qavor Mini (110M parameters, Bangla and English Wikipedia), is training on Kaggle's free GPU.
-> The code for the next, much bigger runs on Kaggle's free TPU is ready and tested on CPU: see
-> [Two tracks](#two-tracks-december-2026). The earlier 4-million-parameter CPU demo (below) writes
-> broken sentences, as expected at that size.
+> model, Qavor Mini (110M parameters, Bangla and English Wikipedia), trained for 6.4 hours on Kaggle's
+> free GPU and reached a held-out loss of 3.40 (perplexity 30; predicting words by their frequency
+> alone gives 8.31): see [First GPU run](#first-gpu-run-qavor-mini-on-kaggle). It is a base model: it
+> continues text but has not been taught to chat yet. The code for much bigger runs on Kaggle's free
+> TPU is ready and tested on CPU: see [Two tracks](#two-tracks-december-2026).
 
 ## Engineering setup
 
@@ -63,7 +64,7 @@ machine.
 | `scripts/smoke.sh` | The whole pipeline end to end on a tiny CPU model (CI runs it) |
 | `Dockerfile.train` | GPU training image: the tested versions and the code, runs `gpu_run.sh` |
 | `Makefile` | One entry point: `make help` |
-| `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki` (the first GPU run, **not yet run on a GPU**), `small-110m` and `base-1b` (**not yet run**) |
+| `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki-16gb` (the first GPU run, done on Kaggle), `mini-350m-tpu` and `base-1b-tpu` (for the TPU, **not yet run**), `small-110m-wiki`, `small-110m` and `base-1b` (**not yet run**) |
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels (for the tiny demo) |
 | `data/chat/draft/` | 205 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
 | `scripts/chat_data.py` | Checks chat examples, and exports them to a spreadsheet for review and imports the edits back |
@@ -383,6 +384,18 @@ Checked here against the 23M CPU model: health, missing and wrong key (401), Ban
 chats, bad JSON, wrong last role and too-large `max_tokens` (400), a 70 KB body (413), a 41-message
 history (trimmed, 200), unknown paths (404) and two requests at once. The Docker image has not been
 built yet (no Docker daemon in this environment).
+
+## First GPU run: Qavor Mini on Kaggle
+
+22 December 2026, `configs/small-110m-wiki-16gb.json`, record in `runs/small-110m-wiki-16gb.json`.
+
+| | |
+| --- | --- |
+| Model | 110.1M parameters, 12 layers, context 1,024 tokens, the 32,768-token tokenizer |
+| Data | Bangla and English Wikipedia: 140.9M training tokens, 0.76M held out |
+| Training | 1,600 steps of 262,144 tokens (0.42B tokens, about 3 passes over the data) in 6.4 hours on one of Kaggle's free T4 GPUs, in fp16, at 18,071 tokens per second |
+| **Held-out loss** | **3.400** (perplexity 30.0), still falling at the last step. Word-frequency baseline: 8.314. The earlier 23M-parameter CPU model: 6.125 |
+| Test set (100 Futels AI tasks) | 3 of 100 passed, reference-answer loss 4.829 (the CPU model: 0 of 100, 7.120). Expected for now: this model has not had the chat fine-tune that teaches it to answer |
 
 ## Results so far (measured in this repo, 4-core CPU, no GPU)
 

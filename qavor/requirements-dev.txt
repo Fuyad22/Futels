@@ -1,9 +1,11 @@
 pytest==9.2.0
 # The TPU trainer (scripts/train_tpu.py, qavor/jax_model.py) and the Hugging Face export and benchmark
-# (scripts/export_hf.py, scripts/bench_bn.py): tested on CPU in CI, versions that were tested together.
+# (scripts/export_hf.py, scripts/bench_bn.py) and Track B (scripts/sft_lora.py, scripts/evaluate_hf.py):
+# tested on CPU in CI, versions that were tested together.
 jax[cpu]==0.12.2
 optax==0.2.9
 ml_dtypes==0.7.0
 safetensors==0.8.0
 transformers==5.27.1
 huggingface_hub==2.8.0
+peft==0.22.0

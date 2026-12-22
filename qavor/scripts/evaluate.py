@@ -144,7 +144,7 @@ def leaked(items: list[dict], train_paths: list[str]) -> list[str]:
     """Test prompts that also appear word for word in the training conversations."""
     train_prompts = set()
     for p in train_paths:
-        for f in (sorted(Path(p).glob("*.jsonl")) if Path(p).is_dir() else [Path(p)]):
+        for f in (sorted(Path(p).rglob("*.jsonl")) if Path(p).is_dir() else [Path(p)]):
             for line in f.read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     for m in json.loads(line).get("messages", []):

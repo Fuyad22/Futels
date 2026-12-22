@@ -314,7 +314,8 @@ as ordinary text, never as the control token.
 `data/eval/futels-eval.jsonl` holds 100 tasks that Futels AI should handle, half in Bangla and half
 in English: to-do lists 24, business writing 24, exam questions 16, questions about Futels 16,
 general 10, safety and honesty 10. None of them appear in the training examples (`evaluate.py`
-warns if one does). Each has a reference answer and simple checks on the model's reply:
+warns if one does, including in `data/chat/draft/`; two draft prompts that matched test prompts word
+for word were reworded in December 2026). Each has a reference answer and simple checks on the model's reply:
 
 | Check | Meaning |
 | --- | --- |
@@ -442,7 +443,9 @@ recomputing layers does not change the gradients. `tests/test_train_tpu.py` runs
 simulated devices: a run stopped and resumed ends where an uninterrupted one does, PyTorch reads its
 models and gets the same held-out loss, and each step's batch depends only on the step.
 `tests/test_export_hf.py` checks that the Hugging Face export tokenizes identically and gives the
-same outputs.
+same outputs. `tests/test_sft_lora.py` checks that only the replies (and the marker that ends each)
+are learned, with a Qwen3.5-like and a Gemma 4-like template, then trains a tiny random model with
+LoRA, scores it with `evaluate_hf.py` and checks that a test prompt in the training data stops training.
 
 ## Scaling up
 
@@ -493,7 +496,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Chosen with `scripts/bench_bn.py` from Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Code ready and tested on CPU; data and the first TPU run next | Base model being chosen |
+| Status | Data notebooks and a TPU setup check running on Kaggle (22 December 2026) | Benchmark running on Kaggle; fine-tuning notebook ready |
 
 ### The 49k tokenizer: Bangla in fewer tokens
 
@@ -523,6 +526,8 @@ vocabulary five times smaller.
    and the counts; the trainer joins the parts of a source and refuses parts that repeat a file. One
    FineWeb-Edu file is never used for training: the benchmark's English text comes from it.
 2. **Pretraining (TPU v5e-8):** attach the four outputs to `kaggle/qavor_tpu_pretrain.ipynb` and run it.
+   (Run with no data attached, it only checks the TPU setup: the compile, then 40 steps on random
+   tokens to measure the speed and the saving, about half an hour of TPU time.)
    It first compiles the training step and prints the memory it needs per chip, then trains
    `configs/mini-350m-tpu.json` (55% Bangla web, 5% Bangla Wikipedia, 40% English web) and stops
    itself with everything saved before Kaggle's 9-hour limit. To continue, attach the notebook's own
@@ -553,3 +558,24 @@ XLA_FLAGS=--xla_force_host_platform_device_count=8 JAX_PLATFORMS=cpu \
   python scripts/train_tpu.py --config configs/tpu-tiny-cpu.json --out out/tpu-tiny \
   --data bn-web=data/tokens/bn-web --data bn-wiki=data/tokens/bn-wiki
 ```
+
+### Track B: an open model taught Futels' work
+
+`kaggle/futels_ai_lora.ipynb` (2 × T4) takes the open chat model that does best in the benchmark and
+teaches it Futels' tasks, facts and Bangla style with a LoRA adapter (`scripts/sft_lora.py`; QLoRA, the
+base model in 4 bits). It is never shown as Qavor: the adapter's `futels.json` names the base model,
+and the model says what it is built on when asked (`data/chat-built-on/identity.jsonl`, filled in with
+`--built-on`; these answers replace our older "a language model made by Futels Technology" ones).
+
+Training data: the chat examples above (repeated 3 times, as there are only a few hundred), those
+identity answers, and human-written examples from Aya (`CohereLabs/aya_dataset`, Apache 2.0): all
+1,534 Bangla ones and 1,500 of the 3,944 English ones. A test prompt found word for word in the
+training data stops the run. Templates differ between models (Qwen3.5 puts an empty thinking block
+only before the last reply), so `scripts/hf_chat.py` finds each reply in the text the model's own
+template writes and trains only on those tokens and the marker that ends them.
+
+`scripts/evaluate_hf.py` scores the model as released and the tuned one on the same 100-task test
+set, with the same checks as `evaluate.py`, so they compare directly with Qavor. Reference loss is
+also given in bits per byte, which compares models with different tokenizers. On the T4, which has
+no bfloat16, both scripts compute in float16 and switch to float32 if a model overflows (Gemma
+models can).

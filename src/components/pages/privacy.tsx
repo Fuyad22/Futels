@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/legal-page";
+import { TRAINING_SHARING_LIVE } from "@/lib/ai-training";
 import type { Lang } from "@/lib/i18n";
 
 /** Privacy policy, in Bangla (/privacy) or English (/en/privacy). */
@@ -12,7 +13,7 @@ function PrivacyEn() {
       lang="en"
       eyebrow="Legal"
       title="Privacy policy"
-      updated="19 December 2026"
+      updated="23 December 2026"
       intro="What Futels collects, why we collect it, and what you can ask us to do with it. In plain English."
     >
       <h2>Who we are</h2>
@@ -46,10 +47,51 @@ function PrivacyEn() {
           gateway. Card and mobile-banking details go straight to the gateway; Futels never sees or stores them.
         </li>
         <li>
-          <strong>Technical data.</strong> Your IP address is used briefly, in memory, to block abuse such as repeated
-          login attempts. It isn&rsquo;t saved in our database. Our hosting provider keeps standard request logs.
+          <strong>Technical data.</strong> Your IP address is used briefly, for an hour at most, to block abuse such as
+          repeated login attempts or too many Futels AI requests. It isn&rsquo;t saved with your account or in our
+          database. Our hosting provider keeps standard request logs.
         </li>
       </ul>
+
+      <h2 id="futels-ai">Futels AI</h2>
+      <p>
+        <a href="/futels-ai">Futels AI</a> is for people 18 and over. To answer you, our server sends what you type, and
+        the earlier messages in the same chat, to the company that runs the AI model: <strong>Google</strong> (Gemini),
+        or <strong>NVIDIA</strong> (Nemotron), which we reach through a service called OpenRouter. If you pick a model
+        and a different one has to answer, the page tells you. On Auto, Futels AI picks for you. If one company is busy,
+        your message goes to the other one, so both can receive it.
+      </p>
+      <p>
+        These companies are outside Bangladesh and have their own rules. They may keep your message for a while, their
+        staff may read it, and they may use it to improve their own services. So please don&rsquo;t type passwords, bank
+        or ID numbers, health details, or anyone else&rsquo;s private information.
+      </p>
+      <p>
+        We don&rsquo;t save your messages or the answers on our servers{TRAINING_SHARING_LIVE && ", unless you choose to share your messages (below)"}. Your
+        chat history is saved only in your browser, and you can delete it there in Settings. To share the free service
+        fairly, we count how many requests your account makes in a day and your IP address makes in an hour. Upstash
+        holds those counts, without what you typed.
+      </p>
+      {TRAINING_SHARING_LIVE && (
+        <>
+          <p>
+            <strong>Help train Futels AI, only if you say yes.</strong> We&rsquo;re building our own AI model. In Futels
+            AI&rsquo;s Settings you can choose to share the messages you write in Chat, to train and test it. It&rsquo;s
+            off until you read the text there and say yes, and Futels AI works the same either way. While it&rsquo;s on,
+            we keep the messages you write in Chat and when you sent them, not the AI&rsquo;s answers. Phone numbers,
+            emails, links and long numbers are removed automatically, messages that look private aren&rsquo;t kept, and
+            what we keep is filed under a code, not your name or email. The check can miss things, and an AI can
+            sometimes repeat words it learned from, so please don&rsquo;t write anything private while it&rsquo;s on.
+          </p>
+          <p>
+            Someone at Futels reads the messages and takes out names before any training. They are stored with MongoDB
+            Atlas, and training runs on rented computers, such as Google&rsquo;s. Both can be outside Bangladesh. When you
+            switch sharing off, or delete your account, we delete everything you shared from our database at once, and
+            from our training files before we train again. A model can&rsquo;t unlearn what it has already learned, but
+            your messages won&rsquo;t be used again.
+          </p>
+        </>
+      )}
 
       <h2>The ফসলবন্ধু farmer app</h2>
       <p>
@@ -131,16 +173,22 @@ function PrivacyEn() {
         <li>To keep accounts safe and stop abuse.</li>
         <li>If you joined the early-access list, to tell you when the beta opens.</li>
         <li>If you subscribed to news by email, to send you Futels news. We only email addresses that confirmed.</li>
+        {TRAINING_SHARING_LIVE && <li>If you switched on &ldquo;Help train Futels AI&rdquo;, to train and test Futels&rsquo; own AI models.</li>}
       </ul>
-      <p>We don&rsquo;t sell your data, and we don&rsquo;t use it for advertising.</p>
+      <p>
+        We don&rsquo;t sell your data, and we don&rsquo;t use it for advertising. We don&rsquo;t use what you type in Futels
+        AI to train our own AI{TRAINING_SHARING_LIVE ? " unless you say yes to that in its Settings" : ""}.
+      </p>
 
       <h2>Who processes it for us</h2>
-      <p>We use a small number of providers, each only for its own job:</p>
+      <p>We use a small number of providers, each for its own job:</p>
       <ul>
         <li><strong>Vercel</strong>: hosts the website and app.</li>
         <li><strong>Google Analytics</strong> (through Google Tag Manager): visit counts and which pages are used.</li>
         <li><strong>Clerk</strong>: runs sign-in and stores your account.</li>
-        <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form, the early-access list, the news email list and Futels Climate&rsquo;s notification addresses.</li>
+        <li><strong>MongoDB Atlas</strong>: stores your requests, messages from the contact form, the early-access list, the news email list{TRAINING_SHARING_LIVE ? ", the Futels AI messages people choose to share" : ""} and Futels Climate&rsquo;s notification addresses.</li>
+        <li><strong>Google</strong> (Gemini) and <strong>NVIDIA</strong> (through <strong>OpenRouter</strong>): run the AI models that answer in Futels AI, so they receive what you type there. They may also use it to improve their own services.</li>
+        <li><strong>Upstash</strong>: counts Futels AI requests, for the free limits.</li>
         <li><strong>Resend</strong>: delivers our notification and news emails.</li>
         <li><strong>SSLCommerz</strong>: processes payments, once payments are switched on.</li>
         <li><strong>Open-Meteo</strong>: weather forecasts for the ফসলবন্ধু farmer app (receives only a rounded location).</li>
@@ -153,15 +201,26 @@ function PrivacyEn() {
         <li>Early-access emails: until you ask to be removed.</li>
         <li>News email list: until you unsubscribe (every email has a one-click link). We then keep only a note that you unsubscribed, so we don&rsquo;t email you again.</li>
         <li>Messages and project inquiries: until you ask us to delete them.</li>
+        <li>Futels AI: we don&rsquo;t keep what you type or the answers{TRAINING_SHARING_LIVE && ", apart from messages you share"}. Request counts are deleted within a day. Google, NVIDIA and OpenRouter follow their own keeping times.</li>
+        {TRAINING_SHARING_LIVE && (
+          <>
+            <li>Messages you share to help train Futels AI: 12 months, or until you switch sharing off or delete your account, whichever comes first.</li>
+            <li>The record that you said yes to sharing (your account&rsquo;s ID, the date and time, and the text you agreed to): until 5 years after you switch it off, even if you delete your account, because the law says we must be able to show it.</li>
+          </>
+        )}
       </ul>
 
       <h2>Your choices</h2>
       <p>
         You can change your name, email, phone and password, and delete your account with everything you&rsquo;ve
-        sent, yourself in Account and security. You can also ask for a copy of your data or ask us to correct or delete
-        it. Email{" "}
+        sent, yourself in Account and security. You can also ask for a copy of your data, ask who we&rsquo;ve shared it
+        with, or ask us to correct or delete it. Email{" "}
         <a href="mailto:support@futels.tech">support@futels.tech</a> from the address on your account and we&rsquo;ll reply
         within 30 days. You can turn on two-step login any time in Account and security.
+      </p>
+      <p>
+        If you&rsquo;re not happy with our answer, you can complain to Bangladesh&rsquo;s National Data Management
+        Authority (<span lang="bn">জাতীয় উপাত্ত ব্যবস্থাপনা কর্তৃপক্ষ</span>).
       </p>
 
       <h2>Security</h2>
@@ -171,7 +230,7 @@ function PrivacyEn() {
       </p>
 
       <h2>Children</h2>
-      <p>Futels is a tool for businesses and isn&rsquo;t meant for children.</p>
+      <p>Futels is a tool for businesses and isn&rsquo;t meant for children. Futels AI is only for people 18 and over.</p>
 
       <h2>Changes to this policy</h2>
       <p>
@@ -188,7 +247,7 @@ function PrivacyBn() {
       lang="bn"
       eyebrow="আইনি"
       title="গোপনীয়তা নীতি"
-      updated="১৯ ডিসেম্বর ২০২৬"
+      updated="২৩ ডিসেম্বর ২০২৬"
       intro="Futels কী তথ্য নেয়, কেন নেয়, আর সেই তথ্য নিয়ে আপনি আমাদের কী করতে বলতে পারেন। সহজ ভাষায়।"
       translatedFrom="/privacy"
     >
@@ -221,10 +280,48 @@ function PrivacyBn() {
           তথ্য সরাসরি গেটওয়েতে যায়; Futels কখনো তা দেখে না বা রাখে না।
         </li>
         <li>
-          <strong>প্রযুক্তিগত তথ্য।</strong> বারবার লগইনের চেষ্টার মতো অপব্যবহার ঠেকাতে আপনার IP ঠিকানা অল্প সময়ের জন্য মেমরিতে
-          ব্যবহার হয়। এটি আমাদের ডেটাবেসে সংরক্ষণ হয় না। আমাদের হোস্টিং সেবাদাতা সাধারণ রিকোয়েস্ট লগ রাখে।
+          <strong>প্রযুক্তিগত তথ্য।</strong> বারবার লগইনের চেষ্টা বা Futels AI-তে অতিরিক্ত অনুরোধের মতো অপব্যবহার ঠেকাতে আপনার
+          IP ঠিকানা ব্যবহার হয় অল্প সময়ের জন্য, সর্বোচ্চ এক ঘণ্টা। এটা আপনার অ্যাকাউন্টের সাথে বা আমাদের ডেটাবেসে রাখা হয় না।
+          আমাদের হোস্টিং সেবাদাতা সাধারণ রিকোয়েস্ট লগ রাখে।
         </li>
       </ul>
+
+      <h2 id="futels-ai">Futels AI</h2>
+      <p>
+        <a href="/futels-ai">Futels AI</a> ১৮ বছর বা তার বেশি বয়সীদের জন্য। উত্তর দিতে আমাদের সার্ভার আপনার লেখা, আর ওই চ্যাটের
+        আগের মেসেজগুলো, পাঠায় AI মডেলের কোম্পানির কাছে। সেটা <strong>Google</strong> (Gemini), অথবা <strong>NVIDIA</strong>{" "}
+        (Nemotron)। NVIDIA-র কাছে আপনার লেখা পৌঁছায় OpenRouter নামের একটা সেবার মাধ্যমে। আপনি একটা মডেল বেছে নিলেন, কিন্তু উত্তর দিল
+        অন্যটা, এমন হলে পেজেই জানিয়ে দেওয়া হয়। Auto রাখলে মডেল বেছে নেয় Futels AI। একটা কোম্পানি ব্যস্ত থাকলে আপনার মেসেজ
+        অন্যটার কাছে যায়, তাই দুই জায়গাতেই পৌঁছাতে পারে।
+      </p>
+      <p>
+        এই কোম্পানিগুলো বাংলাদেশের বাইরের, আর চলে নিজেদের নিয়মে। তারা আপনার মেসেজ কিছুদিন রেখে দিতে পারে, তাদের কর্মীরা পড়তে
+        পারে, নিজেদের সেবা ভালো করতেও কাজে লাগাতে পারে। তাই পাসওয়ার্ড, ব্যাংক বা আইডির নম্বর, স্বাস্থ্যের কথা বা অন্য কারও
+        ব্যক্তিগত তথ্য লিখবেন না।
+      </p>
+      <p>
+        {TRAINING_SHARING_LIVE && "নিজে শেয়ার না করলে (নিচে দেখুন) "}আপনার মেসেজ বা AI-এর উত্তর আমরা আমাদের সার্ভারে জমা রাখি না। চ্যাটের
+        ইতিহাস থাকে শুধু আপনার ব্রাউজারে, সেখানেই Settings থেকে মুছে ফেলতে পারেন। ফ্রি সেবাটা যেন সবাই পায়, সেজন্য আমরা গুনি দিনে আপনার
+        অ্যাকাউন্ট থেকে আর ঘণ্টায় আপনার IP ঠিকানা থেকে কতগুলো অনুরোধ এলো। এই হিসাব থাকে Upstash-এ, আপনার লেখা সেখানে যায় না।
+      </p>
+      {TRAINING_SHARING_LIVE && (
+        <>
+          <p>
+            <strong>Futels AI-কে শেখানো, শুধু আপনি হ্যাঁ বললে।</strong> আমরা নিজেদের একটা AI মডেল বানাচ্ছি। চাইলে Futels AI-এর
+            Settings থেকে চ্যাটে আপনার লেখা মেসেজ শেয়ার করতে পারেন, সেগুলো দিয়ে মডেলটা শেখানো আর পরীক্ষা করা হবে। ওখানকার লেখা পড়ে
+            হ্যাঁ না বলা পর্যন্ত এটা বন্ধ থাকে। না বললেও Futels AI একইভাবে চলে। চালু থাকলে আমরা রাখি চ্যাটে আপনার লেখা মেসেজ আর
+            পাঠানোর সময়, AI-এর উত্তর না। ফোন নম্বর, ইমেইল, লিংক আর লম্বা নম্বর নিজে থেকেই মুছে যায়, ব্যক্তিগত মনে হওয়া মেসেজ রাখাই হয়
+            না, আর যা রাখি তা থাকে একটা কোড দিয়ে, আপনার নাম বা ইমেইল দিয়ে না। তবে এই যাচাই সবকিছু ধরতে পারে না, আর AI যে লেখা থেকে
+            শেখে, কখনো কখনো তার কিছু কথা হুবহু বলে ফেলতে পারে। তাই এটা চালু থাকলে ব্যক্তিগত কিছু লিখবেন না।
+          </p>
+          <p>
+            শেখানোর আগে Futels-এর কেউ একজন মেসেজগুলো পড়ে নাম বাদ দেন। মেসেজ জমা থাকে MongoDB Atlas-এ, আর শেখানোর কাজ চলে ভাড়া
+            করা কম্পিউটারে, যেমন Google-এর। দুটোই বাংলাদেশের বাইরে হতে পারে। আপনি শেয়ার বন্ধ করলে বা অ্যাকাউন্ট মুছলে শেয়ার করা
+            সবকিছু সাথে সাথে আমাদের ডেটাবেস থেকে মুছে যায়, আর শেখানোর ফাইল থেকে মুছে দিই আবার শেখানোর আগে। মডেল যা শিখে ফেলেছে তা
+            ভোলানো যায় না, তবে আপনার মেসেজ আর ব্যবহার করা হবে না।
+          </p>
+        </>
+      )}
 
       <h2>ফসলবন্ধু কৃষক অ্যাপ</h2>
       <p>
@@ -298,16 +395,24 @@ function PrivacyBn() {
         <li>অ্যাকাউন্ট নিরাপদ রাখতে ও অপব্যবহার ঠেকাতে।</li>
         <li>আর্লি অ্যাক্সেস তালিকায় যোগ দিলে, বেটা চালু হলে জানাতে।</li>
         <li>ইমেইলে খবরের জন্য সাবস্ক্রাইব করলে, Futels-এর খবর পাঠাতে। আমরা শুধু নিশ্চিত করা ঠিকানায় ইমেইল করি।</li>
+        {TRAINING_SHARING_LIVE && <li>“Futels AI-কে শেখান” চালু করলে, Futels-এর নিজের AI মডেল শেখাতে আর পরীক্ষা করতে।</li>}
       </ul>
-      <p>আমরা আপনার তথ্য বিক্রি করি না, বিজ্ঞাপনেও ব্যবহার করি না।</p>
+      <p>
+        আমরা আপনার তথ্য বিক্রি করি না, বিজ্ঞাপনেও ব্যবহার করি না।{" "}
+        {TRAINING_SHARING_LIVE
+          ? "Futels AI-তে আপনার লেখা দিয়ে আমাদের নিজেদের AI শেখাই শুধু আপনি সেখানকার Settings-এ হ্যাঁ বললে।"
+          : "Futels AI-তে আপনার লেখা দিয়ে আমাদের নিজেদের AI-ও শেখাই না।"}
+      </p>
 
       <h2>আমাদের হয়ে কারা তথ্য প্রক্রিয়া করে</h2>
-      <p>আমরা অল্প কয়েকটি সেবাদাতা ব্যবহার করি, প্রত্যেকে শুধু নিজের কাজের জন্য:</p>
+      <p>আমরা অল্প কয়েকটি সেবাদাতা ব্যবহার করি, একেকটি একেক কাজের জন্য:</p>
       <ul>
         <li><strong>Vercel</strong>: ওয়েবসাইট ও অ্যাপ হোস্ট করে।</li>
         <li><strong>Google Analytics</strong> (Google Tag Manager দিয়ে): কতজন আসে আর কোন পেজ দেখা হয়।</li>
         <li><strong>Clerk</strong>: সাইন-ইন চালায় ও আপনার অ্যাকাউন্ট রাখে।</li>
-        <li><strong>MongoDB Atlas</strong>: আপনার অনুরোধ, যোগাযোগ ফর্মের বার্তা, আর্লি অ্যাক্সেস তালিকা, নিউজ ইমেইল তালিকা আর Futels Climate-এর নোটিফিকেশন ঠিকানা রাখে।</li>
+        <li><strong>MongoDB Atlas</strong>: আপনার অনুরোধ, যোগাযোগ ফর্মের বার্তা, আর্লি অ্যাক্সেস তালিকা, নিউজ ইমেইল তালিকা{TRAINING_SHARING_LIVE ? ", Futels AI-তে শেয়ার করা মেসেজ" : ""} আর Futels Climate-এর নোটিফিকেশন ঠিকানা রাখে।</li>
+        <li><strong>Google</strong> (Gemini) ও <strong>NVIDIA</strong> (<strong>OpenRouter</strong>-এর মাধ্যমে): Futels AI-তে যে মডেলগুলো উত্তর দেয় সেগুলো চালায়, তাই সেখানে আপনার লেখা তারা পায়। নিজেদের সেবা ভালো করতেও সেটা কাজে লাগাতে পারে।</li>
+        <li><strong>Upstash</strong>: ফ্রি সীমার জন্য Futels AI-তে কতগুলো অনুরোধ এলো তা গোনে।</li>
         <li><strong>Resend</strong>: আমাদের নোটিফিকেশন ও নিউজ ইমেইল পৌঁছে দেয়।</li>
         <li><strong>SSLCommerz</strong>: পেমেন্ট চালু হলে পেমেন্ট প্রক্রিয়া করে।</li>
         <li><strong>Open-Meteo</strong>: ফসলবন্ধু কৃষক অ্যাপের আবহাওয়ার পূর্বাভাস দেয় (শুধু গোল করা অবস্থান পায়)।</li>
@@ -320,15 +425,24 @@ function PrivacyBn() {
         <li>আর্লি অ্যাক্সেসের ইমেইল: আপনি সরিয়ে দিতে বলা পর্যন্ত।</li>
         <li>নিউজ ইমেইল তালিকা: আপনি আনসাবস্ক্রাইব করা পর্যন্ত (প্রতিটি ইমেইলে এক ক্লিকের লিংক আছে)। এরপর শুধু এটুকু লিখে রাখি যে আপনি আনসাবস্ক্রাইব করেছেন, যাতে আর ইমেইল না যায়।</li>
         <li>বার্তা ও প্রজেক্টের অনুরোধ: আপনি মুছে দিতে বলা পর্যন্ত।</li>
+        <li>Futels AI: {TRAINING_SHARING_LIVE && "নিজে শেয়ার না করলে "}আপনার লেখা বা AI-এর উত্তর আমরা রাখি না। অনুরোধের হিসাব এক দিনের মধ্যে মুছে যায়। Google, NVIDIA আর OpenRouter কতদিন রাখে, তা তাদের নিজেদের নিয়মে।</li>
+        {TRAINING_SHARING_LIVE && (
+          <>
+            <li>Futels AI-কে শেখাতে শেয়ার করা মেসেজ: ১২ মাস। তার আগে শেয়ার বন্ধ করলে বা অ্যাকাউন্ট মুছলে তখনই মুছে যায়।</li>
+            <li>শেয়ারে আপনার হ্যাঁ বলার রেকর্ড (অ্যাকাউন্টের আইডি, তারিখ ও সময়, আর যে লেখা পড়ে রাজি হয়েছিলেন): শেয়ার বন্ধ করার পর আরও ৫ বছর, অ্যাকাউন্ট মুছলেও। কারণ আইন বলে, দরকার হলে সেটা আমাদের দেখাতে পারতে হবে।</li>
+          </>
+        )}
       </ul>
 
       <h2>আপনার পছন্দ</h2>
       <p>
         Account and security-তে আপনি নিজেই নাম, ইমেইল, ফোন ও পাসওয়ার্ড বদলাতে পারেন, আর পাঠানো সবকিছুসহ অ্যাকাউন্ট মুছে দিতে
-        পারেন। আপনার তথ্যের একটি কপি চাইতে, বা তা ঠিক করতে বা মুছে দিতে বলতেও পারেন। আপনার অ্যাকাউন্টের ঠিকানা থেকে{" "}
+        পারেন। আপনার তথ্যের একটি কপি চাইতে, কাদের সেটা দেওয়া হয়েছে জানতে, বা তথ্য ঠিক করতে কিংবা মুছে দিতে বলতেও পারেন। আপনার
+        অ্যাকাউন্টের ঠিকানা থেকে{" "}
         <a href="mailto:support@futels.tech">support@futels.tech</a>-এ ইমেইল করুন, আমরা ৩০ দিনের মধ্যে উত্তর দেব। যেকোনো সময়
         Account and security-তে ২-ধাপ লগইন চালু করতে পারেন।
       </p>
+      <p>আমাদের উত্তরে সন্তুষ্ট না হলে জাতীয় উপাত্ত ব্যবস্থাপনা কর্তৃপক্ষের কাছে অভিযোগ করতে পারেন।</p>
 
       <h2>নিরাপত্তা</h2>
       <p>
@@ -337,7 +451,7 @@ function PrivacyBn() {
       </p>
 
       <h2>শিশু</h2>
-      <p>Futels ব্যবসার জন্য একটি টুল, শিশুদের জন্য নয়।</p>
+      <p>Futels ব্যবসার জন্য একটি টুল, শিশুদের জন্য নয়। Futels AI শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য।</p>
 
       <h2>এই নীতির পরিবর্তন</h2>
       <p>

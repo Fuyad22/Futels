@@ -8,6 +8,8 @@
 //  - Text can hold links as [label](/path) or [label](https://…), and email addresses become mail links. Site paths
 //    are switched to the reader's language automatically.
 
+import { TRAINING_SHARING_LIVE } from "@/lib/ai-training";
+
 export type Bilingual = { en: string; bn: string };
 
 export type DocSection = {
@@ -68,7 +70,7 @@ export const DOC_GUIDES: DocGuide[] = [
       bn: "Futels দিয়ে শুরু করার নিয়ম: কখন অ্যাকাউন্ট লাগে, ফাইল থেকে অ্যান্ড্রয়েড অ্যাপ কীভাবে ইনস্টল করবেন, আপডেট কীভাবে হয়, কোনটায় টাকা লাগে আর আমাদের সাথে কীভাবে যোগাযোগ করবেন।",
     },
     open: { label: { en: "Open the Futels Store", bn: "Futels স্টোর খুলুন" }, href: "/store" },
-    updated: "2026-12-08",
+    updated: "2026-12-23",
     en: [
       {
         title: "What Futels is",
@@ -81,8 +83,8 @@ export const DOC_GUIDES: DocGuide[] = [
         title: "Do I need an account?",
         text: ["Many tools work without any account. You need a free Futels account only for some things:"],
         list: [
-          "No account: Futels Climate, the Futels Security check, Futels AI, the web version of ফসলবন্ধু (Futels Agriculture), and the Futels Shield app itself.",
-          "Account needed: downloading Android app files from futels.com, running your school or centre on Futels Education, and following your projects with us.",
+          "No account: Futels Climate, the Futels Security check, the web version of ফসলবন্ধু (Futels Agriculture), and the Futels Shield app itself.",
+          "Account needed: using Futels AI, downloading Android app files from futels.com, running your school or centre on Futels Education, and following your projects with us.",
         ],
       },
       {
@@ -145,8 +147,8 @@ export const DOC_GUIDES: DocGuide[] = [
         title: "অ্যাকাউন্ট লাগবে কি?",
         text: ["অনেক টুল অ্যাকাউন্ট ছাড়াই চলে। ফ্রি Futels অ্যাকাউন্ট লাগে শুধু কয়েকটা কাজে:"],
         list: [
-          "অ্যাকাউন্ট লাগে না: Futels Climate, Futels Security চেক, Futels AI, ফসলবন্ধুর (Futels Agriculture) ওয়েব সংস্করণ, আর Futels Shield অ্যাপ নিজে।",
-          "অ্যাকাউন্ট লাগে: futels.com থেকে অ্যান্ড্রয়েড অ্যাপের ফাইল নামাতে, Futels Education-এ স্কুল বা সেন্টার চালাতে, আর আমাদের সাথে আপনার প্রজেক্টের খোঁজ রাখতে।",
+          "অ্যাকাউন্ট লাগে না: Futels Climate, Futels Security চেক, ফসলবন্ধুর (Futels Agriculture) ওয়েব সংস্করণ, আর Futels Shield অ্যাপ নিজে।",
+          "অ্যাকাউন্ট লাগে: Futels AI ব্যবহার করতে, futels.com থেকে অ্যান্ড্রয়েড অ্যাপের ফাইল নামাতে, Futels Education-এ স্কুল বা সেন্টার চালাতে, আর আমাদের সাথে আপনার প্রজেক্টের খোঁজ রাখতে।",
         ],
       },
       {
@@ -622,12 +624,12 @@ export const DOC_GUIDES: DocGuide[] = [
       bn: "Futels AI ব্যবহারের নিয়ম: বাংলা বা ইংরেজিতে চ্যাট, ব্যবসার লেখা, ক্লায়েন্টের মতামত থেকে কাজের তালিকা, পরীক্ষার প্রশ্ন বানানো, AI মডেল বাছাই, আর আপনার লেখা কোথায় যায়।",
     },
     open: { label: { en: "Open Futels AI", bn: "Futels AI খুলুন" }, href: "/futels-ai" },
-    updated: "2026-12-08",
+    updated: "2026-12-23",
     en: [
       {
         title: "What it is",
         text: [
-          "[Futels AI](/futels-ai) is a set of small AI helpers for everyday work. It runs in your browser, works in Bangla and English, and needs no account. It is free while in early access.",
+          "[Futels AI](/futels-ai) is a set of small AI helpers for everyday work. It runs in your browser and works in Bangla and English. It is free while in early access. To send a message you sign in with a free Futels account, and you must be 18 or over.",
         ],
       },
       {
@@ -642,7 +644,7 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "Choose a model",
         text: [
-          "The menu at the top lets you choose which AI model answers. If the one you chose is busy or unavailable, another one answers instead, and the tool tells you which.",
+          "The menu at the top lets you choose which AI model answers. If the one you chose is busy or unavailable, another one answers instead, and the tool tells you which. On Auto, Futels AI chooses for you.",
         ],
       },
       {
@@ -656,14 +658,15 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "What happens to what you type",
         text: [
-          "To make an answer, what you type is sent to the AI service behind the model you chose (for example Google’s Gemini). Your chat history is kept only in this browser, not on our servers: clearing the browser’s data removes it.",
+          "To make an answer, what you type goes to the company that runs the model: Google (Gemini) or NVIDIA (Nemotron). They may keep it for a while and use it to improve their services. Your chat history is saved only in this browser, not on our servers: clearing the browser’s data removes it. More in the [privacy policy](/privacy#futels-ai).",
           "Don’t paste passwords, bank details or other people’s private information. AI can be confidently wrong, so check facts, figures and exam answers before you use them.",
         ],
       },
       {
         title: "Questions",
         faq: [
-          ["It says there are too many requests.", "To keep the service free, each network can send only a limited number of requests in an hour. Wait a little and try again."],
+          ["It says I’ve reached the limit.", "To keep the service free for everyone, there is a daily limit for each person and an hourly one for each internet connection. The message tells you when you can send again."],
+          ...(TRAINING_SHARING_LIVE ? [["What is “Help train Futels AI”?", "A switch in Settings > Data controls. If you turn it on, the messages you write in Chat help train our own AI model. It is off unless you say yes, Futels AI works the same either way, and turning it off deletes what you shared. More in the [privacy policy](/privacy#futels-ai)."] as [string, string]] : []),
           ["Can I use it on my phone?", "Yes. It works in any modern phone browser."],
         ],
       },
@@ -672,7 +675,7 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "Futels AI কী",
         text: [
-          "[Futels AI](/futels-ai) হলো প্রতিদিনের কাজের জন্য কয়েকটা ছোট AI সহকারী। ব্রাউজারেই চলে, বাংলা আর ইংরেজি দুটোই বোঝে, অ্যাকাউন্ট লাগে না। শুরুর সময়ে বিনামূল্যে।",
+          "[Futels AI](/futels-ai) হলো প্রতিদিনের কাজের জন্য কয়েকটা ছোট AI সহকারী। ব্রাউজারেই চলে, বাংলা আর ইংরেজি দুটোই বোঝে। শুরুর সময়ে বিনামূল্যে। মেসেজ পাঠাতে ফ্রি Futels অ্যাকাউন্টে সাইন ইন করতে হয়, আর বয়স হতে হবে ১৮ বা তার বেশি।",
         ],
       },
       {
@@ -687,7 +690,7 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "মডেল বাছাই",
         text: [
-          "ওপরের মেনু থেকে বেছে নিন কোন AI মডেল উত্তর দেবে। বেছে নেওয়া মডেল ব্যস্ত বা বন্ধ থাকলে অন্য একটা উত্তর দেয়, আর টুল জানিয়ে দেয় কোনটা দিল।",
+          "ওপরের মেনু থেকে বেছে নিন কোন AI মডেল উত্তর দেবে। বেছে নেওয়া মডেল ব্যস্ত বা বন্ধ থাকলে অন্য একটা উত্তর দেয়, আর টুল জানিয়ে দেয় কোনটা দিল। Auto রাখলে মডেল বেছে নেয় Futels AI।",
         ],
       },
       {
@@ -701,14 +704,15 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "আপনার লেখা কোথায় যায়",
         text: [
-          "উত্তর বানাতে আপনার লেখা আপনার বেছে নেওয়া মডেলের AI সেবার কাছে যায় (যেমন Google-এর Gemini)। চ্যাটের ইতিহাস শুধু এই ব্রাউজারেই থাকে, আমাদের সার্ভারে না। ব্রাউজারের ডেটা মুছলে সেটাও মুছে যায়।",
+          "উত্তর বানাতে আপনার লেখা যায় মডেলের কোম্পানির কাছে: Google (Gemini) বা NVIDIA (Nemotron)। তারা সেটা কিছুদিন রাখতে পারে, নিজেদের সেবা ভালো করতেও কাজে লাগাতে পারে। চ্যাটের ইতিহাস শুধু এই ব্রাউজারেই থাকে, আমাদের সার্ভারে না। ব্রাউজারের ডেটা মুছলে সেটাও মুছে যায়। আরও জানতে [গোপনীয়তা নীতি](/privacy#futels-ai) দেখুন।",
           "পাসওয়ার্ড, ব্যাংকের তথ্য বা অন্যের ব্যক্তিগত তথ্য পেস্ট করবেন না। AI আত্মবিশ্বাস নিয়েও ভুল বলতে পারে, তাই তথ্য, হিসাব আর পরীক্ষার উত্তর ব্যবহারের আগে মিলিয়ে নিন।",
         ],
       },
       {
         title: "প্রশ্ন",
         faq: [
-          ["“অনেক বেশি অনুরোধ” দেখাচ্ছে।", "সেবাটা ফ্রি রাখতে এক ঘণ্টায় একটা নেটওয়ার্ক থেকে কতগুলো অনুরোধ পাঠানো যাবে, তার সীমা আছে। একটু পরে আবার চেষ্টা করুন।"],
+          ["সীমা শেষ দেখাচ্ছে কেন?", "সেবাটা যেন সবাই ফ্রিতে পায়, সেজন্য দিনে একজন কতগুলো, আর ঘণ্টায় একটা ইন্টারনেট সংযোগ থেকে কতগুলো অনুরোধ পাঠানো যাবে, তার সীমা আছে। আবার কখন পাঠাতে পারবেন, মেসেজেই লেখা থাকে।"],
+          ...(TRAINING_SHARING_LIVE ? [["“Futels AI-কে শেখান” কী?", "এটা Settings > Data controls-এর একটা সুইচ। চালু করলে চ্যাটে আপনার লেখা মেসেজ দিয়ে আমরা নিজেদের AI মডেল শেখাই। আপনি হ্যাঁ না বললে এটা বন্ধই থাকে, না বললেও Futels AI একইভাবে চলে, আর বন্ধ করলে শেয়ার করা সব মুছে যায়। আরও জানতে [গোপনীয়তা নীতি](/privacy#futels-ai) দেখুন।"] as [string, string]] : []),
           ["ফোনে চলে?", "হ্যাঁ, যেকোনো আধুনিক ফোনের ব্রাউজারে চলে।"],
         ],
       },

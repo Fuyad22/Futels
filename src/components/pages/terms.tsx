@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/legal-page";
+import { TRAINING_SHARING_LIVE } from "@/lib/ai-training";
 import type { Lang } from "@/lib/i18n";
 
 /** Terms of service, in Bangla (/terms) or English (/en/terms). */
@@ -12,7 +13,7 @@ function TermsEn() {
       lang="en"
       eyebrow="Legal"
       title="Terms of service"
-      updated="14 November 2026"
+      updated="23 December 2026"
       intro="The rules for using Futels. By creating an account or using the service, you agree to them."
     >
       <h2>1. Futels is in beta</h2>
@@ -26,6 +27,7 @@ function TermsEn() {
         <li>Give accurate details, and keep your email address up to date.</li>
         <li>Keep your password private. We recommend turning on two-step login.</li>
         <li>You&rsquo;re responsible for what happens in your account.</li>
+        <li>Futels AI is only for people 18 and over.</li>
         <li>
           Tell us straight away at <a href="mailto:support@futels.tech">support@futels.tech</a> if you think someone else has
           used it.
@@ -47,7 +49,7 @@ function TermsEn() {
       <h2>4. Your content, and ours</h2>
       <p>
         What you write and upload stays yours. You let Futels store, process and show it only as needed to run the
-        service.
+        service.{TRAINING_SHARING_LIVE && " If you switch on “Help train Futels AI” in Futels AI’s Settings, you also let us use the messages you share there to train and test Futels’ own AI models, until you switch it off."}
       </p>
       <p>
         The Futels website, its design, text, logo, name, software and apps belong to Futels Technology and are protected
@@ -110,7 +112,7 @@ function TermsBn() {
       lang="bn"
       eyebrow="আইনি"
       title="ব্যবহারের শর্ত"
-      updated="১৪ নভেম্বর ২০২৬"
+      updated="২৩ ডিসেম্বর ২০২৬"
       intro="Futels ব্যবহারের নিয়ম। অ্যাকাউন্ট খুললে বা সেবা ব্যবহার করলে আপনি এগুলোতে সম্মত হন।"
       translatedFrom="/terms"
     >
@@ -125,6 +127,7 @@ function TermsBn() {
         <li>সঠিক তথ্য দিন, আর ইমেইল ঠিকানা হালনাগাদ রাখুন।</li>
         <li>পাসওয়ার্ড গোপন রাখুন। আমরা ২-ধাপ লগইন চালু করার পরামর্শ দিই।</li>
         <li>আপনার অ্যাকাউন্টে যা ঘটে তার দায় আপনার।</li>
+        <li>Futels AI শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য।</li>
         <li>
           অন্য কেউ আপনার অ্যাকাউন্ট ব্যবহার করেছে মনে হলে সাথে সাথে <a href="mailto:support@futels.tech">support@futels.tech</a>-এ
           জানান।
@@ -145,7 +148,7 @@ function TermsBn() {
       <h2>৪. আপনার কনটেন্ট আর আমাদের কনটেন্ট</h2>
       <p>
         আপনি যা লেখেন ও আপলোড করেন তা আপনারই থাকে। সেবা চালানোর জন্য যতটুকু দরকার, শুধু ততটুকুই Futels তা রাখতে, প্রক্রিয়া
-        করতে ও দেখাতে পারবে।
+        করতে ও দেখাতে পারবে।{TRAINING_SHARING_LIVE && " Futels AI-এর Settings-এ “Futels AI-কে শেখান” চালু করলে, সেখানে শেয়ার করা মেসেজ দিয়ে Futels-এর নিজের AI মডেল শেখানো আর পরীক্ষা করার অনুমতিও দেন। আপনি বন্ধ করলেই সেই অনুমতি শেষ।"}
       </p>
       <p>
         Futels-এর ওয়েবসাইট, এর ডিজাইন, লেখা, লোগো, নাম, সফটওয়্যার আর অ্যাপ Futels Technology-র নিজস্ব, আর কপিরাইট ও অন্যান্য

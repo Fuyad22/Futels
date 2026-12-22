@@ -15,7 +15,7 @@ function TrustEn() {
       lang="en"
       eyebrow="Trust"
       title="Trust & security"
-      updated="22 October 2026"
+      updated="23 December 2026"
       intro="Futels handles your account and, soon, payments. Here is exactly how we protect them, and what’s still in progress."
     >
       <h2>Accounts</h2>
@@ -65,8 +65,9 @@ function TrustEn() {
 
       <h2>Data and providers</h2>
       <p>
-        We use Vercel for hosting, Clerk for sign-in, MongoDB Atlas for the database, Resend for email and, once payments are switched on, SSLCommerz for payments. We
-        don&rsquo;t sell data and don&rsquo;t use advertising or tracking cookies. Full details are in the{" "}
+        We use Vercel for hosting, Clerk for sign-in, MongoDB Atlas for the database, Resend for email and, once payments are switched on, SSLCommerz for payments.
+        Futels AI&rsquo;s answers come from Google&rsquo;s and NVIDIA&rsquo;s models, so those companies receive what you type there. We
+        don&rsquo;t sell data and don&rsquo;t use advertising cookies; Google Analytics counts visits. Full details are in the{" "}
         <a href="/en/privacy">privacy policy</a>.
       </p>
 
@@ -100,7 +101,7 @@ function TrustBn() {
       lang="bn"
       eyebrow="আস্থা"
       title="আস্থা ও নিরাপত্তা"
-      updated="২২ অক্টোবর ২০২৬"
+      updated="২৩ ডিসেম্বর ২০২৬"
       intro="Futels আপনার অ্যাকাউন্ট এবং শিগগিরই পেমেন্ট সামলাবে। আমরা এগুলো ঠিক কীভাবে সুরক্ষিত রাখি, আর কী এখনো বাকি, তা এখানে লেখা আছে।"
       translatedFrom="/trust"
     >
@@ -152,7 +153,8 @@ function TrustBn() {
       <h2>তথ্য ও সেবাদাতা</h2>
       <p>
         আমরা হোস্টিংয়ে Vercel, সাইন-ইনে Clerk, ডেটাবেসে MongoDB Atlas, ইমেইলে Resend, আর পেমেন্ট চালু হলে SSLCommerz ব্যবহার
-        করি। আমরা তথ্য বিক্রি করি না, বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না। বিস্তারিত আছে{" "}
+        করি। Futels AI-এর উত্তর আসে Google আর NVIDIA-র মডেল থেকে, তাই সেখানে আপনার লেখা তাদের কাছে যায়। আমরা তথ্য বিক্রি করি না,
+        বিজ্ঞাপনের কুকিও ব্যবহার করি না; কতজন সাইটে আসে তা গোনে Google Analytics। বিস্তারিত আছে{" "}
         <a href="/privacy">গোপনীয়তা নীতিতে</a>।
       </p>
 

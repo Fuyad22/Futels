@@ -651,8 +651,8 @@ export const BN: Record<string, string> = {
     "Futels AI হলো বাংলা আর ইংরেজিতে রোজকার কাজের কয়েকটি ছোট AI টুল। শুরুর এই সময়ে বিনামূল্যে ব্যবহার করা যাচ্ছে।",
   "Chat answers questions and helps you plan and write. Business writer drafts Facebook posts, product descriptions and customer replies from the facts you give. Feedback to To-do turns a long client message thread into a clear list of who does what. Exam question maker writes multiple-choice questions with answers, from Class 1 to admission tests.":
     "চ্যাট প্রশ্নের উত্তর দেয়, পরিকল্পনা আর লেখায় সাহায্য করে। ব্যবসার লেখা টুল আপনার দেওয়া তথ্য থেকে ফেসবুক পোস্ট, পণ্যের বিবরণ আর গ্রাহকের উত্তর লিখে দেয়। ফিডব্যাক থেকে কাজের তালিকা টুল ক্লায়েন্টের লম্বা আলাপ থেকে কে কী করবে তার পরিষ্কার তালিকা বানায়। আর পরীক্ষার প্রশ্ন টুল প্রথম শ্রেণি থেকে ভর্তি পরীক্ষা পর্যন্ত উত্তরসহ MCQ বানিয়ে দেয়।",
-  "Chats stay in your own browser. AI can make mistakes, so check important answers before you use them.":
-    "আপনার চ্যাট থাকে আপনার নিজের ব্রাউজারেই। AI ভুল করতে পারে, তাই জরুরি উত্তর ব্যবহারের আগে একবার মিলিয়ে নিন।",
+  "Your chat history is saved only in your own browser. To be answered, what you type goes to the company that runs the AI model, such as Google, so leave out private details. AI can make mistakes, so check important answers before you use them.":
+    "চ্যাটের ইতিহাস জমা থাকে শুধু আপনার নিজের ব্রাউজারে। তবে উত্তর দিতে আপনার লেখা যায় AI মডেলের কোম্পানির কাছে, যেমন Google, তাই ব্যক্তিগত কিছু লিখবেন না। AI ভুল করতে পারে, তাই জরুরি উত্তর ব্যবহারের আগে একবার মিলিয়ে নিন।",
   "Futels Education: the first version for coaching centres": "Futels Education: কোচিং সেন্টারের জন্য প্রথম সংস্করণ",
   "The first version of Futels Education is online as a working demo: attendance, monthly fees with receipts and exam results, on a phone.":
     "Futels Education-এর প্রথম সংস্করণ চালু, আপাতত ডেমো হিসেবে: ফোনেই হাজিরা, রসিদসহ মাসিক বেতন আর পরীক্ষার ফল।",

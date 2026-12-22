@@ -192,7 +192,7 @@ export const BUILT_IN_NEWS: BuiltInNewsPost[] = [
     body: [
       "Futels AI is a set of small AI tools for everyday work in Bangla and English, free to try in early access.",
       "Chat answers questions and helps you plan and write. Business writer drafts Facebook posts, product descriptions and customer replies from the facts you give. Feedback to To-do turns a long client message thread into a clear list of who does what. Exam question maker writes multiple-choice questions with answers, from Class 1 to admission tests.",
-      "Chats stay in your own browser. AI can make mistakes, so check important answers before you use them.",
+      "Your chat history is saved only in your own browser. To be answered, what you type goes to the company that runs the AI model, such as Google, so leave out private details. AI can make mistakes, so check important answers before you use them.",
     ],
     topic: "Futels AI",
     link: { label: "Try Futels AI", href: "/futels-ai" },

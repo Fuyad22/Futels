@@ -70,6 +70,17 @@ describe("weather box", () => {
     expect(html).toContain("MET Norway");
     expect(html).not.toContain("<script");
   });
+  it("shows tonight's low, not a dash, once today's high has passed", () => {
+    const box = (max: number | null, lang: "en" | "bn") => embedHtml(
+      { key: "sylhet", now: { temp: 21, feels: 21, humidity: 70, wind: 5, symbol: "clearsky_day" }, days: [{ date: "2026-12-18", max, min: 14, rain: 0, wind: 6, symbol: "clearsky_day" }] },
+      { district: "sylhet", lang, theme: "light", days: 4 },
+      Date.UTC(2026, 11, 18, 12),
+    ).replace(/<[^>]+>/g, "");
+    expect(box(null, "en")).toContain("Tonight 14°");
+    expect(box(null, "bn")).toContain("আজ রাতে ১৪°");
+    expect(box(null, "en")).not.toContain("–");
+    expect(box(24, "en")).toContain("Today 24° / 14°");
+  });
   it("says so when there is no forecast", () => {
     expect(embedHtml(null, { district: "dhaka", lang: "en", theme: "dark", days: 2 })).toContain("couldn't be loaded");
   });

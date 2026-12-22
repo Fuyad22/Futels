@@ -6,6 +6,7 @@ import type { DistrictClimate } from "./types";
 // The Futels Climate weather box that any website can put on its pages (app/embed/climate):
 //   <iframe src="https://www.futels.com/embed/climate?district=sylhet&lang=bn" …></iframe>
 // One small HTML page with its own CSS and no scripts, built on the server from the same forecast as the dashboard.
+// The code people paste gives it 232px of height (150px with days=0), so the box must stay under that.
 // Bangla is set in Tiro Bangla; its "°" is a full circle that reads like "০", so every ° is drawn in the system font.
 
 export type EmbedOptions = { district: string; lang: "en" | "bn"; theme: "light" | "dark"; days: number };
@@ -64,6 +65,10 @@ export function embedHtml(data: DistrictClimate | null, o: EmbedOptions, now = D
     const today = new Date(now + 6 * 3600_000).toISOString().slice(0, 10);
     const days = data.days.filter((d) => d.date >= today);
     const first = days[0];
+    // From 2 pm the forecast has no high for today any more (lib/climate/met.ts), only the coming night's low.
+    const range = first && (first.max === null
+      ? `<span>${bn ? "আজ রাতে" : "Tonight"}</span> <b>${deg(first.min, bn)}</b>`
+      : `<span>${bn ? "আজ" : "Today"}</span> <b>${deg(first.max, bn)}</b> / ${deg(first.min, bn)}`);
     const nowCondition = conditionOf(data.now.symbol);
     const strip = days.slice(1, 1 + o.days).map((d) => {
       const wd = WEEKDAYS[o.lang][new Date(`${d.date}T00:00:00Z`).getUTCDay()];
@@ -76,7 +81,7 @@ export function embedHtml(data: DistrictClimate | null, o: EmbedOptions, now = D
     <p class="t">${deg(data.now.temp, bn)}</p>
     <p class="c">${esc(copy.conditions[nowCondition])}</p>
   </div>
-  ${first ? `<p class="today"><span>${bn ? "আজ" : "Today"}</span> <b>${deg(first.max, bn)}</b> / ${deg(first.min, bn)}${first.rain >= 1 ? `<br><span>${bn ? "বৃষ্টি" : "Rain"} ${digits(Math.round(first.rain), bn)} ${bn ? "মিমি" : "mm"}</span>` : ""}</p>` : ""}
+  ${first ? `<p class="today">${range}${first.rain >= 1 ? `<br><span>${bn ? "বৃষ্টি" : "Rain"} ${digits(Math.round(first.rain), bn)} ${bn ? "মিমি" : "mm"}</span>` : ""}</p>` : ""}
 </div>
 ${strip.length ? `<ul class="days">${strip.join("")}</ul>` : ""}`;
   }
@@ -90,19 +95,19 @@ ${strip.length ? `<ul class="days">${strip.join("")}</ul>` : ""}`;
 html,body{background:transparent}
 body{font:15px/1.35 ${bn ? '"Tiro Bangla",' : ""}system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:${dark ? "#f3f3f5" : "#141416"}}
 .d{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.card{border-radius:20px;padding:16px 18px 14px;background:${dark ? "#1c1d22" : "#fff"};border:1px solid ${dark ? "#2c2d33" : "rgba(0,0,0,.08)"};min-height:100vh}
+.card{border-radius:20px;padding:14px 18px 12px;background:${dark ? "#1c1d22" : "#fff"};border:1px solid ${dark ? "#2c2d33" : "rgba(0,0,0,.08)"};min-height:100vh}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .place{font-weight:600;font-size:16px}
 .brand{font-size:12px;color:${dark ? "#a6a6ad" : "#6b6a70"};text-decoration:none}
 .brand:hover{text-decoration:underline}
-.now{display:flex;align-items:center;gap:12px;margin-top:10px}
+.now{display:flex;align-items:center;gap:12px;margin-top:8px}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ni{width:44px;height:44px;flex:none;color:${dark ? "#f6c453" : "#e0a31a"}}
 .t{font-size:38px;font-weight:600;line-height:1;letter-spacing:-.5px}
 .c{font-size:14px;color:${dark ? "#c7c7cd" : "#4b4a50"};margin-top:2px}
 .today{margin-left:auto;text-align:right;font-size:14px}
 .today span{color:${dark ? "#a6a6ad" : "#6b6a70"};font-size:13px}
-.days{list-style:none;display:flex;gap:4px;margin-top:14px;padding-top:12px;border-top:1px solid ${dark ? "#2c2d33" : "rgba(0,0,0,.07)"}}
+.days{list-style:none;display:flex;gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid ${dark ? "#2c2d33" : "rgba(0,0,0,.07)"}}
 .days li{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}
 .wd{color:${dark ? "#a6a6ad" : "#6b6a70"}}
 .si{width:24px;height:24px;color:${dark ? "#d7d7dc" : "#55545a"}}

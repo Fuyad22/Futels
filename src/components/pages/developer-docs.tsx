@@ -61,7 +61,7 @@ const DOCS: Record<string, EndpointDoc> = {
   get_weather: {
     id: "weather", group: "climate",
     title: w("Weather forecast", "আবহাওয়ার পূর্বাভাস"),
-    summary: w("Current weather, the coming days and any heat, cold, heavy rain, wind or air-pollution warnings for the next 3 days. Data from MET Norway, refreshed about every 30 minutes. Leave out district to get all 64.", "এখনকার আবহাওয়া, সামনের দিনগুলো, আর আগামী ৩ দিনের গরম, ঠান্ডা, ভারী বৃষ্টি, ঝড়ো বাতাস বা বায়ুদূষণের সতর্কতা। তথ্য MET Norway-র, প্রায় ৩০ মিনিট পরপর নতুন হয়। district না দিলে ৬৪ জেলাই আসে।"),
+    summary: w("Current weather, the coming days and any heat, cold, heavy rain, wind or air-pollution warnings for the next 3 days. Data from MET Norway, refreshed about every 30 minutes. Leave out district to get all 64. From 2 pm Bangladesh time, today's max is null: only the hours still ahead are forecast.", "এখনকার আবহাওয়া, সামনের দিনগুলো, আর আগামী ৩ দিনের গরম, ঠান্ডা, ভারী বৃষ্টি, ঝড়ো বাতাস বা বায়ুদূষণের সতর্কতা। তথ্য MET Norway-র, প্রায় ৩০ মিনিট পরপর নতুন হয়। district না দিলে ৬৪ জেলাই আসে। দুপুর ২টার পর আজকের max null থাকে, কারণ পূর্বাভাসে শুধু সামনের ঘণ্টাগুলো থাকে।"),
     paramsBn: { district: "জেলার কী বা নাম, যেমন 'dhaka', 'Sylhet', 'চট্টগ্রাম'। না দিলে ৬৪ জেলা।" },
     example: { district: "sylhet" },
     response: `{

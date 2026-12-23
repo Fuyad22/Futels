@@ -498,7 +498,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Training data ready (four Kaggle notebooks); first pretraining session queued for the TPU | First fine-tune: 87/100 on our test, against 69/100 for the model as released (`runs/built-on/2026-12-23.md`) |
+| Status | Training data ready (four Kaggle notebooks); first pretraining session queued for the TPU | Fine-tuned: 87/100 on our test, against 69/100 for the model as released; run 3 passes every safety task (`runs/built-on/2026-12-23.md`) |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -606,4 +606,6 @@ tokens, in chunks recomputed in the backward pass (the same loss and gradients, 
 First result (23 December 2026, `runs/built-on/2026-12-23.md`): Gemma 4 E4B passed 69 of the 100 tasks
 as released and 87 after 66 minutes of training on one T4. Writing went from 12 to 23 of 24, facts about
 Futels from 7 to 12 of 16 and Bangla from 36 to 45 of 50, and every reply kept to the length asked.
-Qavor Mini passes 3. Still weak: exam questions (11 of 16) and refusing harmful requests (7 of 10).
+Qavor Mini passes 3. Run 3 (one pass, with 30 more exam and safety examples) also passed 87 in about half
+the training time, now with every safety task right. Exam questions are its weakest part (10 of 16), and two
+test items about Futels Agriculture's photo check are out of date (the check is now in the web app).

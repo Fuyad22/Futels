@@ -586,9 +586,10 @@ base model in 4 bits). It is never shown as Qavor: the adapter's `futels.json` n
 and the model says what it is built on when asked (`data/chat-built-on/identity.jsonl`, filled in with
 `--built-on`; these answers replace our older "a language model made by Futels Technology" ones).
 
-Training data: the chat examples above (repeated 3 times, as there are only a few hundred), those
+Training data: the chat examples above (used 6 times, as there are only a few hundred), those
 identity answers, and human-written examples from Aya (`CohereLabs/aya_dataset`, Apache 2.0): all
-1,534 Bangla ones and 1,500 of the 3,944 English ones. A test prompt found word for word in the
+1,534 Bangla ones and 1,500 of the 3,944 English ones, in one pass (the held-out examples are Aya ones,
+and a second pass left their loss where the first did, at 2.19). A test prompt found word for word in the
 training data stops the run. Templates differ between models (Qwen3.5 puts an empty thinking block
 only before the last reply), so `scripts/hf_chat.py` finds each reply in the text the model's own
 template writes and trains only on those tokens and the marker that ends them.

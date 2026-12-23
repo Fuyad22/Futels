@@ -359,3 +359,13 @@
 @media (min-width: 641px) and (max-width: 980px) {
   .futels-marketing .fw-services > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+/* ===== questions: the heading on the left, the answers on the right (as on Futels Security) ===== */
+.futels-marketing .fw-faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 16px clamp(32px, 6vw, 96px); align-items: start; margin-block: clamp(56px, 8vw, 96px); }
+.futels-marketing .fw-faq .fw-section-title { margin: 0; }
+.futels-marketing .fw-faq > div { display: grid; gap: 10px; }
+.futels-marketing .fw-faq details { padding: 0 22px; border-radius: 20px; background: var(--soft); }
+.futels-marketing .fw-faq summary { padding: 18px 0; font-size: 17px; font-weight: 500; cursor: pointer; }
+.futels-marketing .fw-faq p { margin: 0 0 18px; color: #5b5a60; line-height: 1.6; }
+@media (max-width: 800px) {
+  .futels-marketing .fw-faq { grid-template-columns: minmax(0, 1fr); }
+}

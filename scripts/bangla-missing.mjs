@@ -25,11 +25,11 @@ const strings = (p, fields) => {
 };
 strings("src/lib/products.ts", ["summary", "description", "label", '"in-development"', "available", "planned", '"taking-projects"']);
 strings("src/lib/work.ts", ["kind", "status", "summary", "label"]);
-strings("src/lib/web-services.ts", ["name", "summary", "title", "body"]);
+strings("src/lib/web-services.ts", ["name", "summary", "title", "body", "q", "a"]);
 strings("src/lib/news.ts", ["title", "summary", "topic", "label"]);
 strings("src/lib/founder.ts", ["name", "role", "education", "bio"]);
 strings("src/lib/contact-topics.ts", ["project", "web", "product", "security", "support", "other"]);
-strings("src/components/pages/home.tsx", ["q", "a"]);
+strings("src/components/pages/home.tsx", ["q", "a", "title", "text"]);
 strings("src/components/pages/founder.tsx", ["note"]);
 strings("src/components/pages/contact.tsx", ["title", "body"]);
 strings("src/components/site-footer.tsx", ["title", "label"]);

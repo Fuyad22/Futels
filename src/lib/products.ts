@@ -11,19 +11,19 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
 };
 
 export type Product = {
-  key: "approvals" | "finance" | "ai" | "education" | "developer" | "web" | "agriculture" | "climate" | "library" | "security";
+  key: "approvals" | "finance" | "ai" | "education" | "developer" | "web" | "agriculture" | "climate" | "shield" | "library" | "security";
   name: string;
   /** The word after "Futels" in the product's logo lockup. */
   brand: string;
   status: ProductStatus;
-  /** Homepage anchor (as "/#id", so it works from any page). */
+  /** Where the menu and the footer send people: the product's page, or its card on the homepage ("/#id"). */
   href: string;
-  /** One line for menus. */
+  /** One line for menus and the small homepage cards. */
   summary: string;
-  /** Card copy on the homepage. */
+  /** The longer line, on the big homepage cards. */
   description: string;
   cta: { label: string; href: string };
-  /** An optional second link under the card, e.g. past work for Futels Developer. */
+  /** An optional second link on the card, e.g. "Start a project". */
   more?: { label: string; href: string };
 };
 
@@ -66,7 +66,7 @@ export const PRODUCT_LINES: Product[] = [
     brand: "AI",
     status: "in-development",
     href: "/#product-ai",
-    summary: "Small AI helpers for daily office work.",
+    summary: "Ask, write and study in Bangla or English.",
     description:
       "Small AI helpers that save you time at work. For example, turn a long client chat into a clear to-do list.",
     // A separate app served at /futels-ai (a plain <a> on the card, not next/link).
@@ -101,7 +101,7 @@ export const PRODUCT_LINES: Product[] = [
     name: "Futels Web",
     brand: "Web",
     status: "taking-projects",
-    href: "/#product-web",
+    href: "/futels-web",
     summary: "Websites, apps, ads and online payments.",
     description:
       "We design and build websites, web apps and Android apps, bring you customers with SEO and Meta and Google ads, set up SSLCOMMERZ payments and keep it all secure.",
@@ -119,8 +119,6 @@ export const PRODUCT_LINES: Product[] = [
       "A free Bangla app for farmers: local weather, a guide to rice diseases and a notebook for crop prices. Checking a leaf for disease from a photo is being tested.",
     // The product page; the farmer app itself (Flutter web build) is at /futels-agriculture/app.
     cta: { label: "See Futels Agriculture", href: "/futels-agriculture" },
-    // Built by futels-agriculture/app/tool/publish_apk.sh into apk/ (served at /downloads).
-    more: { label: "Download the Android app (APK)", href: "/downloads/fosholbondhu.apk" },
   },
   {
     key: "climate",
@@ -132,6 +130,17 @@ export const PRODUCT_LINES: Product[] = [
     description:
       "Right now’s weather and the next 7 days for your own union, updating by itself, and all 64 districts on one map with their climate since 1981. Free.",
     cta: { label: "See Futels Climate", href: "/futels-climate" },
+  },
+  {
+    key: "shield",
+    name: "Futels Shield",
+    brand: "Shield",
+    status: "available",
+    href: "/futels-shield",
+    summary: "Tells you if a message or link is a scam.",
+    description:
+      "Tells you, in Bangla, if a message or link is a scam, and stops calls from numbers you block before they ring. Free, for Android.",
+    cta: { label: "See Futels Shield", href: "/futels-shield" },
   },
   {
     key: "library",

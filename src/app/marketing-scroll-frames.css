@@ -83,9 +83,56 @@
   .futels-marketing .sx-top .hero-chip { margin-bottom: 12px; }
   .futels-marketing .sx-top .hero-ctas { margin-top: 16px; }
 }
-/* Home: nine steps (intro, seven products, the closing line), so a longer scroll than the Shield's */
-.futels-marketing .sx.sx-top.sx-home { height: 620vh; }
-@media (max-width: 760px) { .futels-marketing .sx.sx-top.sx-home { height: 560vh; } }
-.futels-marketing .sx.sx-top.sx-home[data-mode="still"] { height: auto; }
-/* the closing cluster reaches further left than the single tile, so its line gets a narrower column */
-@media (min-width: 761px) { .futels-marketing .sx-home .sx-beat:last-child { max-width: min(26rem, 34vw); } }
+/* ===== Home hero (HeroFilm): laid out like a scene's first screen, but one screen tall, with a short looping film
+   beside the words. .film-box has the film's own shape, so the tile, the name under it and the soft edges keep their
+   places on every screen. --film-h is its height. In the film the tile's middle is 65.4% across (49.2% in the phone
+   crop) and its lower edge about 83% down; all nine tiles together reach from 47% to 84% across, 26% to 85% down. ===== */
+.futels-marketing .sx.sx-film-hero { height: auto; --film-h: min(max(100vh, 620px), 92vw); }
+.futels-marketing .sx-film-hero .sx-stage { position: relative; min-height: 620px; }
+.futels-marketing .sx-film-hero .sx-media::after { content: none; }
+.futels-marketing .sx-film-hero .sx-copy { position: relative; z-index: 1; }
+.futels-marketing .sx-film-hero .sx-beats { width: min(32rem, 40%); }
+.futels-marketing .sx-film-hero .hero-chip { white-space: nowrap; }
+/* computers and tablets: the tile's middle 70% across the page; on upright tablets the film gets smaller, not cut */
+.futels-marketing .film-box {
+  position: absolute; height: var(--film-h); aspect-ratio: 8 / 5;
+  top: calc(50% - var(--film-h) / 2); left: calc(70% - var(--film-h) * 1.046);
+}
+/* the film's edges melt into the band, so a screen that shows video a shade off never shows a box */
+.futels-marketing .film-box::after {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  background:
+    linear-gradient(90deg, #f6f6f6 30%, rgba(246, 246, 246, 0) 40%, rgba(246, 246, 246, 0) 90%, #f6f6f6),
+    linear-gradient(#f6f6f6, rgba(246, 246, 246, 0) 12%, rgba(246, 246, 246, 0) 90%, #f6f6f6);
+}
+.futels-marketing .film-video, .futels-marketing .film-last { opacity: 0; }
+.futels-marketing .film-video[data-on] { opacity: 1; }
+.futels-marketing .film-last { transition: opacity 0.35s ease; }
+.futels-marketing .film[data-still] .film-last { opacity: 1; }
+.futels-marketing .film-name {
+  position: absolute; z-index: 1; left: 65.4%; top: 85%; margin: 0; transform: translate(-50%, 6px); opacity: 0;
+  color: #0a0a0a; font-size: clamp(19px, 1.7vw, 28px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; white-space: nowrap;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.futels-marketing .film-name[data-on] { opacity: 1; transform: translate(-50%, 0); transition-duration: 0.22s, 0.4s; transition-timing-function: ease, var(--ease-out); }
+@media (max-width: 760px) {
+  /* phones: the film on top, 23.5% to 87% of its height in view with the name under the tile, then the words */
+  .futels-marketing .sx.sx-film-hero { --film-area: min(100vw, 40vh); --film-h: calc((var(--film-area) - 34px) / 0.635); }
+  .futels-marketing .sx-film-hero .sx-stage { height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: 40px; }
+  .futels-marketing .sx-film-hero .sx-media { height: var(--film-area); }
+  .futels-marketing .sx-film-hero .sx-beats { width: 100%; }
+  .futels-marketing .film-box { aspect-ratio: 13 / 15; top: calc(var(--film-h) * -0.235); left: calc(50% - var(--film-h) * 0.4264); }
+  .futels-marketing .film-box::after {
+    background:
+      linear-gradient(90deg, #f6f6f6, rgba(246, 246, 246, 0) 10%, rgba(246, 246, 246, 0) 90%, #f6f6f6),
+      linear-gradient(#f6f6f6, rgba(246, 246, 246, 0) 12%, rgba(246, 246, 246, 0) 90%, #f6f6f6);
+  }
+  .futels-marketing .film-name { left: 49.2%; font-size: 18px; }
+}
+/* the visible screen without the browser's own bars, where the browser knows it */
+@supports (height: 100svh) {
+  .futels-marketing .sx.sx-film-hero { --film-h: min(max(100svh, 620px), 92vw); }
+  @media (max-width: 760px) {
+    .futels-marketing .sx.sx-film-hero { --film-area: min(100vw, 40svh); --film-h: calc((var(--film-area) - 34px) / 0.635); }
+  }
+}

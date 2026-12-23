@@ -478,26 +478,6 @@
 }
 /* product-line art: each one "does its thing" when its card is hovered */
 .futels-marketing .art { position: relative; font-size: 12px; }
-.futels-marketing .art-thread span {
-  display: block; height: 14px; border-radius: 8px;
-  background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  transition: opacity 0.4s ease, translate 0.5s var(--ease-out);
-}
-.futels-marketing .art-thread span:nth-child(1) { width: 78px; }
-.futels-marketing .art-thread span:nth-child(2) { width: 58px; margin-left: 14px; }
-.futels-marketing .art-thread span:nth-child(3) { width: 70px; }
-.futels-marketing .art-spark svg { width: 18px; height: 18px; }
-.futels-marketing .art-item svg { flex: none; width: 13px; height: 13px; color: var(--mkt-sage); }
-.futels-marketing .tool-card:hover .art-spark { rotate: 180deg; scale: 1.12; }
-.futels-marketing .tool-card:hover .art-item:nth-child(2) { animation-delay: 0.08s; }
-.futels-marketing .tool-card:hover .art-item:nth-child(3) { animation-delay: 0.16s; }
-.futels-marketing .edu-card svg { width: 22px; height: 22px; color: var(--mkt-brass); }
-.futels-marketing .agri-found svg { width: 13px; height: 13px; color: #c97a22; }
-.futels-marketing .sec-shield svg { width: 36px; height: 36px; }
-.futels-marketing .tool-card:hover .sec-list .art-item { animation: futels-fade-up 0.5s var(--ease-out) both; }
-.futels-marketing .art-dev .pf-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
-.futels-marketing .dev-ok svg { width: 13px; height: 13px; }
-.futels-marketing .tool-card:hover .dev-ok { opacity: 1; scale: 1; }
 /* ===== how it works: product rows ===== */
 .futels-marketing .how-sec { padding-block: clamp(40px, 5vw, 70px) clamp(90px, 10vw, 140px); }
 .futels-marketing .row {
@@ -578,7 +558,6 @@
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
 }
 .futels-marketing .preview-frame.is-tilting { transition: box-shadow 0.35s ease; }
-.futels-marketing .preview-frame .pf-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0, 0, 0, 0.12); }
 .futels-marketing .mini-dash { padding: 14px; }
 .futels-marketing .mini-dash .mini-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .futels-marketing .mini-btn { background: #c97a22; color: #16140f; font-size: 9.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
@@ -783,11 +762,6 @@
 .futels-marketing .p-prune span:nth-child(2) { width: 52%; }
 .futels-marketing .p-prune span:nth-child(3) { width: 86%; }
 .futels-marketing .p-prune span:nth-child(4) { width: 40%; }
-.futels-marketing .principle-card:hover .p-narrow span { width: 24%; }
-.futels-marketing .principle-card:hover .p-narrow span:nth-child(2) { background-color: var(--mkt-brass); }
-.futels-marketing .principle-card:hover .p-ship .box { left: calc(100% - 22px - 22px - 22px); rotate: 90deg; }
-.futels-marketing .principle-card:hover .p-prune .cut { height: 0; opacity: 0; margin-top: -6px; }
-.futels-marketing .principle-card:hover .p-prune span:not(.cut) { background-color: var(--mkt-sage); }
 /* touch screens have no hover: play each card's animation once it scrolls in */
 @media (hover: none) {
   .futels-marketing [data-reveal].is-in .p-illo span { transition-delay: 0.7s; }
@@ -808,21 +782,6 @@
   color: var(--accent);
   border-color: var(--accent);
 }
-.futels-marketing .log { position: relative; padding-left: 32px; max-width: 640px; }
-.futels-marketing .log::before,
-.futels-marketing .log::after {
-  content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px;
-  width: 1.5px;
-}
-.futels-marketing .log::before { background: rgba(0, 0, 0, 0.1); }
-.futels-marketing .log::after {
-  background: linear-gradient(to bottom, var(--mkt-sage) 0%, var(--mkt-sage) 45%, rgba(92, 124, 110, 0) 100%);
-  transform-origin: top center;
-}
-@keyframes futels-draw {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
 .futels-marketing .cta-btn:hover { transform: translateY(-2px); background: #ecb46c; box-shadow: 0 20px 40px -12px rgba(226, 162, 83, 0.5); }
 .futels-marketing .cta-btn svg { width: 16px; height: 16px; transition: transform 0.25s var(--ease-out); }
 .futels-marketing .cta-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
@@ -840,6 +799,11 @@
 .futels-marketing .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(130px, auto)); gap: 40px 56px; }
 @media (max-width: 900px) {
   .futels-marketing .foot-cols { grid-template-columns: repeat(2, minmax(130px, 1fr)); width: 100%; }
+}
+/* very small phones: the menu bar has no room for the contact button (it is in the menu too), and the footer's two columns stand closer */
+@media (max-width: 359px) {
+  .futels-marketing .nav-actions .nav-cta { display: none; }
+  .futels-marketing .foot-cols { column-gap: 20px; }
 }
 .futels-marketing .foot-tagline { margin: 10px 0 0; font-size: 14.5px; color: #6b6a6e; }
 .futels-marketing .foot-social { display: flex; gap: 10px; list-style: none; margin: 22px 0 0; padding: 0; }
@@ -904,19 +868,6 @@
 }
 .futels-marketing .foot-bottom-row a { color: #45444a; text-decoration: none; transition: color 0.2s ease; }
 .futels-marketing .foot-bottom-row a:hover { color: #121212; }
-@supports (animation-timeline: view()) {
-@media (prefers-reduced-motion: no-preference) {
-  .futels-marketing .log { view-timeline-name: --log; }
-  .futels-marketing .log::after {
-        animation-name: futels-draw;
-        animation-duration: auto;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --log;
-        animation-range: entry 40% cover 60%;
-      }
-}
-}
 .futels-marketing .foot-bottom-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .futels-marketing .foot-bottom-links a { color: inherit; text-decoration: none; }
 .futels-marketing .foot-bottom-links a:hover { color: #121212; }
@@ -926,15 +877,6 @@
   background: var(--mkt-sage);
   box-shadow: 0 0 0 3px rgba(92, 124, 110, 0.18);
 }
-.futels-marketing .fin-status > span {
-  grid-area: 1 / 1;
-  display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px;
-  padding: 3px 8px; border-radius: 999px;
-  transition: opacity 0.3s ease, scale 0.45s var(--spring);
-}
-.futels-marketing .tool-card:hover .fin-receipt { translate: 0 -4px; transition-delay: 0.45s; }
-.futels-marketing .tool-card:hover .fin-pending { opacity: 0; scale: 0.8; transition-delay: 0.5s; }
-.futels-marketing .tool-card:hover .fin-done { opacity: 1; scale: 1; transition-delay: 0.5s; }
 /* ===== legal & trust pages ===== */
 .futels-marketing .legal-sec { padding-block: clamp(56px, 8vw, 100px) clamp(72px, 9vw, 120px); }
 .futels-marketing .legal-sec .eyebrow { color: var(--accent); }
@@ -1079,7 +1021,7 @@
 /* Bangla (/bn): Tiro Bangla has one weight, so its letters are never made bold artificially;
    English words keep Google Sans's real weights. Bangla also needs a little more line height. */
 .futels-marketing:lang(bn) { font-synthesis-weight: none; }
-.futels-marketing:lang(bn) :is(p, li, .faq-answer, .legal-intro, .section-sub, .hero-sub, .tool-desc) { line-height: 1.75; }
+.futels-marketing:lang(bn) :is(p, li, .faq-answer, .legal-intro, .hero-sub, .tool-desc) { line-height: 1.75; }
 .futels-marketing:lang(bn) :is(h1, h2, h3, .hero-title, .legal-title) { line-height: 1.3; }
 /* language switch in the top bar */
 .futels-marketing .nav-lang {
@@ -1438,17 +1380,12 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .store-card:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .futels-marketing .sec-plan .pill { align-self: stretch; text-align: center; justify-content: center; }
 .futels-marketing .prod-sub { color: #77767c; font-weight: 400; }
-.futels-marketing .prod-small .prod-phone { width: 128px; height: 236px; margin-right: 24px; border-width: 6px; border-radius: 24px 24px 0 0; }
 .futels-marketing .prod-note { position: absolute; right: 52px; bottom: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(21, 21, 21, 0.74); color: #fff; font-size: 11.5px; }
-@media (hover: hover) and (pointer: fine) {
-  .futels-marketing .prod-card:hover .prod-phone { transform: translateY(-8px); }
-}
 .futels-marketing .prod-services { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid rgba(0, 0, 0, 0.09); }
 .futels-marketing .prod-services li { display: grid; grid-template-columns: 230px 1fr auto; gap: 24px; align-items: center; padding: 20px 4px; border-bottom: 1px solid rgba(0, 0, 0, 0.09); scroll-margin-top: 96px; }
 .futels-marketing .prod-service-name { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
 .futels-marketing .prod-service-desc { color: #55545a; font-size: 16px; }
 @media (max-width: 640px) {
-  .futels-marketing .prod-big .prod-phone { align-self: center; width: 220px; height: 300px; margin: 0; }
   .futels-marketing .prod-note { right: 16px; }
   .futels-marketing .prod-services li { grid-template-columns: 1fr; gap: 6px; padding: 18px 2px; }
 }
@@ -1562,12 +1499,6 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .work-card .work-status-code, .futels-marketing .work-card .work-tags span, .futels-marketing .work-card .store-price-free { background: #ffffff; }
 .futels-marketing .sec-what-card { border: 0; background: var(--soft); box-shadow: none; }
 .futels-marketing .contact-card, .futels-marketing .contact-form-card { border-color: transparent; }
-/* progress: the timeline runs across the page */
-@media (min-width: 901px) {
-  .futels-marketing .log { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; max-width: none; padding: 34px 0 0; }
-  .futels-marketing .log::before, .futels-marketing .log::after { left: 0; right: 0; top: 6px; bottom: auto; width: auto; height: 1.5px; }
-  .futels-marketing .log::after { right: 30%; background: linear-gradient(to right, var(--mkt-sage) 0%, var(--mkt-sage) 70%, rgba(92, 124, 110, 0) 100%); transform-origin: left center; }
-}
 .futels-marketing .founder-builds .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .futels-marketing .founder-builds .card-link:focus-visible { outline: none; }
 /* ===== footer: the link columns use the whole right side ===== */
@@ -1585,23 +1516,19 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .pill-dark.pill-lg:hover,
 .futels-marketing .pill-dark.pill-lg[data-magnetic]:hover { background: var(--cta-hover); box-shadow: 0 16px 30px -14px rgba(204, 59, 23, 0.6); }
 .futels-marketing .pill-dark.pill-lg:focus-visible { outline: 2px solid #121212; outline-offset: 3px; }
-/* ===== home progress: each step is a card under the line ===== */
-@media (min-width: 901px) {
-  .futels-marketing .log { gap: 20px; }
-}
 /* ===== footer logo: giant on the home page only; elsewhere small, same animation, and it can name the product ("Futels Web") ===== */
 .futels-marketing .giant-small { margin-top: clamp(36px, 5vw, 64px); font-size: clamp(30px, 7.2vw, 96px); line-height: 1; }
 .futels-marketing .giant-sub { color: #8d8b90; font-weight: 500; }
 .futels-marketing .giant-gap { display: inline-block; width: 0.24em; }
-/* Whole-card click everywhere else (Finance, Security plans, the Store's custom-software card, the team card):
+/* Whole-card click everywhere else (Finance, Security plans, the Store's custom-software card):
    the card's main link (.card-link) stretches over the card; every other link in it sits above. */
-.futels-marketing :is(.fin-info-card, .founder-card):has(.card-link) { position: relative; cursor: pointer; }
-.futels-marketing :is(.fin-info-card, .founder-card) .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.futels-marketing :is(.work-card, .fin-info-card, .founder-card):has(.card-link) a:not(.card-link) { position: relative; z-index: 2; }
-.futels-marketing :is(.fin-info-card, .founder-card) .card-link:focus-visible { outline: none; }
-.futels-marketing :is(.fin-info-card, .founder-card):has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.futels-marketing :is(.fin-info-card):has(.card-link) { position: relative; cursor: pointer; }
+.futels-marketing :is(.fin-info-card) .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.futels-marketing :is(.work-card, .fin-info-card):has(.card-link) a:not(.card-link) { position: relative; z-index: 2; }
+.futels-marketing :is(.fin-info-card) .card-link:focus-visible { outline: none; }
+.futels-marketing :is(.fin-info-card):has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (hover: none) {
-  .futels-marketing :is(.fin-info-card, .founder-card):has(.card-link):active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
+  .futels-marketing :is(.fin-info-card):has(.card-link):active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
 }
 /* ===== endless animations rest while off screen (components/offscreen-pause.tsx) ===== */
 .futels-marketing .anim-off,

@@ -56,7 +56,7 @@ export const STORE_APPS: StoreApp[] = [
     tone: "ink",
     tagline: {
       en: "Tells you if a message or link is a scam, and stops calls from numbers you block.",
-      bn: "কোন মেসেজ বা লিংক প্রতারণা, বলে দেয়। অচেনা নম্বরের কলও আটকায়।",
+      bn: "কোন মেসেজ বা লিংক প্রতারণা, বলে দেয়। আপনার ব্লক করা নম্বরের কলও কেটে দেয়।",
     },
     points: [
       { en: "Check an SMS or link, in Bangla", bn: "এসএমএস বা লিংক বাংলায় যাচাই করুন" },

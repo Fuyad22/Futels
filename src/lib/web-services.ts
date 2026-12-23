@@ -203,6 +203,18 @@ export const WEB_SERVICE_GROUPS: WebServiceGroup[] = [
   },
 ];
 
+/** Questions people ask before a website job (the home page has the general ones). */
+export const WEB_FAQ: { q: string; a: string }[] = [
+  {
+    q: "Can you improve the website I already have?",
+    a: "Yes. We make websites work on phones, load faster and show up on Google. Send us the link and tell us what you’d like to fix.",
+  },
+  {
+    q: "Do you work with clients outside Bangladesh?",
+    a: "Yes. We work online, so we can work with you from anywhere. We speak English and Bangla.",
+  },
+];
+
 export const WEB_STEPS: { title: string; body: string }[] = [
   { title: "Tell us what you need", body: "A website, an app, ads, or fixes to the site you have. Send a link if you have one." },
   { title: "We look and reply", body: "What we'd change and why, the cost and how long it takes. You decide whether to go ahead." },

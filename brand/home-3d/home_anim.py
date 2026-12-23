@@ -1,7 +1,7 @@
-# Futels Home scene: a thick glass tile (like the Shield's glass) holding the Futels mark or one of six
+# Futels Home scene: a thick glass tile (like the Shield's glass) holding the Futels mark or one of nine
 # product symbols, rebuilt in 3D from the real icon SVG shapes and colours.
-# Animated version: the tile turns through the Futels mark and seven products, then settles into a cluster of seven.
-# usage: blender -b --factory-startup --python home_anim.py -- <out_dir> <frames "1-210" or "10,31"> <res %> <samples>
+# Animated version, a loop: the tile turns through the Futels mark and six products, opens into all nine, and closes again.
+# usage: blender -b --factory-startup --python home_anim.py -- <out_dir> <frames "1-233" or "10,31"> <res %> <samples>
 import bpy, bmesh, math, sys, os
 
 args = sys.argv[sys.argv.index("--") + 1:]
@@ -26,6 +26,8 @@ COL = {
     "web":         {"l": ("#FFD6C7", "#FFC8B4"), "m": ("#FF926D", "#FF7A4D"), "d": ("#DF6142", "#D9431E")},
     "security":    {"l": ("#C2CEE3", "#AEBDDA"), "m": ("#748BB0", "#56719F"), "d": ("#4A5674", "#27365A")},
     "climate":     {"l": ("#BFE0F7", "#A6D3F2"), "m": ("#5BA4E0", "#3E8BD2"), "d": ("#2F6FB4", "#1F5797")},
+    "shield":      {"l": ("#A4E6D6", "#86DDC9"), "m": ("#4EB49D", "#27A387"), "d": ("#388074", "#12685A")},
+    "developer":   {"l": ("#A7A7AF", "#8A8A94"), "m": ("#5D5D64", "#3A3A42"), "d": ("#38383A", "#121214"), "br": ("#F6BE55", "#D17F12")},
 }
 for k, v in COL.items():
     v["md"] = (v["m"][1], v["d"][1])
@@ -54,7 +56,12 @@ def colour_at(stops, t):
             a, b = srgb(c0), srgb(c1); return tuple(a[k] + (b[k] - a[k]) * f for k in range(3))
     return srgb(stops[-1][1])
 
-def shape_mat(name, stops, grad):
+# The glass adds a thin veil of light, which shows on very dark shapes: taken off their glow again (linear RGB, measured
+# with home_glass.py calib-* and measure.py). Going a little below zero is fine, the veil brings it back up.
+VEIL = {"developer-md": (0.024, 0.030, 0.025), "shield-d": (0.015, 0.011, 0.006)}
+VEIL.update({k: tuple(map(float, v.split(","))) for k, v in (e.split("=") for e in os.environ.get("HG_VEIL", "").split(";") if e)})
+
+def shape_mat(name, stops, grad, veil=None):
     """grad = (a, b, c): gradient position t = a*x + b*y + c in icon (SVG) units"""
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; nn, ll = nt.nodes, nt.links; p = nn["Principled BSDF"]; out = nn["Material Output"]
@@ -74,6 +81,9 @@ def shape_mat(name, stops, grad):
     ll.new(ramp.outputs["Color"], p.inputs["Base Color"])
     p.inputs["Roughness"].default_value = 0.35; p.inputs["Coat Weight"].default_value = 0.0
     em = nn.new("ShaderNodeEmission"); ll.new(ramp.outputs["Color"], em.inputs["Color"]); em.inputs["Strength"].default_value = 1.0
+    if veil:
+        sub = nn.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"; sub.inputs[1].default_value = veil
+        ll.new(ramp.outputs["Color"], sub.inputs[0]); ll.new(sub.outputs[0], em.inputs["Color"])
     mix = nn.new("ShaderNodeMixShader"); mix.inputs[0].default_value = EMIT_W
     ll.new(p.outputs[0], mix.inputs[1]); ll.new(em.outputs[0], mix.inputs[2]); ll.new(mix.outputs[0], out.inputs["Surface"])
     return m
@@ -117,6 +127,36 @@ def xform(pts, tx=0, ty=0, rot=0, sx=1, sy=1):
 
 def arc(cx, cy, r, a0, a1, n=14):
     return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+def stroke_v(p0, p1, p2, w, n=10):
+    """outline of the stroked path p0-p1-p2 with round caps and joins, as the icons' SVG strokes"""
+    r = w / 2; a1 = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0])); a2 = math.degrees(math.atan2(p2[1] - p1[1], p2[0] - p1[0]))
+    d = (a2 - a1 + 180) % 360 - 180
+    def join(side):
+        if (side > 0) == (d > 0):   # inner corner: the two edges meet in one point
+            m = math.radians(a1 + d / 2 + side); q = r / math.cos(math.radians(d / 2))
+            return [(p1[0] + q * math.cos(m), p1[1] + q * math.sin(m))]
+        return arc(p1[0], p1[1], r, a1 + side, a1 + side + d, n)
+    return arc(p0[0], p0[1], r, a1 + 90, a1 + 270, n) + join(-90) + arc(p2[0], p2[1], r, a2 - 90, a2 + 90, n) + join(90)[::-1]
+
+def shield_half(left):
+    """the shield icon's path, widened by its 7-unit round stroke (hull of circles along it) and cut at x = 50"""
+    def bez(a, b, c, d, n=14):
+        return [tuple((1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k] for k in (0, 1)) for t in (i / n for i in range(1, n + 1))]
+    path = [(50, 18), (76, 27), (76, 50)] + bez((76, 50), (76, 66), (66, 78), (50, 85)) + bez((50, 85), (34, 78), (24, 66), (24, 50)) + [(24, 27)]
+    dots = sorted({(round(x + 3.5 * math.cos(2 * math.pi * i / 48), 4), round(y + 3.5 * math.sin(2 * math.pi * i / 48), 4)) for x, y in path for i in range(48)})
+    def half_hull(pts):
+        h = []
+        for p in pts:
+            while len(h) > 1 and (h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0]) <= 1e-6: h.pop()
+            h.append(p)
+        return h[:-1]
+    hull = half_hull(dots) + half_hull(dots[::-1]); out = []
+    inside = (lambda p: p[0] <= 50) if left else (lambda p: p[0] >= 50)
+    for a, b in zip(hull, hull[1:] + hull[:1]):
+        if inside(a): out.append(a)
+        if inside(a) != inside(b): out.append((50, a[1] + (b[1] - a[1]) * (50 - a[0]) / (b[0] - a[0])))
+    return [p for i, p in enumerate(out) if math.dist(p, out[i - 1]) > 0.05]
 
 def symbol(key):
     """[(points, shade, front, grad)]; front shapes carry the icon's drop shadow, so they sit a bit forward.
@@ -163,6 +203,14 @@ def symbol(key):
         sun = circle(64, 34, 19)
         add((sun, bbox_grad(sun)), "l"); add((cloud, bbox_grad(cloud)), "m", True)
         for x in (34, 47, 60): add(R(x, 76, 7, 13, 3.5), "d")
+    elif key == "shield":
+        g = bbox_grad([(24, 18), (76, 85)])   # both halves share the whole path's gradient box
+        add((shield_half(True), g), "m"); add((shield_half(False), g), "d")
+        add((stroke_v((37.5, 50.5), (46.5, 59.5), (63.5, 41), 7), (0, 0, 0)), "white", True)
+    elif key == "developer":
+        for x0, x1 in ((32, 16), (68, 84)):
+            add((stroke_v((x0, 33), (x1, 50), (x0, 67), 10.5), bbox_grad([(min(x0, x1), 33), (max(x0, x1), 67)])), "md")
+        add(X(rrect(-5.75, -29, 11.5, 58, 5.75), (50, 50, 13)), "br", True)
     else:
         raise SystemExit("unknown symbol " + key)
     return out
@@ -186,7 +234,7 @@ def solid(name, pts, depth, bevel, mat, y=0.0, parent=None):
 def make_symbol(key, parent, emit=0.0):
     ck = "futels" if key == "futels" else key
     for i, (pts, shade, front, grad) in enumerate(symbol(key)):
-        mat = shape_mat(f"{key}{i}-{shade}", stops_of(ck, shade), grad)
+        mat = shape_mat(f"{key}{i}-{shade}", stops_of(ck, shade), grad, VEIL.get(f"{key}-{shade}"))
         if pts == "shackle":
             cu = bpy.data.curves.new("shackle", "CURVE"); cu.dimensions = "3D"
             sp = cu.splines.new("BEZIER"); sp.bezier_points.add(4)
@@ -265,9 +313,13 @@ cam.data.lens = 50
 c = cam.constraints.new("TRACK_TO"); c.target = target; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 
 # ---------------- animation ----------------
-PRODUCTS = ["ai", "agriculture", "education", "finance", "web", "security", "climate"]
-OPEN_END, STEP, TURN, END_START, LAST = 20, 22, 14, 20 + 7 * 22, 210
-sc.frame_start, sc.frame_end = 1, LAST
+SLIDES = ["ai", "agriculture", "education", "finance", "security", "climate"]             # the big tile turns through these
+CLUSTER = ["ai", "education", "agriculture", "shield", "finance", "developer", "web", "security"]     # the closing 3 x 3 group, around the climate tile
+# A loop: opening, six slides of STEP frames, the group at LAST (encode_film.py rests there), then it closes back into the
+# Futels mark. Frame LAST + RETURN would be frame 1 again, so the last frame to render is LAST + RETURN - 1.
+OPEN_END, STEP, TURN, LAST, RETURN = 18, 26, 14, 210, 24
+END_START = OPEN_END + len(SLIDES) * STEP
+sc.frame_start, sc.frame_end = 1, LAST + RETURN - 1
 R0 = -14.0
 
 def key(obj, path, frame, value, interp="BEZIER", easing="AUTO"):
@@ -281,7 +333,7 @@ def key(obj, path, frame, value, interp="BEZIER", easing="AUTO"):
 spinner = bpy.data.objects.new("spinner", None); sc.collection.objects.link(spinner)
 big = tile("tile-big"); big.parent = spinner
 groups = {}
-for k in ["futels"] + PRODUCTS:
+for k in ["futels"] + SLIDES:
     g = bpy.data.objects.new(f"sym-{k}", None); sc.collection.objects.link(g); g.parent = spinner
     make_symbol(k, g, 0.0)
     groups[k] = g
@@ -299,7 +351,7 @@ def rz(deg): return (0.0, 0.0, math.radians(deg))
 key(spinner, "rotation_euler", 1, rz(-22), "LINEAR")
 key(spinner, "rotation_euler", OPEN_END, rz(-17), "QUAD", "EASE_IN")
 prev = -17
-for i, k in enumerate(PRODUCTS):
+for i, k in enumerate(SLIDES):
     a = OPEN_END + i * STEP
     key(spinner, "rotation_euler", a, rz(prev), "QUAD", "EASE_IN")
     key(spinner, "rotation_euler", a + 7, rz(90), "CONSTANT")         # edge on: swap the symbol
@@ -307,39 +359,53 @@ for i, k in enumerate(PRODUCTS):
     key(spinner, "rotation_euler", a + 8, rz(-90), "QUAD", "EASE_OUT")
     key(spinner, "rotation_euler", a + TURN, rz(R0), "LINEAR")
     prev = R0 + 4
-    if i < len(PRODUCTS) - 1:
+    if i < len(SLIDES) - 1:
         key(spinner, "rotation_euler", a + STEP, rz(prev), "QUAD", "EASE_IN")
 
-# ending: the big tile becomes the cluster's climate tile; the other six pop in around it
-spots = [(-1.65, 0.6), (-0.55, 0.6), (0.55, 0.6), (1.65, 0.6), (-1.1, -0.5), (0.0, -0.5), (1.1, -0.5)]
-E0 = END_START
+# ending: the big climate tile shrinks into the middle of a 3 x 3 group; the other eight pop in around it.
+# All faces stay turned a little to the left: from about 7 degrees the other way a light reflects in them and washes the colour out.
+GAP = 1.1
+spots = [(-GAP, GAP), (0, GAP), (GAP, GAP), (-GAP, 0), (GAP, 0), (-GAP, -GAP), (0, -GAP), (GAP, -GAP)]
+E0, END = END_START, LAST + RETURN
 key(spinner, "rotation_euler", E0, rz(R0 + 4), "CUBIC", "EASE_IN_OUT")
-key(spinner, "rotation_euler", E0 + 22, rz(-14 + 6 * 4), "LINEAR")
-key(spinner, "rotation_euler", LAST, rz(-14 + 6 * 4 + 3), "LINEAR")
-key(spinner, "location", E0, (0.0, 0.0, 0.0), "CUBIC", "EASE_IN_OUT")
-key(spinner, "location", E0 + 22, (spots[6][0], 0.0, spots[6][1]), "LINEAR")
+key(spinner, "rotation_euler", E0 + 18, rz(-6), "QUAD", "EASE_OUT")
+key(spinner, "rotation_euler", LAST, rz(-3), "QUAD", "EASE_IN")
 key(spinner, "scale", E0, (1.0, 1.0, 1.0), "CUBIC", "EASE_IN_OUT")
-key(spinner, "scale", E0 + 22, (0.39, 0.39, 0.39), "LINEAR")
-for j, k in enumerate(PRODUCTS[:6]):
-    r = tile_with(k, loc=(spots[j][0], 0, spots[j][1]), rot_z=-14 + j * 4, scale=0.39, emit=0.0)
-    s0 = E0 + 6 + j * 2
+key(spinner, "scale", E0 + 18, (0.39, 0.39, 0.39), "LINEAR")
+key(spinner, "scale", LAST, (0.39, 0.39, 0.39), "CUBIC", "EASE_IN_OUT")
+# return: the middle tile turns, swaps to the Futels mark edge-on and grows back to where frame 1 starts
+key(spinner, "rotation_euler", LAST + 9, rz(-90), "CONSTANT")
+show("futels", LAST + 10)
+key(spinner, "rotation_euler", LAST + 10, rz(90), "QUAD", "EASE_OUT")
+key(spinner, "rotation_euler", END, rz(-22), "LINEAR")
+key(spinner, "scale", END, (1.0, 1.0, 1.0), "LINEAR")
+for j, k in enumerate(CLUSTER):
+    x, z = spots[j]; rot = -9 + x * 4
+    r = tile_with(k, loc=(x, 0, z), rot_z=rot, scale=0.39, emit=0.0)
+    s0, s1 = E0 + 8 + round(j * 1.5), LAST + j // 3          # one after another in; almost together out
     key(r, "scale", 1, (0.0, 0.0, 0.0), "CONSTANT")
     key(r, "scale", s0, (0.0, 0.0, 0.0), "BACK", "EASE_OUT")
     key(r, "scale", s0 + 14, (0.39, 0.39, 0.39), "LINEAR")
-    key(r, "rotation_euler", s0, rz(-14 + j * 4 - 60), "CUBIC", "EASE_OUT")
-    key(r, "rotation_euler", s0 + 14, rz(-14 + j * 4), "LINEAR")
-    key(r, "rotation_euler", LAST, rz(-14 + j * 4 + 3), "LINEAR")
+    key(r, "scale", s1, (0.39, 0.39, 0.39), "CUBIC", "EASE_IN")
+    key(r, "scale", s1 + 9, (0.0, 0.0, 0.0), "CONSTANT")
+    key(r, "rotation_euler", s0, rz(rot - 60), "CUBIC", "EASE_OUT")
+    key(r, "rotation_euler", s0 + 14, rz(rot), "QUAD", "EASE_OUT")
+    key(r, "rotation_euler", s1, rz(rot + 3), "CUBIC", "EASE_IN")
+    key(r, "rotation_euler", s1 + 9, rz(rot - 57), "LINEAR")
 
 # camera: opening -> product framing -> pulled back for the cluster
 key(cam, "location", 1, (3.2, -11.7, 1.7), "LINEAR")
 key(cam, "location", OPEN_END, (3.05, -11.65, 1.65), "CUBIC", "EASE_IN_OUT")
 key(cam, "location", OPEN_END + TURN, (2.1, -11.2, 1.05), "LINEAR")
 key(cam, "location", E0 - 6, (2.0, -11.1, 1.0), "CUBIC", "EASE_IN_OUT")
-key(cam, "location", E0 + 24, (1.6, -13.6, 1.0), "LINEAR")
-key(cam, "location", LAST, (1.55, -13.4, 0.95), "LINEAR")
+key(cam, "location", E0 + 24, (1.45, -12.3, 1.0), "QUAD", "EASE_OUT")
+key(cam, "location", LAST, (1.4, -12.1, 0.95), "CUBIC", "EASE_IN_OUT")
+key(cam, "location", END, (3.2, -11.7, 1.7), "LINEAR")
 cam.data.shift_x = -0.15; cam.data.shift_y = 0.035
 key(target, "location", E0 - 6, (0.0, 0.0, 0.0), "CUBIC", "EASE_IN_OUT")
 key(target, "location", E0 + 24, (0.0, 0.0, 0.05), "LINEAR")
+key(target, "location", LAST, (0.0, 0.0, 0.05), "CUBIC", "EASE_IN_OUT")
+key(target, "location", END, (0.0, 0.0, 0.0), "LINEAR")
 
 r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1440, 900, RES
@@ -351,8 +417,9 @@ r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"
 frames = range(*(lambda a, b: (a, b + 1))(*map(int, FRAMES.split("-")))) if "-" in FRAMES else [int(f) for f in FRAMES.split(",")]
 import time
 for f in frames:
-    t = time.time(); sc.frame_set(f)
-    r.filepath = os.path.join(OUT, f"{f:04d}.png"); bpy.ops.render.render(write_still=True)
+    r.filepath = os.path.join(OUT, f"{f:04d}.png")
+    if os.path.exists(r.filepath): continue            # already there: a stopped render can go on with the same command
+    t = time.time(); sc.frame_set(f); bpy.ops.render.render(write_still=True)
     print(f"FRAME {f} {time.time() - t:.1f}s", flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "home_anim.blend"))
 print("DONE")

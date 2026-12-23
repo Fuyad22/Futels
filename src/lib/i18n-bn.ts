@@ -44,7 +44,6 @@ export const BN: Record<string, string> = {
   "Team": "আমরা কারা",
   "FAQ": "প্রশ্ন-উত্তর",
   "Company": "কোম্পানি",
-  "Website services": "ওয়েবসাইটের কাজ",
   "Founder": "প্রতিষ্ঠাতা",
   "Trust": "নিরাপত্তা",
   "Trust & security": "আস্থা ও নিরাপত্তা",
@@ -68,7 +67,7 @@ export const BN: Record<string, string> = {
   "Send invoices and get paid by card, bKash or Nagad, through trusted payment gateways like SSLCommerz. Your money never sits with Futels.":
     "বিল পাঠান, আর কার্ড, বিকাশ বা নগদে টাকা নিন, SSLCommerz-এর মতো নির্ভরযোগ্য পেমেন্ট গেটওয়ে দিয়ে। আপনার টাকা কখনো Futels-এর কাছে জমা থাকে না।",
   "Get notified": "চালু হলে জানান",
-  "Small AI helpers for daily office work.": "অফিসের রোজকার কাজে ছোট ছোট AI সহকারী।",
+  "Ask, write and study in Bangla or English.": "বাংলা বা ইংরেজিতে প্রশ্ন করুন, লেখা তৈরি করুন, পড়া বুঝে নিন।",
   "Small AI helpers that save you time at work. For example, turn a long client chat into a clear to-do list.":
     "কাজের সময় বাঁচায় এমন ছোট AI সহকারী। যেমন, ক্লায়েন্টের লম্বা চ্যাট থেকে এক নিমেষে পরিষ্কার কাজের তালিকা।",
   "Try Futels AI": "Futels AI ব্যবহার করে দেখুন",
@@ -104,10 +103,9 @@ export const BN: Record<string, string> = {
   "Ready-to-use software for schools, farms and businesses, and AI that understands Bangla, trained for your work.":
     "স্কুল, কৃষি আর ব্যবসার জন্য তৈরি সফটওয়্যার, আর বাংলা বোঝে এমন AI, আপনার কাজের জন্য ট্রেনিং দেওয়া।",
   "See our products": "আমাদের অ্যাপগুলো দেখুন",
-  "What Futels does": "Futels কী করে",
   "We’re a software company in Bangladesh, and we do two things. We build our own software products (SaaS), like Futels Education and Futels Finance. And we build and train AI models: Futels AI, which works in Bangla and English, and the rice disease checker for farmers are our own. If a business needs its own AI, we build that too.":
     "আমরা বাংলাদেশের একটি সফটওয়্যার কোম্পানি, আমাদের মূল কাজ দুটো। এক, নিজেদের সফটওয়্যার (SaaS) বানানো, যেমন Futels Education আর Futels Finance। দুই, AI মডেল বানানো আর ট্রেনিং দেওয়া: বাংলা-ইংরেজির Futels AI আর কৃষকের জন্য ধানের রোগ চেনার মডেল আমাদের নিজেদের বানানো। কোনো প্রতিষ্ঠানের নিজস্ব AI লাগলে, সেটাও আমরা বানিয়ে দিই।",
-  "Our products": "আমাদের অ্যাপ ও সেবা",
+  "Our products": "আমাদের অ্যাপগুলো",
   "Services": "সেবা",
   "Sample data": "নমুনা তথ্য",
   "Some are ready to use today. Some are still being built. Each card tells you which.":
@@ -122,70 +120,48 @@ export const BN: Record<string, string> = {
     "শুরুতেই অ্যাপ আপনাদের হাতে দিই, আপনাদের কথা শুনি, আর যা চান তা ঠিক করি।",
   "Nothing extra.": "বাড়তি কিছু নেই।",
   "If nobody uses a feature, we remove it. The apps stay fast and clear.": "কেউ ব্যবহার করে না এমন জিনিস আমরা সরিয়ে দিই। তাই অ্যাপ থাকে হালকা আর পরিষ্কার।",
-  "Who’s behind Futels": "Futels-এর পেছনে কে",
-  "Futels is run by its founder, here in Bangladesh.": "Futels চালান এর প্রতিষ্ঠাতা, এই বাংলাদেশ থেকেই।",
-  "Progress": "অগ্রগতি",
-  "Our progress so far": "এ পর্যন্ত যা করেছি",
   // ---- home redesign (Fable design path)
-  "Software products and AI, made in Bangladesh.": "বাংলাদেশে বানানো সফটওয়্যার আর AI।",
-  "We build our own software, like Futels Education and Futels Finance, and train AI that understands Bangla. If your business needs its own software or AI, we build that too.":
-    "আমরা নিজেদের সফটওয়্যার বানাই, যেমন Futels Education আর Futels Finance, আর বাংলা বোঝে এমন AI তৈরি করি। আপনার ব্যবসার জন্য আলাদা সফটওয়্যার বা AI লাগলে, সেটাও বানিয়ে দিই।",
-  "Try it: is your website safe?": "একবার দেখুন: আপনার ওয়েবসাইট কি নিরাপদ?",
-  "Check free": "ফ্রিতে দেখুন",
+  "Get custom software": "নিজস্ব সফটওয়্যার বানিয়ে নিন",
+  "Every app here can be used today. Some are early versions, and the card says so.":
+    "এখানকার সব অ্যাপ আজই ব্যবহার করা যায়। কয়েকটা এখনো শুরুর সংস্করণ, কার্ডেই লেখা আছে।",
+  "Learn more": "বিস্তারিত দেখুন",
+  "Tells you if a message or link is a scam.": "মেসেজ বা লিংক প্রতারণা কি না, বলে দেয়।",
+  "Tells you, in Bangla, if a message or link is a scam, and stops calls from numbers you block before they ring. Free, for Android.":
+    "মেসেজ বা লিংক প্রতারণা কি না, বাংলায় বলে দেয়, আর ব্লক করা নম্বরের কল বাজার আগেই কেটে দেয়। ফ্রি, অ্যান্ড্রয়েডের জন্য।",
+  "See Futels Shield": "Futels Shield দেখুন",
+  "Map borders:": "মানচিত্রের সীমানা:",
+  "Started Futels Technology to make simple, useful software for how people really work, beginning with schools, farmers and freelancers.":
+    "মানুষের কাজে লাগে এমন সহজ সফটওয়্যার বানাতে ফুয়াদ Futels Technology শুরু করেছেন। শুরুটা স্কুল, কৃষক আর ফ্রিল্যান্সারদের দিয়ে।",
+  "Need software, have a question, or want help with an app? Write to us.":
+    "সফটওয়্যার লাগবে, কিছু জানতে চান, নাকি কোনো অ্যাপ নিয়ে সাহায্য দরকার? লিখে জানান।",
+  "Only want news about new apps?": "শুধু নতুন অ্যাপের খবর চান?",
+  "Sign up by email": "ইমেইল দিয়ে রাখুন",
+  "Need software of your own?": "নিজের জন্য আলাদা সফটওয়্যার লাগবে?",
+  "We build that too.": "সেটাও বানিয়ে দিই।",
+  "If our ready-made apps don't fit your work, we can make software or AI just for your business.":
+    "আমাদের তৈরি অ্যাপে আপনার কাজ না চললে, শুধু আপনার ব্যবসার জন্য সফটওয়্যার বা AI বানিয়ে দিতে পারি।",
   "September 2026": "সেপ্টেম্বর ২০২৬",
   "October 2026": "অক্টোবর ২০২৬",
   "November 2026": "নভেম্বর ২০২৬",
-  "Futels Shield and the Store": "Futels Shield আর স্টোর",
-  "Futels Shield, our scam-protection app, came out, and the Futels Store opened with all our apps in one place.":
-    "প্রতারণা থেকে বাঁচার অ্যাপ Futels Shield এলো, আর Futels স্টোর খুললো, যেখানে আমাদের সব অ্যাপ এক জায়গায়।",
   "2026–09": "সেপ্টেম্বর ২০২৬",
   "2026–10": "অক্টোবর ২০২৬",
-  "Company founded": "যাত্রা শুরু",
-  "Futels Technology started in Bangladesh, with a plan for the first apps and services.": "বাংলাদেশে Futels Technology-এর যাত্রা শুরু, সাথে প্রথম অ্যাপ আর সেবার পরিকল্পনা।",
   "Products planned": "অ্যাপের পরিকল্পনা",
   "We planned Futels AI, Education, Developer, Agriculture and Security. Futels Developer started taking client projects.":
     "Futels AI, Education, Developer, Agriculture আর Security-এর পরিকল্পনা হলো। Futels Developer ক্লায়েন্টের কাজ নেওয়া শুরু করলো।",
-  "First apps online": "প্রথম অ্যাপগুলো চালু",
-  "Early versions of Futels Education, Futels AI and the Futels Agriculture farmer app went online. Accounts with email checks and two-step login are ready.":
-    "Futels Education, Futels AI আর Futels Agriculture-এর কৃষক অ্যাপের প্রথম সংস্করণ অনলাইনে এলো। ইমেইল যাচাই আর দুই ধাপের লগইনসহ অ্যাকাউন্টও তৈরি।",
   "Next": "সামনে",
-  "More features": "আরও সুবিধা",
-  "More features are coming to Futels AI, Education and Agriculture, and we’re fixing what early users tell us.":
-    "Futels AI, Education আর Agriculture-এ আরও সুবিধা আসছে, আর প্রথম ব্যবহারকারীরা যা বলছেন তা ঠিক করছি।",
-  "Read all news": "সব খবর পড়ুন",
   "Questions": "প্রশ্ন",
   "Questions people ask": "যা সবাই জানতে চান",
-  "Get in touch": "যোগাযোগ",
   "Talk to us.": "কথা বলুন আমাদের সাথে।",
-  "Want to know when a new Futels app opens? Leave your email below. Need custom software for your business, or have a question?":
-    "Futels-এর নতুন অ্যাপ এলে জানতে চান? নিচে ইমেইলটা দিয়ে রাখুন। ব্যবসার জন্য নিজস্ব সফটওয়্যার লাগবে, নাকি কিছু জানতে চান?",
   "Send us a message": "আমাদের লিখুন",
-  "We won’t share your email or send spam. You can also write to us at": "আপনার ইমেইল কাউকে দেব না, বাজে মেইলও পাঠাব না। চাইলে সরাসরি লিখতে পারেন",
   "Payment": "পেমেন্ট",
   "Processing": "চলছে",
-  "Succeeded": "সফল",
   "Card": "কার্ড",
-  "Mobile wallet": "মোবাইল ওয়ালেট",
-  "Bigger logo": "লোগো বড় করুন",
-  "Navy, not blue": "নীল না, নেভি",
-  "Send Friday": "শুক্রবার পাঠাবেন",
-  "Online courses": "অনলাইন কোর্স",
-  "Classes & marks": "ক্লাস ও নম্বর",
-  "Fees & receipts": "বেতন ও রসিদ",
-  "Fits every screen": "সব স্ক্রিনে ঠিকঠাক",
-  "Loads fast": "দ্রুত খোলে",
-  "Found on Google": "গুগলে পাওয়া যায়",
   "Rice disease guide": "ধানের রোগ চেনার গাইড",
-  "Weather · Prices · Advice": "আবহাওয়া · দাম · পরামর্শ",
-  "HTTPS everywhere": "সবখানে HTTPS",
-  "Logins locked down": "লগইন সুরক্ষিত",
-  "Headers hardened": "সার্ভার সুরক্ষিত",
-  "Deployed": "চালু হয়েছে",
 
   // ---- homepage questions
   "Which Futels products can I use today?": "Futels-এর কোন অ্যাপগুলো এখন ব্যবহার করা যায়?",
-  "Futels Developer is taking website and app projects now. Early versions of Futels Education, Futels AI and Futels Agriculture are online, and more features are on the way. Futels Finance and Futels Security are planned.":
-    "Futels Developer এখন ওয়েবসাইট আর অ্যাপের কাজ নিচ্ছে। Futels Education, Futels AI আর Futels Agriculture-এর প্রথম সংস্করণ অনলাইনে আছে, আরও সুবিধা আসছে। Futels Finance আর Futels Security পরে আসবে।",
+  "All of them. Futels AI, Agriculture, Climate, Library and Shield are free. Futels Education is for schools and coaching centres: the first month is free, then it’s ৳1,000 a month, and it has free online courses too. Futels Security checks your website for free. With Futels Finance, Web and Developer, we do the work for you.":
+    "সবগুলোই। Futels AI, Agriculture, Climate, Library আর Shield ফ্রি। Futels Education স্কুল আর কোচিং সেন্টারের জন্য: প্রথম মাস ফ্রি, এরপর মাসে ৳১,০০০, সাথে ফ্রি অনলাইন কোর্সও আছে। Futels Security ফ্রিতে আপনার ওয়েবসাইট দেখে দেয়। আর Futels Finance, Web আর Developer-এ কাজটা আমরাই করে দিই।",
   "Can Futels build something just for me?": "Futels কি শুধু আমার জন্য কিছু বানিয়ে দেবে?",
   "Yes. We build websites, web apps and mobile apps for businesses. Email support@futels.tech and tell us what you need and when you need it.":
     "হ্যাঁ। আমরা ব্যবসার জন্য ওয়েবসাইট, ওয়েব অ্যাপ আর মোবাইল অ্যাপ বানাই। কী লাগবে আর কবের মধ্যে লাগবে, লিখে পাঠান support@futels.tech-এ।",
@@ -196,8 +172,8 @@ export const BN: Record<string, string> = {
   "Yes. We work online, so we can work with you from anywhere. We speak English and Bangla.":
     "হ্যাঁ। আমরা অনলাইনে কাজ করি, তাই যেখানেই থাকুন একসাথে কাজ করা যায়। আমরা বাংলা আর ইংরেজি দুটোতেই কথা বলি।",
   "Can you improve the website I already have?": "আমার এখনকার ওয়েবসাইটটা কি ভালো করে দিতে পারবেন?",
-  "Yes, that’s Futels Web. We make websites work on phones, load faster and show up on Google. Send us the link and tell us what you’d like to fix.":
-    "হ্যাঁ, সেটাই Futels Web-এর কাজ। আমরা ওয়েবসাইট ফোনে ঠিকমতো চালাই, দ্রুত খোলাই আর গুগলে খুঁজে পাওয়ার মতো করি। লিংকটা পাঠান, আর কী ঠিক করতে চান বলুন।",
+  "Yes. We make websites work on phones, load faster and show up on Google. Send us the link and tell us what you’d like to fix.":
+    "হ্যাঁ। আমরা ওয়েবসাইট ফোনে ঠিকমতো চালাই, দ্রুত খোলাই আর গুগলে খুঁজে পাওয়ার মতো করি। লিংকটা পাঠান, আর কী ঠিক করতে চান বলুন।",
   "Is Futels AI free?": "Futels AI কি ফ্রি?",
   "Yes, it’s free to try while it’s in early access. When paid plans start, they’ll be monthly subscriptions you can cancel any time. AI can make mistakes, so please check important answers.":
     "হ্যাঁ, শুরুর এই সময়টায় বিনামূল্যে ব্যবহার করা যাচ্ছে। টাকার প্ল্যান চালু হলে সেগুলো হবে মাসিক সাবস্ক্রিপশন, যেকোনো সময় বাতিল করা যাবে। তবে AI ভুল করতে পারে, তাই জরুরি উত্তর একবার মিলিয়ে নেবেন।",
@@ -896,8 +872,8 @@ export const BN: Record<string, string> = {
     "বাজেট, টাকা আসা-যাওয়া, দাম ঠিক করা আর সহজে হিসাব রাখা, আপনার সাথে বসে পরিকল্পনা করি। বিকাশ বা নগদে টাকা নেওয়ার বিলের মতো হিসাবের সফটওয়্যারও আসছে।",
   "See Futels Finance": "Futels Finance দেখুন",
   "See Futels Developer": "Futels Developer দেখুন",
-  "Made for how": "বাংলাদেশের কাজের ধরন মেনে",
-  "Bangladesh works.": "বানানো।",
+  "Made for how": "কাজের ধরন বুঝে বানানো,",
+  "Bangladesh works.": "বাংলাদেশের জন্য।",
   "Bangla first.": "আগে বাংলা।",
   "Guardians, farmers and learners see everything in Bangla, in plain everyday words.": "অভিভাবক, কৃষক আর শিক্ষার্থী সবকিছু বাংলায় দেখেন, রোজকার সহজ ভাষায়।",
   "Works on any phone.": "যেকোনো ফোনে চলে।",

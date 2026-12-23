@@ -21,8 +21,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { href: "/store", label: "Store" },
       { href: "/work", label: "Work" },
-      { href: "/futels-web", label: "Website services" },
-      { href: "/finance", label: "Finance planning" },
       { href: "/#approach", label: "Approach" },
       { href: "/founder", label: "Founder" },
       { href: "/news", label: "News" },

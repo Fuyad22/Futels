@@ -9,7 +9,7 @@ import { BuildDemo, DEMO_WORDS, DesignDemo, MarketingDemo, RunDemo } from "@/com
 import { WebExplorer, type ExplorerGroup } from "@/components/web-explorer";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { WEB_INQUIRY_HREF } from "@/lib/products";
-import { WEB_SERVICE_GROUPS, WEB_STEPS } from "@/lib/web-services";
+import { WEB_FAQ, WEB_SERVICE_GROUPS, WEB_STEPS } from "@/lib/web-services";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-web.css";
 
@@ -160,6 +160,18 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
             <p className="work-more" data-reveal>
               {t("One thing we won’t promise: first place on Google. Nobody can honestly promise that. We fix what holds your site back and show you the numbers before and after.")}
             </p>
+          </section>
+
+          <section className="fw-faq" aria-labelledby="fw-faq-title" data-reveal>
+            <h2 id="fw-faq-title" className="fw-section-title">{t("Questions people ask")}</h2>
+            <div>
+              {WEB_FAQ.map((item) => (
+                <details key={item.q}>
+                  <summary>{t(item.q)}</summary>
+                  <p>{t(item.a)}</p>
+                </details>
+              ))}
+            </div>
           </section>
 
           <section className="work-cta" aria-labelledby="fw-cta-title" data-reveal>

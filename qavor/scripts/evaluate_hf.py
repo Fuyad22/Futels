@@ -196,6 +196,12 @@ def main() -> None:
         print(f"  {k:<10} {v['passed']:>3}/{v['n']:<3} ref.loss {v['reference_loss']:.3f} nats/token, "
               f"{v['bits_per_byte']:.3f} bits/byte")
     print("  checks passed: " + ", ".join(f"{k} {v:.0%}" for k, v in summary["by_check"].items()))
+    failed = [r for r in rows if not r["passed"]]
+    if failed:  # all of them in the log, so a Kaggle run can be read without downloading its output
+        print(f"  failed ({len(failed)}), with the checks they missed:")
+        for r in failed:
+            missed = ",".join(k for k, ok in r["checks"].items() if not ok)
+            print(f"    {r['id']} [{missed}] " + " ".join(r["reply"].split())[:160])
 
 
 if __name__ == "__main__":

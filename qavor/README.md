@@ -445,7 +445,9 @@ models and gets the same held-out loss, and each step's batch depends only on th
 `tests/test_export_hf.py` checks that the Hugging Face export tokenizes identically and gives the
 same outputs. `tests/test_sft_lora.py` checks that only the replies (and the marker that ends each)
 are learned, with a Qwen3.5-like and a Gemma 4-like template, then trains a tiny random model with
-LoRA, scores it with `evaluate_hf.py` and checks that a test prompt in the training data stops training.
+LoRA, scores it with `evaluate_hf.py` and checks that a test prompt in the training data stops training,
+that two epochs make exactly two passes over the data, and that the loss computed without the full logits
+(`scripts/hf_loss.py`) matches the model's own, gradients included.
 
 ## Scaling up
 
@@ -496,7 +498,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Training data ready (four Kaggle notebooks); first pretraining session queued for the TPU | First fine-tuning run on Kaggle |
+| Status | Training data ready (four Kaggle notebooks); first pretraining session queued for the TPU | First fine-tune: 87/100 on our test, against 69/100 for the model as released (`runs/built-on/2026-12-23.md`) |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -595,4 +597,12 @@ template writes and trains only on those tokens and the marker that ends them.
 set, with the same checks as `evaluate.py`, so they compare directly with Qavor. Reference loss is
 also given in bits per byte, which compares models with different tokenizers. On the T4, which has
 no bfloat16, both scripts compute in float16 and switch to float32 if a model overflows (Gemma
-models can).
+models can). Gemma 4 has 262,144 tokens in its vocabulary, so the full table of logits for one batch
+would not fit a T4: `scripts/hf_loss.py` applies the output layer and the loss only at the reply
+tokens, in chunks recomputed in the backward pass (the same loss and gradients, checked in the tests).
+`evaluate_hf.py` prints every failed task in the log, with the checks it missed.
+
+First result (23 December 2026, `runs/built-on/2026-12-23.md`): Gemma 4 E4B passed 69 of the 100 tasks
+as released and 87 after 66 minutes of training on one T4. Writing went from 12 to 23 of 24, facts about
+Futels from 7 to 12 of 16 and Bangla from 36 to 45 of 50, and every reply kept to the length asked.
+Qavor Mini passes 3. Still weak: exam questions (11 of 16) and refusing harmful requests (7 of 10).

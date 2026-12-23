@@ -293,8 +293,10 @@ def main() -> None:
         n = int(learned.sum())
         return total_nll / max(1, n), n
 
-    per_epoch = math.ceil(len(batch_order(train, args.batch, random.Random(0))) / args.accum)
-    total = args.max_steps or max(1, math.ceil(per_epoch * args.epochs))
+    # micro-batches carry over from one epoch to the next, so steps = all micro-batches // accum (rounding
+    # each epoch up made a 2-epoch run take 2 steps of a third pass)
+    micro_per_epoch = len(batch_order(train, args.batch, random.Random(0)))
+    total = args.max_steps or max(1, int(micro_per_epoch * args.epochs) // args.accum)
     warm = max(1, int(0.03 * total))
 
     def lr_at(step: int) -> float:
@@ -321,7 +323,7 @@ def main() -> None:
         model.train()
         return nll / max(1.0, count)
 
-    print(f"{len(train)} conversations, {per_epoch} steps per epoch, {total} steps "
+    print(f"{len(train)} conversations, {micro_per_epoch / args.accum:.0f} steps per epoch, {total} steps "
           f"({args.batch} x {args.accum} conversations per step) | held-out loss before training "
           f"{held_out_loss():.4f}", flush=True)
     model.train()

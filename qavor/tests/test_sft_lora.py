@@ -69,7 +69,7 @@ def run(*args):
                           encoding="utf-8", env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
 
 
-def test_train_and_score_a_tiny_model(tmp_path):
+def tiny_base(tmp_path):
     tok = tokenizer(QWEN_LIKE)
     cfg = Qwen2Config(vocab_size=len(tok), hidden_size=32, intermediate_size=64, num_hidden_layers=2,
                       num_attention_heads=2, num_key_value_heads=1, max_position_embeddings=1024,
@@ -77,7 +77,11 @@ def test_train_and_score_a_tiny_model(tmp_path):
     base = tmp_path / "tiny"
     Qwen2ForCausalLM(cfg).save_pretrained(base)
     tok.save_pretrained(base)
+    return base
 
+
+def test_train_and_score_a_tiny_model(tmp_path):
+    base = tiny_base(tmp_path)
     lora = tmp_path / "lora"
     r = run("scripts/sft_lora.py", "--base", base, "--out", lora, "--built-on", "Test Model 1",
             "--built-on-bn", "টেস্ট মডেল ১", "--aya-bn", "0", "--aya-en", "0", "--max-steps", "2",
@@ -97,6 +101,23 @@ def test_train_and_score_a_tiny_model(tmp_path):
     summary = json.loads((tmp_path / "eval" / "eval-summary.json").read_text(encoding="utf-8"))
     assert summary["items"] == 3 and summary["adapter"] and summary["by_category"]["all"]["bits_per_byte"] > 0
     assert len((tmp_path / "eval" / "eval-replies.jsonl").read_text(encoding="utf-8").splitlines()) == 3
+
+
+def test_two_epochs_take_two_passes_over_the_data(tmp_path):
+    """Micro-batches carry over between epochs: 20 conversations in batches of 4 are 5 micro-batches an epoch,
+    so 2 epochs with 3 micro-batches per step are 3 steps (10 // 3), not 2 steps per epoch and a third pass."""
+    chat = tmp_path / "chat.jsonl"
+    chat.write_text("".join((ROOT / "data/sample/chat.jsonl").read_text(encoding="utf-8").splitlines(True)[:10]),
+                    encoding="utf-8")
+    lora = tmp_path / "lora"
+    r = run("scripts/sft_lora.py", "--base", tiny_base(tmp_path), "--out", lora, "--built-on", "Test Model 1",
+            "--built-on-bn", "টেস্ট মডেল ১", "--aya-bn", "0", "--aya-en", "0", "--chat", chat, "--repeat-ours", "1",
+            "--epochs", "2", "--batch", "4", "--accum", "3")
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    rows = [json.loads(line) for line in (lora / "train-log.jsonl").read_text().splitlines()]
+    assert len(json.loads((lora / "data.json").read_text(encoding="utf-8"))["by_source"]) == 2  # ours, identity
+    assert [r["epoch"] for r in rows if "held_out_loss" in r] == [1, 2]
+    assert json.loads((lora / "adapter" / "futels.json").read_text(encoding="utf-8"))["steps"] == 3
 
 
 def test_a_test_prompt_in_the_training_data_stops_training(tmp_path):

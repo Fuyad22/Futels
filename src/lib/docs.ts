@@ -403,7 +403,7 @@ export const DOC_GUIDES: DocGuide[] = [
           "The app shows a few diseases your leaf may have, each with the sign to look for. Compare them with your leaf and tap one to read its guide. The rest of the guide is listed underneath, because the real disease may not be among them.",
         ],
         after: [
-          "The app does not name one disease, because on photos from fields it has not seen it names the right one only about a quarter of the time, and it is wrong just as confidently as it is right. Treat the list as a place to start, and ask an agriculture officer before you spend money on medicine. The photo is checked inside your browser and is never uploaded. The Android app doesn’t have the photo check yet.",
+          "The app does not name one disease. On photos from fields it has not seen, its first guess is right about a third of the time, and the right disease is among the few it shows about two times in three. Treat the list as a place to start, and ask an agriculture officer before you spend money on medicine. The photo is checked inside your browser and is never uploaded. The Android app doesn’t have the photo check yet.",
         ],
       },
       {
@@ -460,7 +460,7 @@ export const DOC_GUIDES: DocGuide[] = [
           "অ্যাপ কয়েকটি সম্ভাব্য রোগ দেখাবে, সাথে প্রতিটির চেনার লক্ষণ। নিজের পাতার সাথে মিলিয়ে দেখুন, আর যেটা মেলে তাতে চেপে পুরো গাইড পড়ুন। নিচে বাকি রোগগুলোও থাকে, কারণ আসল রোগটা তালিকায় না-ও থাকতে পারে।",
         ],
         after: [
-          "অ্যাপ একটি রোগের নাম বলে দেয় না। নতুন খেতের ছবিতে এটি চারবারে একবারের মতো ঠিক বলে, আর ভুল উত্তরও সমান জোর দিয়ে বলে। তাই তালিকাটা শুধু খোঁজ শুরু করার জায়গা, ওষুধে টাকা খরচের আগে কৃষি কর্মকর্তার সাথে মিলিয়ে নিন। ছবিটা আপনার ব্রাউজারের ভেতরেই দেখা হয়, কোথাও আপলোড হয় না। অ্যান্ড্রয়েড অ্যাপে ছবি দেখে চেনার সুবিধা এখনো আসেনি।",
+          "অ্যাপ একটি রোগের নাম বলে দেয় না। নতুন খেতের ছবিতে প্রথম নামটা তিনবারে একবারের মতো ঠিক হয়, আর যে কয়টি দেখায় তার মধ্যে আসল রোগটা থাকে তিনবারে দুইবার। তাই তালিকাটা শুধু খোঁজ শুরু করার জায়গা, ওষুধে টাকা খরচের আগে কৃষি কর্মকর্তার সাথে মিলিয়ে নিন। ছবিটা আপনার ব্রাউজারের ভেতরেই দেখা হয়, কোথাও আপলোড হয় না। অ্যান্ড্রয়েড অ্যাপে ছবি দেখে চেনার সুবিধা এখনো আসেনি।",
         ],
       },
       {

@@ -1,5 +1,5 @@
 {
-  "version": "6d96cfd4cf06",
+  "version": "fb19f0dfaf56",
   "classes": [
     "bacterial_leaf_blight",
     "blast",
@@ -24,7 +24,14 @@
   ],
   "credits": [
     "RiceLeafBD (Mendeley Data, doi:10.17632/sjkptpgv79.1), CC BY 4.0",
-    "Rice Leaf Disease Image Samples, Sethy et al. (Mendeley Data, doi:10.17632/fwcj7stb8r.2), CC BY 4.0"
+    "Rice Leaf Disease Image Samples, Sethy et al. (Mendeley Data, doi:10.17632/fwcj7stb8r.2), CC BY 4.0",
+    "Rice Leaf Diseases Dataset, Antony (Mendeley Data, doi:10.17632/dwtn3c6w6p.1), CC BY 4.0",
+    "IoT-RiceMobileNet, Masud et al. 2026 (Zenodo, doi:10.5281/zenodo.21140529), CC BY 4.0",
+    "Rice Leaf Bacterial and Fungal Disease Dataset, Hasan (Mendeley Data, doi:10.17632/hx6f852hw4.2), CC BY 4.0",
+    "Rice Leaf Diseases, Prajapati, Shah and Dabhi (UCI Machine Learning Repository), CC BY 4.0",
+    "A comprehensive dataset of rice leaf images, Hasan et al. 2025 (Data in Brief 111977), CC BY 4.0",
+    "Rice field weed classification (Project-AgML), CC BY 4.0",
+    "Rice Pest Dataset, Quach et al. 2023 (Zenodo, doi:10.5281/zenodo.10442124), CC BY 4.0"
   ],
-  "model": "MobileNetV3-Large (timm mobilenetv3_large_100, ImageNet weights, Apache-2.0), fine-tuned"
+  "model": "TinyViT-5M (timm, ImageNet-22k weights, Apache-2.0), fine-tuned"
 }

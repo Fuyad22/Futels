@@ -1,5 +1,5 @@
 {
-  "version": "fb19f0dfaf56",
+  "version": "e9627b6c5108",
   "classes": [
     "bacterial_leaf_blight",
     "blast",
@@ -30,6 +30,7 @@
     "Rice Leaf Bacterial and Fungal Disease Dataset, Hasan (Mendeley Data, doi:10.17632/hx6f852hw4.2), CC BY 4.0",
     "Rice Leaf Diseases, Prajapati, Shah and Dabhi (UCI Machine Learning Repository), CC BY 4.0",
     "A comprehensive dataset of rice leaf images, Hasan et al. 2025 (Data in Brief 111977), CC BY 4.0",
+    "RiceLeafBD real-field images, Rimi and Chowdhury (Mendeley Data, doi:10.17632/kx9rx8p2mz.1), CC BY 4.0",
     "Rice field weed classification (Project-AgML), CC BY 4.0",
     "Rice Pest Dataset, Quach et al. 2023 (Zenodo, doi:10.5281/zenodo.10442124), CC BY 4.0"
   ],

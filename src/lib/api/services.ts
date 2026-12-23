@@ -3,8 +3,12 @@ import { latestAir } from "@/lib/climate/air-store";
 import { AIR_LEVELS, airLevel } from "@/lib/climate/air";
 import { airAlert, dhakaDate, strongestAlerts } from "@/lib/climate/alerts";
 import { ENOUGH, getClimate } from "@/lib/climate/cache";
-import { DISTRICTS, DIVISIONS } from "@/lib/climate/districts";
+import { DISTRICTS, DIVISIONS, OLD_SPELLINGS } from "@/lib/climate/districts";
+import { nowAt } from "@/lib/climate/now";
+import { getPlaceClimate } from "@/lib/climate/place";
 import { conditionOf } from "@/lib/climate/sky";
+import type { ClimatePlace, DistrictClimate } from "@/lib/climate/types";
+import { findPlace, searchPlaces } from "@/lib/climate/unions";
 import { getMarketPrices } from "@/lib/krishi/market-prices";
 import { SourceError, searchBangla, searchBooks, searchPapers, type PaperKind } from "@/lib/library/sources";
 import { isDatabaseConfigured } from "@/lib/mongodb";
@@ -72,8 +76,7 @@ const LANGS = ["en", "bn"] as const;
 /** A district from its key ("chattogram"), English name ("Chittagong" too) or Bangla name. */
 export function findDistrict(raw: string) {
   const q = raw.trim().toLowerCase().replace(/\s+/g, " ");
-  const aliases: Record<string, string> = { chittagong: "chattogram", comilla: "cumilla", barisal: "barishal", jessore: "jashore", bogra: "bogura" };
-  const key = aliases[q] ?? q;
+  const key = OLD_SPELLINGS[q] ?? q;
   return DISTRICTS.find((d) => d.key === key || d.en.toLowerCase() === key || d.bn === raw.trim()) ?? null;
 }
 
@@ -87,14 +90,16 @@ function districtParam(input: Input, required: boolean) {
 
 // ---------- climate ----------
 
+const noForecast = () => apiError(503, "upstream_failed", "The forecast couldn't be loaded. Please try again in a few minutes.");
+
 async function forecast() {
   let data;
   try {
     data = await getClimate();
   } catch {
-    throw apiError(503, "upstream_failed", "The forecast couldn't be loaded. Please try again in a few minutes.");
+    throw noForecast();
   }
-  if (data.districts.length < ENOUGH) throw apiError(503, "upstream_failed", "The forecast couldn't be loaded. Please try again in a few minutes.");
+  if (data.districts.length < ENOUGH) throw noForecast();
   return data;
 }
 
@@ -109,17 +114,25 @@ async function air() {
   }
 }
 
-function districtForecast(d: Awaited<ReturnType<typeof forecast>>["districts"][number], airData: Awaited<ReturnType<typeof air>>) {
-  const info = DISTRICTS.find((x) => x.key === d.key)!;
-  const today = dhakaDate(Date.now());
-  const warnings = [...strongestAlerts(d), ...[airAlert(airData, d.key, today)].filter((a) => a !== null)];
+const districtInfo = (key: string) => {
+  const { en, bn, division, lat, lon } = DISTRICTS.find((x) => x.key === key)!;
+  return { key, en, bn, division, lat, lon };
+};
+
+/** The weather at this minute, the days that are still ahead and their warnings. Air pollution is known by district. */
+function weather(d: Omit<DistrictClimate, "key">, district: string, airData: Awaited<ReturnType<typeof air>>) {
+  const at = Date.now(), today = dhakaDate(at);
+  const now = nowAt(d, at);
+  if (!now) throw noForecast(); // an old answer whose hours are over
+  const days = d.days.filter((day) => day.date >= today);
   return {
-    district: { key: info.key, en: info.en, bn: info.bn, division: info.division, lat: info.lat, lon: info.lon },
-    now: { ...d.now, condition: conditionOf(d.now.symbol) },
-    days: d.days.map((day) => ({ ...day, condition: conditionOf(day.symbol) })),
-    warnings,
+    now: { ...now, condition: conditionOf(now.symbol) },
+    days: days.map((day) => ({ ...day, condition: conditionOf(day.symbol) })),
+    warnings: [...strongestAlerts({ days }), ...[airAlert(airData, district, today)].filter((a) => a !== null)],
   };
 }
+
+const placeInfo = ({ id, kind, en, bn, upazila, district, lat, lon }: ClimatePlace) => ({ id, kind, en, bn, upazila, district, lat, lon });
 
 const UNITS_NOTE = "Temperatures in °C, rain in mm, wind in km/h. Days are Bangladesh calendar days.";
 
@@ -134,30 +147,70 @@ const climateDistricts: Operation = {
   }),
 };
 
+const MOST_PLACES = 100;
+
+const climatePlaces: Operation = {
+  tool: "find_places",
+  title: "Find a union",
+  description:
+    "Finds unions, paurashavas (municipalities) and city areas of Bangladesh by name, in Bangla or English, best match first. Each has an id for get_weather's 'place'. Many unions share a name, so add the upazila or district ('Nishanbaria, Barguna') or give 'district'. With only 'district', lists every place in it.",
+  units: COST.basic,
+  input: {
+    type: "object",
+    properties: {
+      q: { type: "string", description: "The place's name, e.g. 'Savar', 'নিশানবাড়িয়া', 'Nishanbaria, Barguna'. Its upazila's or district's name works too." },
+      district: { type: "string", description: "Only places in this district (key or name)." },
+    },
+    additionalProperties: false,
+  },
+  run: async (input) => {
+    const q = text(input, "q", { max: 80 });
+    const district = districtParam(input, false);
+    if (!q && !district) throw apiError(400, "missing_parameter", "Give 'q' (a name), 'district', or both.");
+    const found = searchPlaces(q ?? "", district?.key ?? null, q ? MOST_PLACES + 1 : Infinity);
+    return { places: found.slice(0, q ? MOST_PLACES : undefined).map(placeInfo), more: Boolean(q) && found.length > MOST_PLACES };
+  },
+};
+
 const climateForecast: Operation = {
   tool: "get_weather",
   title: "Weather forecast",
   description:
-    "The current weather and the forecast for the coming days for one district of Bangladesh (or all 64 when no district is given), with any heat, cold, heavy rain, wind or air-pollution warnings for the next 3 days. Data from MET Norway, refreshed about every 30 minutes.",
+    "The weather right now and the forecast for the coming days for one union, paurashava or city area of Bangladesh ('place', an id from find_places), one district's town ('district'), or all 64 districts when neither is given, with any heat, cold, heavy rain, wind or air-pollution warnings for the next 3 days. Data from MET Norway, refreshed about every 30 minutes. When someone names a union, village area or upazila, look it up with find_places first.",
   units: COST.basic,
   input: {
     type: "object",
-    properties: { district: { type: "string", description: "District key or name, e.g. 'dhaka', 'Sylhet', 'চট্টগ্রাম'. Leave out for all 64 districts." } },
+    properties: {
+      place: { type: "string", description: "A place id from find_places, e.g. 'u2433', for that union's own weather. Not together with 'district'." },
+      district: { type: "string", description: "District key or name, e.g. 'dhaka', 'Sylhet', 'চট্টগ্রাম', for its town. Leave out both for all 64 districts." },
+    },
     additionalProperties: false,
   },
   run: async (input) => {
+    const id = text(input, "place", { max: 40 });
     const district = districtParam(input, false);
+    if (id && district) throw apiError(400, "bad_parameter", "Give 'place' or 'district', not both.");
+    const source = { source: "MET Norway (api.met.no), via Futels Climate" };
+    if (id) {
+      const place = findPlace(id.toLowerCase());
+      if (!place) throw apiError(400, "unknown_place", `No place with the id '${id}'. Find ids at /api/v1/climate/places?q=…`);
+      const [data, airData] = await Promise.all([getPlaceClimate(place).then((x) => x.data, () => null), air()]);
+      if (!data) throw noForecast();
+      return {
+        ...source,
+        fetched_at: data.fetchedAt,
+        model_run: data.modelRun,
+        units: UNITS_NOTE,
+        place: { ...placeInfo(place), height_m: data.place.height },
+        district: districtInfo(place.district),
+        ...weather(data, place.district, airData),
+      };
+    }
     const [data, airData] = await Promise.all([forecast(), air()]);
     const pick = district ? data.districts.filter((d) => d.key === district.key) : data.districts;
     if (district && !pick.length) throw apiError(503, "upstream_failed", `The forecast for ${district.en} couldn't be loaded just now. Please try again shortly.`);
-    const items = pick.map((d) => districtForecast(d, airData));
-    return {
-      source: "MET Norway (api.met.no), via Futels Climate",
-      fetched_at: data.fetchedAt,
-      model_run: data.modelRun,
-      units: UNITS_NOTE,
-      ...(district ? items[0] : { districts: items }),
-    };
+    const items = pick.map((d) => ({ district: districtInfo(d.key), ...weather(d, d.key, airData) }));
+    return { ...source, fetched_at: data.fetchedAt, model_run: data.modelRun, units: UNITS_NOTE, ...(district ? items[0] : { districts: items }) };
   },
 };
 
@@ -372,6 +425,6 @@ const marketPrices: Operation = {
   },
 };
 
-export const OPERATIONS: Operation[] = [climateDistricts, climateForecast, climateAir, shieldCheck, securityScan, libraryBooks, libraryBangla, libraryPapers, marketPrices];
+export const OPERATIONS: Operation[] = [climateDistricts, climatePlaces, climateForecast, climateAir, shieldCheck, securityScan, libraryBooks, libraryBangla, libraryPapers, marketPrices];
 
 export const operation = (tool: string) => OPERATIONS.find((op) => op.tool === tool);

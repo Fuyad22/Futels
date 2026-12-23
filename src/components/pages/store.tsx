@@ -3,18 +3,13 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
-import { href, translator, type Lang } from "@/lib/i18n";
+import { href, isAppPage, translator, type Lang } from "@/lib/i18n";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
 import { STORE_ORIGIN, storeSiteLink } from "@/lib/store-host";
 import { getAction, isFree, priceLabel, STORE_APPS, type StoreApp, type StorePlatform } from "@/lib/store";
 import "@/app/marketing.css";
 import "@/app/marketing-store.css";
-
-
-// The other Futels apps (Education, AI, Agriculture) are separate apps, so they and files need a
-// plain <a>; this app's own pages use next/link.
-const isAppPage = (to: string) => to.startsWith("/") && !/^\/(futels-(education|ai|agriculture)|downloads)/.test(to);
 
 function ActionLink({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) {
   if (isAppPage(to)) return <Link className={className} href={to}>{children}</Link>;

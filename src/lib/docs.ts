@@ -364,7 +364,7 @@ export const DOC_GUIDES: DocGuide[] = [
       bn: "ফসলবন্ধু (Futels Agriculture) ব্যবহারের নিয়ম: ব্রাউজারে খোলা বা অ্যান্ড্রয়েডে ইনস্টল, আবহাওয়ার জন্য জায়গা ঠিক করা, ধানের রোগের গাইড আর পাতার ছবি দেখে রোগ চেনা, আর ফসলের দামের খাতা।",
     },
     open: { label: { en: "Open ফসলবন্ধু", bn: "ফসলবন্ধু খুলুন" }, href: "/futels-agriculture/app" },
-    updated: "2026-12-22",
+    updated: "2026-12-23",
     en: [
       {
         title: "What it is",
@@ -382,12 +382,12 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "Weather for your area",
         steps: [
-          "Open the weather tab and tap আমার অবস্থান (my location). Allow location when the browser or phone asks.",
-          "The app finds your union or city ward and shows its weather for the coming days, with simple tips such as when to hold off spraying because rain is coming.",
-          "If you don’t want to share your location, pick your district from the list instead.",
+          "The first time you open the app, the browser or phone asks for your location. Allow it, and the app finds your union or city ward by itself.",
+          "You see the weather there for the coming days, with simple tips such as when to hold off spraying because rain is coming. It updates by itself while the app is open, and when you go somewhere else it changes to that place.",
+          "If you don’t want to share your location, find your union in the list by its name, its upazila or its district. To change the place later, tap its name at the top.",
         ],
         after: [
-          "To find your area’s name, your location is rounded to about 100 metres and sent to Futels. To get the forecast, it is rounded to about 1 kilometre and sent to the weather service. Only the place name is kept on your phone.",
+          "To find your area’s name, your location is rounded to about 100 metres and sent to Futels. To get the forecast, it is rounded to about 1 kilometre and sent to the weather service. Only the place name and the 1-kilometre location are kept, on your phone.",
         ],
       },
       {
@@ -407,16 +407,17 @@ export const DOC_GUIDES: DocGuide[] = [
         ],
       },
       {
-        title: "Price notebook",
+        title: "Market prices and your price notebook",
         text: [
-          "The বাজারদর (prices) tab is your own notebook: write down the price you were offered or heard for a crop, with the date and time, and compare over the weeks. It doesn’t show live market prices, because there is no reliable source for them yet.",
+          "The বাজারদর (prices) tab starts with the official market prices from the Department of Agricultural Marketing (dam.gov.bd), with the date they are for. The app fetches newer ones by itself.",
+          "Below them is your own notebook: write down the price you were offered or heard for a crop, with the date and time, and compare over the weeks.",
         ],
       },
       {
         title: "Questions",
         faq: [
-          ["Does it work without internet?", "The disease guide and your price notebook work offline once the app has opened. The weather needs internet to update, and shows the last forecast it saved until then."],
-          ["The app can’t find my location.", "Check that location is turned on in the phone’s settings and allowed for the browser or the app. Indoors it can take longer, so try near a window. You can always pick your district from the list instead."],
+          ["Does it work without internet?", "The disease guide and your price notebook work offline once the app has opened. The weather and the market prices need internet to update. Until then the app shows the last ones it saved, and it tries again by itself."],
+          ["The app can’t find my location.", "Check that location is turned on in the phone’s settings and allowed for the browser or the app. Indoors it can take longer, so try near a window. You can always choose your union or district from the list instead."],
           ["Who wrote the farming advice?", "Futels, from public agriculture guides. It is general advice: for your own field, your upazila agriculture office knows best."],
         ],
       },
@@ -438,12 +439,12 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "আপনার এলাকার আবহাওয়া",
         steps: [
-          "আবহাওয়া ট্যাবে গিয়ে “আমার অবস্থান” চাপুন। ব্রাউজার বা ফোন লোকেশনের অনুমতি চাইলে দিন।",
-          "অ্যাপ আপনার ইউনিয়ন বা সিটির ওয়ার্ড খুঁজে সামনের কয়েক দিনের আবহাওয়া দেখাবে, সাথে সহজ পরামর্শ, যেমন বৃষ্টি আসছে বলে আজ স্প্রে না করা।",
-          "লোকেশন দিতে না চাইলে তালিকা থেকে জেলা বেছে নিন।",
+          "প্রথমবার অ্যাপ খুললে ব্রাউজার বা ফোন লোকেশনের অনুমতি চাইবে। অনুমতি দিন, অ্যাপ নিজেই আপনার ইউনিয়ন বা সিটির ওয়ার্ড খুঁজে নেবে।",
+          "সেখানকার সামনের কয়েক দিনের আবহাওয়া দেখবেন, সাথে সহজ পরামর্শ, যেমন বৃষ্টি আসছে বলে আজ স্প্রে না করা। অ্যাপ খোলা থাকলে আবহাওয়া নিজে থেকেই নতুন হয়, আর আপনি অন্য জায়গায় গেলে সেখানকারটা দেখায়।",
+          "লোকেশন দিতে না চাইলে তালিকায় ইউনিয়ন, উপজেলা বা জেলার নাম লিখে নিজের এলাকা খুঁজে নিন। পরে বদলাতে ওপরে জায়গার নামে চাপুন।",
         ],
         after: [
-          "এলাকার নাম খুঁজতে আপনার অবস্থান প্রায় ১০০ মিটারে গোল করে Futels-এর কাছে পাঠানো হয়। পূর্বাভাস আনতে প্রায় ১ কিলোমিটারে গোল করে আবহাওয়া সেবার কাছে পাঠানো হয়। ফোনে শুধু জায়গার নামটা থাকে।",
+          "এলাকার নাম খুঁজতে আপনার অবস্থান প্রায় ১০০ মিটারে গোল করে Futels-এর কাছে পাঠানো হয়। পূর্বাভাস আনতে প্রায় ১ কিলোমিটারে গোল করে আবহাওয়া সেবার কাছে পাঠানো হয়। আপনার ফোনে শুধু জায়গার নাম আর ১ কিলোমিটারের অবস্থানটা থাকে।",
         ],
       },
       {
@@ -463,16 +464,17 @@ export const DOC_GUIDES: DocGuide[] = [
         ],
       },
       {
-        title: "দামের খাতা",
+        title: "বাজারদর আর দামের খাতা",
         text: [
-          "“বাজারদর” ট্যাব আপনার নিজের খাতা: কোন ফসলের কত দাম পেলেন বা শুনলেন, তারিখ আর সময়সহ লিখে রাখুন, সপ্তাহে সপ্তাহে মিলিয়ে দেখুন। এখানে বাজারের তাজা দাম দেখায় না, কারণ সেটার নির্ভরযোগ্য কোনো উৎস এখনো নেই।",
+          "“বাজারদর” ট্যাবের শুরুতে কৃষি বিপণন অধিদপ্তরের (dam.gov.bd) সরকারি বাজারদর থাকে, কোন তারিখের দাম সেটাও লেখা থাকে। নতুন দাম এলে অ্যাপ নিজে থেকেই আনে।",
+          "নিচে আপনার নিজের খাতা: কোন ফসলের কত দাম পেলেন বা শুনলেন, তারিখ আর সময়সহ লিখে রাখুন, সপ্তাহে সপ্তাহে মিলিয়ে দেখুন।",
         ],
       },
       {
         title: "প্রশ্ন",
         faq: [
-          ["ইন্টারনেট ছাড়া চলে?", "একবার অ্যাপ খোলার পর রোগের গাইড আর দামের খাতা ইন্টারনেট ছাড়াই চলে। আবহাওয়া নতুন করে আনতে ইন্টারনেট লাগে, ততক্ষণ শেষ রাখা পূর্বাভাসটা দেখায়।"],
-          ["অ্যাপ আমার অবস্থান খুঁজে পাচ্ছে না।", "ফোনের সেটিংয়ে লোকেশন চালু আছে কি না, আর ব্রাউজার বা অ্যাপকে অনুমতি দেওয়া আছে কি না দেখুন। ঘরের ভেতরে সময় বেশি লাগে, জানালার কাছে গিয়ে চেষ্টা করুন। চাইলে তালিকা থেকে জেলাও বেছে নিতে পারেন।"],
+          ["ইন্টারনেট ছাড়া চলে?", "একবার অ্যাপ খোলার পর রোগের গাইড আর দামের খাতা ইন্টারনেট ছাড়াই চলে। আবহাওয়া আর বাজারদর নতুন করে আনতে ইন্টারনেট লাগে। ততক্ষণ শেষ রাখা তথ্যটা দেখায়, আর নিজে থেকেই আবার চেষ্টা করে।"],
+          ["অ্যাপ আমার অবস্থান খুঁজে পাচ্ছে না।", "ফোনের সেটিংয়ে লোকেশন চালু আছে কি না, আর ব্রাউজার বা অ্যাপকে অনুমতি দেওয়া আছে কি না দেখুন। ঘরের ভেতরে সময় বেশি লাগে, জানালার কাছে গিয়ে চেষ্টা করুন। চাইলে তালিকা থেকে ইউনিয়ন বা জেলাও বেছে নিতে পারেন।"],
           ["চাষের পরামর্শ কে লিখেছে?", "Futels, সরকারি ও প্রকাশ্য কৃষি গাইড দেখে। এগুলো সাধারণ পরামর্শ: আপনার নিজের জমির জন্য উপজেলা কৃষি অফিসই সবচেয়ে ভালো বলতে পারবে।"],
         ],
       },
@@ -486,20 +488,32 @@ export const DOC_GUIDES: DocGuide[] = [
     icon: "futels-climate",
     group: "apps",
     summary: {
-      en: "Weather, air quality and climate for all 64 districts on one map, with warnings on your phone.",
-      bn: "৬৪ জেলার আবহাওয়া, বাতাসের মান আর জলবায়ু এক ম্যাপে, সাথে ফোনে সতর্কতা।",
+      en: "Your own union’s weather, updating by itself, and all 64 districts on one map, with warnings on your phone.",
+      bn: "আপনার নিজের ইউনিয়নের আবহাওয়া, নিজে থেকেই আপডেট হয়; সাথে ৬৪ জেলার ম্যাপ আর ফোনে সতর্কতা।",
     },
     description: {
-      en: "How to use Futels Climate: read the district map, see a district’s 7-day forecast, air quality and climate since 1981, search all 64 districts, and turn on warning notifications.",
-      bn: "Futels Climate ব্যবহারের নিয়ম: জেলার ম্যাপ পড়া, কোনো জেলার ৭ দিনের পূর্বাভাস, বাতাসের মান আর ১৯৮১ থেকে জলবায়ু দেখা, ৬৪ জেলা খোঁজা, আর সতর্কতার নোটিফিকেশন চালু করা।",
+      en: "How to use Futels Climate: see your own union’s weather by location or from the list, read the district map, air quality and climate since 1981, turn on warning notifications, and add the Android widget.",
+      bn: "Futels Climate ব্যবহারের নিয়ম: লোকেশন দিয়ে বা তালিকা থেকে নিজের ইউনিয়নের আবহাওয়া দেখা, জেলার ম্যাপ, বাতাসের মান আর ১৯৮১ থেকে জলবায়ু পড়া, সতর্কতার নোটিফিকেশন চালু করা, আর অ্যান্ড্রয়েড উইজেট বসানো।",
     },
     open: { label: { en: "Open Futels Climate", bn: "Futels Climate খুলুন" }, href: "/futels-climate" },
-    updated: "2026-12-15",
+    updated: "2026-12-23",
     en: [
       {
         title: "What it shows",
         text: [
-          "[Futels Climate](/futels-climate) shows the weather for all 64 districts of Bangladesh on one map, each district’s next 7 days, its air quality, and its climate: what a normal year is like there, and how much it has warmed since 1981. It is free and needs no account.",
+          "[Futels Climate](/futels-climate) shows the weather of your own union, paurashava or city area, right now and for the next 7 days, and all 64 districts of Bangladesh on one map. For each district there is also its air quality and its climate: what a normal year is like there, and how much it has warmed since 1981. It is free and needs no account.",
+          "It updates by itself. While the page is open, the numbers for right now move every minute and a new forecast comes in every few minutes, so there is no need to reload.",
+        ],
+      },
+      {
+        title: "Your own union",
+        steps: [
+          "When you open the page, your browser asks whether it may use your location. Allow it, and your own union’s weather shows by itself, also when you travel.",
+          "If you would rather not, tap the place’s name at the top, type your union, upazila or district in Bangla or English, and choose it. You can also open a district and look through its list.",
+          "If location was blocked earlier, tap the icon next to the web address and allow location for Futels. Then tap the place’s name and Use my location.",
+        ],
+        after: [
+          "The forecast is worked out in squares about 10 km wide and then corrected for how high the ground is, so neighbouring unions on flat land often show the same numbers. Your location is rounded to about 100 m, used only to find your union, and not kept by Futels: see the [privacy policy](/privacy#climate-location).",
         ],
       },
       {
@@ -516,7 +530,7 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "One district in detail",
         steps: [
-          "Tap the district’s name at the top to choose another one, tap a district on the map, or find it in the table of all 64 districts further down (there is a search box).",
+          "Tap a district on the map, or find it in the table of all 64 districts further down (there is a search box). The Back button takes you to your own place again.",
           "The sky at the top shows its weather right now, with one line of advice. It changes with the weather and the time of day: sun, clouds, fog, rain, thunder, or the moon and stars at night. The round button in the corner stops the movement.",
           "Below it are the next 7 days and the air quality. Tap a day to see that day’s weather at the top; tap Back to right now to return.",
           "Scroll down to its climate: this week against normal, the year month by month (1991–2020 averages) and a stripe for every year since 1981.",
@@ -540,14 +554,26 @@ export const DOC_GUIDES: DocGuide[] = [
         ],
       },
       {
+        title: "The Android widget",
+        steps: [
+          "Download Futels Climate for Android from the [Futels Climate page](/futels-climate) or the [Store](/store), and open it.",
+          "Allow location while using the app. It finds your union by itself; you can also choose a place from the list.",
+          "Tap Add the widget, or press and hold an empty spot on your home screen and look under Widgets.",
+          "To let the widget find your place by itself when you travel, tap Allow in the app and choose Allow all the time. Without that, open the app or tap the round arrow on the widget to find your place again.",
+        ],
+        after: [
+          "While you use your phone, the widget moves with the clock every minute and gets new numbers every few minutes. If it stands still, your phone is probably stopping it to save battery: open the phone’s settings for Futels Climate, go to Battery and choose Unrestricted.",
+        ],
+      },
+      {
         title: "Where the data comes from",
         list: [
-          "Forecast: MET Norway, Norway’s national weather service, for each district town.",
+          "Forecast: MET Norway, Norway’s national weather service, for each union, paurashava, city area and district town.",
           "Air quality: the Copernicus Atmosphere Monitoring Service (CAMS) forecast, shown in the US EPA’s levels.",
           "Climate: CRU TS 4.09 from the University of East Anglia and the Met Office, built from weather-station records.",
         ],
         after: [
-          "Each district shows the weather at its district town. Villages far from it, hills and the coast can differ. Next to busy roads, brick kilns or building sites the air can be much worse than the forecast.",
+          "The map, the table, air quality, warnings and climate are for each district’s town; villages far from it, hills and the coast can differ. Next to busy roads, brick kilns or building sites the air can be much worse than the forecast.",
         ],
       },
     ],
@@ -555,7 +581,19 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "কী দেখায়",
         text: [
-          "[Futels Climate](/futels-climate) এক ম্যাপে বাংলাদেশের ৬৪ জেলার আবহাওয়া দেখায়, সাথে প্রতিটি জেলার সামনের ৭ দিন, বাতাসের মান আর জলবায়ু: সেখানে স্বাভাবিক বছর কেমন, আর ১৯৮১ থেকে কতটা গরম বেড়েছে। ফ্রি, অ্যাকাউন্ট লাগে না।",
+          "[Futels Climate](/futels-climate) দেখায় আপনার নিজের ইউনিয়ন, পৌরসভা বা শহরের এলাকার এখনকার আবহাওয়া আর সামনের ৭ দিন, আর এক ম্যাপে বাংলাদেশের ৬৪ জেলা। প্রতিটি জেলার বাতাসের মান আর জলবায়ুও আছে: সেখানে স্বাভাবিক বছর কেমন, আর ১৯৮১ থেকে কতটা গরম বেড়েছে। ফ্রি, অ্যাকাউন্ট লাগে না।",
+          "এটা নিজে থেকেই আপডেট হয়। পাতাটা খোলা থাকলে এখনকার হিসাব প্রতি মিনিটে বদলায়, আর কয়েক মিনিট পর পর নতুন পূর্বাভাস আসে, তাই বারবার রিলোড করতে হয় না।",
+        ],
+      },
+      {
+        title: "আপনার নিজের ইউনিয়ন",
+        steps: [
+          "পাতাটা খুললে ব্রাউজার জানতে চাইবে আপনার লোকেশন দেখা যাবে কি না। অনুমতি দিলে আপনার ইউনিয়নের আবহাওয়া নিজে থেকেই দেখাবে, অন্য কোথাও গেলেও।",
+          "অনুমতি দিতে না চাইলে ওপরে জায়গার নামে চাপ দিন, বাংলা বা ইংরেজিতে ইউনিয়ন, উপজেলা বা জেলার নাম লিখে বেছে নিন। চাইলে কোনো জেলা খুলে তার তালিকা থেকেও বেছে নিতে পারেন।",
+          "আগে লোকেশন আটকে দিয়ে থাকলে ওয়েব ঠিকানার পাশের চিহ্নে চেপে Futels-এর জন্য লোকেশন চালু করুন। তারপর জায়গার নামে চেপে “আমার লোকেশন ব্যবহার করুন” চাপুন।",
+        ],
+        after: [
+          "পূর্বাভাস বানানো হয় প্রায় ১০ কিমি চওড়া ঘর ধরে, তারপর মাটি কতটা উঁচু, তা ধরে ঠিক করা হয়। তাই সমতলে পাশাপাশি ইউনিয়নে প্রায়ই একই হিসাব দেখাবে। আপনার লোকেশন প্রায় ১০০ মিটারে গোল করে শুধু ইউনিয়ন চেনার কাজে লাগে, Futels তা রেখে দেয় না: দেখুন [গোপনীয়তা নীতি](/privacy#climate-location)।",
         ],
       },
       {
@@ -572,7 +610,7 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "একটা জেলা খুঁটিয়ে দেখুন",
         steps: [
-          "ওপরে জেলার নামে চাপ দিয়ে অন্য জেলা বেছে নিন, ম্যাপে জেলাটায় চাপুন, অথবা নিচে ৬৪ জেলার তালিকায় খুঁজে নিন (খোঁজার ঘর আছে)।",
+          "ম্যাপে জেলাটায় চাপুন, অথবা নিচে ৬৪ জেলার তালিকায় খুঁজে নিন (খোঁজার ঘর আছে)। ফেরার বোতাম চাপলে আবার আপনার নিজের জায়গা দেখাবে।",
           "ওপরের আকাশে দেখাবে এখনকার আবহাওয়া, সাথে এক লাইনের পরামর্শ। আবহাওয়া আর সময় বুঝে আকাশটা বদলায়: রোদ, মেঘ, কুয়াশা, বৃষ্টি, বজ্রপাত, আর রাতে চাঁদ-তারা। কোনার গোল বোতামে চাপ দিলে নড়াচড়া থেমে যাবে।",
           "তার নিচে সামনের ৭ দিন আর বাতাসের মান। কোনো দিনে চাপ দিলে ওপরে সেই দিনের আবহাওয়া দেখাবে; “এখনকার আবহাওয়া দেখুন” চাপলে আবার এখনকার অবস্থায় ফিরবে।",
           "নিচে নামলে জেলার জলবায়ু: এই সপ্তাহ স্বাভাবিকের তুলনায় কেমন, মাসে মাসে বছরটা কেমন (১৯৯১–২০২০ সালের গড়), আর ১৯৮১ থেকে প্রতি বছরের একটা করে রঙের দাগ।",
@@ -596,14 +634,26 @@ export const DOC_GUIDES: DocGuide[] = [
         ],
       },
       {
+        title: "অ্যান্ড্রয়েড উইজেট",
+        steps: [
+          "[Futels Climate পাতা](/futels-climate) বা [স্টোর](/store) থেকে অ্যান্ড্রয়েডের Futels Climate নামিয়ে খুলুন।",
+          "অ্যাপ ব্যবহারের সময় লোকেশনের অনুমতি দিন, আপনার ইউনিয়ন নিজেই খুঁজে নেবে। চাইলে তালিকা থেকেও জায়গা বেছে নিতে পারেন।",
+          "“উইজেট বসান” চাপুন, অথবা হোম স্ক্রিনের খালি জায়গা চেপে ধরে Widgets-এ খুঁজে নিন।",
+          "অন্য কোথাও গেলে উইজেট যেন নিজেই জায়গা চিনে নেয়, সে জন্য অ্যাপে “অনুমতি দিন” চেপে Allow all the time বেছে নিন। তা না দিলে অ্যাপ খুললে বা উইজেটের গোল তীরে চাপ দিলে জায়গা আবার খুঁজে নেয়।",
+        ],
+        after: [
+          "ফোন ব্যবহারের সময় উইজেট প্রতি মিনিটে ঘড়ির সাথে বদলায়, আর কয়েক মিনিট পর পর নতুন হিসাব আনে। এক জায়গায় আটকে থাকলে সম্ভবত ফোনই ব্যাটারি বাঁচাতে উইজেট থামিয়ে রাখছে: ফোনের সেটিংসে Futels Climate-এর Battery-তে গিয়ে Unrestricted বেছে নিন।",
+        ],
+      },
+      {
         title: "তথ্য কোথা থেকে আসে",
         list: [
-          "পূর্বাভাস: নরওয়ের জাতীয় আবহাওয়া সেবা MET Norway, প্রতিটি জেলা শহরের জন্য।",
+          "পূর্বাভাস: নরওয়ের জাতীয় আবহাওয়া সেবা MET Norway, প্রতিটি ইউনিয়ন, পৌরসভা, শহরের এলাকা আর জেলা শহরের জন্য।",
           "বাতাসের মান: Copernicus Atmosphere Monitoring Service (CAMS)-এর পূর্বাভাস, যুক্তরাষ্ট্রের EPA-র মাত্রায় দেখানো।",
           "জলবায়ু: University of East Anglia আর Met Office-এর CRU TS 4.09, আবহাওয়া কেন্দ্রের রেকর্ড থেকে বানানো।",
         ],
         after: [
-          "প্রতিটি জেলায় জেলা শহরের আবহাওয়া দেখায়। শহর থেকে দূরের গ্রাম, পাহাড় আর উপকূলে আলাদা হতে পারে। ব্যস্ত রাস্তা, ইটভাটা বা নির্মাণের জায়গার পাশে বাতাস পূর্বাভাসের চেয়ে অনেক খারাপ হতে পারে।",
+          "ম্যাপ, তালিকা, বাতাসের মান, সতর্কতা আর জলবায়ু প্রতিটি জেলা শহরের। শহর থেকে দূরের গ্রাম, পাহাড় আর উপকূলে আলাদা হতে পারে। ব্যস্ত রাস্তা, ইটভাটা বা নির্মাণের জায়গার পাশে বাতাস পূর্বাভাসের চেয়ে অনেক খারাপ হতে পারে।",
         ],
       },
     ],

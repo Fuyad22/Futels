@@ -29,13 +29,19 @@
 .futels-marketing .clim-sky canvas { position: absolute; top: 0; left: 0; width: 100%; height: min(520px, 100%); pointer-events: none; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
 .futels-marketing .clim-top { padding: 0 16px 28px; }
 .futels-marketing .clim-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.futels-marketing .clim-place { position: relative; display: inline-flex; align-items: center; gap: 8px; min-width: 0; margin-left: -14px; padding: 4px 10px 4px 14px; border-radius: 16px; transition: background-color 0.2s ease; }
+.futels-marketing .clim-place-name { min-width: 0; margin: 0; font-size: clamp(28px, 3.4vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; color: #fff; }
+.futels-marketing .clim-place { max-width: calc(100% + 14px); margin-left: -14px; padding: 4px 10px 4px 14px; border: 0; border-radius: 16px; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: background-color 0.2s ease; }
 .futels-marketing .clim-place:hover { background: rgba(255, 255, 255, 0.14); }
-.futels-marketing .clim-place:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
-.futels-marketing .clim-place-name { margin: 0; font-size: clamp(28px, 3.4vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; color: #fff; }
-.futels-marketing .clim-place-arrow { flex: none; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.futels-marketing .clim-place select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: inherit; font-size: 16px; color: #121212; }
+.futels-marketing :is(.clim-place, .clim-pick):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.futels-marketing .clim-place-arrow { display: inline-block; width: 24px; height: 24px; vertical-align: -0.12em; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.futels-marketing .clim-place-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 40px; }
 .futels-marketing .clim-place-div { margin: 0; font-size: 15px; color: #fff; }
+.futels-marketing .clim-here { display: inline-block; width: 15px; height: 15px; margin-right: 7px; vertical-align: -0.13em; fill: #fff; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.futels-marketing .clim-place-height { display: block; }
+.futels-marketing .clim-finding { flex: 0 1 auto; max-width: 46ch; margin: 0; font-size: 15px; line-height: 1.45; color: #fff; animation: clim-pulse 1s ease-in-out infinite alternate; }
+.futels-marketing .clim-pick { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 16px 6px 12px; border: 0; border-radius: 999px; background: #fff; color: #121212; font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; transition: transform 0.25s var(--ease-out); }
+.futels-marketing .clim-pick:hover { transform: translateY(-1px); }
+.futels-marketing .clim-pick svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .futels-marketing .clim-motion { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(8, 20, 40, 0.28); cursor: pointer; transition: background-color 0.2s ease; }
 .futels-marketing .clim-motion:hover { background: rgba(8, 20, 40, 0.45); }
 .futels-marketing .clim-motion:focus-visible, .futels-marketing .clim-back:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -220,6 +226,7 @@
   .futels-marketing .clim-stage { padding: 18px 10px 12px; border-radius: 28px; }
   .futels-marketing .clim-top { padding: 0 10px 20px; }
   .futels-marketing .clim-top-main { min-height: 250px; margin-top: 22px; }
+  .futels-marketing :is(.clim-place-div, .clim-finding) { max-width: calc(100% - 78px); } /* the sun or moon is beside it (sky-engine.ts) */
   .futels-marketing .clim-now { flex-basis: 100%; }
   .futels-marketing .clim-now-line { gap: 14px; }
   .futels-marketing .clim-advice { font-size: 16px; }
@@ -320,3 +327,6 @@
 
 /* Under the hero's Android button. */
 .futels-marketing .clim-app-note { flex-basis: 100%; max-width: 520px; margin: 2px 0 0; color: var(--clim-muted, #6b6a70); font-size: 14px; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .clim-finding { animation: none; }
+}

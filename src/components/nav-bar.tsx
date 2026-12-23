@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { ProductName, Wordmark } from "@/components/logo";
-import { href, switchHref, type Lang } from "@/lib/i18n-paths";
+import { href, isAppPage, switchHref, type Lang } from "@/lib/i18n-paths";
 import type { ProductStatus } from "@/lib/products";
 import { storeSiteLink } from "@/lib/store-host";
 
@@ -27,6 +27,11 @@ export type NavLabels = {
   openMenu: string;
   closeMenu: string;
 };
+
+/** A product's page: next/link where that works, a full page load where it doesn't. */
+function ProductLink({ product, ...rest }: { product: NavProduct; className?: string; onClick: () => void; children: ReactNode }) {
+  return isAppPage(product.href) ? <Link href={product.href} {...rest} /> : <a href={product.href} {...rest} />;
+}
 
 // Signed in or not, read from Clerk's __client_uat cookie (a sign-in timestamp, "0" when
 // signed out) instead of loading Clerk on every public page. A stale cookie only means the
@@ -202,7 +207,7 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
             <p className="panel-label">{labels.products}</p>
             <div className="panel-grid">
               {products.map((product) => (
-                <Link key={product.key} className="panel-item" href={product.href} onClick={close}>
+                <ProductLink key={product.key} className="panel-item" product={product} onClick={close}>
                   <span>
                     <span className="panel-item-title">
                       <span className="sr-only">{product.name}</span>
@@ -210,7 +215,7 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
                     </span>
                     <span className="panel-item-desc">{product.summary}</span>
                   </span>
-                </Link>
+                </ProductLink>
               ))}
             </div>
           </div>
@@ -227,10 +232,10 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
           </li>
           {products.map((product) => (
             <li key={product.key}>
-              <Link href={product.href} onClick={close}>
+              <ProductLink product={product} onClick={close}>
                 <span className="sr-only">{product.name}</span>
                 <span aria-hidden="true"><ProductName size={18}>{product.brand}</ProductName></span> <span className={`panel-tag tag-${product.status}`}>{product.statusLabel}</span>
-              </Link>
+              </ProductLink>
             </li>
           ))}
           {links.map((link) => (

@@ -1,0 +1,52 @@
+/* "Choose your place" (components/climate-place-picker.tsx, which imports this): a panel in the middle of the screen,
+   a sheet from below on phones. */
+html.clim-picking { overflow: hidden; }
+.futels-marketing .clim-picker { --clim-muted: #6b6a70; --clim-line: rgba(0, 0, 0, 0.07); width: min(620px, calc(100vw - 32px)); max-width: none; height: min(760px, calc(100dvh - 64px)); max-height: none; margin: auto; padding: 0; border: 0; border-radius: 32px; overflow: hidden; background: #fff; color: #121212; box-shadow: 0 40px 90px -30px rgba(8, 20, 40, 0.55); }
+.futels-marketing .clim-picker[open] { animation: clim-picker-rise 0.3s var(--ease-out); }
+.futels-marketing .clim-picker::backdrop { background: rgba(8, 20, 40, 0.42); }
+.futels-marketing .clim-picker-box { display: flex; flex-direction: column; height: 100%; }
+.futels-marketing .clim-picker-top { flex: none; padding: 22px 26px 12px; border-bottom: 1px solid var(--clim-line); }
+.futels-marketing .clim-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.futels-marketing .clim-picker-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+.futels-marketing .clim-picker-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; border-radius: 50%; background: var(--soft); cursor: pointer; }
+.futels-marketing .clim-picker-close:hover { background: var(--soft-2); }
+.futels-marketing :is(.clim-picker-close, .clim-locate, .clim-picker-back) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.futels-marketing .clim-picker-search { width: 100%; height: 50px; padding: 0 18px; border: 1px solid rgba(0, 0, 0, 0.14); border-radius: 16px; background: #fff; color: inherit; font: inherit; font-size: 16.5px; }
+.futels-marketing .clim-picker-search:focus { outline: 2px solid #2b6cb0; outline-offset: 1px; border-color: transparent; }
+.futels-marketing .clim-locate { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin: 10px 0 0 -10px; padding: 0 14px 0 10px; border: 0; border-radius: 14px; background: transparent; color: #1f5c9e; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.futels-marketing .clim-locate:hover { background: #eef4fb; }
+.futels-marketing .clim-locate:disabled { cursor: progress; }
+.futels-marketing .clim-locate:disabled svg { animation: clim-picker-pulse 0.8s ease-in-out infinite alternate; }
+.futels-marketing .clim-locate svg .is-dot { fill: currentColor; }
+.futels-marketing .clim-picker-note { margin: 2px 0 0; color: var(--clim-muted); font-size: 13px; line-height: 1.5; }
+.futels-marketing .clim-picker-note.is-problem { color: #8a4b12; font-size: 14px; }
+.futels-marketing .clim-picker-list { flex: 1; min-height: 0; padding: 8px 18px 28px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.futels-marketing .clim-picker-list ul { margin: 0; padding: 0; list-style: none; }
+.futels-marketing .clim-picker-list h4 { position: sticky; top: -8px; z-index: 1; margin: 0; padding: 14px 10px 8px; background: #fff; color: var(--clim-muted); font-family: inherit; font-size: 14px; font-weight: 500; }
+.futels-marketing .clim-picker-title { margin: 6px 10px 4px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.futels-marketing .clim-picker-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0 0 0 2px; padding: 0 12px 0 4px; border: 0; border-radius: 12px; background: transparent; color: #1f5c9e; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.futels-marketing .clim-picker-back:hover { background: #eef4fb; }
+.futels-marketing .clim-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px; }
+.futels-marketing .clim-picker-list li button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; width: 100%; min-height: 46px; padding: 10px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 16px; line-height: 1.4; text-align: left; cursor: pointer; }
+.futels-marketing .clim-picker-list li button:hover { background: #f1f5fa; }
+.futels-marketing .clim-picker-list li small { color: var(--clim-muted); font-size: 13.5px; }
+.futels-marketing .clim-picker-results li + li { border-top: 1px solid var(--clim-line); }
+.futels-marketing .clim-picker-results li button { position: relative; flex-direction: column; justify-content: center; gap: 1px; min-height: 60px; padding-right: 40px; }
+.futels-marketing .clim-picker-results svg { position: absolute; top: calc(50% - 10px); right: 12px; width: 20px; height: 20px; fill: none; stroke: #a3a1a7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.futels-marketing .clim-picker-empty { margin: 14px 10px; color: var(--clim-muted); font-size: 15px; line-height: 1.55; }
+.futels-marketing .clim-picker-wait { display: grid; gap: 8px; margin: 14px 10px; }
+.futels-marketing .clim-picker-wait span { height: 44px; border-radius: 12px; background: var(--soft); animation: clim-picker-pulse 1.1s ease-in-out infinite alternate; }
+.futels-marketing .clim-picker .clim-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@keyframes clim-picker-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes clim-picker-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes clim-picker-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 640px) {
+  .futels-marketing .clim-picker { width: 100%; height: calc(100dvh - 36px); margin: 36px 0 0; border-radius: 28px 28px 0 0; }
+  .futels-marketing .clim-picker[open] { animation: clim-picker-sheet 0.3s var(--ease-out); }
+  .futels-marketing .clim-picker-top { padding: 16px 18px 10px; }
+  .futels-marketing .clim-picker-list { padding: 8px 10px max(28px, env(safe-area-inset-bottom)); }
+  .futels-marketing .clim-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .clim-picker[open], .futels-marketing .clim-picker-wait span, .futels-marketing .clim-locate:disabled svg { animation: none; }
+}

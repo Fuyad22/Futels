@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { hashKey, keyFromHeaders, looksLikeKey, newApiKey, shownPart } from "@/lib/api/keys";
 import { API_PLANS, resetsAt, usageDay } from "@/lib/api/plans";
 import { embedHtml, readEmbedOptions } from "@/lib/climate/embed";
+import { findPlace } from "@/lib/climate/unions";
 
 describe("API keys", () => {
   it("are long, random and recognisable", () => {
@@ -45,9 +46,13 @@ describe("daily counts", () => {
 
 describe("weather box", () => {
   it("checks its options strictly", () => {
-    expect(readEmbedOptions(new URLSearchParams(""))).toEqual({ district: "dhaka", lang: "bn", theme: "light", days: 4 });
-    expect(readEmbedOptions(new URLSearchParams("district=sylhet&lang=en&theme=dark&days=0"))).toEqual({ district: "sylhet", lang: "en", theme: "dark", days: 0 });
+    expect(readEmbedOptions(new URLSearchParams(""))).toMatchObject({ place: { id: "dhaka", kind: "district" }, lang: "bn", theme: "light", days: 4 });
+    expect(readEmbedOptions(new URLSearchParams("district=sylhet&lang=en&theme=dark&days=0"))).toMatchObject({ place: { id: "sylhet" }, lang: "en", theme: "dark", days: 0 });
+    expect(readEmbedOptions(new URLSearchParams("place=u2433"))).toMatchObject({ place: { id: "u2433", kind: "union", district: "barguna" }, days: 4 });
     expect(typeof readEmbedOptions(new URLSearchParams("district=atlantis"))).toBe("string");
+    expect(typeof readEmbedOptions(new URLSearchParams("district=u2433"))).toBe("string");
+    expect(typeof readEmbedOptions(new URLSearchParams("place=u999999"))).toBe("string");
+    expect(typeof readEmbedOptions(new URLSearchParams("place=u2433&district=sylhet"))).toBe("string");
     expect(typeof readEmbedOptions(new URLSearchParams("days=9"))).toBe("string");
     expect(typeof readEmbedOptions(new URLSearchParams("x=1"))).toBe("string");
   });
@@ -55,25 +60,23 @@ describe("weather box", () => {
     const now = Date.UTC(2026, 11, 18, 6);
     const html = embedHtml(
       {
-        key: "sylhet",
         now: { temp: 14.4, feels: 13, humidity: 70, wind: 5, symbol: "clearsky_day" },
         days: [
           { date: "2026-12-18", max: 24, min: 12, rain: 0, wind: 6, symbol: "clearsky_day" },
           { date: "2026-12-19", max: 23, min: 11, rain: 3, wind: 8, symbol: "rain" },
         ],
       },
-      { district: "sylhet", lang: "bn", theme: "light", days: 4 },
+      { place: findPlace("sylhet")!, lang: "bn", theme: "light", days: 4 },
       now,
     );
     expect(html).toContain("সিলেট");
     expect(html).toContain('১৪<span class="d">°</span>');
     expect(html).toContain("MET Norway");
-    expect(html).not.toContain("<script");
   });
   it("shows tonight's low, not a dash, once today's high has passed", () => {
     const box = (max: number | null, lang: "en" | "bn") => embedHtml(
-      { key: "sylhet", now: { temp: 21, feels: 21, humidity: 70, wind: 5, symbol: "clearsky_day" }, days: [{ date: "2026-12-18", max, min: 14, rain: 0, wind: 6, symbol: "clearsky_day" }] },
-      { district: "sylhet", lang, theme: "light", days: 4 },
+      { now: { temp: 21, feels: 21, humidity: 70, wind: 5, symbol: "clearsky_day" }, days: [{ date: "2026-12-18", max, min: 14, rain: 0, wind: 6, symbol: "clearsky_day" }] },
+      { place: findPlace("sylhet")!, lang, theme: "light", days: 4 },
       Date.UTC(2026, 11, 18, 12),
     ).replace(/<[^>]+>/g, "");
     expect(box(null, "en")).toContain("Tonight 14°");
@@ -82,6 +85,6 @@ describe("weather box", () => {
     expect(box(24, "en")).toContain("Today 24° / 14°");
   });
   it("says so when there is no forecast", () => {
-    expect(embedHtml(null, { district: "dhaka", lang: "en", theme: "dark", days: 2 })).toContain("couldn't be loaded");
+    expect(embedHtml(null, { place: findPlace("dhaka")!, lang: "en", theme: "dark", days: 2 })).toContain("couldn't be loaded");
   });
 });

@@ -59,12 +59,12 @@ export function FutelsAgriculturePage({ lang }: { lang: Lang }) {
       ];
   const steps = bn
     ? [
-        ["এলাকা বেছে নিন", "ফোনের অবস্থান দিন, অথবা তালিকা থেকে জেলা বেছে নিন।"],
+        ["এলাকা বেছে নিন", "ফোনের লোকেশনের অনুমতি দিন, অথবা তালিকা থেকে ইউনিয়ন বেছে নিন।"],
         ["আবহাওয়া আর পরামর্শ দেখুন", "বৃষ্টি, ঝড় বা গরমের আগেই খেতের কাজ ঠিক করে নিন।"],
         ["দরকার হলে পাতার ছবি দিন", "পাতায় দাগ দেখলে ছবি তুলে সম্ভাব্য রোগগুলো আর করণীয় দেখুন।"],
       ]
     : [
-        ["Choose your area", "Share your phone’s location, or pick your district from the list."],
+        ["Choose your area", "Allow your phone’s location, or pick your union from the list."],
         ["See the weather and advice", "Plan work in the field before rain, storms or heat."],
         ["Send a leaf photo if you need to", "If you see spots on a leaf, take a photo and see the likely disease and what to do."],
       ];

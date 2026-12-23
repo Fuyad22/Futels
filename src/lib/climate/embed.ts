@@ -1,28 +1,37 @@
 import { DISTRICTS } from "./districts";
 import { CLIMATE_COPY } from "./copy";
+import { EMBED_SCRIPT } from "./embed-policy";
+import { nowAt } from "./now";
+import { placeWhere } from "./place-names";
 import { conditionOf, type Condition } from "./sky";
-import type { DistrictClimate } from "./types";
+import type { ClimatePlace, DistrictClimate } from "./types";
+import { findPlace } from "./unions";
 
 // The Futels Climate weather box that any website can put on its pages (app/embed/climate):
-//   <iframe src="https://www.futels.com/embed/climate?district=sylhet&lang=bn" …></iframe>
-// One small HTML page with its own CSS and no scripts, built on the server from the same forecast as the dashboard.
+//   <iframe src="https://www.futels.com/embed/climate?place=u2433&lang=bn" …></iframe>
+// for a union, paurashava or city area (`place`, its id), or a district's town (`district`, its key). People make their
+// code on the Developers page (components/embed-builder.tsx). One small HTML page with its own CSS, built on the server
+// from the same forecasts as the dashboard, and one small script that keeps it fresh (embed-policy.ts).
 // The code people paste gives it 232px of height (150px with days=0), so the box must stay under that.
 // Bangla is set in Tiro Bangla; its "°" is a full circle that reads like "০", so every ° is drawn in the system font.
 
-export type EmbedOptions = { district: string; lang: "en" | "bn"; theme: "light" | "dark"; days: number };
+export type EmbedOptions = { place: ClimatePlace; lang: "en" | "bn"; theme: "light" | "dark"; days: number };
 
 export function readEmbedOptions(params: URLSearchParams): EmbedOptions | string {
-  const allowed = new Set(["district", "lang", "theme", "days"]);
-  for (const name of params.keys()) if (!allowed.has(name)) return `Unknown option '${name}'. Options: district, lang, theme, days.`;
-  const district = (params.get("district") ?? "dhaka").toLowerCase();
-  if (!DISTRICTS.some((d) => d.key === district)) return `No district '${district}'. Use a key like dhaka, sylhet or chattogram.`;
+  const allowed = new Set(["place", "district", "lang", "theme", "days"]);
+  for (const name of params.keys()) if (!allowed.has(name)) return `Unknown option '${name}'. Options: place, district, lang, theme, days.`;
+  const id = params.get("place"), key = (params.get("district") ?? "dhaka").toLowerCase();
+  if (id !== null && params.has("district")) return "Give place or district, not both.";
+  if (id === null && !DISTRICTS.some((d) => d.key === key)) return `No district '${key}'. Use a key like dhaka, sylhet or chattogram.`;
+  const place = findPlace(id === null ? key : id.toLowerCase());
+  if (!place) return `No place '${id}'. Find your union's id at https://www.futels.com/developers#weather-box`;
   const lang = params.get("lang") ?? "bn";
   if (lang !== "en" && lang !== "bn") return "lang must be en or bn.";
   const theme = params.get("theme") ?? "light";
   if (theme !== "light" && theme !== "dark") return "theme must be light or dark.";
   const days = Number(params.get("days") ?? "4");
   if (!Number.isInteger(days) || days < 0 || days > 6) return "days must be a whole number from 0 to 6.";
-  return { district, lang, theme, days };
+  return { place, lang, theme, days };
 }
 
 const BN = "০১২৩৪৫৬৭৮৯";
@@ -48,18 +57,29 @@ const ICONS: Record<Condition, string> = {
   heavyrain: '<path d="M7 13.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.3A3.4 3.4 0 0 0 7 13.5Z"/><path d="M7.5 16l-1.4 4.5M11.5 16l-1.4 4.5M15.5 16l-1.4 4.5M19 16l-1 3"/>',
   thunder: '<path d="M7 13.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.3A3.4 3.4 0 0 0 7 13.5Z"/><path d="M12.5 14.5l-2.5 4h3l-2 4"/>',
 };
-const icon = (c: Condition, cls: string) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[c]}</svg>`;
+// At night the sun is a moon.
+const MOON = "M15.5 4.5a7.5 7.5 0 1 0 4 12.6A6.2 6.2 0 0 1 15.5 4.5Z";
+const NIGHT: Partial<Record<Condition, string>> = {
+  clear: `<path d="${MOON}"/>`,
+  partly: `<path transform="translate(.6 .1) scale(.5)" vector-effect="non-scaling-stroke" d="${MOON}"/><path d="M9 19.5h8.5a3.5 3.5 0 0 0 .3-7 4.8 4.8 0 0 0-9.2 1.1A3 3 0 0 0 9 19.5Z"/>`,
+};
+const icon = (symbol: string, cls: string) => {
+  const c = conditionOf(symbol);
+  return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${(symbol.endsWith("_night") && NIGHT[c]) || ICONS[c]}</svg>`;
+};
 
-export function embedHtml(data: DistrictClimate | null, o: EmbedOptions, now = Date.now()): string {
+/** The box as a page, as it is at the moment `now`. Without data, or once the forecast has run out, it says so. */
+export function embedHtml(data: Pick<DistrictClimate, "now" | "hours" | "days"> | null, o: EmbedOptions, now = Date.now()): string {
   const bn = o.lang === "bn";
   const copy = CLIMATE_COPY[o.lang];
-  const district = DISTRICTS.find((d) => d.key === o.district)!;
-  const place = bn ? district.bn : district.en;
+  const place = o.place[o.lang];
+  const where = placeWhere(o.place, o.lang);
+  const weather = data && nowAt(data, now);
   const link = `https://www.futels.com${bn ? "" : "/en"}/futels-climate`;
   const dark = o.theme === "dark";
 
   let body: string;
-  if (!data) {
+  if (!data || !weather) {
     body = `<p class="none">${bn ? "পূর্বাভাস এই মুহূর্তে আনা গেলো না।" : "The forecast couldn't be loaded just now."}</p>`;
   } else {
     const today = new Date(now + 6 * 3600_000).toISOString().slice(0, 10);
@@ -69,16 +89,16 @@ export function embedHtml(data: DistrictClimate | null, o: EmbedOptions, now = D
     const range = first && (first.max === null
       ? `<span>${bn ? "আজ রাতে" : "Tonight"}</span> <b>${deg(first.min, bn)}</b>`
       : `<span>${bn ? "আজ" : "Today"}</span> <b>${deg(first.max, bn)}</b> / ${deg(first.min, bn)}`);
-    const nowCondition = conditionOf(data.now.symbol);
+    const nowCondition = conditionOf(weather.symbol);
     const strip = days.slice(1, 1 + o.days).map((d) => {
       const wd = WEEKDAYS[o.lang][new Date(`${d.date}T00:00:00Z`).getUTCDay()];
-      return `<li><span class="wd">${wd}</span>${icon(conditionOf(d.symbol), "si")}<span class="hl"><b>${deg(d.max, bn)}</b> ${deg(d.min, bn)}</span></li>`;
+      return `<li><span class="wd">${wd}</span>${icon(d.symbol, "si")}<span class="hl"><b>${deg(d.max, bn)}</b> ${deg(d.min, bn)}</span></li>`;
     });
     body = `
 <div class="now">
-  ${icon(nowCondition, "ni")}
+  ${icon(weather.symbol, "ni")}
   <div>
-    <p class="t">${deg(data.now.temp, bn)}</p>
+    <p class="t">${deg(weather.temp, bn)}</p>
     <p class="c">${esc(copy.conditions[nowCondition])}</p>
   </div>
   ${first ? `<p class="today">${range}${first.rain >= 1 ? `<br><span>${bn ? "বৃষ্টি" : "Rain"} ${digits(Math.round(first.rain), bn)} ${bn ? "মিমি" : "mm"}</span>` : ""}</p>` : ""}
@@ -97,8 +117,9 @@ body{font:15px/1.35 ${bn ? '"Tiro Bangla",' : ""}system-ui,-apple-system,"Segoe 
 .d{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .card{border-radius:20px;padding:14px 18px 12px;background:${dark ? "#1c1d22" : "#fff"};border:1px solid ${dark ? "#2c2d33" : "rgba(0,0,0,.08)"};min-height:100vh}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.place{font-weight:600;font-size:16px}
-.brand{font-size:12px;color:${dark ? "#a6a6ad" : "#6b6a70"};text-decoration:none}
+.place{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:16px}
+.place small{margin-left:5px;font-weight:400;font-size:12.5px;color:${dark ? "#a6a6ad" : "#6b6a70"}}
+.brand{flex:none;font-size:12px;color:${dark ? "#a6a6ad" : "#6b6a70"};text-decoration:none}
 .brand:hover{text-decoration:underline}
 .now{display:flex;align-items:center;gap:12px;margin-top:8px}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -118,8 +139,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .src a{color:inherit}
 </style></head>
 <body><div class="card">
-<div class="top"><p class="place">${esc(place)}</p><a class="brand" href="${link}" target="_blank" rel="noopener">Futels Climate ↗</a></div>
+<div class="top"><p class="place">${esc(place)}${where ? ` <small>${esc(where)}</small>` : ""}</p><a class="brand" href="${link}" target="_blank" rel="noopener">Futels Climate ↗</a></div>
 ${body}
 <p class="src">${bn ? "তথ্য" : "Data"}: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0)</p>
-</div></body></html>`;
+</div><script>${EMBED_SCRIPT}</script></body></html>`;
 }

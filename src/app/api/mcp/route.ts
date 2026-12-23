@@ -27,7 +27,7 @@ const fail = (id: Rpc["id"], code: number, message: string) => ({ jsonrpc: "2.0"
 const toolText = (value: unknown, isError = false) => ({ content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value, null, 2) }], ...(isError ? { isError: true } : {}) });
 
 const INSTRUCTIONS =
-  "Futels tools for Bangladesh: weather, warnings and air quality for all 64 districts, a scam check for SMS and links (Futels Shield), a website security check (Futels Security), book and research search (Futels Library) and today's Dhaka food prices (Futels Agriculture). Answer in the user's language; the tools can give reasons in Bangla (lang: 'bn').";
+  "Futels tools for Bangladesh: weather and warnings for every union, air quality for all 64 districts, a scam check for SMS and links (Futels Shield), a website security check (Futels Security), book and research search (Futels Library) and today's Dhaka food prices (Futels Agriculture). Answer in the user's language; the tools can give reasons in Bangla (lang: 'bn').";
 
 async function handle(message: Rpc, headers: Headers): Promise<object | null> {
   const { id, method, params } = message;

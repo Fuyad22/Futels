@@ -6,8 +6,8 @@
       "fosholbondhu.apk"
     ],
     "notes": {
-      "en": "A new “How to use” guide tile in the Help section, and ফসলবন্ধু on Instagram (@futelsagriculture).",
-      "bn": "সাহায্য অংশে নতুন “ব্যবহারের গাইড”, যেখানে অ্যাপের প্রতিটা অংশ কীভাবে চালাবেন লেখা আছে। আর ইনস্টাগ্রামে ফসলবন্ধু (@futelsagriculture)।"
+      "en": "The app now asks for your location once and shows your own union’s weather by itself, with place names in Bangla. While it is open the weather updates by itself, and when you go somewhere else it changes to that place. You can also find any union by its name.",
+      "bn": "অ্যাপ এখন একবার লোকেশনের অনুমতি চায়, তারপর নিজে থেকেই আপনার ইউনিয়নের আবহাওয়া দেখায়, জায়গার নাম বাংলায়। খোলা থাকলে আবহাওয়া নিজে থেকেই নতুন হয়, আর আপনি অন্য জায়গায় গেলে সেখানকারটা দেখায়। চাইলে নাম লিখে যেকোনো ইউনিয়ন খুঁজে নিতে পারেন।"
     }
   },
   "com.futels.education": {
@@ -28,8 +28,8 @@
       "futels-climate.apk"
     ],
     "notes": {
-      "en": "The widget now stays up to date: it refreshes every minute while you use your phone, and every 15 minutes in the background.",
-      "bn": "উইজেট এখন সবসময় হালনাগাদ থাকে: ফোন ব্যবহারের সময় প্রতি মিনিটে, আর বাকি সময় প্রতি ১৫ মিনিটে নতুন তথ্য আনে।"
+      "en": "The weather of your own union. Allow your location and the app finds it by itself, or choose from every union, paurashava and city area. The widget and the app update by themselves, and the time beside the numbers moves every minute. If the widget should follow you while the app is closed, allow location “all the time” in the app.",
+      "bn": "এবার আপনার নিজের ইউনিয়নের আবহাওয়া। লোকেশনের অনুমতি দিলে অ্যাপ নিজেই খুঁজে নেয়, অথবা ইউনিয়ন, পৌরসভা আর শহরের এলাকার তালিকা থেকে বেছে নিন। উইজেট আর অ্যাপ নিজে থেকেই নতুন হয়, পাশের সময়ও প্রতি মিনিটে বদলায়। অ্যাপ বন্ধ থাকলেও উইজেট যেন আপনার সাথে জায়গা বদলায়, সেজন্য অ্যাপে “সব সময়” লোকেশনের অনুমতি দিন।"
     }
   }
 }

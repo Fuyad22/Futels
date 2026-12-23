@@ -7,7 +7,7 @@ import { consentAction } from "@/lib/api/oauth-actions";
 
 type Key = { id: string; shown: string; name: string; plan: string; daily: number; until: string | null };
 
-const CAN = ["Weather, warnings and air quality for the 64 districts", "Check messages and links for scams", "Check a website's security", "Search books and research, and today's market prices"];
+const CAN = ["Weather and warnings for every union, and air quality by district", "Check messages and links for scams", "Check a website's security", "Search books and research, and today's market prices"];
 
 export function ConsentForm({ appName, backHost, account, request, keys }: { appName: string; backHost: string; account: string; request: Record<string, string>; keys: Key[] }) {
   const [picked, setPicked] = useState(keys[0]?.id ?? "");

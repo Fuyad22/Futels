@@ -1,7 +1,7 @@
 // Builds the Futels plugins into public/plugins (served at www.futels.com/plugins/…):
-//   futels-shield-chrome.zip   the Chrome extension (plugins/chrome + the Shield checker + icons + font)
+//   futels-shield-chrome.zip   the Chrome extension (plugins/chrome + the Shield checker + the climate code + icons + font)
 //   futels-wordpress.zip       the WordPress plugin (plugins/wordpress/futels)
-// Run after changing either plugin or src/lib/shield-engine.ts:  node scripts/build-plugins.mjs
+// Run after changing either plugin, src/lib/shield-engine.ts or src/lib/climate:  node scripts/build-plugins.mjs
 // The extension's checker is src/lib/shield-engine.ts with its types removed, so the extension, the API and the AI
 // connector always use the same rules.
 
@@ -10,7 +10,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { stripTypeScriptTypes } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import sharp from "sharp";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -41,7 +41,13 @@ const chrome = join(stage, "futels-shield-chrome");
 cpSync(join(root, "plugins", "chrome"), chrome, { recursive: true });
 writeFileSync(join(chrome, "engine.js"), `// Built from src/lib/shield-engine.ts by scripts/build-plugins.mjs. Don't edit here.\n${js("src/lib/shield-engine.ts")}`);
 
-const { DISTRICTS } = await load("src/lib/climate/districts.ts");
+// The website's own code for the weather "right now", the list of unions and finding the person's place.
+mkdirSync(join(chrome, "climate"));
+for (const file of ["climate/districts", "climate/locate", "climate/now", "climate/place-list", "climate/place-names", "climate/place-search", "live"]) {
+  const name = file.split("/").pop();
+  writeFileSync(join(chrome, "climate", `${name}.js`), `// Built from src/lib/${file}.ts by scripts/build-plugins.mjs. Don't edit here.\n${js(`src/lib/${file}.ts`).replace(/ from "\.\/([a-z-]+)"/g, ' from "./$1.js"')}`);
+}
+
 const { CLIMATE_COPY } = await load("src/lib/climate/copy.ts");
 // Taken as a function, not cut out of the source text: a text search broke on Windows line endings and shipped a
 // data.js without it.
@@ -49,15 +55,18 @@ const { conditionOf } = await load("src/lib/climate/sky.ts");
 writeFileSync(
   join(chrome, "data.js"),
   `// Built from src/lib/climate by scripts/build-plugins.mjs. Don't edit here.\n` +
-    `export const DISTRICTS = ${JSON.stringify(DISTRICTS.map(({ key, en, bn }) => ({ key, en, bn })))};\n` +
     `export const CONDITIONS = ${JSON.stringify({ en: CLIMATE_COPY.en.conditions, bn: CLIMATE_COPY.bn.conditions })};\n` +
+    `export const PLACE_WORDS = ${JSON.stringify({ en: CLIMATE_COPY.en.place, bn: CLIMATE_COPY.bn.place })};\n` +
     `export ${conditionOf.toString()}\n`,
 );
-// The popup imports these by name; a missing one stops the whole popup, so fail the build instead.
-for (const [file, names] of [["engine.js", ["analyze", "ADVICE"]], ["data.js", ["DISTRICTS", "CONDITIONS", "conditionOf"]]]) {
-  const mod = await import(`data:text/javascript;base64,${readFileSync(join(chrome, file)).toString("base64")}`);
-  const missing = names.filter((name) => !(name in mod));
-  if (missing.length) throw new Error(`${file} is missing ${missing.join(", ")}`);
+// The extension's pages import from these by name; one missing name stops the whole popup, so fail the build instead.
+writeFileSync(join(stage, "package.json"), '{ "type": "module" }'); // for Node, outside the extension's folder
+for (const page of ["popup.js", "background.js"]) {
+  for (const [, names, file] of readFileSync(join(chrome, page), "utf8").matchAll(/^import \{([^}]+)\} from "\.\/([^"]+)"/gm)) {
+    const mod = await import(pathToFileURL(join(chrome, file)).href);
+    const missing = names.split(",").map((name) => name.trim()).filter((name) => name && !(name in mod));
+    if (missing.length) throw new Error(`${file} is missing ${missing.join(", ")}`);
+  }
 }
 mkdirSync(join(chrome, "icons"), { recursive: true });
 const svg = readFileSync(join(root, "public", "icons", "products", "futels-shield.svg"));

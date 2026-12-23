@@ -16,6 +16,9 @@ export const DIVISIONS: Record<DivisionKey, { bn: string; en: string }> = {
   sylhet: { bn: "সিলেট বিভাগ", en: "Sylhet Division" },
 };
 
+/** The English spellings from before 2018 that people still type, and the district each one means. */
+export const OLD_SPELLINGS: Record<string, string> = { chittagong: "chattogram", comilla: "cumilla", barisal: "barishal", jessore: "jashore", bogra: "bogura" };
+
 export const DISTRICTS: District[] = [
   { key: "dhaka", bn: "ঢাকা", en: "Dhaka", division: "dhaka", lat: 23.81, lon: 90.41 },
   { key: "gazipur", bn: "গাজীপুর", en: "Gazipur", division: "dhaka", lat: 24.00, lon: 90.42 },

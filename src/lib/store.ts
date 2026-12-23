@@ -43,7 +43,7 @@ export type StoreApp = {
 };
 
 /** The Futels Climate widget app (apk/futels-climate.apk). Keep in step with the file and scripts/app-releases.json. */
-export const CLIMATE_APK = { file: "/updates/futels-climate.apk", version: "0.1.1", size: "0.4 MB", sizeBn: "০.৪ MB" };
+export const CLIMATE_APK = { file: "/updates/futels-climate.apk", version: "0.1.2", size: "0.5 MB", sizeBn: "০.৫ MB" };
 
 export const STORE_APPS: StoreApp[] = [
   {
@@ -87,7 +87,7 @@ export const STORE_APPS: StoreApp[] = [
       { en: "A guide to common rice diseases", bn: "ধানের সাধারণ রোগের গাইড" },
       { en: "A notebook for crop prices", bn: "ফসলের দাম লিখে রাখার খাতা" },
     ],
-    facts: { en: "ফসলবন্ধু · 56 MB · Android, or in your browser", bn: "ফসলবন্ধু · 56 MB · অ্যান্ড্রয়েডে, অথবা ব্রাউজারে" },
+    facts: { en: "ফসলবন্ধু · 57 MB · Android, or in your browser", bn: "ফসলবন্ধু · 57 MB · অ্যান্ড্রয়েডে, অথবা ব্রাউজারে" },
     get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: "/downloads/fosholbondhu.apk", download: true },
     more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-agriculture/app" },
   },
@@ -120,13 +120,13 @@ export const STORE_APPS: StoreApp[] = [
     icon: "cloud",
     tone: "soft",
     tagline: {
-      en: "Your district’s weather, air quality and warnings, right on your phone’s home screen.",
-      bn: "আপনার জেলার আবহাওয়া, বাতাসের মান আর সতর্কতা, সরাসরি ফোনের হোম স্ক্রিনে।",
+      en: "Your own union’s weather, air quality and warnings, right on your phone’s home screen.",
+      bn: "আপনার নিজের ইউনিয়নের আবহাওয়া, বাতাসের মান আর সতর্কতা, সরাসরি ফোনের হোম স্ক্রিনে।",
     },
     points: [
       { en: "A home screen widget, in Bangla or English", bn: "হোম স্ক্রিনে উইজেট, বাংলা বা ইংরেজিতে" },
       { en: "Warnings for heat, cold nights, heavy rain and bad air", bn: "তীব্র গরম, ঠান্ডা রাত, ভারী বৃষ্টি আর খারাপ বাতাসের সতর্কতা" },
-      { en: "No account and no location needed", bn: "অ্যাকাউন্ট বা লোকেশন লাগে না" },
+      { en: "Finds your union by your location, if you allow it, or choose it from the list. No account.", bn: "অনুমতি দিলে লোকেশন দেখে আপনার ইউনিয়ন চিনে নেয়, চাইলে তালিকা থেকে বেছে নিন। অ্যাকাউন্ট লাগে না" },
     ],
     facts: {
       en: `Version ${CLIMATE_APK.version} · ${CLIMATE_APK.size} · Android 7 or newer`,

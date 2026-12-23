@@ -58,25 +58,50 @@ const DOCS: Record<string, EndpointDoc> = {
   ]
 }`,
   },
+  find_places: {
+    id: "places", group: "climate",
+    title: w("Find a union", "ইউনিয়ন খোঁজা"),
+    summary: w("Finds unions, paurashavas and city areas by name, in Bangla or English, best match first. Each has an id for the weather forecast's place parameter; ids never change, so look a place up once and keep its id. Many unions share a name: add the upazila or district. With only district, lists every place in it.", "নাম দিয়ে ইউনিয়ন, পৌরসভা আর শহরের এলাকা খোঁজে, বাংলা বা ইংরেজিতে, সবচেয়ে কাছের মিল আগে। প্রতিটার একটা আইডি থাকে, আবহাওয়ার পূর্বাভাসে place হিসেবে সেটা দিন। আইডি কখনো বদলায় না, তাই একবার খুঁজে রেখে দিলেই হয়। একই নামের অনেক ইউনিয়ন আছে, তাই সাথে উপজেলা বা জেলার নাম দিন। শুধু district দিলে সেই জেলার সব জায়গা আসে।"),
+    paramsBn: { q: "জায়গার নাম, যেমন 'Savar', 'নিশানবাড়িয়া', 'Nishanbaria, Barguna'। উপজেলা বা জেলার নাম দিলেও চলে।", district: "শুধু এই জেলার জায়গা (কী বা নাম)।" },
+    example: { q: "Nishanbaria, Barguna" },
+    response: `{
+  "places": [
+    {
+      "id": "u2433",
+      "kind": "union",
+      "en": "Nishanbaria",
+      "bn": "নিশানবাড়ীয়া",
+      "upazila": { "bn": "তালতলি", "en": "Taltali" },
+      "district": "barguna",
+      "lat": 21.9429,
+      "lon": 90.0632
+    }
+  ],
+  "more": false
+}`,
+  },
   get_weather: {
     id: "weather", group: "climate",
     title: w("Weather forecast", "আবহাওয়ার পূর্বাভাস"),
-    summary: w("Current weather, the coming days and any heat, cold, heavy rain, wind or air-pollution warnings for the next 3 days. Data from MET Norway, refreshed about every 30 minutes. Leave out district to get all 64. From 2 pm Bangladesh time, today's max is null: only the hours still ahead are forecast.", "এখনকার আবহাওয়া, সামনের দিনগুলো, আর আগামী ৩ দিনের গরম, ঠান্ডা, ভারী বৃষ্টি, ঝড়ো বাতাস বা বায়ুদূষণের সতর্কতা। তথ্য MET Norway-র, প্রায় ৩০ মিনিট পরপর নতুন হয়। district না দিলে ৬৪ জেলাই আসে। দুপুর ২টার পর আজকের max null থাকে, কারণ পূর্বাভাসে শুধু সামনের ঘণ্টাগুলো থাকে।"),
-    paramsBn: { district: "জেলার কী বা নাম, যেমন 'dhaka', 'Sylhet', 'চট্টগ্রাম'। না দিলে ৬৪ জেলা।" },
-    example: { district: "sylhet" },
+    summary: w("The weather right now, the coming days and any heat, cold, heavy rain, wind or air-pollution warnings for the next 3 days, for one union, paurashava or city area (place), a district's town (district), or all 64 districts (neither). Data from MET Norway, refreshed about every 30 minutes; now is worked out for the minute you ask. The forecast's own grid is about 10 km, corrected for the height of the ground, so neighbouring unions often get the same numbers; air pollution is known by district. From 2 pm Bangladesh time, today's max is null: only the hours still ahead are forecast.", "একটা ইউনিয়ন, পৌরসভা বা শহরের এলাকা (place), একটা জেলা শহর (district), বা কোনোটাই না দিলে ৬৪ জেলার এখনকার আবহাওয়া, সামনের দিনগুলো, আর আগামী ৩ দিনের গরম, ঠান্ডা, ভারী বৃষ্টি, ঝড়ো বাতাস বা বায়ুদূষণের সতর্কতা। তথ্য MET Norway-র, প্রায় ৩০ মিনিট পরপর নতুন হয়; now হিসাব হয় ঠিক যে মিনিটে চাইছেন সেই সময়ের। পূর্বাভাসের নিজের ঘর প্রায় ১০ কিলোমিটারের, জায়গার উচ্চতা ধরে তাপমাত্রা ঠিক করা, তাই পাশাপাশি ইউনিয়নে প্রায়ই একই সংখ্যা আসে; বায়ুদূষণ জানা যায় জেলা ধরে। দুপুর ২টার পর আজকের max null থাকে, কারণ পূর্বাভাসে শুধু সামনের ঘণ্টাগুলো থাকে।"),
+    paramsBn: { place: "জায়গার আইডি, যেমন 'u2433' (ওপরের “ইউনিয়ন খোঁজা” থেকে)। district-এর সাথে একসাথে নয়।", district: "জেলার কী বা নাম, যেমন 'dhaka', 'Sylhet', 'চট্টগ্রাম'। দুটোই না দিলে ৬৪ জেলা।" },
+    example: { place: "u2433" },
     response: `{
   "source": "MET Norway (api.met.no), via Futels Climate",
   "fetched_at": "2026-12-22T03:30:12.000Z",
   "model_run": "2026-12-22T00:00:00Z",
   "units": "Temperatures in °C, rain in mm, wind in km/h. Days are Bangladesh calendar days.",
-  "district": { "key": "sylhet", "en": "Sylhet", "bn": "সিলেট", "division": "sylhet", "lat": 24.9, "lon": 91.87 },
-  "now": { "temp": 14.2, "feels": 13.6, "humidity": 82, "wind": 4, "symbol": "clearsky_day", "condition": "clear" },
+  "place": {
+    "id": "u2433", "kind": "union", "en": "Nishanbaria", "bn": "নিশানবাড়ীয়া",
+    "upazila": { "bn": "তালতলি", "en": "Taltali" },
+    "district": "barguna", "lat": 21.9429, "lon": 90.0632, "height_m": 5
+  },
+  "district": { "key": "barguna", "en": "Barguna", "bn": "বরগুনা", "division": "barishal", "lat": 22.15, "lon": 90.13 },
+  "now": { "temp": 20.1, "feels": 20.1, "humidity": 71, "wind": 15, "symbol": "partlycloudy_day", "condition": "partly" },
   "days": [
-    { "date": "2026-12-22", "max": 23.4, "min": 11.2, "rain": 0, "wind": 9, "symbol": "clearsky_day", "condition": "clear" }
+    { "date": "2026-12-23", "max": 23.2, "min": 14.5, "rain": 0, "wind": 18, "symbol": "partlycloudy_day", "condition": "partly" }
   ],
-  "warnings": [
-    { "kind": "cold", "level": 1, "value": 9.8, "date": "2026-12-24" }
-  ]
+  "warnings": []
 }`,
   },
   get_air_quality: {
@@ -334,13 +359,15 @@ const HEADERS: [string, Words][] = [
 ];
 
 const EMBED_OPTIONS: [string, string, string, Words][] = [
-  ["district", "string", "dhaka", w("District key, e.g. sylhet, chattogram, coxsbazar.", "জেলার কী, যেমন sylhet, chattogram, coxsbazar।")],
+  ["place", "string", "–", w("A union's, paurashava's or city area's id, e.g. u2433. Choose yours on the Developers page.", "ইউনিয়ন, পৌরসভা বা শহরের এলাকার আইডি, যেমন u2433। ডেভেলপার পাতায় নিজেরটা বেছে নিন।")],
+  ["district", "string", "dhaka", w("District key, e.g. sylhet, chattogram, coxsbazar, for its town. Not together with place.", "জেলার কী, যেমন sylhet, chattogram, coxsbazar; জেলা শহরের আবহাওয়া দেখায়। place-এর সাথে একসাথে নয়।")],
   ["lang", "bn | en", "bn", w("Language of the box.", "বক্সের ভাষা।")],
   ["theme", "light | dark", "light", w("Colours to match your site.", "আপনার সাইটের সাথে মিলিয়ে রং।")],
   ["days", "0 – 6", "4", w("How many coming days to show.", "সামনের কতদিন দেখাবে।")],
 ];
 
 const CHANGELOG: [string, Words][] = [
+  ["2026-12-22", w("Weather for every union, paurashava and city area: the new place parameter on the forecast, a place search, and place in the weather box and the WordPress shortcode. The forecast's now is worked out for the minute you ask, and the weather box keeps itself up to date.", "প্রতিটা ইউনিয়ন, পৌরসভা আর শহরের এলাকার আবহাওয়া: পূর্বাভাসে নতুন place, জায়গা খোঁজার ঠিকানা, আর আবহাওয়ার বক্স ও WordPress শর্টকোডেও place। পূর্বাভাসের now এখন ঠিক যে মিনিটে চাইছেন সেই সময়ের, আর আবহাওয়ার বক্স নিজে থেকেই নতুন তথ্য দেখায়।")],
   ["2026-12-22", w("New documentation with request samples in cURL, JavaScript and Python.", "নতুন ডকুমেন্টেশন, cURL, JavaScript আর Python-এ রিকোয়েস্টের নমুনাসহ।")],
   ["2026-12-19", w("“Sign in with Futels” (OAuth) for the AI connector, so ChatGPT and claude.ai can connect without a pasted key.", "AI কানেক্টরের জন্য “Sign in with Futels” (OAuth), যাতে ChatGPT আর claude.ai কী পেস্ট না করেই যুক্ত হতে পারে।")],
   ["2026-12-18", w("Futels API v1: Climate, Shield, Security, Library and Agriculture endpoints, the AI connector, the weather box, and the WordPress and Chrome plugins.", "Futels API v1: Climate, Shield, Security, Library আর Agriculture-এর ঠিকানা, AI কানেক্টর, আবহাওয়ার বক্স, আর WordPress ও Chrome প্লাগইন।")],
@@ -415,8 +442,8 @@ export function DeveloperDocsPage({ lang }: { lang: Lang }) {
             <h1>{bn ? "Futels API ডকুমেন্টেশন" : "Futels API documentation"}</h1>
             <p className="doc-lede">
               {bn
-                ? "এক কী দিয়ে বাংলাদেশের ৬৪ জেলার আবহাওয়া ও বাতাসের মান, এসএমএস আর লিংকের প্রতারণা যাচাই, ওয়েবসাইট নিরাপত্তা, বই ও গবেষণা খোঁজা আর আজকের বাজারদর। সহজ REST, উত্তর JSON-এ, বাংলা ও ইংরেজিতে।"
-                : "One key for weather and air quality in Bangladesh's 64 districts, SMS and link scam checks, website security checks, book and research search, and today's food prices. Plain REST, JSON answers, in Bangla and English."}
+                ? "এক কী দিয়ে বাংলাদেশের প্রতিটা ইউনিয়নের আবহাওয়া, ৬৪ জেলার বাতাসের মান, এসএমএস আর লিংকের প্রতারণা যাচাই, ওয়েবসাইট নিরাপত্তা, বই ও গবেষণা খোঁজা আর আজকের বাজারদর। সহজ REST, উত্তর JSON-এ, বাংলা ও ইংরেজিতে।"
+                : "One key for the weather in every union of Bangladesh, air quality in its 64 districts, SMS and link scam checks, website security checks, book and research search, and today's food prices. Plain REST, JSON answers, in Bangla and English."}
             </p>
             <div className="doc-facts">
               <div><span>{bn ? "মূল ঠিকানা" : "Base URL"}</span><code>{ORIGIN}/api/v1</code></div>
@@ -610,20 +637,24 @@ export function DeveloperDocsPage({ lang }: { lang: Lang }) {
           {/* ---------- embed + plugins ---------- */}
           <section id="embed" className="doc-section">
             <h2>{bn ? "আবহাওয়ার বক্স" : "Weather box"}</h2>
-            <p>{bn ? "যেকোনো ওয়েবসাইটে ফ্রি, কোনো কী লাগে না। নিচের কোড পেস্ট করুন।" : "Free on any website, no key needed. Paste this code."}</p>
-            {one("HTML", "html", `<iframe src="${ORIGIN}/embed/climate?district=sylhet&lang=bn&days=4"\n  title="আবহাওয়া: Futels Climate" loading="lazy"\n  style="width:100%;max-width:440px;height:232px;border:0;border-radius:20px"></iframe>`)}
+            <p>
+              {bn ? "যেকোনো ওয়েবসাইটে ফ্রি, কোনো কী লাগে না। " : "Free on any website, no key needed. "}
+              <a href={`${to("/developers")}#weather-box`}>{bn ? "নিজের ইউনিয়ন বেছে নিয়ে কোড বানান" : "Choose your union and get the code"}</a>
+              {bn ? ", বা নিচের কোড বদলে নিন। বক্সটা প্রতি ১০ মিনিটে নিজে থেকেই নতুন তথ্য আনে।" : ", or change the code below. The box fetches the latest by itself every 10 minutes."}
+            </p>
+            {one("HTML", "html", `<iframe src="${ORIGIN}/embed/climate?place=u2433&lang=bn&days=4"\n  title="আবহাওয়া: Futels Climate" loading="lazy"\n  style="width:100%;max-width:440px;height:232px;border:0;border-radius:20px"></iframe>`)}
             <Table head={[bn ? "অপশন" : "Option", bn ? "মান" : "Values", bn ? "না দিলে" : "Default", bn ? "মানে" : "Meaning"]} rows={EMBED_OPTIONS.map(([o, v, d, m]) => [<code key="o">{o}</code>, <code key="v">{v}</code>, <code key="d">{d}</code>, t(m)])} />
-            <iframe className="doc-embed" src={`/embed/climate?district=sylhet&lang=${lang}&days=4`} title={bn ? "আবহাওয়ার বক্সের নমুনা" : "Weather box preview"} loading="lazy" />
+            <iframe className="doc-embed" src={`/embed/climate?place=u2433&lang=${lang}&days=4`} title={bn ? "আবহাওয়ার বক্সের নমুনা" : "Weather box preview"} loading="lazy" />
           </section>
 
           <section id="plugins" className="doc-section">
             <h2>{bn ? "WordPress ও Chrome" : "WordPress and Chrome"}</h2>
             <h3>WordPress</h3>
             <p>{bn ? "প্লাগইন নামিয়ে Plugins › Add New › Upload দিয়ে চালু করুন। প্রতারণা যাচাইয়ের জন্য Settings › Futels-এ API কী দিন (কী আপনার সার্ভারেই থাকে, পাঠকরা দেখে না)।" : "Download the plugin and install it with Plugins › Add New › Upload. For the scam check, add your API key in Settings › Futels (it stays on your server; readers never see it)."}</p>
-            {one(bn ? "শর্টকোড" : "Shortcodes", "text", `[futels_climate district="sylhet" lang="bn" days="4"]\n[futels_scam_check lang="bn"]`)}
+            {one(bn ? "শর্টকোড" : "Shortcodes", "text", `[futels_climate place="u2433" lang="bn" days="4"]\n[futels_climate district="sylhet" lang="bn" days="4"]\n[futels_scam_check lang="bn"]`)}
             <p><a className="doc-link" href="/plugins/futels-wordpress.zip" download>{bn ? "WordPress প্লাগইন নামান (.zip)" : "Download the WordPress plugin (.zip)"}</a></p>
             <h3>Chrome</h3>
-            <p>{bn ? "Futels Shield এক্সটেনশন: যেকোনো লিংকে রাইট-ক্লিক করে বা মেসেজ পেস্ট করে প্রতারণা যাচাই, আর জেলার আবহাওয়া। যাচাই কম্পিউটারেই হয়। ফ্রি, কী লাগে না।" : "The Futels Shield extension: right-click any link or paste a message to check it for scams, plus your district's weather. The check runs on your computer. Free, no key needed."}</p>
+            <p>{bn ? "Futels Shield এক্সটেনশন: যেকোনো লিংকে রাইট-ক্লিক করে বা মেসেজ পেস্ট করে প্রতারণা যাচাই, আর আপনার ইউনিয়নের আবহাওয়া। যাচাই কম্পিউটারেই হয়। ফ্রি, কী লাগে না।" : "The Futels Shield extension: right-click any link or paste a message to check it for scams, plus your own union's weather. The check runs on your computer. Free, no key needed."}</p>
             <p><a className="doc-link" href="/plugins/futels-shield-chrome.zip" download>{bn ? "Chrome এক্সটেনশন নামান (.zip)" : "Download the Chrome extension (.zip)"}</a></p>
           </section>
 

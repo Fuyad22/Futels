@@ -203,7 +203,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 name={productLine("climate").name}
                 chip={chipOf(productLine("climate"))} chipClass="chip-in-development"
                 text={t(productLine("climate").summary)}
-                links={[{ href: to(productLine("climate").cta.href), label: more, internal: true }]}
+                links={[{ href: to(productLine("climate").cta.href), label: more }]}
               />
               {shield && (
                 <ProductSmall

@@ -1,10 +1,12 @@
 import { CodeBlock } from "@/components/docs/code-block";
+import { EmbedBuilder } from "@/components/embed-builder";
 import { ProductHero } from "@/components/product-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { href, type Lang } from "@/lib/i18n";
 import { API_PLANS, COST } from "@/lib/api/plans";
 import { PATHS } from "@/lib/api/paths";
+import { CLIMATE_COPY } from "@/lib/climate/copy";
 import { highlight, type Lang as CodeLang } from "@/lib/docs-highlight";
 import { taka } from "@/lib/store";
 import "@/app/marketing.css";
@@ -22,7 +24,7 @@ type Words = { en: string; bn: string };
 const w = (en: string, bn: string): Words => ({ en, bn });
 
 const PRODUCTS: { icon: string; name: string; text: Words; tools: string[] }[] = [
-  { icon: "futels-climate", name: "Futels Climate", text: w("Weather now, 7-day forecast, heat/cold/rain/wind warnings and PM2.5 air quality for all 64 districts.", "৬৪ জেলার এখনকার আবহাওয়া, ৭ দিনের পূর্বাভাস, গরম/ঠান্ডা/বৃষ্টি/ঝড়ের সতর্কতা আর বাতাসের মান (PM2.5)।"), tools: ["get_weather", "get_air_quality", "list_districts"] },
+  { icon: "futels-climate", name: "Futels Climate", text: w("Weather now, 7-day forecast and heat/cold/rain/wind warnings for every union, plus PM2.5 air quality for all 64 districts.", "প্রতিটা ইউনিয়নের এখনকার আবহাওয়া, ৭ দিনের পূর্বাভাস আর গরম/ঠান্ডা/বৃষ্টি/ঝড়ের সতর্কতা, সাথে ৬৪ জেলার বাতাসের মান (PM2.5)।"), tools: ["get_weather", "find_places", "get_air_quality", "list_districts"] },
   { icon: "futels-shield", name: "Futels Shield", text: w("Send an SMS, chat message or link; get back safe, suspicious or dangerous, with the reasons in Bangla and English.", "এসএমএস, মেসেজ বা লিংক পাঠান; উত্তর পাবেন নিরাপদ, সন্দেহজনক নাকি বিপজ্জনক, কারণসহ বাংলা ও ইংরেজিতে।"), tools: ["check_scam"] },
   { icon: "futels-security", name: "Futels Security", text: w("Check any public website's HTTPS, certificate, security headers, cookies and email protection. Score, grade and what to fix.", "যেকোনো ওয়েবসাইটের HTTPS, সার্টিফিকেট, সিকিউরিটি হেডার, কুকি আর ইমেইল সুরক্ষা যাচাই। স্কোর, গ্রেড আর কী ঠিক করতে হবে।"), tools: ["check_website_security"] },
   { icon: "futels-library", name: "Futels Library", text: w("Search books (and which are free to read), Bangla classics, and research papers and theses.", "বই খুঁজুন (কোনগুলো ফ্রি পড়া যায় সহ), বাংলা ক্লাসিক, গবেষণাপত্র আর থিসিস।"), tools: ["search_books", "search_bangla_classics", "search_papers"] },
@@ -59,10 +61,6 @@ const JS = `const res = await fetch("${ORIGIN}/api/v1/climate/forecast?district=
 });
 const { now, days, warnings } = await res.json();
 console.log(now.temp, now.condition, warnings);`;
-
-const EMBED = `<iframe src="${ORIGIN}/embed/climate?district=sylhet&lang=bn&days=4"
-  title="আবহাওয়া: Futels Climate" loading="lazy"
-  style="width:100%;max-width:440px;height:232px;border:0;border-radius:20px"></iframe>`;
 
 function guessLang(code: string): CodeLang {
   if (code.startsWith("<")) return "html";
@@ -116,14 +114,11 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
           <section aria-labelledby="dev-plugins">
             <h2 id="dev-plugins" className="fw-section-title">{bn ? "প্লাগইন" : "Plugins"}</h2>
             <div className="dev-plugins">
-              <article className="dev-plugin dev-plugin-wide">
-                <div>
-                  <p className="dev-tag dev-tag-free">{bn ? "ফ্রি" : "Free"}</p>
-                  <h3>{bn ? "যেকোনো ওয়েবসাইটে আবহাওয়ার বক্স" : "Weather box for any website"}</h3>
-                  <p>{bn ? "নিউজ সাইট, স্কুল, দোকান: নিচের কোডটা পেস্ট করুন, যেকোনো জেলার আবহাওয়া দেখাবে। district, lang (bn/en), theme (light/dark), days (০-৬) বদলাতে পারেন।" : "News sites, schools, shops: paste this code to show any district's weather. Change district, lang (bn/en), theme (light/dark) and days (0-6)."}</p>
-                  <Code bn={bn} label="HTML">{EMBED}</Code>
-                </div>
-                <iframe className="dev-embed-preview" src={`/embed/climate?district=sylhet&lang=${lang}&days=4`} title={bn ? "আবহাওয়ার বক্সের নমুনা" : "Weather box preview"} loading="lazy" />
+              <article id="weather-box" className="dev-plugin dev-plugin-wide">
+                <p className="dev-tag dev-tag-free">{bn ? "ফ্রি" : "Free"}</p>
+                <h3>{bn ? "যেকোনো ওয়েবসাইটে আবহাওয়ার বক্স" : "Weather box for any website"}</h3>
+                <p>{bn ? "নিউজ সাইট, স্কুল, দোকান: আপনার ইউনিয়ন বা জেলা বেছে নিয়ে কোডটা নিজের সাইটে পেস্ট করুন। বক্সটা নিজে থেকেই নতুন তথ্য দেখায়, পেজ রিলোড করতে হয় না।" : "News sites, schools, shops: choose your union or district and paste the code into your site. The box keeps itself up to date; nobody has to reload the page."}</p>
+                <EmbedBuilder lang={lang} copy={{ place: CLIMATE_COPY[lang].place, retry: CLIMATE_COPY[lang].retry }} />
               </article>
               <article className="dev-plugin">
                 <p className="dev-tag">WordPress</p>
@@ -134,7 +129,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
               <article className="dev-plugin">
                 <p className="dev-tag dev-tag-free">{bn ? "ফ্রি" : "Free"}</p>
                 <h3>{bn ? "Chrome এক্সটেনশন" : "Chrome extension"}</h3>
-                <p>{bn ? "যেকোনো লিংকে রাইট-ক্লিক করে বা মেসেজ পেস্ট করে প্রতারণা যাচাই, আর আপনার জেলার আবহাওয়া। যাচাই কম্পিউটারেই হয়, কিছু পাঠানো হয় না।" : "Right-click any link, or paste a message, to check it for scams, plus your district's weather. The check runs on your computer; nothing is sent."}</p>
+                <p>{bn ? "যেকোনো লিংকে রাইট-ক্লিক করে বা মেসেজ পেস্ট করে প্রতারণা যাচাই, আর আপনার ইউনিয়নের আবহাওয়া। যাচাই কম্পিউটারেই হয়, যা যাচাই করেন তা কোথাও পাঠানো হয় না।" : "Right-click any link, or paste a message, to check it for scams, plus your own union's weather. The check runs on your computer; what you check is never sent anywhere."}</p>
                 <a className="pill pill-soft" href="/plugins/futels-shield-chrome.zip" download>{bn ? "নামান (.zip)" : "Download (.zip)"}</a>
                 <p className="dev-small">{bn ? "Chrome Web Store-এ আসছে। এখন: zip খুলে chrome://extensions-এ Developer mode চালু করে “Load unpacked”।" : "Coming to the Chrome Web Store. For now: unzip, open chrome://extensions, turn on Developer mode and choose “Load unpacked”."}</p>
               </article>

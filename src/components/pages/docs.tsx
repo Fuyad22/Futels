@@ -5,12 +5,9 @@ import { LegalPage } from "@/components/legal-page";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { DOC_GROUPS, DOC_GUIDES, type DocGuide, type DocSection } from "@/lib/docs";
-import { formatDate, href, type Lang } from "@/lib/i18n";
+import { formatDate, href, isAppPage, type Lang } from "@/lib/i18n";
 import "@/app/marketing.css";
 import "@/app/marketing-docs.css";
-
-// The other Futels apps (Education, AI, Agriculture) are separate apps, so they need a plain <a>.
-const isAppPage = (to: string) => to.startsWith("/") && !/^\/futels-(education|ai|agriculture)/.test(to);
 
 function SmartLink({ to, lang, className, children }: { to: string; lang: Lang; className?: string; children: ReactNode }) {
   if (/^(https?:|mailto:)/.test(to)) {

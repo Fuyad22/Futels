@@ -40,12 +40,13 @@ export function FutelsClimatePage({ lang }: { lang: Lang }) {
               {" · "}
               <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license" target="_blank">CC BY 4.0</a>
             </p>
+            <p>{copy.aboutLive}</p>
+            <p>{copy.aboutTown}</p>
             <p>{copy.aboutLevels}</p>
             <p>
               {copy.aboutOfficial}{" "}
               <a href="https://www.bmd.gov.bd/" rel="noopener" target="_blank">bmd.gov.bd</a>
             </p>
-            <p>{copy.aboutTown}</p>
             <p>
               {copy.aboutClimate}{" "}
               <a href="https://crudata.uea.ac.uk/cru/data/hrg/" rel="noopener" target="_blank">CRU TS</a>
@@ -59,6 +60,8 @@ export function FutelsClimatePage({ lang }: { lang: Lang }) {
             <p className="clim-about-small">
               {copy.aboutMap}{" "}
               <a href="https://www.geoboundaries.org/" rel="noopener" target="_blank">geoboundaries.org</a>
+              {" · "}
+              <a href="https://github.com/nuhil/bangladesh-geocode" rel="noopener" target="_blank">bangladesh-geocode</a>
             </p>
           </section>
         </div>

@@ -3,19 +3,19 @@
   "apps": {
     "com.futels.climate": {
       "name": "Futels Climate",
-      "versionName": "0.1.1",
+      "versionName": "0.1.2",
       "minSdk": 24,
       "page": "/futels-climate",
       "notes": {
-        "en": "The widget now stays up to date: it refreshes every minute while you use your phone, and every 15 minutes in the background.",
-        "bn": "উইজেট এখন সবসময় হালনাগাদ থাকে: ফোন ব্যবহারের সময় প্রতি মিনিটে, আর বাকি সময় প্রতি ১৫ মিনিটে নতুন তথ্য আনে।"
+        "en": "The weather of your own union. Allow your location and the app finds it by itself, or choose from every union, paurashava and city area. The widget and the app update by themselves, and the time beside the numbers moves every minute. If the widget should follow you while the app is closed, allow location “all the time” in the app.",
+        "bn": "এবার আপনার নিজের ইউনিয়নের আবহাওয়া। লোকেশনের অনুমতি দিলে অ্যাপ নিজেই খুঁজে নেয়, অথবা ইউনিয়ন, পৌরসভা আর শহরের এলাকার তালিকা থেকে বেছে নিন। উইজেট আর অ্যাপ নিজে থেকেই নতুন হয়, পাশের সময়ও প্রতি মিনিটে বদলায়। অ্যাপ বন্ধ থাকলেও উইজেট যেন আপনার সাথে জায়গা বদলায়, সেজন্য অ্যাপে “সব সময়” লোকেশনের অনুমতি দিন।"
       },
       "apks": [
         {
           "file": "/updates/futels-climate.apk",
-          "versionCode": 2,
-          "size": 417972,
-          "sha256": "59d52d5441a35593277eb890984050db78779f827494855354b009f9dab5393e",
+          "versionCode": 3,
+          "size": 512054,
+          "sha256": "379881fe4da96a86436be4f2abcded7fef39d83258edf15921cf0389e54e90c4",
           "abis": []
         }
       ]
@@ -45,19 +45,19 @@
     },
     "com.futels.krishi": {
       "name": "Futels Agriculture",
-      "versionName": "0.1.6",
+      "versionName": "0.1.7",
       "minSdk": 24,
       "page": "/futels-agriculture",
       "notes": {
-        "en": "A new “How to use” guide tile in the Help section, and ফসলবন্ধু on Instagram (@futelsagriculture).",
-        "bn": "সাহায্য অংশে নতুন “ব্যবহারের গাইড”, যেখানে অ্যাপের প্রতিটা অংশ কীভাবে চালাবেন লেখা আছে। আর ইনস্টাগ্রামে ফসলবন্ধু (@futelsagriculture)।"
+        "en": "The app now asks for your location once and shows your own union’s weather by itself, with place names in Bangla. While it is open the weather updates by itself, and when you go somewhere else it changes to that place. You can also find any union by its name.",
+        "bn": "অ্যাপ এখন একবার লোকেশনের অনুমতি চায়, তারপর নিজে থেকেই আপনার ইউনিয়নের আবহাওয়া দেখায়, জায়গার নাম বাংলায়। খোলা থাকলে আবহাওয়া নিজে থেকেই নতুন হয়, আর আপনি অন্য জায়গায় গেলে সেখানকারটা দেখায়। চাইলে নাম লিখে যেকোনো ইউনিয়ন খুঁজে নিতে পারেন।"
       },
       "apks": [
         {
           "file": "/updates/fosholbondhu.apk",
-          "versionCode": 7,
-          "size": 59152355,
-          "sha256": "15d8b1719b1b4f920fe4e513b7379ee92c5fb72798853c42518c23538b3b8452",
+          "versionCode": 8,
+          "size": 59588871,
+          "sha256": "681003c65e9dc4233a1d0a0d74304ab4a86837c0c2b6d85beed5754b341e912e",
           "abis": [
             "arm64-v8a",
             "armeabi-v7a",

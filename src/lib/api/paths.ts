@@ -2,7 +2,8 @@
 
 export const PATHS: Record<string, string> = {
   list_districts: "GET /api/v1/climate/districts",
-  get_weather: "GET /api/v1/climate/forecast?district=",
+  find_places: "GET /api/v1/climate/places?q=",
+  get_weather: "GET /api/v1/climate/forecast?place=",
   get_air_quality: "GET /api/v1/climate/air?district=",
   check_scam: "POST /api/v1/shield/check",
   check_website_security: "POST /api/v1/security/scan",

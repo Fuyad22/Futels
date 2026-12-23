@@ -207,10 +207,10 @@ export function createSky(canvas: HTMLCanvasElement, ledges: () => Element[]): S
 
   function drawLight(phase: Phase) {
     const narrow = w < 640;
-    const x = w * (narrow ? 0.63 : 0.82); // on a phone, between the name and the stop button
+    const x = w * 0.82; // on a phone, under the stop button: a union's name and its upazila fill the lines beside it
     if (now.sun > 0.01) {
       const up = Math.max(0, Math.min(1, (scene!.sun + 2) / 45));
-      const y = narrow ? 84 - up * 26 : 180 - up * 70;
+      const y = narrow ? 128 - up * 12 : 180 - up * 70;
       const size = (narrow ? 420 : 640) * (1 + Math.sin(clock * 0.6) * 0.015);
       const warm = phase === "dusk";
       g.globalAlpha = now.sun;
@@ -226,7 +226,7 @@ export function createSky(canvas: HTMLCanvasElement, ledges: () => Element[]): S
     if (now.moon > 0.01) {
       const size = narrow ? 260 : 360;
       g.globalAlpha = now.moon;
-      g.drawImage(get("moon", moonPicture), x - size / 2, (narrow ? 60 : 120) - size / 2, size, size);
+      g.drawImage(get("moon", moonPicture), x - size / 2, (narrow ? 118 : 120) - size / 2, size, size);
     }
   }
 

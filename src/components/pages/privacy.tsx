@@ -95,14 +95,34 @@ function PrivacyEn() {
 
       <h2>The ফসলবন্ধু farmer app</h2>
       <p>
-        If you choose &ldquo;use my location&rdquo; for the weather, the app sends your location rounded to about
-        100 m to our server, which replies with the name of your union, paurashava or city-corporation ward, and
-        sends it rounded to about 1 km to Open-Meteo for the forecast. Our server doesn&rsquo;t store or log it. Only
-        the place name and the 1 km location are saved, on your phone or in your browser, and they aren&rsquo;t used
-        for anything else. You can switch back to a district at any time, and the price notebook stays on your
+        For the weather, the app asks for your location the first time you open it, in your phone&rsquo;s or
+        browser&rsquo;s own permission window. If you allow it, the app sends your location rounded to about 100 m to our
+        server, which replies with the name of your union, paurashava or city-corporation ward, and sends it rounded to
+        about 1 km to Open-Meteo for the forecast. While the app is open it does this again when needed, so that the
+        weather follows you; while it is closed it sends nothing. Our server doesn&rsquo;t store or log your location.
+        Only the place name and the 1 km location are saved, on your phone or in your browser, and they aren&rsquo;t used
+        for anything else. If you say no, you choose your union or district from the list and the app doesn&rsquo;t ask
+        again by itself. You can choose a place from the list at any time, and the price notebook stays on your
         device too. Area boundaries come from the Bangladesh Bureau of Statistics via geoBoundaries
         (CC BY 3.0 IGO). The photo check runs inside your browser: leaf photos are checked on your
         phone and are never uploaded to us or anyone else.
+      </p>
+
+      <h2 id="climate-location">Futels Climate and your location</h2>
+      <p>
+        Futels Climate can show the weather of the union you are in. If you allow location, on the website or in the
+        Android app, it is rounded to about 100 m and sent to our server, which replies with the name of your union,
+        paurashava or city area. Our server doesn&rsquo;t store or log your location. The place&rsquo;s name and the
+        rounded location stay in your browser or on your phone. To show the forecast, the page or the app then asks our
+        server for that place, so our hosting provider&rsquo;s standard request logs show which place was asked for. The
+        forecasts come from MET Norway, which gets only the place&rsquo;s position from our server, never anything about
+        you.
+      </p>
+      <p>
+        The website checks your location only while the page is open. The Android app does so while it is open, and when
+        you tap the round arrow on its widget. If you also choose &ldquo;Allow all the time&rdquo;, the widget checks
+        every few minutes while the app is closed too, for the same purpose only. You can say no and choose a place from
+        the list instead, and you can take the permission back at any time in the settings of your browser or phone.
       </p>
 
       <h2>Futels Climate notifications</h2>
@@ -111,17 +131,18 @@ function PrivacyEn() {
         its keys (made by your browser&rsquo;s push service, such as Google&rsquo;s or Mozilla&rsquo;s), the district you
         chose, your language and which warnings we&rsquo;ve already sent. Nothing else: no name, email, phone number or
         location. We use them only to send that district&rsquo;s weather warnings. Turning notifications off, or
-        blocking them in your browser, deletes them. Futels Climate&rsquo;s forecasts come from MET Norway, which never
-        receives anything about you.
+        blocking them in your browser, deletes them.
       </p>
 
       <h2 id="chrome-extension">Futels Shield for Chrome</h2>
       <p>
         The Futels Shield extension checks the address of the page you have open and any message or link you paste into
         it. That check runs entirely inside your browser: the text, the page address and the result are never sent to us
-        or anyone else. To show the weather, it downloads the same public forecast for all 64 districts that anyone sees
-        on futels.com; it sends nothing about you, and the district you pick and your language stay in your browser. The
-        extension has no account, no analytics and no ads, and it doesn&rsquo;t read the pages you visit.
+        or anyone else. To show the weather, it downloads the same public forecast that anyone sees on futels.com, for
+        the union or district you choose. It uses your location only after you turn on &ldquo;Use my location&rdquo;: it
+        is then rounded to about 100 m and sent to our server to find your union, and our server doesn&rsquo;t store or
+        log it. Your place and your language stay in your browser. The extension has no account, no analytics and no ads,
+        and it doesn&rsquo;t read the pages you visit.
       </p>
 
       <h2 id="api">Futels API and the AI connector</h2>
@@ -325,13 +346,30 @@ function PrivacyBn() {
 
       <h2>ফসলবন্ধু কৃষক অ্যাপ</h2>
       <p>
-        আবহাওয়ার জন্য &ldquo;আমার অবস্থান ব্যবহার করুন&rdquo; বেছে নিলে অ্যাপটি প্রায় ১০০ মিটার পর্যন্ত গোল করা অবস্থান আমাদের
-        সার্ভারে পাঠায়, যা আপনার ইউনিয়ন, পৌরসভা বা সিটি কর্পোরেশন ওয়ার্ডের নাম ফেরত দেয়, আর পূর্বাভাসের জন্য প্রায় ১ কিলোমিটার
-        পর্যন্ত গোল করা অবস্থান Open-Meteo-তে পাঠায়। আমাদের সার্ভার এটি সংরক্ষণ বা লগ করে না। শুধু জায়গার নাম আর ১ কিলোমিটারের
-        অবস্থান আপনার ফোনে বা ব্রাউজারে সংরক্ষিত থাকে, অন্য কোনো কাজে ব্যবহার হয় না। যেকোনো সময় আবার জেলা বেছে নিতে পারেন, আর
-        দামের খাতাও আপনার ডিভাইসেই থাকে। এলাকার সীমানা নেওয়া হয়েছে বাংলাদেশ পরিসংখ্যান ব্যুরো থেকে, geoBoundaries-এর মাধ্যমে
+        আবহাওয়ার জন্য অ্যাপটি প্রথমবার খোলার সময় আপনার ফোন বা ব্রাউজারের নিজের অনুমতির জানালায় লোকেশন চায়। অনুমতি দিলে অ্যাপটি
+        প্রায় ১০০ মিটার পর্যন্ত গোল করা অবস্থান আমাদের সার্ভারে পাঠায়, যা আপনার ইউনিয়ন, পৌরসভা বা সিটি কর্পোরেশন ওয়ার্ডের নাম
+        ফেরত দেয়, আর পূর্বাভাসের জন্য প্রায় ১ কিলোমিটার পর্যন্ত গোল করা অবস্থান Open-Meteo-তে পাঠায়। অ্যাপ খোলা থাকলে দরকারমতো এটা
+        আবার করে, যাতে আপনি যেখানে যান সেখানকার আবহাওয়া দেখায়। অ্যাপ বন্ধ থাকলে কিছুই পাঠায় না। আমাদের সার্ভার আপনার অবস্থান
+        সংরক্ষণ বা লগ করে না। শুধু জায়গার নাম আর ১ কিলোমিটারের অবস্থান আপনার ফোনে বা ব্রাউজারে সংরক্ষিত থাকে, অন্য কোনো কাজে ব্যবহার
+        হয় না। অনুমতি না দিলে তালিকা থেকে নিজের ইউনিয়ন বা জেলা বেছে নেবেন, অ্যাপ নিজে থেকে আর লোকেশন চাইবে না। যেকোনো সময় তালিকা
+        থেকে জায়গা বেছে নিতে পারেন, আর দামের খাতাও আপনার ডিভাইসেই থাকে। এলাকার সীমানা নেওয়া হয়েছে বাংলাদেশ পরিসংখ্যান ব্যুরো থেকে, geoBoundaries-এর মাধ্যমে
         (CC BY 3.0 IGO)। ছবি যাচাই আপনার ব্রাউজারের ভেতরেই চলে: পাতার ছবি আপনার ফোনেই যাচাই হয়, আমাদের বা অন্য কারো কাছে কখনো
         আপলোড হয় না।
+      </p>
+
+      <h2 id="climate-location">Futels Climate আর আপনার লোকেশন</h2>
+      <p>
+        আপনি যে ইউনিয়নে আছেন, Futels Climate সেখানকার আবহাওয়া দেখাতে পারে। ওয়েবসাইটে বা অ্যান্ড্রয়েড অ্যাপে লোকেশনের অনুমতি দিলে
+        তা প্রায় ১০০ মিটারে গোল করে আমাদের সার্ভারে পাঠানো হয়, আর সার্ভার জানিয়ে দেয় সেটা কোন ইউনিয়ন, পৌরসভা বা শহরের এলাকা।
+        আমাদের সার্ভার আপনার লোকেশন রেখে দেয় না, লগেও লেখে না। জায়গাটার নাম আর গোল করা লোকেশন থাকে আপনার ব্রাউজারে বা ফোনে।
+        পূর্বাভাস দেখাতে পাতা বা অ্যাপটা এরপর আমাদের সার্ভারের কাছে ওই জায়গার আবহাওয়া চায়, তাই আমাদের হোস্টিং সেবাদাতার সাধারণ
+        রিকোয়েস্ট লগে দেখা যায় কোন জায়গার আবহাওয়া চাওয়া হয়েছে। পূর্বাভাস আসে MET Norway থেকে; তারা আমাদের সার্ভার থেকে শুধু জায়গাটার
+        অবস্থান পায়, আপনার সম্পর্কে কিছুই না।
+      </p>
+      <p>
+        ওয়েবসাইট আপনার লোকেশন দেখে শুধু পাতাটা খোলা থাকলে। অ্যান্ড্রয়েড অ্যাপ দেখে অ্যাপ খোলা থাকলে, আর উইজেটের গোল তীরে চাপ দিলে।
+        আপনি “Allow all the time” বেছে নিলে অ্যাপ বন্ধ থাকলেও উইজেট কয়েক মিনিট পর পর লোকেশন দেখে, শুধু এই একই কাজে। অনুমতি না দিয়ে
+        তালিকা থেকেও জায়গা বেছে নিতে পারেন, আর ব্রাউজার বা ফোনের সেটিংস থেকে যেকোনো সময় অনুমতি তুলে নিতে পারেন।
       </p>
 
       <h2>Futels Climate নোটিফিকেশন</h2>
@@ -339,15 +377,17 @@ function PrivacyBn() {
         Futels Climate পাতায় সতর্কতা নোটিফিকেশন চালু করলে আমরা রাখি আপনার ব্রাউজারের পুশ ঠিকানা ও তার চাবি (এগুলো বানায় আপনার
         ব্রাউজারের পুশ সেবা, যেমন Google বা Mozilla), আপনার বেছে নেওয়া জেলা, ভাষা, আর কোন সতর্কতা আগে পাঠানো হয়েছে। এর বাইরে
         কিছু না: নাম, ইমেইল, ফোন নম্বর বা অবস্থান নয়। এগুলো শুধু ওই জেলার আবহাওয়ার সতর্কতা পাঠাতে ব্যবহার হয়। নোটিফিকেশন বন্ধ করলে
-        বা ব্রাউজারে আটকে দিলে এগুলো মুছে যায়। Futels Climate-এর পূর্বাভাস আসে MET Norway থেকে, যারা আপনার সম্পর্কে কিছুই পায় না।
+        বা ব্রাউজারে আটকে দিলে এগুলো মুছে যায়।
       </p>
 
       <h2 id="chrome-extension">Chrome-এর জন্য Futels Shield</h2>
       <p>
         Futels Shield এক্সটেনশন আপনার খোলা পাতার ঠিকানা আর আপনি যে মেসেজ বা লিংক পেস্ট করেন সেটা যাচাই করে। এই যাচাই পুরোটা আপনার
-        ব্রাউজারের ভেতরেই হয়: লেখা, পাতার ঠিকানা বা ফলাফল আমাদের বা অন্য কারো কাছে কখনো যায় না। আবহাওয়া দেখাতে এটা ৬৪ জেলার সেই
-        সাধারণ পূর্বাভাস নামায় যা futels.com-এ সবাই দেখে; আপনার সম্পর্কে কিছু পাঠায় না, আর আপনার বেছে নেওয়া জেলা ও ভাষা আপনার
-        ব্রাউজারেই থাকে। এক্সটেনশনে কোনো অ্যাকাউন্ট, অ্যানালিটিক্স বা বিজ্ঞাপন নেই, আর আপনি কোন পাতায় যান তা এটা পড়ে না।
+        ব্রাউজারের ভেতরেই হয়: লেখা, পাতার ঠিকানা বা ফলাফল আমাদের বা অন্য কারো কাছে কখনো যায় না। আবহাওয়া দেখাতে এটা আপনার বেছে
+        নেওয়া ইউনিয়ন বা জেলার সেই পূর্বাভাসই নামায়, যা futels.com-এ সবাই দেখে। আপনার লোকেশন দেখে শুধু আপনি &ldquo;আমার লোকেশন
+        ব্যবহার করুন&rdquo; চালু করলে: তখন তা প্রায় ১০০ মিটারে গোল করে আমাদের সার্ভারে যায়, আপনার ইউনিয়ন চেনার জন্য; আমাদের সার্ভার
+        তা রেখে দেয় না, লগেও লেখে না। আপনার জায়গা আর ভাষা আপনার ব্রাউজারেই থাকে। এক্সটেনশনে কোনো অ্যাকাউন্ট, অ্যানালিটিক্স বা
+        বিজ্ঞাপন নেই, আর আপনি কোন পাতায় যান তা এটা পড়ে না।
       </p>
 
       <h2 id="api">Futels API আর AI কানেক্টর</h2>

@@ -31,9 +31,25 @@
 <section id="weather">
   <div class="row">
     <p class="label" data-t="weather"></p>
-    <select id="district" aria-label="District"></select>
+    <button id="place" type="button" aria-expanded="false" aria-controls="places">
+      <svg id="here" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M20.5 3.5 3.8 10.4l7 2.8 2.8 7z"/></svg>
+      <span id="place-name"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+    </button>
   </div>
+  <p id="place-where" class="muted" hidden></p>
   <div id="weather-body" aria-live="polite"></div>
+  <div id="locate-box">
+    <button id="locate" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
+      <span id="locate-text"></span>
+    </button>
+    <p id="locate-note" class="muted" role="status"></p>
+  </div>
+  <div id="places" hidden>
+    <input id="search" type="search" autocomplete="off">
+    <div id="list"></div>
+  </div>
 </section>
 
 <footer>

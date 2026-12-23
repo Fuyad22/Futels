@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Futels
  * Plugin URI:        https://www.futels.com/developers
- * Description:       Futels on your WordPress site: a Bangladesh weather box for any district (free), and a scam check box for your readers (needs a Futels API key).
- * Version:           0.1.0
+ * Description:       Futels on your WordPress site: a weather box for any union or district of Bangladesh (free), and a scam check box for your readers (needs a Futels API key).
+ * Version:           0.2.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Futels
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FUTELS_VERSION', '0.1.0' );
+define( 'FUTELS_VERSION', '0.2.0' );
 define( 'FUTELS_ORIGIN', 'https://www.futels.com' );
 
 /** The 64 district keys the weather box takes. */
@@ -25,14 +25,22 @@ function futels_districts() {
 	return array( 'dhaka', 'gazipur', 'narayanganj', 'narsingdi', 'munshiganj', 'manikganj', 'tangail', 'kishoreganj', 'faridpur', 'gopalganj', 'madaripur', 'rajbari', 'shariatpur', 'mymensingh', 'jamalpur', 'netrokona', 'sherpur', 'chattogram', 'coxsbazar', 'cumilla', 'feni', 'noakhali', 'lakshmipur', 'chandpur', 'brahmanbaria', 'rangamati', 'khagrachhari', 'bandarban', 'rajshahi', 'bogura', 'pabna', 'sirajganj', 'natore', 'naogaon', 'chapainawabganj', 'joypurhat', 'rangpur', 'dinajpur', 'thakurgaon', 'panchagarh', 'nilphamari', 'lalmonirhat', 'kurigram', 'gaibandha', 'khulna', 'jashore', 'satkhira', 'bagerhat', 'narail', 'magura', 'jhenaidah', 'kushtia', 'chuadanga', 'meherpur', 'barishal', 'bhola', 'patuakhali', 'pirojpur', 'jhalokathi', 'barguna', 'sylhet', 'moulvibazar', 'habiganj', 'sunamganj' );
 }
 
+/** The id of a union, paurashava or city area as futels.com/developers gives it (u2433), or '' when it isn't one. */
+function futels_place_id( $value ) {
+	$value = strtolower( trim( (string) $value ) );
+	return preg_match( '/^[ucpx][0-9]{1,5}$/', $value ) ? $value : '';
+}
+
 /**
- * [futels_climate district="sylhet" lang="bn" theme="light" days="4" height="230"]
- * The Futels Climate weather box, shown in a frame from futels.com. Free.
+ * [futels_climate place="u2433" lang="bn" theme="light" days="4" height="230"] for a union, or
+ * [futels_climate district="sylhet"] for a district's town. With neither, the one chosen in Settings > Futels.
+ * The Futels Climate weather box, shown in a frame from futels.com. It keeps itself up to date. Free.
  */
 function futels_climate_shortcode( $atts ) {
 	$atts     = shortcode_atts(
 		array(
-			'district' => get_option( 'futels_default_district', 'dhaka' ),
+			'place'    => '',
+			'district' => '',
 			'lang'     => 'bn',
 			'theme'    => 'light',
 			'days'     => '4',
@@ -41,17 +49,24 @@ function futels_climate_shortcode( $atts ) {
 		$atts,
 		'futels_climate'
 	);
-	$district = in_array( $atts['district'], futels_districts(), true ) ? $atts['district'] : 'dhaka';
+	$place    = futels_place_id( $atts['place'] );
+	$district = in_array( $atts['district'], futels_districts(), true ) ? $atts['district'] : '';
+	if ( '' === $place && '' === $district ) {
+		$place    = futels_place_id( get_option( 'futels_default_place', '' ) );
+		$district = get_option( 'futels_default_district', 'dhaka' );
+	}
 	$lang     = 'en' === $atts['lang'] ? 'en' : 'bn';
 	$theme    = 'dark' === $atts['theme'] ? 'dark' : 'light';
 	$days     = max( 0, min( 6, (int) $atts['days'] ) );
 	$height   = $atts['height'] ? max( 120, min( 600, (int) $atts['height'] ) ) : ( $days > 0 ? 232 : 150 );
 	$src      = add_query_arg(
-		array(
-			'district' => $district,
-			'lang'     => $lang,
-			'theme'    => $theme,
-			'days'     => $days,
+		array_merge(
+			'' !== $place ? array( 'place' => $place ) : array( 'district' => $district ),
+			array(
+				'lang'  => $lang,
+				'theme' => $theme,
+				'days'  => $days,
+			)
 		),
 		FUTELS_ORIGIN . '/embed/climate'
 	);
@@ -181,6 +196,15 @@ function futels_settings_init() {
 			'default'           => 'dhaka',
 		)
 	);
+	register_setting(
+		'futels',
+		'futels_default_place',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => 'futels_place_id',
+			'default'           => '',
+		)
+	);
 }
 add_action( 'admin_init', 'futels_settings_init' );
 
@@ -208,7 +232,14 @@ function futels_settings_page() {
 								<option value="<?php echo esc_attr( $d ); ?>" <?php selected( get_option( 'futels_default_district', 'dhaka' ), $d ); ?>><?php echo esc_html( $d ); ?></option>
 							<?php endforeach; ?>
 						</select>
-						<p class="description">Used when <code>[futels_climate]</code> has no <code>district="…"</code>. The weather box is free.</p>
+						<p class="description">The district's town, used when <code>[futels_climate]</code> has no <code>place="…"</code> or <code>district="…"</code>. The weather box is free.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="futels_default_place">Weather box union</label></th>
+					<td>
+						<input type="text" id="futels_default_place" name="futels_default_place" value="<?php echo esc_attr( get_option( 'futels_default_place', '' ) ); ?>" class="small-text" style="width:8em" autocomplete="off" placeholder="u2433">
+						<p class="description">For your own union, paurashava or city area instead of the district's town: choose it at <a href="https://www.futels.com/developers#weather-box" target="_blank" rel="noopener">futels.com/developers</a> and put here what comes after <code>place=</code> in the code, for example <code>u2433</code>. Leave it empty for the district.</p>
 					</td>
 				</tr>
 				<tr>
@@ -222,7 +253,7 @@ function futels_settings_page() {
 			<?php submit_button(); ?>
 		</form>
 		<h2>How to use</h2>
-		<p><code>[futels_climate district="sylhet" lang="bn" theme="light" days="4"]</code>: weather now and the next days. <code>lang</code> is <code>bn</code> or <code>en</code>, <code>theme</code> is <code>light</code> or <code>dark</code>, <code>days</code> 0 to 6.</p>
+		<p><code>[futels_climate place="u2433" lang="bn" theme="light" days="4"]</code> or <code>[futels_climate district="sylhet"]</code>: weather now and the next days for a union or a district's town. The box keeps itself up to date. <code>lang</code> is <code>bn</code> or <code>en</code>, <code>theme</code> is <code>light</code> or <code>dark</code>, <code>days</code> 0 to 6.</p>
 		<p><code>[futels_scam_check lang="bn"]</code>: a box where readers paste a message or link to check for scams. Each check uses 1 unit of your plan.</p>
 	</div>
 	<?php
@@ -232,7 +263,7 @@ function futels_settings_page() {
 
 class Futels_Climate_Widget extends WP_Widget {
 	public function __construct() {
-		parent::__construct( 'futels_climate', 'Futels Climate weather', array( 'description' => 'Weather now and the next days for a district of Bangladesh.' ) );
+		parent::__construct( 'futels_climate', 'Futels Climate weather', array( 'description' => 'Weather now and the next days for a union or district of Bangladesh.' ) );
 	}
 
 	public function widget( $args, $instance ) {
@@ -242,6 +273,7 @@ class Futels_Climate_Widget extends WP_Widget {
 		}
 		echo futels_climate_shortcode( // phpcs:ignore WordPress.Security.EscapeOutput -- built with esc_url/esc_attr
 			array(
+				'place'    => isset( $instance['place'] ) ? $instance['place'] : '',
 				'district' => isset( $instance['district'] ) ? $instance['district'] : 'dhaka',
 				'lang'     => isset( $instance['lang'] ) ? $instance['lang'] : 'bn',
 				'days'     => '3',
@@ -253,6 +285,7 @@ class Futels_Climate_Widget extends WP_Widget {
 	public function form( $instance ) {
 		$title    = isset( $instance['title'] ) ? $instance['title'] : '';
 		$district = isset( $instance['district'] ) ? $instance['district'] : 'dhaka';
+		$place    = isset( $instance['place'] ) ? $instance['place'] : '';
 		$lang     = isset( $instance['lang'] ) ? $instance['lang'] : 'bn';
 		?>
 		<p><label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>">Title</label>
@@ -263,6 +296,8 @@ class Futels_Climate_Widget extends WP_Widget {
 				<option value="<?php echo esc_attr( $d ); ?>" <?php selected( $district, $d ); ?>><?php echo esc_html( $d ); ?></option>
 			<?php endforeach; ?>
 		</select></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'place' ) ); ?>">Union (its id from futels.com/developers, e.g. u2433; empty for the district)</label>
+		<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'place' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'place' ) ); ?>" type="text" value="<?php echo esc_attr( $place ); ?>"></p>
 		<p><label for="<?php echo esc_attr( $this->get_field_id( 'lang' ) ); ?>">Language</label>
 		<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'lang' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'lang' ) ); ?>">
 			<option value="bn" <?php selected( $lang, 'bn' ); ?>>বাংলা</option>
@@ -275,6 +310,7 @@ class Futels_Climate_Widget extends WP_Widget {
 		return array(
 			'title'    => sanitize_text_field( isset( $new_instance['title'] ) ? $new_instance['title'] : '' ),
 			'district' => in_array( isset( $new_instance['district'] ) ? $new_instance['district'] : '', futels_districts(), true ) ? $new_instance['district'] : 'dhaka',
+			'place'    => futels_place_id( isset( $new_instance['place'] ) ? $new_instance['place'] : '' ),
 			'lang'     => ( isset( $new_instance['lang'] ) && 'en' === $new_instance['lang'] ) ? 'en' : 'bn',
 		);
 	}

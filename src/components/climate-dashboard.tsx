@@ -1,33 +1,70 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { ClimateCopy } from "@/lib/climate/copy";
-import { DISTRICTS, DIVISIONS, type District, type DivisionKey } from "@/lib/climate/districts";
+import { DISTRICTS, DIVISIONS, type District } from "@/lib/climate/districts";
 import { ALERT_KINDS, strongestAlerts } from "@/lib/climate/alerts";
 import type { AlertKind } from "@/lib/climate/levels";
 import { ClimateNotify } from "@/components/climate-notify";
 import { DISTRICT_PATHS, MAP, project } from "@/lib/climate/map-paths";
-import type { AirData, ClimateData, ClimateNormals, DayForecast, DistrictClimate } from "@/lib/climate/types";
+import { nowAt } from "@/lib/climate/now";
+import { districtPlace, placeLine } from "@/lib/climate/place-names";
+import type { AirData, ChosenPlace, ClimateData, ClimateNormals, DayForecast, DistrictClimate, KeptPlace, NowWeather, PlaceClimate } from "@/lib/climate/types";
 import { AIR_COLOURS, airLevel } from "@/lib/climate/air";
 import { normalOn } from "@/lib/climate/normals";
 import { adviceOf, conditionOf, skyOf, sunElevation, type Condition } from "@/lib/climate/sky";
 import { ClimateHistory } from "@/components/climate-history";
+import { ClimatePlacePicker } from "@/components/climate-place-picker";
 import { ClimateSky, useSkyMotion } from "@/components/climate-sky";
+import { useLive, useMinute } from "@/components/use-live";
+import { useMyPlace } from "@/components/use-my-place";
 import type { Lang } from "@/lib/i18n-paths";
 
-// Futels Climate: the forecast for all 64 districts (from /api/climate, cached for half an hour). The top is a
-// living sky that follows the chosen district's weather and time of day (lib/climate/sky.ts), with its week and the
-// district map in front of it; below come the day's extremes, a few alerts and a searchable table.
+// Futels Climate: the forecast for the chosen union (from /api/climate/place/…) and for all 64 districts (from
+// /api/climate). The top is a living sky that follows the chosen place's weather and time of day (lib/climate/sky.ts),
+// with its week and the district map in front of it; below come the day's extremes, a few alerts and a searchable
+// table. While the page is open it stays right by itself: "right now" moves with the clock (lib/climate/now.ts), the
+// forecasts are fetched again every few minutes (components/use-live.ts), and with the visitor's permission the union
+// follows their location (components/use-my-place.ts).
 
 type Metric = "high" | "low" | "rain" | "now" | "anom" | "air";
-const STORE_KEY = "futels-climate-district";
+const REFRESH = 5 * 60_000;
+const AIR_REFRESH = 30 * 60_000; // new once or twice a day
+
+// The place this browser keeps, as JSON (KeptPlace). Earlier versions of this page only kept a district's key: that
+// is shown until the visitor's own place is found.
+const PLACE_KEY = "futels-climate-place";
+const DISTRICT_KEY = "futels-climate-district";
+const untilFound = (key: string): KeptPlace | null => {
+  const d = DISTRICTS.find((x) => x.key === key);
+  return d ? { ...districtPlace(d), auto: true } : null;
+};
+const DHAKA = untilFound("dhaka")!;
 const subscribeNothing = () => () => {};
-function readSaved(): string | null {
+function readSaved(): string {
   try {
-    const key = localStorage.getItem(STORE_KEY);
-    return key && DISTRICTS.some((d) => d.key === key) ? key : null;
+    return localStorage.getItem(PLACE_KEY) || localStorage.getItem(DISTRICT_KEY) || "";
   } catch {
-    return null; // private mode or blocked storage: start with Dhaka
+    return ""; // private mode or blocked storage: start with Dhaka
+  }
+}
+function savedPlace(text: string): KeptPlace | null {
+  if (!text.startsWith("{")) return untilFound(text);
+  try {
+    const p = JSON.parse(text) as KeptPlace;
+    const named = (x: unknown) => typeof (x as ChosenPlace)?.bn === "string" && typeof (x as ChosenPlace)?.en === "string";
+    const district = DISTRICTS.some((d) => d.key === p.district);
+    const known = p.kind === "district" ? p.id === p.district : /^[upc]\d+$/.test(p.id) && ["union", "paurashava", "city"].includes(p.kind) && named(p.upazila);
+    return district && known && named(p) ? p : null;
+  } catch {
+    return null;
+  }
+}
+function savePlace(place: KeptPlace) {
+  try {
+    localStorage.setItem(PLACE_KEY, JSON.stringify(place));
+  } catch {
+    /* not saved; fine */
   }
 }
 
@@ -70,9 +107,9 @@ const rain3 = (d: DistrictClimate) => d.days.slice(0, 3).reduce((sum, day) => su
 
 const dayOf = (d: DistrictClimate | undefined, date: string | null) => (d && date ? d.days.find((day) => day.date === date) : undefined);
 
-function valueOf(d: DistrictClimate | undefined, metric: Metric, date: string | null, normals?: ClimateNormals | null): number | null {
+function valueOf(d: DistrictClimate | undefined, metric: Metric, date: string | null, now: NowWeather | null | undefined, normals?: ClimateNormals | null): number | null {
   if (!d) return null;
-  if (metric === "now") return d.now.temp;
+  if (metric === "now") return now?.temp ?? null;
   const day = dayOf(d, date);
   if (!day) return null;
   if (metric === "anom") {
@@ -89,33 +126,59 @@ const datesFor = (d: DistrictClimate | undefined, metric: Metric) =>
 /** "2026-12-05" in Bangladesh for this moment. */
 const dhakaDateOf = (ms: number) => new Date(ms + 6 * 3600_000).toISOString().slice(0, 10);
 
-/** "৫ ডিসেম্বর, রাত ২:০৭" / "5 December, 2:07 am", in Bangladesh time. */
-function whenText(iso: string, lang: Lang, locale: string): string {
-  const at = new Date(iso);
-  const date = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "Asia/Dhaka" }).format(at);
-  const local = new Date(at.getTime() + 6 * 3600_000);
+/** A forecast without the days that are over (a page left open past midnight). */
+const from = (today: string, days: DayForecast[]) => (days.length && days[0].date < today ? days.filter((day) => day.date >= today) : days);
+
+/** "রাত ২:০৭" / "2:07 am", in Bangladesh time. */
+function clockText(ms: number, lang: Lang, locale: string): string {
+  const local = new Date(ms + 6 * 3600_000);
   const h = local.getUTCHours(), m = local.getUTCMinutes();
   const h12 = h % 12 || 12;
   const f = (n: number, pad = false) => new Intl.NumberFormat(locale, { minimumIntegerDigits: pad ? 2 : 1, useGrouping: false }).format(n);
-  if (lang === "en") return `${date}, ${h12}:${f(m, true)} ${h < 12 ? "am" : "pm"}`;
+  if (lang === "en") return `${h12}:${f(m, true)} ${h < 12 ? "am" : "pm"}`;
   const part = h < 4 ? "রাত" : h < 6 ? "ভোর" : h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 18 ? "বিকেল" : h < 20 ? "সন্ধ্যা" : "রাত";
-  return `${date}, ${part} ${f(h12)}:${f(m, true)}`;
+  return `${part} ${f(h12)}:${f(m, true)}`;
 }
+
+/** "৫ ডিসেম্বর, রাত ২:০৭" / "5 December, 2:07 am", in Bangladesh time. */
+const whenText = (iso: string, lang: Lang, locale: string) =>
+  `${new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "Asia/Dhaka" }).format(new Date(iso))}, ${clockText(Date.parse(iso), lang, locale)}`;
 
 export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy }) {
   const locale = lang === "bn" ? "bn-BD" : "en-GB";
-  const [data, setData] = useState<ClimateData | null>(null);
-  const [failed, setFailed] = useState(false);
+  // This minute, by this device's clock: it moves "right now", and tells the sky whether it is day, dusk or night.
+  const clock = useMinute();
+  // Today in Bangladesh (names "Today", "Tomorrow").
+  const today = clock ? dhakaDateOf(clock) : "";
+  // All 64 districts, and below the chosen union: both fetched again by themselves while the page is open.
+  const country = useLive<ClimateData>("/api/climate", REFRESH);
+  const data = useMemo(
+    () => country.data && { ...country.data, districts: country.data.districts.map((d) => ({ ...d, days: from(today, d.days) })) },
+    [country.data, today],
+  );
   const [metric, setMetric] = useState<Metric>("high");
   const [dateChoice, setDateChoice] = useState<string | null>(null);
-  // Today in Bangladesh by this device's clock, taken when the forecast arrives (names "Today", "Tomorrow").
-  const [today, setToday] = useState("");
-  // The same moment in ms: it tells the sky whether it is day, dusk or night.
-  const [nowMs, setNowMs] = useState(0);
-  // The district chosen last time on this device (read after the page has loaded, so the built page matches).
-  const saved = useSyncExternalStore(subscribeNothing, readSaved, () => null);
-  const [picked, setPicked] = useState<string | null>(null);
-  const selected = picked ?? saved ?? "dhaka";
+  // The place chosen last time on this device (read after the page has loaded, so the built page matches).
+  const savedText = useSyncExternalStore(subscribeNothing, readSaved, () => "");
+  const saved = useMemo(() => savedPlace(savedText), [savedText]);
+  const [picked, setPicked] = useState<KeptPlace | null>(null);
+  const home = picked ?? saved ?? DHAKA;
+  // Until a place is picked by hand, the page shows the visitor's own union, if they allow their location. The browser
+  // asks once the forecast is on the screen, so it's clear what for.
+  const { locating, locate, cancel } = useMyPlace(Boolean(home.auto && data), home, (found) => {
+    setPicked(found);
+    savePlace(found);
+  });
+  // Another district opened from the map or a list: only looked at, so the chosen union isn't lost.
+  const [visiting, setVisiting] = useState<string | null>(null);
+  const place = useMemo(() => {
+    const d = visiting && DISTRICTS.find((x) => x.key === visiting);
+    return d ? districtPlace(d) : home;
+  }, [visiting, home]);
+  const selected = place.district;
+  const area = place.kind === "district" ? null : place;
+  const local = useLive<PlaceClimate>(area && `/api/climate/place/${area.id}`, REFRESH);
+  const [picking, setPicking] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{ by: keyof ClimateCopy["columns"]; desc: boolean }>({ by: "district", desc: false });
@@ -132,39 +195,28 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       .catch(() => setNormals(null)); // the weather still works; the climate parts just don't show
   }, []);
   // Air quality (the CAMS PM2.5 forecast, uploaded once or twice a day); without it the "Air" view is hidden.
-  const [air, setAir] = useState<AirData | null>(null);
-  useEffect(() => {
-    fetch("/api/climate/air")
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-      .then((json: AirData) => setAir(json))
-      .catch(() => setAir(null));
-  }, []);
+  const air = useLive<AirData>("/api/climate/air", AIR_REFRESH).data;
 
-  const fetchData = useCallback(() => {
-    fetch("/api/climate")
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-      .then((json: ClimateData) => {
-        setToday(dhakaDateOf(Date.now()));
-        setNowMs(Date.now());
-        setData(json);
-      })
-      .catch(() => setFailed(true));
-  }, []);
-  useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+  const failed = country.failed || local.failed;
   const retry = () => {
-    setFailed(false);
-    fetchData();
+    if (country.failed) country.retry();
+    if (local.failed) local.retry();
   };
 
+  /** A place picked by hand: this page and the next visits start with it, until "use my location" is tapped. */
+  const settle = ({ id, kind, bn, en, upazila, district }: ChosenPlace) => {
+    const next = { id, kind, bn, en, upazila, district };
+    cancel();
+    setPicked(next);
+    setVisiting(null);
+    setPicking(false);
+    savePlace(next);
+  };
+  const located = home.auto && (locating === "asking" || locating === "finding" || locating === "found" || locating === "rough");
+  /** A district tapped on the map or in a list: looked at, or kept when there is no better place to go back to. */
   const choose = (key: string, scroll = false) => {
-    setPicked(key);
-    try {
-      localStorage.setItem(STORE_KEY, key);
-    } catch {
-      /* not saved; fine */
-    }
+    if (home.kind === "district" && !located) settle(districtPlace(DISTRICTS.find((d) => d.key === key)!));
+    else setVisiting(key === home.district ? null : key);
     if (scroll) toStage();
   };
   const toStage = () => stageRef.current?.scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
@@ -174,7 +226,9 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
     return (n: number) => f0.format(Math.round(n));
   }, [locale]);
   const byKey = useMemo(() => new Map((data?.districts ?? []).map((d) => [d.key, d])), [data]);
-  const name = (d: District) => (lang === "bn" ? d.bn : d.en);
+  // Each district's weather at this minute.
+  const nows = useMemo(() => new Map((data?.districts ?? []).map((d) => [d.key, clock ? nowAt(d, clock) : null])), [data, clock]);
+  const name = (d: { bn: string; en: string }) => (lang === "bn" ? d.bn : d.en);
 
   // The first forecast day may be tomorrow (late in the evening), so days are named from their dates.
   const dhakaToday = today;
@@ -199,13 +253,13 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const highDate = datesFor(sample, "high")[0] ?? null;
   const lowDate = datesFor(sample, "low")[0] ?? null;
 
-  const temps = tempScale((data?.districts ?? []).map((d) => valueOf(d, metric, activeDate)).filter((v): v is number => v !== null));
+  const temps = tempScale((data?.districts ?? []).map((d) => valueOf(d, metric, activeDate, nows.get(d.key))).filter((v): v is number => v !== null));
   const colourOf = (key: string) => {
     if (metric === "air") {
       const pm = airOn(key, activeDate);
       return pm === null ? "#e4e2de" : AIR_COLOURS[airLevel(pm)];
     }
-    const v = valueOf(byKey.get(key), metric, activeDate, normals);
+    const v = valueOf(byKey.get(key), metric, activeDate, nows.get(key), normals);
     if (v === null) return "#e4e2de";
     return metric === "rain" ? scale(RAIN_STOPS, v) : metric === "anom" ? scale(ANOM_STOPS, v) : temps.colour(v);
   };
@@ -216,6 +270,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const highlights = useMemo(() => {
     if (!data?.districts.length) return null;
     const list = data.districts.filter((d) => d.days.length);
+    if (!list.length) return null;
     const pick = (score: (d: DistrictClimate) => number) => list.reduce((best, d) => (score(d) > score(best) ? d : best));
     const high = (d: DistrictClimate) => dayOf(d, highDate)?.max ?? -99;
     const low = (d: DistrictClimate) => dayOf(d, lowDate)?.min ?? 99;
@@ -253,7 +308,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
         case "district":
           return name(d);
         case "now":
-          return c?.now.temp ?? -99;
+          return nows.get(d.key)?.temp ?? -99;
         case "high":
           return dayOf(c, highDate)?.max ?? -99;
         case "low":
@@ -270,38 +325,50 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       return sort.desc ? -cmp : cmp;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, sort, byKey, lang, highDate, lowDate]);
+  }, [query, sort, byKey, nows, lang, highDate, lowDate]);
 
   const focusKey = hovered ?? selected;
   const focus = DISTRICTS.find((d) => d.key === focusKey)!;
   const sel = DISTRICTS.find((d) => d.key === selected)!;
-  const selData = byKey.get(selected);
-  const updated = data ? whenText(data.fetchedAt, lang, locale) : "";
-  const focusValue = metric === "air" ? airOn(focusKey, activeDate) : valueOf(byKey.get(focusKey), metric, activeDate, normals);
+  // The chosen place's own forecast: the union's, or the district town's.
+  const selData = useMemo(() => {
+    if (!area) return byKey.get(selected);
+    return local.data ? { key: selected, now: local.data.now, hours: local.data.hours, days: from(today, local.data.days) } : undefined;
+  }, [area, byKey, selected, local.data, today]);
+  const waiting = !selData && !(area ? local.failed : data || country.failed);
+  const now = useMemo(() => (selData && clock ? nowAt(selData, clock) : null), [selData, clock]);
+  const fetchedAt = area ? local.data?.fetchedAt : data?.fetchedAt;
+  // The map's label is about the chosen union, except in the views that are only known by district.
+  const own = Boolean(area && selData && !hovered && metric !== "anom" && metric !== "air");
+  const focusValue = own ? valueOf(selData, metric, activeDate, now)
+    : metric === "air" ? airOn(focusKey, activeDate)
+    : valueOf(byKey.get(focusKey), metric, activeDate, nows.get(focusKey), normals);
   const signed = (v: number) => (Math.round(v) > 0 ? "+" : Math.round(v) < 0 ? "−" : "") + num(Math.abs(v));
   const metrics: Metric[] = ["high", "low", "rain", "now", ...(normals ? (["anom"] as const) : []), ...(airDays.length ? (["air"] as const) : [])];
   // The chosen district's air today (or the first day the forecast has).
   const selAir = airDays.length ? airOn(selected, airDays[0]) : null;
-  const [fx, fy] = project(focus.lat, focus.lon);
+  const pin = own && local.data ? local.data.place : focus;
+  const [fx, fy] = project(pin.lat, pin.lon);
 
   // What the sky shows: the chosen day, or right now.
   const shownDay = dayPick ? dayOf(selData, dayPick) : undefined;
-  const condition = selData ? conditionOf(shownDay ? shownDay.symbol : selData.now.symbol) : null;
+  const symbol = shownDay?.symbol ?? now?.symbol;
+  const condition = symbol ? conditionOf(symbol) : null;
   const scene = useMemo(() => {
-    const d = byKey.get(selected);
     const town = DISTRICTS.find((x) => x.key === selected);
-    if (!d || !town || !nowMs) return null;
-    const day = dayPick ? dayOf(d, dayPick) : undefined;
+    if (!selData || !town || !clock) return null;
+    const day = dayPick ? dayOf(selData, dayPick) : undefined;
+    const seen = now ?? selData.now; // a forecast that has run out keeps its last sky
     return day
       ? skyOf({ condition: conditionOf(day.symbol), temp: day.max, wind: day.wind, sun: day.night ? -30 : 45 })
-      : skyOf({ condition: conditionOf(d.now.symbol), temp: d.now.temp, wind: d.now.wind, sun: sunElevation(nowMs, town.lat, town.lon) });
-  }, [byKey, selected, dayPick, nowMs]);
+      : skyOf({ condition: conditionOf(seen.symbol), temp: seen.temp, wind: seen.wind, sun: sunElevation(clock, town.lat, town.lon) });
+  }, [selData, selected, now, dayPick, clock]);
   const first = selData?.days[0];
-  const advice = !selData || !condition ? null
+  const advice = !condition ? null
     : shownDay ? adviceOf({ condition, high: shownDay.max, low: shownDay.min, wind: shownDay.wind, rain: shownDay.rain })
-    : adviceOf({ condition, high: selData.now.temp, low: selData.now.temp, wind: selData.now.wind, rain: first?.date === today ? first.rain : 0 });
-  const bigTemp = shownDay ? shownDay.max ?? shownDay.min : selData?.now.temp ?? null;
-  const facts: [string, string][] = !selData ? []
+    : now && adviceOf({ condition, high: now.temp, low: now.temp, wind: now.wind, rain: first?.date === today ? first.rain : 0 });
+  const bigTemp = shownDay ? shownDay.max ?? shownDay.min : now?.temp ?? null;
+  const facts: [string, string][] = !shownDay && !now ? []
     : shownDay
       ? [
           [copy.columns.low, shownDay.min === null ? "–" : `${num(shownDay.min)} ${copy.unitC}`],
@@ -309,10 +376,12 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
           [copy.wind, `${num(shownDay.wind)} ${copy.unitKmh}`],
         ]
       : [
-          [copy.feels, `${num(selData.now.feels)} ${copy.unitC}`],
-          [copy.humidity, `${num(selData.now.humidity)}%`],
-          [copy.wind, `${num(selData.now.wind)} ${copy.unitKmh}`],
+          [copy.feels, `${num(now!.feels)} ${copy.unitC}`],
+          [copy.humidity, `${num(now!.humidity)}%`],
+          [copy.wind, `${num(now!.wind)} ${copy.unitKmh}`],
         ];
+  // In the hills, also the height the forecast is for: a valley in the same union is warmer than its hilltops.
+  const height = local.data?.place.height ?? 0;
 
   return (
     <section className="clim" aria-busy={!data && !failed}>
@@ -327,36 +396,54 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       <div className={`clim-stage${motion ? "" : " is-still"}`} ref={stageRef}>
         <ClimateSky scene={scene} motion={motion} stage={stageRef} />
 
-        {/* the chosen district, in front of its own sky */}
+        {/* the chosen place, in front of its own sky */}
         <div className="clim-top">
           <div className="clim-top-bar">
-            <div className="clim-place">
-              <h2 className="clim-place-name">{name(sel)}</h2>
-              <svg className="clim-place-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg>
-              <select aria-label={copy.changeDistrict} value={selected} onChange={(e) => choose(e.target.value)}>
-                {(Object.keys(DIVISIONS) as DivisionKey[]).map((division) => (
-                  <optgroup key={division} label={DIVISIONS[division][lang]}>
-                    {DISTRICTS.filter((d) => d.division === division).map((d) => (
-                      <option key={d.key} value={d.key}>{name(d)}</option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </div>
+            <h2 className="clim-place-name">
+              <button type="button" className="clim-place" onClick={() => setPicking(true)} aria-haspopup="dialog" title={copy.place.change}>
+                {/* The word joiner keeps the arrow beside the last word; a no-break space alone doesn't, next to an inline-block. */}
+                {name(place)}{"\u00a0\u2060"}
+                <svg className="clim-place-arrow" viewBox="0 0 24 24" role="img" aria-label={copy.place.change}><path d="M6 9.5l6 6 6-6" /></svg>
+              </button>
+            </h2>
             <button type="button" className="clim-motion" onClick={toggleMotion} aria-label={motion ? copy.motionOff : copy.motionOn} title={motion ? copy.motionOff : copy.motionOn}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={motion ? "M8.5 6v12M15.5 6v12" : "M8 5.5v13l10.5-6.5z"} /></svg>
             </button>
           </div>
-          <p className="clim-place-div">{DIVISIONS[sel.division][lang]}</p>
+          <div className="clim-place-row">
+            <p className="clim-place-div">
+              {area?.id === home.id && home.auto && (
+                <svg className="clim-here" viewBox="0 0 24 24" role="img" aria-label={copy.place.here}><title>{copy.place.here}</title><path d="M20.5 3.5 3.8 10.4l7 2.8 2.8 7z" /></svg>
+              )}
+              {area ? placeLine(area, lang) : `${copy.districtTown} · ${DIVISIONS[sel.division][lang]}`}
+              {area && height >= 150 && <span className="clim-place-height">{copy.height.replace("{n}", num(height))}</span>}
+            </p>
+            {visiting ? (
+              <button type="button" className="clim-pick" onClick={() => setVisiting(null)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4.5 12H20" /></svg>
+                {copy.place.back.replace("{name}", name(home))}
+              </button>
+            ) : home.kind === "district" && clock > 0 ? (
+              <>
+                {(locating === "asking" || locating === "finding") && <p className="clim-finding" role="status">{copy.place[locating]}</p>}
+                {locating !== "finding" && (
+                  <button type="button" className="clim-pick" onClick={() => setPicking(true)}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg>
+                    {copy.place.choose}
+                  </button>
+                )}
+              </>
+            ) : null}
+          </div>
 
           <div className="clim-top-main">
-            {selData && condition && bigTemp !== null ? (
+            {condition && bigTemp !== null ? (
               // The key replays the small entrance when the place or the day changes.
-              <div className="clim-now" key={`${selected}${shownDay?.date ?? ""}`}>
+              <div className="clim-now" key={`${place.id}${shownDay?.date ?? ""}`}>
                 <p className="clim-now-line">
                   <span className="clim-now-temp">{num(bigTemp)}°</span>
                   <span className="clim-now-text">
-                    <span className="clim-now-when">{shownDay ? dayName(shownDay.date) : copy.metrics.now}</span>
+                    <span className="clim-now-when">{shownDay ? dayName(shownDay.date) : `${copy.metrics.now} · ${clockText(clock, lang, locale)}`}</span>
                     <span className="clim-now-cond">
                       <WeatherIcon condition={condition} night={scene?.phase === "night"} />
                       {copy.conditions[condition]}
@@ -369,8 +456,8 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
                 )}
               </div>
             ) : (
-              <div className={`clim-now${data || failed ? "" : " is-waiting"}`}>
-                <p className="clim-advice">{data || failed ? copy.noData : copy.loading}</p>
+              <div className={`clim-now${waiting ? " is-waiting" : ""}`}>
+                <p className="clim-advice">{waiting ? copy.loading : selData ? copy.stale : copy.noData}</p>
               </div>
             )}
             <dl className="clim-facts">
@@ -382,17 +469,17 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
         </div>
 
         <div className="clim-main">
-          {/* the chosen district's week: tap a day to see its sky (today in the afternoon has no high left, so it shows right now) */}
+          {/* the chosen place's week: tap a day to see its sky (today in the afternoon has no high left, so it shows right now) */}
           <div className="clim-detail" data-ledge>
-            <h3 className="clim-panel-title">{name(sel)} · {copy.next7}</h3>
-            {!failed && <p className="clim-panel-hint">{copy.tapDay}</p>}
+            <h3 className="clim-panel-title">{name(place)} · {copy.next7}</h3>
+            {(selData || waiting) && <p className="clim-panel-hint">{copy.tapDay}</p>}
             {selData ? (
               <ol className="clim-week">
                 {selData.days.map((day) => (
                   <WeekRow key={day.date} day={day} label={shortDay(day.date)} copy={copy} num={num} on={shownDay?.date === day.date} onPick={() => setDayPick(shownDay?.date === day.date || (day.date === today && day.max === null) ? null : day.date)} />
                 ))}
               </ol>
-            ) : data || failed ? (
+            ) : !waiting ? (
               <p className="clim-detail-empty">{copy.noData}</p>
             ) : (
               <div className="clim-week-wait" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <span key={i} />)}</div>
@@ -402,7 +489,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
                   <span className="clim-air-dot" style={{ background: AIR_COLOURS[airLevel(selAir)] }} aria-hidden="true" />
                   <div>
                     <p className="clim-air-head">
-                      {copy.air.title} · {dayName(airDays[0])}: <strong>{copy.air.levels[airLevel(selAir)]}</strong>
+                      {copy.air.title}{area && ` (${copy.place.district.replace("{name}", name(sel))})`} · {dayName(airDays[0])}: <strong>{copy.air.levels[airLevel(selAir)]}</strong>
                     </p>
                     <p className="clim-air-value">{copy.air.line.replace("{value}", num(selAir))}</p>
                     <p className="clim-air-advice">{copy.air.advice[airLevel(selAir)]}</p>
@@ -455,13 +542,13 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
               <path d={DISTRICT_PATHS[selected]} className="clim-map-outline" />
               {/* right now: each division town's weather, as small pictures on the map */}
               {data && metric === "now" && DISTRICTS.filter((d) => d.key === d.division && d.key !== focusKey).map((d) => {
-                const c = byKey.get(d.key);
+                const c = nows.get(d.key);
                 if (!c) return null;
                 const [x, y] = project(d.lat, d.lon);
                 return (
                   <g key={d.key} className="clim-map-town" transform={`translate(${x} ${y})`}>
                     <circle r="25" />
-                    <g transform="translate(-18 -18) scale(1.4)"><WeatherIcon condition={conditionOf(c.now.symbol)} night={c.now.symbol.endsWith("_night")} /></g>
+                    <g transform="translate(-18 -18) scale(1.4)"><WeatherIcon condition={conditionOf(c.symbol)} night={c.symbol.endsWith("_night")} /></g>
                   </g>
                 );
               })}
@@ -473,7 +560,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
             </svg>
             {data && (
               <div className="clim-tip" style={{ "--xf": (fx + 6) / (MAP.w + 12), "--yf": (fy + 6) / (MAP.h + 12) } as CSSProperties} aria-live="polite">
-                <strong>{name(focus)}</strong>
+                <strong>{name(own ? place : focus)}</strong>
                 <span>
                   {focusValue === null
                     ? copy.noData
@@ -488,22 +575,22 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
             </div>
             <Legend metric={metric} unit={unit} num={num} temps={data ? temps : null} normalWord={copy.anomNormal} airLevels={copy.air.levels} />
             {metric === "air" && <p className="clim-air-note">{copy.air.note}</p>}
-            <button type="button" className="clim-up" onClick={toStage}>↑ {copy.seeWeather.replace("{name}", name(sel))}</button>
+            <button type="button" className="clim-up" onClick={toStage}>↑ {copy.seeWeather.replace("{name}", name(place))}</button>
           </div>
         </div>
 
-        <p className="clim-updated">{data ? <>{copy.updated}: {updated}</> : null}</p>
+        <p className="clim-updated">{fetchedAt ? <>{copy.live} {copy.updated}: {whenText(fetchedAt, lang, locale)}</> : null}</p>
       </div>
 
       {/* the chosen district's climate: its normal year and its long-term record */}
-      {normals && selData && today && (
+      {normals && byKey.has(selected) && today && (
         <ClimateHistory
           lang={lang}
           copy={copy}
           place={name(sel)}
           normals={normals}
           districtKey={selected}
-          days={selData.days}
+          days={byKey.get(selected)!.days}
           thisMonth={Number(today.slice(5, 7)) - 1}
         />
       )}
@@ -603,7 +690,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
                       </button>
                       <span className="clim-row-div">{DIVISIONS[d.division][lang].replace(/ বিভাগ| Division/, "")}</span>
                     </th>
-                    <td>{c ? <>{num(c.now.temp)}°</> : "–"}</td>
+                    <td>{nows.get(d.key) ? <>{num(nows.get(d.key)!.temp)}°</> : "–"}</td>
                     <td>{dayOf(c, highDate)?.max != null ? <>{num(dayOf(c, highDate)!.max!)}°</> : "–"}</td>
                     <td>{dayOf(c, lowDate)?.min != null ? <>{num(dayOf(c, lowDate)!.min!)}°</> : "–"}</td>
                     <td>{c && rain3(c) >= 0.5 ? `${num(rain3(c))} ${copy.unitMm}` : "–"}</td>
@@ -616,6 +703,23 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
           {rows.length === 0 && <p className="clim-note">{copy.searchNone}</p>}
         </div>
       </div>
+
+      {picking && (
+        <ClimatePlacePicker
+          lang={lang}
+          copy={copy}
+          start={picked || saved ? home.district : null}
+          locating={locating}
+          following={Boolean(home.auto) && locating === "found"}
+          onLocate={async () => {
+            const found = await locate();
+            if (found) setVisiting(null);
+            return found;
+          }}
+          onPick={settle}
+          onClose={() => setPicking(false)}
+        />
+      )}
     </section>
   );
 }

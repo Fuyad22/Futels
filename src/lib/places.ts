@@ -3,9 +3,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 // Names a location in Bangladesh down to its union, paurashava or city-corporation ward,
-// for the ফসলবন্ধু farmer app's weather. Boundaries: geoBoundaries gbOpen BGD ADM3/ADM4
+// for the ফসলবন্ধু farmer app's weather and Futels Climate's "my area". Boundaries: geoBoundaries gbOpen BGD ADM3/ADM4
 // (Bangladesh Bureau of Statistics, OCHA ROAP, 2020), CC BY 3.0 IGO. Rebuild the data
-// file with futels-agriculture/app/tool/build_places.py.
+// file with futels-agriculture/app/tool/build_places.py, then run scripts/build-unions.mjs: the
+// union list points into it by position.
 
 type Unit = {
   n: string; // ADM4 name, e.g. "Bhatera", "Maulvibazar Paurashava", "Ward No-17"
@@ -41,16 +42,24 @@ function insideRing(x: number, y: number, ring: number[]): boolean {
   return c;
 }
 
+/** The boundary containing a point, by its position in the file, or -1 outside Bangladesh's boundaries. */
+export function lookupUnit(lat: number, lon: number, file: PlacesFile = load()): number {
+  const x = lon * file.scale, y = lat * file.scale;
+  return file.units.findIndex(({ b: [x0, y0, x1, y1], p }) =>
+    x >= x0 && x <= x1 && y >= y0 && y <= y1 &&
+    p.some(([outer, ...holes]) => insideRing(x, y, outer) && !holes.some((h) => insideRing(x, y, h))));
+}
+
+/** The union, paurashava or ward of a boundary, by its position in the file. */
+export function unitName(index: number, file: PlacesFile = load()): PlaceName {
+  const { n, u, d } = file.units[index];
+  return describe(n, u, d);
+}
+
 /** The union, paurashava or ward containing a point, or null outside Bangladesh's boundaries. */
 export function lookupPlace(lat: number, lon: number, file: PlacesFile = load()): PlaceName | null {
-  const x = lon * file.scale, y = lat * file.scale;
-  for (const unit of file.units) {
-    const [x0, y0, x1, y1] = unit.b;
-    if (x < x0 || x > x1 || y < y0 || y > y1) continue;
-    const hit = unit.p.some(([outer, ...holes]) => insideRing(x, y, outer) && !holes.some((h) => insideRing(x, y, h)));
-    if (hit) return describe(unit.n, unit.u, unit.d);
-  }
-  return null;
+  const index = lookupUnit(lat, lon, file);
+  return index < 0 ? null : unitName(index, file);
 }
 
 export function describe(raw: string, upazila: string | null, district: string | null = null): PlaceName {

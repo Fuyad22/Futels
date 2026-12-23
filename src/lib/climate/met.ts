@@ -1,19 +1,30 @@
 import "server-only";
-import { DISTRICTS, type District } from "./districts";
-import type { ClimateData, DayForecast, DistrictClimate } from "./types";
+import { DISTRICTS } from "./districts";
+import type { ClimateData, DayForecast, DistrictClimate, HourForecast, NowWeather } from "./types";
 
 // Futels Climate's data: MET Norway's Locationforecast (free, commercial use allowed, CC BY 4.0 / NLOD 2.0,
 // credit "Data from MET Norway" on the page). Their terms: a User-Agent that names the app and links to the
 // company, coordinates to at most 4 decimals, under 20 requests a second, and no repeat before the Expires time.
 // The /api/climate response is cached by Vercel's CDN for 30 minutes (MET's own Expires is about that), so one
-// refresh is 64 requests at most every half hour per CDN region.
+// refresh is 64 requests at most every half hour per CDN region. A union's forecast (place.ts) is one request, kept
+// until MET's own Expires.
+// The model works in squares of 0.1 degree (about 10 km), and MET corrects the temperature for the height of the
+// ground at the exact point, about 0.6 °C per 100 m. So each place is asked for at its own point, not its square's.
 // https://api.met.no/doc/TermsOfService  https://docs.api.met.no/doc/locationforecast/datamodel
 
 const ENDPOINT = "https://api.met.no/weatherapi/locationforecast/2.0/complete";
 const USER_AGENT = "FutelsClimate/1.0 https://www.futels.com/futels-climate";
 const AT_ONCE = 8;
+/** Starting at most one request every 60 ms keeps this server under MET's 20 a second. */
+const SPACING_MS = 60;
+/** With this much waiting in line, new requests are refused instead. */
+const LONGEST_LINE_MS = 6_000;
 const TIMEOUT_MS = 10_000;
 const DAYS = 7;
+/** Hours sent per district: enough for a right "now" while the answer sits in the caches and on an open page. */
+const DISTRICT_HOURS = 4;
+/** Hours sent for one place: a phone without internet still shows the right "now" for a day. */
+export const PLACE_HOURS = 24;
 /** Bangladesh is UTC+6 all year (no daylight saving). */
 const DHAKA_OFFSET_MS = 6 * 3600_000;
 
@@ -28,7 +39,7 @@ type Step = {
     };
   };
 };
-type MetResponse = { properties: { meta: { updated_at: string }; timeseries: Step[] } };
+export type MetResponse = { geometry?: { coordinates: number[] }; properties: { meta: { updated_at: string }; timeseries: Step[] } };
 
 /** "2026-12-05", the calendar day in Bangladesh of a moment. */
 const dhakaDate = (ms: number) => new Date(ms + DHAKA_OFFSET_MS).toISOString().slice(0, 10);
@@ -48,17 +59,23 @@ function weight(symbol: string): number {
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-/** One district's forecast, turned into "now" and seven Bangladesh calendar days. Exported for the tests. */
-export function summarise(json: MetResponse): Omit<DistrictClimate, "key"> {
-  const steps = json.properties.timeseries;
-  const first = steps[0].data;
-  const now = {
-    temp: round1(first.instant.details.air_temperature ?? NaN),
-    feels: round1(first.instant.details.apparent_air_temperature ?? first.instant.details.air_temperature ?? NaN),
-    humidity: Math.round(first.instant.details.relative_humidity ?? NaN),
-    wind: Math.round((first.instant.details.wind_speed ?? 0) * 3.6),
-    symbol: first.next_1_hours?.summary.symbol_code ?? first.next_6_hours?.summary.symbol_code ?? "cloudy",
+function weatherAt({ data }: Step): NowWeather {
+  const { instant: { details }, next_1_hours: h1, next_6_hours: h6 } = data;
+  return {
+    temp: round1(details.air_temperature ?? NaN),
+    feels: round1(details.apparent_air_temperature ?? details.air_temperature ?? NaN),
+    humidity: Math.round(details.relative_humidity ?? NaN),
+    wind: Math.round((details.wind_speed ?? 0) * 3.6),
+    symbol: h1?.summary.symbol_code ?? h6?.summary.symbol_code ?? "cloudy",
   };
+}
+
+/** One point's forecast, turned into "now", the coming hours and seven Bangladesh calendar days. Exported for the tests. */
+export function summarise(json: MetResponse, hourCount = DISTRICT_HOURS): Omit<DistrictClimate, "key"> {
+  const steps = json.properties.timeseries;
+  const now = weatherAt(steps[0]);
+  // Only while the forecast is hour by hour (about two and a half days); further ahead it moves in 6-hour steps.
+  const hours: HourForecast[] = steps.slice(0, hourCount).filter((s) => s.data.next_1_hours).map((s) => ({ time: s.time, ...weatherAt(s) }));
 
   // Each day's high is its daytime peak (6 am to 6 pm); its low is the night that follows (6 pm to 8 am),
   // as forecasts on TV give "today's high, tonight's low". A high is only given while today's afternoon is still
@@ -135,34 +152,54 @@ export function summarise(json: MetResponse): Omit<DistrictClimate, "key"> {
     if (max === null && min === null) continue;
     const night = !d.day || (date === today && evening && d.night !== "");
     const symbol = (night ? d.night : d.day) || d.day || d.night || now.symbol;
+    // After sunset (about 5 pm in winter) MET Norway already draws the last daytime hour as night. For today that is
+    // what is still ahead; a coming day is drawn as a day.
+    const dark = night || (date === today && symbol.endsWith("_night"));
     out.push({
       date,
       max,
       min,
       rain: round1(d.rain),
       wind: Math.round(d.wind),
-      symbol,
-      // After sunset (about 5 pm in winter) MET Norway already draws the last daytime hour as night.
-      night: night || (date === today && symbol.endsWith("_night")) || undefined,
+      symbol: dark ? symbol : symbol.replace("_night", "_day"),
+      night: dark || undefined,
     });
   }
-  return { now, days: out };
+  return { now, hours, days: out };
 }
 
-async function fetchDistrict(district: District): Promise<{ data: Omit<DistrictClimate, "key">; updatedAt: string }> {
-  const url = `${ENDPOINT}?lat=${district.lat.toFixed(4)}&lon=${district.lon.toFixed(4)}`;
+let nextStart = 0;
+/** Waits for this request's turn in line (by a clock that never jumps, unlike the time of day). */
+async function turn() {
+  const now = performance.now();
+  const at = Math.max(now, nextStart);
+  if (at - now > LONGEST_LINE_MS) throw new Error("Too many forecasts are being fetched at once");
+  nextStart = at + SPACING_MS;
+  if (at > now) await new Promise((done) => setTimeout(done, at - now));
+}
+
+/**
+ * MET Norway's forecast for one point, and until when it must not be asked for again (ms). With `since`, the
+ * Last-Modified of an earlier answer, `json` is null when nothing has changed.
+ */
+export async function fetchPoint(point: { lat: number; lon: number }, since?: string | null): Promise<{ json: MetResponse | null; expires: number; lastModified: string | null }> {
+  const url = `${ENDPOINT}?lat=${point.lat.toFixed(4)}&lon=${point.lon.toFixed(4)}`;
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
+      await turn();
       const res = await fetch(url, {
-        headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+        headers: { "User-Agent": USER_AGENT, Accept: "application/json", ...(since ? { "If-Modified-Since": since } : {}) },
         signal: AbortSignal.timeout(TIMEOUT_MS),
-        cache: "no-store", // the CDN caches the finished /api/climate answer instead
+        cache: "no-store", // the CDN caches the finished answer instead
       });
-      if (res.status === 429 || res.status === 403) throw new Error(`MET Norway answered ${res.status}`);
-      if (!res.ok) throw new Error(`MET Norway answered ${res.status}`);
-      const json = (await res.json()) as MetResponse;
-      return { data: summarise(json), updatedAt: json.properties.meta.updated_at };
+      const same = res.status === 304 && Boolean(since);
+      if (!res.ok && !same) throw new Error(`MET Norway answered ${res.status}`);
+      return {
+        json: same ? null : ((await res.json()) as MetResponse),
+        expires: Date.parse(res.headers.get("expires") ?? "") || 0,
+        lastModified: res.headers.get("last-modified") ?? since ?? null,
+      };
     } catch (error) {
       lastError = error;
     }
@@ -179,8 +216,9 @@ export async function loadClimate(): Promise<ClimateData> {
   async function worker() {
     for (let next = queue.shift(); next; next = queue.shift()) {
       try {
-        const { data, updatedAt } = await fetchDistrict(next);
-        districts.push({ key: next.key, ...data });
+        const json = (await fetchPoint(next)).json!;
+        districts.push({ key: next.key, ...summarise(json) });
+        const updatedAt = json.properties.meta.updated_at;
         if (updatedAt > modelRun) modelRun = updatedAt;
       } catch {
         missing.push(next.key);

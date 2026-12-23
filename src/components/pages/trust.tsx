@@ -49,8 +49,8 @@ function TrustEn() {
           use (Clerk for sign-in, Formspree for the contact form), so a script planted from elsewhere won&rsquo;t run.
         </li>
         <li>
-          Camera and microphone access are switched off for the whole site. Location is too, except in the
-          ফসলবন্ধু farmer app, which can ask for your approximate location to show the local weather.
+          Camera and microphone access are switched off for the whole site. Location is too, except on the Futels
+          Climate page and in the ফসলবন্ধু farmer app, which can ask for your location to show the local weather.
         </li>
       </ul>
 
@@ -136,8 +136,8 @@ function TrustBn() {
           ফর্মের জন্য Formspree) থেকেই স্ক্রিপ্ট চালায় আর যোগাযোগ করে। তাই বাইরে থেকে বসানো কোনো স্ক্রিপ্ট চলবে না।
         </li>
         <li>
-          পুরো সাইটে ক্যামেরা ও মাইক্রোফোন বন্ধ। লোকেশনও বন্ধ, শুধু ফসলবন্ধু কৃষক অ্যাপ ছাড়া, যা স্থানীয় আবহাওয়া দেখাতে আপনার
-          আনুমানিক অবস্থান চাইতে পারে।
+          পুরো সাইটে ক্যামেরা ও মাইক্রোফোন বন্ধ। লোকেশনও বন্ধ, শুধু Futels Climate পাতা আর ফসলবন্ধু কৃষক অ্যাপ ছাড়া। আপনার এলাকার
+          আবহাওয়া দেখাতে এই দুটো আপনার লোকেশন চাইতে পারে।
         </li>
       </ul>
 

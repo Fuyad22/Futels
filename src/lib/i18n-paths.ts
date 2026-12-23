@@ -16,6 +16,14 @@ export function href(lang: Lang, path: string): string {
   return base === "/" ? `/en${rest}` : `/en${base}${rest}`;
 }
 
+/**
+ * Whether next/link can open this address. The others need a plain <a>, which loads the page anew: files, the other
+ * Futels apps at our address (Education, AI, the farmer app), and Futels Climate, which asks for the visitor's
+ * location: Chrome only allows that when the page was loaded from Climate's own address (Permissions-Policy in
+ * next.config.ts), not when it was opened from inside another page.
+ */
+export const isAppPage = (path: string) => path.startsWith("/") && !/^(\/en)?\/(futels-(education|ai|climate|agriculture\/app)|downloads|updates)(?![\w-])/.test(path);
+
 /** The plain (Bangla) path of any page: "/en/founder" → "/founder", "/en" → "/". */
 export function plainPath(pathname: string): string {
   return pathname === "/en" ? "/" : pathname.startsWith("/en/") ? pathname.slice(3) : pathname;

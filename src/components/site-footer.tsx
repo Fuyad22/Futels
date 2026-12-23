@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
-import { href, translator, type Lang } from "@/lib/i18n";
+import { href, isAppPage, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES } from "@/lib/products";
 import { PRODUCT_INSTAGRAM, SOCIAL_LINKS, type ProductInstagram } from "@/lib/social";
 import { storeSiteLink } from "@/lib/store-host";
@@ -10,10 +10,6 @@ import { storeSiteLink } from "@/lib/store-host";
 const SOCIAL_ICONS = { instagram: InstagramIcon, facebook: FacebookIcon, linkedin: LinkedinIcon };
 
 type FooterLink = { href: string; label: string };
-
-// Pages of this app open with next/link (prefetched, no full reload); the other Futels apps
-// (Education, AI, Agriculture) and mailto links need a plain <a>.
-const isAppPage = (href: string) => href.startsWith("/") && !/^\/futels-(education|ai|agriculture)/.test(href);
 
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {

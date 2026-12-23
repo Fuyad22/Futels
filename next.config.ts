@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { EMBED_POLICY } from "./src/lib/climate/embed-policy";
 import { contentSecurityPolicy as contentSecurityPolicyFor } from "./src/lib/csp-policy";
 import { AI_ORIGIN, EDUCATION_ORIGIN } from "./src/lib/zones";
 
@@ -64,10 +65,10 @@ const nextConfig: NextConfig = {
       },
       // The weather box other websites put on their pages (src/app/embed): any site may frame it. A
       // frame-ancestors rule wins over the X-Frame-Options: DENY above in every current browser.
-      { source: "/embed/:path*", headers: [{ key: "Content-Security-Policy", value: "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors *" }, { key: "X-Frame-Options", value: "ALLOWALL" }] },
-      // The farmer app may ask for the phone's location (for the local weather forecast) on its
+      { source: "/embed/:path*", headers: [{ key: "Content-Security-Policy", value: EMBED_POLICY }, { key: "X-Frame-Options", value: "ALLOWALL" }] },
+      // The farmer app and Futels Climate may ask for the phone's location (to find the local weather) on their
       // own pages only; everywhere else it stays off. Later rules override earlier ones.
-      ...["/futels-agriculture/app", "/futels-agriculture/app/:path*"].map((source) => ({
+      ...["/futels-agriculture/app", "/futels-agriculture/app/:path*", "/futels-climate", "/en/futels-climate"].map((source) => ({
         source,
         headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), browsing-topics=()" }],
       })),

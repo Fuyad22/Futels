@@ -5,7 +5,7 @@ export const metadata = pageMetadata({
   path: "/futels-climate",
   title: "Bangladesh weather and climate, at a glance",
   description:
-    "Futels Climate: today’s heat, tonight’s cold, rain and wind for all 64 districts of Bangladesh on one map, with each district’s 7-day forecast and its climate: 1991–2020 monthly normals and how much it has warmed since 1981. Free.",
+    "Futels Climate: the weather right now and the 7-day forecast for every union of Bangladesh, updating by itself. All 64 districts’ heat, cold, rain, wind and warnings on one map, and each district’s climate since 1981. Free.",
 });
 
 export default function Page() {

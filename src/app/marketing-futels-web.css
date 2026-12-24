@@ -421,6 +421,34 @@
   .futels-marketing .smp, .futels-marketing .smp *, .futels-marketing .fwb-more { animation: none !important; transition: none !important; }
 }
 
+/* ===== the top first =====
+   On a slow phone, about a quarter of the wait for the heading went to laying out parts nobody sees yet. Those parts now wait
+   until the top is on screen (web-builder.tsx then sets data-ready): the lower sections, unless they are near the screen, and
+   the closed descriptions. Nothing waits without JavaScript, or when the address points to a part of the page (#contact): the
+   browser aims at that part once, so everything above it needs its real height. The dark block does not wait either, because
+   its moving dots read their size once.
+   The heights are close to the real ones without the padding, so the page keeps its length while the parts wait. */
+@media (scripting: enabled) {
+  .futels-marketing.fwb-page:not([data-ready], :has(:target)) :is(.fwb-speed, .fwb-how, .fwb-faq, .site-footer) { content-visibility: auto; }
+  .futels-marketing.fwb-page:not([data-ready], :has(:target)) .fwb-row:not([data-open]) .fwb-more > div { content-visibility: hidden; }
+}
+.futels-marketing .fwb-speed { contain-intrinsic-height: auto 210px; }
+.futels-marketing .fwb-how { contain-intrinsic-height: auto 472px; }
+.futels-marketing .fwb-faq { contain-intrinsic-height: auto 301px; }
+.futels-marketing.fwb-page .site-footer { contain-intrinsic-height: auto 700px; }
+@media (max-width: 800px) {
+  .futels-marketing .fwb-speed { contain-intrinsic-height: auto 245px; }
+  .futels-marketing .fwb-how { contain-intrinsic-height: auto 665px; }
+  .futels-marketing .fwb-faq { contain-intrinsic-height: auto 367px; }
+  .futels-marketing.fwb-page .site-footer { contain-intrinsic-height: auto 1095px; }
+}
+@media (max-width: 480px) {
+  .futels-marketing .fwb-speed { contain-intrinsic-height: auto 360px; }
+  .futels-marketing .fwb-how { contain-intrinsic-height: auto 830px; }
+  .futels-marketing .fwb-faq { contain-intrinsic-height: auto 413px; }
+  .futels-marketing.fwb-page .site-footer { contain-intrinsic-height: auto 1130px; }
+}
+
 /* ===== 5. the speed check (components/speed-check.tsx) ===== */
 .futels-marketing .spd-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .futels-marketing .spd-input { flex: 1 1 260px; height: 54px; padding: 0 24px; background: #fff; }

@@ -143,6 +143,18 @@ export function WebBuilder({ groups, labels, sites, words, lang, quoteHref, chil
     return () => window.removeEventListener("hashchange", open);
   }, [groups]);
 
+  // The top of the page is drawn first; the parts below wait (see "the top first" in marketing-futels-web.css). Once the top is on
+  // screen they are laid out as well, so screen readers, searching and printing always have the whole page.
+  useEffect(() => {
+    const page = listRef.current?.closest(".fwb-page");
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    const frame = requestAnimationFrame(() => { wait = setTimeout(() => page?.setAttribute("data-ready", ""), 200); });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(wait);
+    };
+  }, []);
+
   // Which group is in the middle of the screen (the sample only stays beside the list on wide screens).
   useEffect(() => {
     const list = listRef.current;

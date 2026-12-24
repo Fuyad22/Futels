@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- The titles stamped on the book spines in school.png (products.py reads spines.png: white = foil).
+     Remake: chrome --headless=new --window-size=1600,600 --screenshot=spines.png spines.html -->
+<style>
+  @font-face { font-family: "Tiro Bangla"; src: url("../../src/fonts/tiro-bangla-bengali.woff2"), url("tiro-bangla-bengali.woff2"); }
+  body { margin: 0; background: #000; color: #fff; font: 118px/200px "Tiro Bangla"; }
+  div { position: relative; height: 200px; width: 1600px; box-sizing: border-box; padding: 0 150px; display: flex; justify-content: space-between; align-items: center; }
+  div::before, div::after { content: ""; position: absolute; top: 14px; bottom: 14px; width: 7px; background: #fff; box-shadow: 18px 0 0 -2px #fff; }
+  div::before { left: 74px; } div::after { right: 92px; }
+  small { font-size: 62px; }
+</style>
+<div><span>বিজ্ঞান</span><small>ষষ্ঠ শ্রেণি</small></div>
+<div><span>গণিত</span><small>ষষ্ঠ শ্রেণি</small></div>
+<div><span>বাংলা</span><small>ষষ্ঠ শ্রেণি</small></div>

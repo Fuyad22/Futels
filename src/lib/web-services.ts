@@ -206,8 +206,16 @@ export const WEB_SERVICE_GROUPS: WebServiceGroup[] = [
 /** Questions people ask before a website job (the home page has the general ones). */
 export const WEB_FAQ: { q: string; a: string }[] = [
   {
+    q: "How much will it cost?",
+    a: "It depends on what you need. Tell us what you want, and we send you the cost and the time in writing before any work starts.",
+  },
+  {
     q: "Can you improve the website I already have?",
     a: "Yes. We make websites work on phones, load faster and show up on Google. Send us the link and tell us what you’d like to fix.",
+  },
+  {
+    q: "Whose name are the domain and hosting in?",
+    a: "Yours. Domain names, hosting and ad budgets are paid to other companies and stay in your name.",
   },
   {
     q: "Do you work with clients outside Bangladesh?",

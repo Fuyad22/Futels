@@ -279,20 +279,26 @@ export const BN: Record<string, string> = {
   "We do the work": "আমরা কাজটা করি",
   "Changes are made and checked on phones and computers before anything goes live.": "সব বদল ফোন আর কম্পিউটারে দেখে নিয়ে তবেই চালু করি।",
   "We show the difference": "পার্থক্যটা দেখাই",
-  "Speed, search and visitor numbers from before and after, so you can see what changed.": "আগে আর পরের গতি, সার্চ আর ভিজিটরের সংখ্যা পাশাপাশি, যাতে নিজেই দেখেন কী বদলাল।",
-  "One thing we won’t promise: first place on Google. Nobody can honestly promise that. We fix what holds your site back and show you the numbers before and after.":
-    "একটা কথা আমরা দেব না: গুগলে এক নম্বরে আনা। সৎভাবে কেউ এটা কথা দিতে পারে না। আপনার সাইট যে কারণে পিছিয়ে আছে, আমরা তা ঠিক করি, আর আগে-পরের হিসাব দেখাই।",
+  "Speed, search and visitor numbers from before and after, so you can see what changed.": "আগে আর পরের গতি, সার্চ আর ভিজিটরের সংখ্যা পাশাপাশি, যাতে নিজেই দেখেন কী বদলালো।",
+  "Websites, apps and marketing for your business": "আপনার ব্যবসার জন্য ওয়েবসাইট, অ্যাপ আর মার্কেটিং",
+  "We design it, build it, look after it and help people find you. Tell us what you need, and we’ll send you the cost and the time in writing before any work starts.": "ডিজাইন, বানানো, দেখাশোনা আর মানুষের কাছে পৌঁছে দেওয়া, সব আমরা করি। কী লাগবে বলুন, কাজ শুরুর আগেই খরচ আর সময় লিখে জানাব।",
+  "What do you need?": "আপনার কী কী লাগবে?",
+  "Tap what you need and see it on the sample website.": "যা যা লাগবে চাপুন, নমুনা ওয়েবসাইটে সাথে সাথে দেখতে পাবেন।",
+  "Type your business name": "ব্যবসার নাম লিখে দেখুন",
+  "Kind of business": "ব্যবসার ধরন",
+  "Sample website": "নমুনা ওয়েবসাইট",
+  "A sample website on a computer and a phone. It changes as you choose.": "কম্পিউটার আর ফোনে একটা নমুনা ওয়েবসাইট। আপনি যা বেছে নেবেন, সেভাবে বদলাবে।",
+  "One thing we won’t promise: first place on Google.": "একটা কথা আমরা দেব না: গুগলে এক নম্বরে আনা।",
+  "Nobody can honestly promise that. We fix what holds your site back and show you the numbers before and after.": "সৎভাবে কেউ এটা কথা দিতে পারে না। আপনার সাইট যে কারণে পিছিয়ে আছে, আমরা তা ঠিক করি, আর আগে-পরের হিসাব দেখাই।",
+  "How much will it cost?": "কত খরচ হবে?",
+  "It depends on what you need. Tell us what you want, and we send you the cost and the time in writing before any work starts.": "কী কী লাগবে তার ওপর নির্ভর করে। কী চান আমাদের বলুন, কাজ শুরুর আগেই আমরা খরচ আর সময় লিখে জানাই।",
+  "Whose name are the domain and hosting in?": "ডোমেইন আর হোস্টিং কার নামে থাকবে?",
+  "Yours. Domain names, hosting and ad budgets are paid to other companies and stay in your name.": "আপনার নামেই। ডোমেইন, হোস্টিং আর বিজ্ঞাপনের টাকা অন্য কোম্পানিকে দিতে হয়, আর সেগুলো আপনার নামেই থাকে।",
   "Want us to look at your website?": "আপনার ওয়েবসাইটটা একবার দেখাতে চান?",
   "Send us the link and tell us what you’d like to improve. To see what we’ve built, look at": "লিংকটা পাঠান, আর কী ভালো করতে চান বলুন। আমরা কী বানিয়েছি দেখতে চাইলে দেখুন",
   "past work": "আগের কাজ",
 
   // ---- Futels Web services (2026-11-08)
-  "Websites, apps and online marketing":
-    "ওয়েবসাইট, অ্যাপ আর অনলাইন মার্কেটিং",
-  "Everything your business needs online. We design and build websites and apps, bring you customers with SEO and ads, set up online payments and keep it all secure. Tell us what you need, and we’ll tell you the cost and the time.":
-    "অনলাইনে আপনার ব্যবসার যা যা লাগে, সব এক জায়গায়। ওয়েবসাইট আর অ্যাপ ডিজাইন করে বানাই, SEO আর বিজ্ঞাপন দিয়ে গ্রাহক আনি, অনলাইনে টাকা নেওয়ার ব্যবস্থা করি, আর সবকিছু নিরাপদ রাখি। কী লাগবে বলুন, খরচ আর সময় আমরা জানিয়ে দেব।",
-  "Our services":
-    "আমাদের সেবা",
   "Websites and apps":
     "ওয়েবসাইট আর অ্যাপ",
   "New websites, web apps and Android apps, built from the ground up.":
@@ -452,9 +458,6 @@ export const BN: Record<string, string> = {
   "We design and build websites, web apps and Android apps, bring you customers with SEO and Meta and Google ads, set up SSLCOMMERZ payments and keep it all secure.":
     "ওয়েবসাইট, ওয়েব অ্যাপ আর অ্যান্ড্রয়েড অ্যাপ ডিজাইন করে বানাই, SEO আর Meta ও Google বিজ্ঞাপন দিয়ে গ্রাহক আনি, SSLCOMMERZ পেমেন্ট চালু করি, আর সবকিছু নিরাপদ রাখি।",
 
-  "Tap the services you need, then get a quote.": "যে সেবাগুলো লাগবে চাপুন, তারপর খরচ জেনে নিন।",
-  "Add": "যোগ করুন",
-  "Added": "যোগ হয়েছে",
   "{n} selected": "{n}টি বেছে নিয়েছেন",
   "Clear": "মুছুন",
   "I’m interested in:": "আমার যা দরকার:",

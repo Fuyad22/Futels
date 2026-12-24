@@ -66,8 +66,8 @@ const nextConfig: NextConfig = {
       // The weather box other websites put on their pages (src/app/embed): any site may frame it. A
       // frame-ancestors rule wins over the X-Frame-Options: DENY above in every current browser.
       { source: "/embed/:path*", headers: [{ key: "Content-Security-Policy", value: EMBED_POLICY }, { key: "X-Frame-Options", value: "ALLOWALL" }] },
-      // The home page's looping film and pictures: browsers keep them for a day instead of asking again on every visit.
-      { source: "/media/:folder(home|home-hero)/:file", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      // The home page's looping film and the pictures of the home and Futels Developer pages: browsers keep them for a day instead of asking again on every visit.
+      { source: "/media/:folder(home|home-hero|developer)/:file", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       // The farmer app and Futels Climate may ask for the phone's location (to find the local weather) on their
       // own pages only; everywhere else it stays off. Later rules override earlier ones.
       ...["/futels-agriculture/app", "/futels-agriculture/app/:path*", "/futels-climate", "/en/futels-climate"].map((source) => ({

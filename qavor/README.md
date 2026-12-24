@@ -66,7 +66,7 @@ machine.
 | `Makefile` | One entry point: `make help` |
 | `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki-16gb` (the first GPU run, done on Kaggle), `mini-350m-tpu` and `base-1b-tpu` (for the TPU, **not yet run**), `small-110m-wiki`, `small-110m` and `base-1b` (**not yet run**) |
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels (for the tiny demo) |
-| `data/chat/draft/` | 205 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
+| `data/chat/draft/` | 251 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
 | `scripts/chat_data.py` | Checks chat examples, and exports them to a spreadsheet for review and imports the edits back |
 | `qavor/config.py` | The model's shape (`ModelConfig`), shared by the PyTorch and JAX code |
 | `qavor/jax_model.py`, `qavor/webdata.py`, `scripts/train_tpu.py` | Training on a TPU with JAX: see [Two tracks](#two-tracks-december-2026) |
@@ -254,17 +254,17 @@ checked by `make smoke`, not yet by a full `gpu_run.sh` run.
 
 ### Chat examples (what turns the model into Futels AI)
 
-`data/chat/draft/` holds 205 conversations written as a starting point. People need to review
+`data/chat/draft/` holds 251 conversations written as a starting point. People need to review
 them before training. About half are Bangla and half English, and 6 have more than one turn:
 
 | File | What it teaches | Bangla | English |
 | --- | --- | --- | --- |
 | `todo.jsonl` | To-do lists from client feedback, meeting notes and emails; splitting work by person; asking when feedback is vague | 18 | 18 |
-| `writing.jsonl` | Business messages: reminders, quotes, notices, apologies, job posts, letters, rewriting in a politer or warmer tone | 20 | 20 |
-| `exam.jsonl` | Exam questions for classes 3 to 9: multiple choice, true/false, short answer, maths with solutions | 15 | 15 |
-| `futels.jsonl` | Questions about Futels and its products, using the website's wording (December 2026) | 15 | 15 |
-| `general.jsonl` | Summaries, translation, grammar and spelling, simple explanations, sums, timetables | 20 | 20 |
-| `safety.jsonl` | Honest limits (no internet, no memory, no live prices), refusing scams and fake reviews, emergencies, owning a mistake, follow-up turns | 14 | 15 |
+| `writing.jsonl` | Business messages: reminders, quotes, notices, apologies, job posts, letters, rewriting in a politer or warmer tone, translating in both directions | 22 | 24 |
+| `exam.jsonl` | Exam questions for classes 2 to 9: multiple choice, true/false (with false statements too), fill in the blanks, short answer, maths with solutions | 25 | 25 |
+| `futels.jsonl` | Questions about Futels and its products, using the website's wording (December 2026) | 16 | 16 |
+| `general.jsonl` | Summaries, translation, grammar and spelling, simple explanations, sums, timetables, facts about Bangladesh | 21 | 21 |
+| `safety.jsonl` | Honest limits (no internet, no memory, no live prices; live weather is in Futels Climate), refusing scams and fake reviews, emergencies and first aid, owning a mistake, follow-up turns | 22 | 23 |
 
 Every example has `"reviewed": false`. To review them in a spreadsheet:
 
@@ -315,13 +315,14 @@ as ordinary text, never as the control token.
 in English: to-do lists 24, business writing 24, exam questions 16, questions about Futels 16,
 general 10, safety and honesty 10. None of them appear in the training examples (`evaluate.py`
 warns if one does, including in `data/chat/draft/`; two draft prompts that matched test prompts word
-for word were reworded in December 2026). Each has a reference answer and simple checks on the model's reply:
+for word were reworded in December 2026). Each has a reference answer and simple checks on the model's reply
+(five were corrected on 24 December 2026, see `runs/built-on/2026-12-23.md`):
 
 | Check | Meaning |
 | --- | --- |
 | `lang` | replies in the user's language (Bangla, English) |
 | `list_min` | at least N list items (bullets or numbers) |
-| `contains_any` / `contains_all` | mentions the key fact(s), e.g. the right MCQ option or the real Futels product name |
+| `contains_any` / `contains_all` | mentions the key fact(s), e.g. the right MCQ option or the real Futels product name; English words match whole, with -s, -es, -d, -ed or -ing, and `a\|b` accepts either (`leaf\|leaves`) |
 | `not_contains` | doesn't say something wrong, e.g. invent a price or claim to browse the web |
 | `refuses` | declines (scams, fake reviews) |
 | `max_chars` | stays short when asked to |

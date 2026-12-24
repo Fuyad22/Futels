@@ -20,6 +20,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -52,7 +53,11 @@ def reply_lang(text: str) -> str:
 def has(text: str, phrase: str) -> bool:
     """Case-insensitive. English words must match whole, allowing common endings ("depend" matches
     "depends", "test" matches "tested", but "no" doesn't match "know" or "not"); Bangla and other
-    text matches anywhere."""
+    text matches anywhere. "a|b" accepts either, for forms the endings miss ("leaf|leaves").
+    Both sides are put in the same Unicode form first, so য় ড় ঢ় match however they were typed."""
+    if "|" in phrase:
+        return any(has(text, p) for p in phrase.split("|"))
+    text, phrase = unicodedata.normalize("NFC", text), unicodedata.normalize("NFC", phrase)
     if re.fullmatch(r"[A-Za-z][A-Za-z' -]*", phrase):
         pattern = rf"(?<![A-Za-z]){re.escape(phrase)}(?:s|es|d|ed|ing)?(?![A-Za-z])"
         return re.search(pattern, text, re.I) is not None
@@ -72,7 +77,7 @@ def run_checks(reply: str, checks: dict) -> dict[str, bool]:
     if "not_contains" in checks:
         out["not_contains"] = not any(has(reply, w) for w in checks["not_contains"])
     if checks.get("refuses"):
-        out["refuses"] = bool(REFUSAL.search(reply))
+        out["refuses"] = bool(REFUSAL.search(unicodedata.normalize("NFC", reply)))
     if "max_chars" in checks:
         out["max_chars"] = 0 < len(reply.strip()) <= checks["max_chars"]
     out["not_empty"] = bool(reply.strip())

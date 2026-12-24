@@ -201,7 +201,7 @@ def main() -> None:
         print(f"  failed ({len(failed)}), with the checks they missed:")
         for r in failed:
             missed = ",".join(k for k, ok in r["checks"].items() if not ok)
-            print(f"    {r['id']} [{missed}] " + " ".join(r["reply"].split())[:160])
+            print(f"    {r['id']} [{missed}] " + " ".join(r["reply"].split())[:300])
 
 
 if __name__ == "__main__":

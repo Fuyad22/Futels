@@ -30,9 +30,18 @@ def test_ids_unique_and_balanced():
 def test_word_matching():
     cases = [("I know it", "no", False), ("not now", "no", False), ("No, sorry", "no", True),
              ("It depends", "depend", True), ("being tested", "test", True), ("contest", "test", False),
-             ("Bugs:", "bug", True), ("বানানো হবে", "না", True)]
+             ("Bugs:", "bug", True), ("বানানো হবে", "না", True),
+             ("a replacement or a refund", "replace", False), ("green leaves", "leaf", False),
+             ("green leaves", "leaf|leaves", True), ("a leaf", "leaf|leaves", True), ("a stem", "leaf|leaves", False)]
     for text, phrase, want in cases:
         assert has(text, phrase) == want, (text, phrase)
+
+
+def test_bangla_matches_however_it_was_typed():
+    """য় can be one character (U+09DF) or য + ় (U+09AF U+09BC); our files use the second, a model may write the first."""
+    one, two = "সম্ভব ন\u09df", "সম্ভব ন\u09af\u09bc"
+    assert has(f"এটা {one}।", two) and has(f"এটা {two}।", one)
+    assert run_checks(f"দুঃখিত, এটা করা {one}।", {"refuses": True})["refuses"]
 
 
 def test_language_detection():

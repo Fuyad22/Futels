@@ -8,10 +8,13 @@ import "./globals.css";
 // Google's own type family, as used across Google's sites: Google Sans Flex
 // for headings (with optical sizing, so large text gets display shapes),
 // Google Sans for body text, Google Sans Code for monospace.
+// Only the body fonts (Google Sans, Tiro Bangla) are preloaded. The heading font is large (134 KB) and the monospace
+// one is rarely on screen, so they load when the page asks for them and don't hold up the first picture on slow internet.
 const googleSansFlex = Google_Sans_Flex({
   variable: "--font-google-sans-flex",
   subsets: ["latin"],
   axes: ["opsz"],
+  preload: false,
 });
 
 const googleSans = Google_Sans({
@@ -22,6 +25,7 @@ const googleSans = Google_Sans({
 const googleSansCode = Google_Sans_Code({
   variable: "--font-google-sans-code",
   subsets: ["latin"],
+  preload: false,
 });
 
 // Bangla text: Tiro Bangla (Google Fonts, SIL Open Font License, see src/fonts/TiroBangla-OFL.txt),
@@ -85,13 +89,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         {/* Google Tag Manager (container GTM-NLXBRWM7): Google Analytics and Search Console verification run through it.
-            The first line starts GTM's page-view event; the file loads without holding up the page. */}
+            The page-view event is noted at once; the file itself (about 180 KB) is fetched after the page has loaded. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});`,
+            __html: `window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});window.addEventListener("load",function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}";document.head.appendChild(s)});`,
           }}
         />
-        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
       </head>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         {/* Clerk is added only where sign-in UI is shown (components/clerk-root.tsx). */}

@@ -7,6 +7,7 @@ export type FilmSet = { video: string; light: string; first: string; last: strin
 
 const PHONE = "(max-width: 760px)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
+const AFTER_LOAD_MS = 1000;   // the pause between the page having loaded and the film starting
 
 // The film's timing, as in brand/home-3d/home_anim.py (frames count from 1): a product's symbol comes into view every
 // STEP frames from frame FIRST, and its tile starts to turn away SHOWN frames later. After the last one all the tiles open.
@@ -55,7 +56,6 @@ export function HeroFilm({ desktop, phone, names }: { desktop: FilmSet; phone: F
       return () => { live = false; };
     }
     const files = matchMedia(PHONE).matches ? phone : desktop;
-    video.src = copy === "light" ? files.light : files.video;
 
     // The name follows the film's own clock, so it stays right when the film pauses or waits for the internet.
     let request = 0;
@@ -74,9 +74,20 @@ export function HeroFilm({ desktop, phone, names }: { desktop: FilmSet; phone: F
         if (error.name !== "AbortError") showStill();   // AbortError: paused again, or left the page, while it was loading
       });
     });
-    seen.observe(video);
+
+    // The film waits until the page itself has loaded, so it never competes with the text, fonts and first picture.
+    let timer = 0;
+    const start = () => {
+      video.src = copy === "light" ? files.light : files.video;
+      seen.observe(video);
+    };
+    const onLoad = () => { timer = window.setTimeout(start, AFTER_LOAD_MS); };
+    if (document.readyState === "complete") start();   // came here from another page of the site
+    else window.addEventListener("load", onLoad, { once: true });
     return () => {
       live = false;
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(timer);
       seen.disconnect();
       if (byFrame) video.cancelVideoFrameCallback(request);
       else video.removeEventListener("timeupdate", onTime);

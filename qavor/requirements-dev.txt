@@ -9,3 +9,5 @@ safetensors==0.8.0
 transformers==5.27.1
 huggingface_hub==2.8.0
 peft==0.22.0
+# chrF++ for the FLORES translation task in scripts/bench_bn.py
+sacrebleu==2.6.0

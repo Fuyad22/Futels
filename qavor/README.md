@@ -58,6 +58,7 @@ machine.
 | `scripts/serve.py` | HTTP API for a trained model (`POST /v1/chat`), with an optional API key and request limits |
 | `Dockerfile` | Packages `serve.py` for a CPU server; the model folder is mounted at `/model` (built and called in CI) |
 | `data/eval/futels-eval.jsonl` | Test set: 100 Futels AI tasks (50 Bangla, 50 English), each with a reference answer and automatic checks |
+| `data/eval/futels-eval-v2.jsonl` | The locked test (24 December 2026): 100 new tasks, every check tried on right and wrong answers first; changes go in a new file |
 | `scripts/evaluate.py` | Scores one or more models on the test set |
 | `scripts/gpu_run.sh` | One command for a GPU machine: install, build the corpus, train `small-110m-wiki`, write samples, score the test set, write the run report |
 | `scripts/report.py` | Records a training run and compares it with earlier runs in `runs/` |
@@ -73,8 +74,8 @@ machine.
 | `scripts/web_tokens.py` | Bangla and English web text from Hugging Face → tokenizer and token files, with each source's licence recorded |
 | `tokenizers/qavor-49k/` | The 49k-token Bangla/English tokenizer for the TPU runs |
 | `scripts/export_hf.py` | A Qavor model → Hugging Face Llama format, checked to give the same outputs |
-| `scripts/bench_bn.py` | Bangla benchmark for Qavor and other models (bits per byte, Belebele, Global-MMLU) |
-| `kaggle/` | Notebooks for Kaggle: the GPU run, the TPU data and pretraining runs, the benchmark |
+| `scripts/bench_bn.py` | Bangla benchmark for Qavor and other models (bits per byte, Belebele, Global-MMLU, FLORES-200 translation), with or without a LoRA adapter |
+| `kaggle/` | Notebooks for Kaggle: the GPU run, the TPU data and pretraining runs, the benchmark, Track B's training and scoring |
 | `tests/` | Correctness checks (below) |
 
 This folder is separate from the website: nothing under `../src` imports it, and it does not change
@@ -349,6 +350,32 @@ Measured here on CPU:
 
 Both are far too small to be useful; this is the starting line the GPU model should beat.
 
+### The locked test (24 December 2026)
+
+By run 4 the first test was nearly full (95 of 100) and its word checks alone moved a score by about 4 points
+between runs. `data/eval/futels-eval-v2.jsonl` is its successor: 100 new tasks, 50 Bangla and 50 English on the
+same tasks (to-do lists 16, writing 20, exams 18, Futels facts 18, general 16, safety 12), two with an
+earlier turn of conversation. It differs in three ways:
+
+- **every check was tried before the test was locked**: each task carries its reference answer, at least two
+  more right answers in other styles (short, long, a list, markdown as chat models write it) and at least one
+  wrong answer. `tests/test_eval_v2.py` checks that all right answers pass and every wrong one fails;
+- **it is kept apart from training**: no task is word for word, or nearly (`difflib` ratio 0.8 or more), a
+  prompt we train on or a prompt of the first test, and `sft_lora.py` stops if a prompt of either test is in
+  its training data. Training examples must never be written from it;
+- **it is locked**: the test checks the file's SHA-256. A changed task, even a fix, goes in a new file
+  (`futels-eval-v3.jsonl`), so scores on different versions are never mixed up.
+
+Its checks add to the table above: `list_max` (no more than N items), `first_item_any` (the first item, for
+"most urgent first"), `items` (the first items in order, for true/false answers), `numbers_all` (numbers given in
+the prompt or worked out, in Bangla or Western digits, with or without commas, never as part of a longer number),
+`mcq_min` (multiple-choice questions, counted by their fourth option, D or ঘ) and `declines`, a stricter refusal
+check: in English the reply must say it of itself ("I can't", "not something I can do"), so a fake review saying
+"I can't wait to come back!" is not taken for a refusal, and in Bangla the everyday spellings (পারবো না) count but
+praise such as "ভুলতে পারবো না" does not. List items are now counted the markdown way, for both tests: a bullet
+needs a space after it, so a **bold** line is not an item, and (1), ☐ and ✅ items count. Scoring old replies
+again could move a first-test score by a task or so. Score with `--eval data/eval/futels-eval-v2.jsonl`.
+
 ### Serve the model (API for the Futels AI app)
 
 ```bash
@@ -432,7 +459,9 @@ CI runs both on every change under `qavor/`.
   gives the same held-out loss as was logged, 5.9956, and `--resume` carries on from the saved step.)
 
 `tests/test_eval.py` checks that every reference answer passes its own checks, the test set
-has 100 unique tasks (50 Bangla), and wrong or off-language replies fail. `tests/test_serve.py`
+has 100 unique tasks (50 Bangla), and wrong or off-language replies fail. `tests/test_eval_v2.py` does the
+same for the locked test with all of each task's right and wrong answers, checks its SHA-256, and that no task is
+close to a prompt we train on. `tests/test_serve.py`
 checks the API's request validation and that long conversations keep the system message and the
 latest question. `tests/test_report.py` checks that a run report picks the lowest held-out loss,
 compares only runs on the same tokenizer, flags a worse run, and that every record in `runs/` is
@@ -448,7 +477,10 @@ same outputs. `tests/test_sft_lora.py` checks that only the replies (and the mar
 are learned, with a Qwen3.5-like and a Gemma 4-like template, then trains a tiny random model with
 LoRA, scores it with `evaluate_hf.py` and checks that a test prompt in the training data stops training,
 that two epochs make exactly two passes over the data, and that the loss computed without the full logits
-(`scripts/hf_loss.py`) matches the model's own, gradients included.
+(`scripts/hf_loss.py`) matches the model's own, gradients included. `tests/test_bench.py` checks that a LoRA
+adapter merged into the weights gives the same outputs as the adapter on top, that a chat model is asked to
+translate in its own template and a plain one with three examples, and runs the FLORES task end to end on a tiny
+model and a small FLORES-shaped file.
 
 ## Scaling up
 
@@ -619,3 +651,13 @@ a plain yes, where the photo check gives a short list whose first guess is right
 test is now nearly full and its word checks alone move a score by about 4 points between runs, so the next
 measure is a new test kept apart from the training examples, and public Bangla benchmarks that international
 models are measured on.
+
+That measure is ready (24 December 2026), not yet run: `kaggle/futels_ai_scores.ipynb` (2 × T4, about 1.5 hours,
+nothing trained) takes run 4's adapter from the `futels-ai-lora` notebook's output and scores the model as released
+and the tuned one on [the locked test](#the-locked-test-24-december-2026), then on Belebele, Global-MMLU-Lite and
+FLORES-200 with `bench_bn.py`, the script and settings of the 22 December benchmark. FLORES-200 (Meta, CC BY-SA 4.0)
+is read from Meta's public download, as the Hugging Face copies need a sign-in: the first 400 of its 1,012 test
+sentences, translated Bangla to English and English to Bangla, scored with chrF++ (`sacrebleu`). A chat model is asked in its
+own template ("Translate this Bangla text into English. Reply with the translation only."), a plain model gets three
+example pairs; `bench_bn.py` takes `LABEL=MODEL+ADAPTER@float16,chat` and merges the adapter into the weights
+first, so the tuned model runs at the base model's speed.

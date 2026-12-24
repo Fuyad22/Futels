@@ -13,7 +13,8 @@ Training data:
   answers to the same questions, which say "a language model made by Futels Technology";
 - human-written examples from Aya (CohereLabs/aya_dataset, Apache 2.0): --aya-bn Bangla and --aya-en
   English ones.
-If a test prompt (data/eval/futels-eval.jsonl) appears word for word in the training data, the run stops.
+If a prompt from either test (data/eval/futels-eval.jsonl, and the locked data/eval/futels-eval-v2.jsonl)
+appears word for word in the training data, the run stops.
 
 On a GPU the base model is loaded in 4 bits (QLoRA) unless --no-4bit. Where the GPU has no bfloat16
 (the T4) it computes in float16; if the model overflows in float16 (Gemma models can), it computes in
@@ -162,7 +163,8 @@ def main() -> None:
     ap.add_argument("--repeat-ours", type=int, default=6, help="times our own examples and the identity answers are used per epoch")
     ap.add_argument("--aya-bn", default="all", help="Bangla Aya examples: a number, all, or 0")
     ap.add_argument("--aya-en", default="1500", help="English Aya examples: a number, all, or 0")
-    ap.add_argument("--eval", default=str(ROOT / "data/eval/futels-eval.jsonl"), help="the test set, kept out of training")
+    ap.add_argument("--eval", nargs="*", help="the test sets, kept out of training", default=[
+        str(ROOT / "data/eval/futels-eval.jsonl"), str(ROOT / "data/eval/futels-eval-v2.jsonl")])
     ap.add_argument("--epochs", type=float, default=1.0, help="passes over the data (a second pass over Aya did not help)")
     ap.add_argument("--max-steps", type=int, help="stop after this many optimizer steps (quick checks)")
     ap.add_argument("--lr", type=float, default=2e-4)
@@ -199,7 +201,7 @@ def main() -> None:
         if n != 0:
             pool_aya += aya(code, n, args.seed)
 
-    test = read_jsonl([args.eval]) if Path(args.eval).exists() else []
+    test = read_jsonl([p for p in args.eval if Path(p).exists()])
     test_prompts = {norm(m["content"]): it["id"] for it in test for m in it["messages"] if m["role"] == "user"}
     leaks = sorted({test_prompts[norm(m["content"])] for c in identity + ours + pool_aya
                     for m in c["messages"] if m["role"] == "user" and norm(m["content"]) in test_prompts})

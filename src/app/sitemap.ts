@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/upcoming", lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.6 },
     { path: "/finance", lastModified: new Date("2026-11-13"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/futels-web", lastModified: bangla, changeFrequency: "monthly", priority: 0.7 },
-    { path: "/futels-developer", lastModified: new Date("2026-11-16"), changeFrequency: "monthly", priority: 0.7 },
+    { path: "/futels-developer", lastModified: new Date("2026-12-24"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/developers", lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: 0.7 },
     { path: "/developers/docs", lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: 0.6 },
     { path: "/futels-shield", lastModified: new Date("2026-11-13"), changeFrequency: "monthly", priority: 0.7 },

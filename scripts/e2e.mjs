@@ -362,6 +362,11 @@ async function main() {
   check([301, 308].includes(index.status), `/index should redirect, answered ${index.status}`);
   const robots = await (await fetch(`${BASE}/robots.txt`)).text();
   check(/Sitemap:/i.test(robots), "robots.txt has no Sitemap line");
+  // Drawn first, scripts after (scripts/paint-first.mts). That the page still comes alive is what the menu checks below show.
+  for (const home of ["/", "/en"]) {
+    const html = await (await fetch(BASE + home)).text();
+    check(html.includes("first-contentful-paint") && !/<script src="[^"]*\/_next\/static\/[^"]*" async=""/.test(html), `${home}: its scripts start before the page has been drawn`);
+  }
 
   await journeys(tab);
   finish(tab, started);

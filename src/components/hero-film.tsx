@@ -7,7 +7,11 @@ export type FilmSet = { video: string; light: string; first: string; last: strin
 
 const PHONE = "(max-width: 760px)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
-const AFTER_LOAD_MS = 1000;   // the pause between the page having loaded and the film starting
+
+// The first moments belong to the words and buttons, so the film (0.7 MB on a phone) starts this long after the page has
+// loaded, or at the visitor's first touch, scroll, key or mouse move after that, whichever comes first.
+const AFTER_LOAD_MS = 3000;
+const SIGNS = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"];
 
 // The film's timing, as in brand/home-3d/home_anim.py (frames count from 1): a product's symbol comes into view every
 // STEP frames from frame FIRST, and its tile starts to turn away SHOWN frames later. After the last one all the tiles open.
@@ -75,19 +79,29 @@ export function HeroFilm({ desktop, phone, names }: { desktop: FilmSet; phone: F
       });
     });
 
-    // The film waits until the page itself has loaded, so it never competes with the text, fonts and first picture.
     let timer = 0;
+    const stopWaiting = () => {
+      window.removeEventListener("load", wait);
+      window.clearTimeout(timer);
+      SIGNS.forEach((sign) => window.removeEventListener(sign, start));
+    };
     const start = () => {
+      stopWaiting();
       video.src = copy === "light" ? files.light : files.video;
       seen.observe(video);
     };
-    const onLoad = () => { timer = window.setTimeout(start, AFTER_LOAD_MS); };
-    if (document.readyState === "complete") start();   // came here from another page of the site
-    else window.addEventListener("load", onLoad, { once: true });
+    const wait = () => {
+      const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+      const left = (visit?.loadEventStart || performance.now()) + AFTER_LOAD_MS - performance.now();
+      if (left <= 0) return start();   // came here from another page of the site
+      timer = window.setTimeout(start, left);
+      SIGNS.forEach((sign) => window.addEventListener(sign, start, { passive: true }));
+    };
+    if (document.readyState === "complete") wait();
+    else window.addEventListener("load", wait);
     return () => {
       live = false;
-      window.removeEventListener("load", onLoad);
-      window.clearTimeout(timer);
+      stopWaiting();
       seen.disconnect();
       if (byFrame) video.cancelVideoFrameCallback(request);
       else video.removeEventListener("timeupdate", onTime);

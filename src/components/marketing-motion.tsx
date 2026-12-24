@@ -21,6 +21,8 @@ export function MarketingMotion() {
       // so above-the-fold content never flickers.
       const viewportHeight = window.innerHeight;
       revealTargets.forEach((el) => {
+        // A part still waiting to be laid out (content-visibility) isn't on screen, and measuring it would lay it out now.
+        if (typeof el.checkVisibility === "function" && !el.checkVisibility({ contentVisibilityAuto: true })) return;
         const rect = el.getBoundingClientRect();
         if (rect.top < viewportHeight && rect.bottom > 0) el.classList.add("is-in");
       });

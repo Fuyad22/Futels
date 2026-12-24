@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { Particles } from "@/components/particles";
 import { HeroFilm } from "@/components/hero-film";
+import { LayOutLater } from "@/components/lay-out-later";
 import "@/app/marketing-scroll-frames.css";
 import { ArrowRightIcon } from "@/components/icons";
 import { PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
@@ -81,12 +82,13 @@ export function HomePage({ lang }: { lang: Lang }) {
   const bn = lang === "bn";
   const shield = STORE_APPS.find((app) => app.slug === "futels-shield");
   return (
-    <div className="futels-marketing" lang={lang}>
+    <div className="futels-marketing hm-page" lang={lang}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(lang)).replace(/</g, "\\u003c") }}
       />
       <MarketingMotion />
+      <LayOutLater parts=".hm-page :is(.hm-products, .hm-services, .hm-bd, .hm-about, .hm-faq, .site-footer)" />
       <SiteNav lang={lang} />
 
       <main id="top">
@@ -138,7 +140,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                       <CardLink to={to(product.cta.href)}>{t(product.cta.label)}</CardLink>
                     </div>
                     {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
-                    <img className="prod-icon" src={`/icons/products/futels-${key}.svg`} alt="" width={160} height={160} />
+                    <img className="prod-icon" src={`/icons/products/futels-${key}.svg`} alt="" width={160} height={160} loading="lazy" />
                   </article>
                 );
               })}

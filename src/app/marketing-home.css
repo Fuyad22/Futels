@@ -1,5 +1,6 @@
 /* Styles only the home page uses. Its component (components/pages/home.tsx) imports this right after marketing.css.
-   In page order: menu bar, hero words, products, services, the Bangladesh band, founder, questions, contact. */
+   In page order: menu bar, hero words, products, services, the Bangladesh band, founder, questions, contact; then the
+   rule that lets a phone show the top sooner. */
 /* ===== menu bar: see-through over the hero, until the page is scrolled or the menu opens ===== */
 .futels-marketing:has(.sx-film-hero) .site-nav:not([data-floating]):not([data-raised])::before {
   background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
@@ -252,4 +253,34 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .futels-marketing .prod-icon { transition: none; }
+}
+/* ===== a phone shows the top sooner: the parts below it wait to be laid out until the top is on screen, then follow one
+   after another (components/lay-out-later.tsx). Nothing waits without JavaScript, or when the address points to a part of
+   the page. The heights are close to the real ones, so the scroll bar doesn't jump. The dark contact block doesn't wait:
+   its moving dots read their size only once. ===== */
+@media (scripting: enabled) {
+  .futels-marketing.hm-page:not(:has(:target)) :is(.hm-products, .hm-services, .hm-bd, .hm-about, .hm-faq, .site-footer):not([data-laid-out]) { content-visibility: auto; }
+}
+.futels-marketing .hm-products { contain-intrinsic-height: auto 1175px; }
+.futels-marketing .hm-services { contain-intrinsic-height: auto 762px; }
+.futels-marketing .hm-bd { contain-intrinsic-height: auto 786px; }
+.futels-marketing .hm-about { contain-intrinsic-height: auto 298px; }
+.futels-marketing .hm-faq { contain-intrinsic-height: auto 638px; }
+.futels-marketing.hm-page .site-footer { contain-intrinsic-height: auto 970px; }
+@media (max-width: 1000px) {
+  .futels-marketing .hm-products { contain-intrinsic-height: auto 1385px; }
+  .futels-marketing .hm-services { contain-intrinsic-height: auto 1045px; }
+}
+@media (max-width: 860px) {
+  .futels-marketing .hm-bd { contain-intrinsic-height: auto 1000px; }
+  .futels-marketing .hm-about { contain-intrinsic-height: auto 341px; }
+  .futels-marketing .hm-faq { contain-intrinsic-height: auto 710px; }
+  .futels-marketing.hm-page .site-footer { contain-intrinsic-height: auto 1265px; }
+}
+@media (max-width: 640px) {
+  .futels-marketing .hm-products { contain-intrinsic-height: auto 1575px; }
+  .futels-marketing .hm-services { contain-intrinsic-height: auto 855px; }
+  .futels-marketing .hm-bd { contain-intrinsic-height: auto 1015px; }
+  .futels-marketing .hm-about { contain-intrinsic-height: auto 352px; }
+  .futels-marketing.hm-page .site-footer { contain-intrinsic-height: auto 1235px; }
 }

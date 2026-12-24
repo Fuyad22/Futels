@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Futels Agriculture — collecting farmers' photos</title>
+<style>
+@font-face { font-family: 'GS'; src: url('../../../public/futels-agriculture/assets/assets/fonts/GoogleSans-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'GS'; src: url('../../../public/futels-agriculture/assets/assets/fonts/GoogleSans-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'GS'; src: url('../../../public/futels-agriculture/assets/assets/fonts/GoogleSans-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Tiro'; src: url('../../../public/futels-agriculture/assets/assets/fonts/TiroBangla-Regular.ttf'); font-weight: 400; }
+
+@page { size: A4; margin: 15mm 15mm 13mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: 'GS', sans-serif; color: #15201a; margin: 0; font-size: 9.1pt; line-height: 1.4; }
+.bn { font-family: 'Tiro', serif; line-height: 1.72; }
+h1 { font-size: 16.5pt; font-weight: 700; margin: 0 0 1.6mm; letter-spacing: -0.01em; }
+h2 { font-size: 10.8pt; font-weight: 700; margin: 4.6mm 0 1.8mm; color: #1d4634;
+     border-bottom: 1.2px solid #cfded5; padding-bottom: 1mm; }
+h3 { font-size: 9.5pt; font-weight: 600; margin: 2.8mm 0 1.1mm; color: #1d4634; }
+p { margin: 0 0 1.7mm; }
+.lead { color: #4a5a52; font-size: 9.5pt; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.rule { height: 2.6px; background: #2e7d5b; width: 42px; border-radius: 2px; margin: 0 0 3mm; }
+.meta { color: #74847c; font-size: 8pt; margin-bottom: 3.6mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.8mm 0 2.6mm; font-size: 8.3pt; }
+th { text-align: left; background: #eef4f0; font-weight: 600; color: #1d4634;
+     padding: 1.3mm 1.9mm; border: 1px solid #d5e3db; }
+td { padding: 1.3mm 1.9mm; border: 1px solid #d5e3db; vertical-align: top; }
+td.yes { color: #1d6b48; font-weight: 600; }
+td.no  { color: #9c3024; font-weight: 600; }
+.box { border: 1.2px solid #cfded5; border-radius: 4px; padding: 2.6mm 3.2mm; margin: 2mm 0; background: #fafcfb; }
+.box.warn { border-color: #e2c08d; background: #fdf8ef; }
+.box.form { background: #fff; border-color: #9fb5a9; }
+ol, ul { margin: 0 0 1.8mm; padding-left: 4.6mm; }
+li { margin-bottom: 1mm; }
+.fieldrow { display: flex; gap: 4.5mm; margin-bottom: 3mm; }
+.field { flex: 1; }
+.field .lbl { font-size: 7.9pt; color: #5c6c64; margin-bottom: 4.2mm; display: block; }
+.field .lbl.bn { font-family: 'Tiro', serif; font-size: 8.4pt; }
+.line { border-bottom: 1px solid #8a9a92; height: 0; }
+.sigbox { border: 1px solid #8a9a92; height: 16mm; border-radius: 3px; }
+.small { font-size: 8pt; color: #5c6c64; }
+.tag { display: inline-block; background: #1d4634; color: #fff; font-size: 7.8pt;
+       padding: 0.9mm 2.2mm; border-radius: 3px; letter-spacing: 0.04em; vertical-align: middle; }
+.tag.grey { background: #74847c; }
+.q { margin-bottom: 3.2mm; }
+.q b { color: #1d4634; }
+.foot { margin-top: 4mm; border-top: 1px solid #d5e3db; padding-top: 2.5mm;
+        font-size: 8.2pt; color: #8a9a92; }
+.two { display: flex; gap: 6mm; }
+.two > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<div class="page">
+  <h1>Collecting farmers' photos</h1>
+  <div class="rule"></div>
+  <p class="lead">Consent wording and a pilot form for ফসলবন্ধু · Futels Agriculture — prepared for
+  the lawyer's review, alongside <i>Futels-AI-Privacy-Wording.pdf</i>.</p>
+  <div class="meta">Futels Technology · 24 December 2026, 1:30 pm · draft 1 · not published, nothing collected yet</div>
+
+  <h2>Why photos, and why so few</h2>
+  <p>The rice-disease model is trained on ten public photo collections. On 23 December a tenth
+  collection of 1,422 photos was added, giving a fourth place for four diseases. It moved the
+  overall score by <b>0.2 points</b> — within noise. Public data has stopped paying.</p>
+  <p>The one thing measured to work is photos from a genuinely new place, checked by someone who
+  knows the disease. About twenty per disease lifted accuracy from 17–27% to 52–72%.</p>
+
+  <svg viewBox="0 0 620 196" style="width:84%;height:auto;margin:1.5mm 0 0.5mm">
+    <text x="0" y="12" font-family="GS" font-size="11" font-weight="600" fill="#1d4634">What actually moves accuracy</text>
+    <text x="0" y="28" font-family="GS" font-size="9" fill="#74847c">accuracy on photos from a place the model has never seen</text>
+
+    <line x1="150" y1="44" x2="150" y2="178" stroke="#d5e3db" stroke-width="1"/>
+    <text x="144" y="78" font-family="GS" font-size="9" fill="#15201a" text-anchor="end">1,422 more</text>
+    <text x="144" y="90" font-family="GS" font-size="9" fill="#15201a" text-anchor="end">public photos</text>
+    <rect x="151" y="64" width="9" height="30" fill="#c3d4ca"/>
+    <text x="167" y="84" font-family="GS" font-size="9.5" fill="#5c6c64">+0.2 points — noise (p = 0.40)</text>
+
+    <text x="144" y="140" font-family="GS" font-size="9" fill="#15201a" text-anchor="end">~20 checked photos</text>
+    <text x="144" y="152" font-family="GS" font-size="9" fill="#15201a" text-anchor="end">per disease, new place</text>
+    <rect x="151" y="122" width="300" height="30" fill="#2e7d5b"/>
+    <text x="461" y="142" font-family="GS" font-size="9.5" font-weight="600" fill="#1d4634">17–27% → 52–72%</text>
+
+    <line x1="150" y1="178" x2="600" y2="178" stroke="#d5e3db" stroke-width="1"/>
+  </svg>
+
+  <div class="box warn">
+    <p style="margin:0"><b>Nothing is collected today, and nothing should be until the lawyer signs off.</b>
+    The app tells every farmer that photos never leave the phone, and that is true. Breaking that
+    promise quietly would be worse than any fine.</p>
+  </div>
+
+  <h2>What is proposed</h2>
+  <p>A <b>small paper-consent pilot first</b>, not an in-app collector. One or two upazilas, field
+  officers collecting with a signed form, every photo confirmed by an agriculture officer. That
+  reaches the twenty-per-disease that works, with consent that can be proved, and it changes
+  nothing in the app.</p>
+  <p>In-app collection — the wording on page 5 — comes later, only if the pilot shows it is worth
+  the privacy cost, and only as an off-by-default switch.</p>
+
+  <h3>Which diseases the pilot should cover first</h3>
+  <table>
+    <tr><th>Disease</th><th>Places it comes from</th><th>Among the three shown</th><th>Priority</th></tr>
+    <tr><td>Sheath blight · পাতার খোল পচা</td><td>2</td><td>30%</td><td><b>Highest</b></td></tr>
+    <tr><td>Narrow brown spot · সরু বাদামি দাগ</td><td>2</td><td>not measurable yet</td><td><b>Highest</b></td></tr>
+    <tr><td>Brown spot · বাদামি দাগ</td><td>4</td><td>labels unreliable</td><td>High</td></tr>
+    <tr><td>Blast · ব্লাস্ট</td><td>4</td><td>81%</td><td>Low</td></tr>
+    <tr><td>Bacterial leaf blight · পাতা পোড়া</td><td>4</td><td>98%</td><td>Low</td></tr>
+    <tr><td>Problems with no name in the app<br><span class="small">pests, nutrient shortage, drought damage</span></td>
+        <td>0</td><td>—</td><td><b>Highest</b></td></tr>
+  </table>
+  <p class="small">The app gives a confident answer to about a quarter of the problems it has no name
+  for. Nothing fixes that except showing it what those look like.</p>
+
+  <div class="foot">Futels Technology · page 1 of 6 · draft for legal review, not for publication</div>
+</div>
+
+<!-- ======================= PAGE 2 ======================= -->
+<div class="page">
+  <h1>What is taken, and what is not</h1>
+  <div class="rule"></div>
+
+  <table>
+    <tr><th style="width:38%">Item</th><th style="width:12%">Taken?</th><th>Why / why not</th></tr>
+    <tr><td>The photo of the leaf</td><td class="yes">Yes</td><td>This is the whole point.</td></tr>
+    <tr><td>The disease name confirmed by the agriculture officer</td><td class="yes">Yes</td>
+        <td>A photo without a checked label is worth nothing, and an unchecked label is worse than nothing.</td></tr>
+    <tr><td>District and upazila</td><td class="yes">Yes</td>
+        <td>Needed to know the photo comes from a new place. Not the village, not the plot.</td></tr>
+    <tr><td>Month of the year</td><td class="yes">Yes</td><td>Disease looks different by season.</td></tr>
+    <tr><td>GPS inside the photo file (EXIF)</td><td class="no">Stripped</td>
+        <td>Removed before the photo is stored. It points at a person's land.</td></tr>
+    <tr><td>Name, phone number, address</td><td class="no">No</td>
+        <td>Kept only on the paper form, in a locked drawer, never with the photo.</td></tr>
+    <tr><td>Faces, hands, houses, vehicles</td><td class="no">No</td>
+        <td>The collector reshoots the photo if a person is in it.</td></tr>
+    <tr><td>Anything from the Education, Shield or Climate apps</td><td class="no">No</td>
+        <td>Different products, different consent. Section 6 of the Act forbids reuse across purposes.</td></tr>
+  </table>
+
+  <h2>How a photo travels</h2>
+  <svg viewBox="0 0 620 150" style="width:92%;height:auto;margin:1mm 0 1.5mm">
+    <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="2.4" orient="auto">
+      <path d="M0,0 L6,2.4 L0,4.8 z" fill="#8a9a92"/></marker></defs>
+
+    <rect x="2"   y="34" width="104" height="48" rx="5" fill="#eef4f0" stroke="#cfded5"/>
+    <text x="54" y="54" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">Farmer signs</text>
+    <text x="54" y="67" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">the form</text>
+
+    <rect x="130" y="34" width="104" height="48" rx="5" fill="#eef4f0" stroke="#cfded5"/>
+    <text x="182" y="54" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">Officer confirms</text>
+    <text x="182" y="67" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">the disease</text>
+
+    <rect x="258" y="34" width="104" height="48" rx="5" fill="#eef4f0" stroke="#cfded5"/>
+    <text x="310" y="49" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">GPS stripped,</text>
+    <text x="310" y="62" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">code written on</text>
+    <text x="310" y="75" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">the form</text>
+
+    <rect x="386" y="34" width="104" height="48" rx="5" fill="#eef4f0" stroke="#cfded5"/>
+    <text x="438" y="54" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">Stored under</text>
+    <text x="438" y="67" font-family="GS" font-size="9" fill="#15201a" text-anchor="middle">that code only</text>
+
+    <rect x="514" y="34" width="104" height="48" rx="5" fill="#dff0e6" stroke="#2e7d5b"/>
+    <text x="566" y="54" font-family="GS" font-size="9" font-weight="600" fill="#1d4634" text-anchor="middle">Used to train</text>
+    <text x="566" y="67" font-family="GS" font-size="9" font-weight="600" fill="#1d4634" text-anchor="middle">the model</text>
+
+    <line x1="108" y1="58" x2="126" y2="58" stroke="#8a9a92" marker-end="url(#a)"/>
+    <line x1="236" y1="58" x2="254" y2="58" stroke="#8a9a92" marker-end="url(#a)"/>
+    <line x1="364" y1="58" x2="382" y2="58" stroke="#8a9a92" marker-end="url(#a)"/>
+    <line x1="492" y1="58" x2="510" y2="58" stroke="#8a9a92" marker-end="url(#a)"/>
+
+    <path d="M566,88 L566,118 L310,118" stroke="#9c3024" stroke-dasharray="3,3" fill="none" marker-end="url(#a)"/>
+    <text x="440" y="132" font-family="GS" font-size="8.6" fill="#9c3024" text-anchor="middle">farmer quotes the code → photo deleted</text>
+  </svg>
+
+  <div class="box">
+    <h3 style="margin-top:0">The code is what makes withdrawal possible</h3>
+    <p style="margin:0">There are no accounts in the farmer app, so there is no other way to find one
+    person's photos again. Each form gets a short code, written on the farmer's copy. They quote it,
+    we delete. Without this, section 13 of the Act cannot be honoured at all — which is the main
+    reason the pilot is on paper rather than in the app.</p>
+  </div>
+
+  <div class="box warn">
+    <h3 style="margin-top:0">The unsettled question</h3>
+    <p style="margin:0">If a farmer withdraws after a model has already been trained on their photo,
+    is deleting the photo enough, or must the model be retrained? No one has settled this anywhere in
+    the world. It is question 6 on page 6, and the answer decides how often we can afford to retrain.</p>
+  </div>
+
+  <div class="foot">Futels Technology · page 2 of 6 · draft for legal review, not for publication</div>
+</div>
+
+<!-- ======================= PAGE 3 ======================= -->
+<div class="page">
+  <h1 class="bn" style="font-size:17pt">ছবি দেওয়ার সম্মতিপত্র</h1>
+  <div class="rule"></div>
+  <p class="bn" style="font-size:10pt">ফসলবন্ধু · ফিউটেলস এগ্রিকালচার — মাঠপর্যায়ের পরীক্ষামূলক সংগ্রহ</p>
+
+  <div class="box form">
+    <p class="bn" style="margin-bottom:3mm"><b>আমরা কী চাইছি</b></p>
+    <p class="bn">আমরা ধানের পাতার রোগ চেনার একটি অ্যাপ বানাচ্ছি। অ্যাপটি এখনো অনেক ভুল করে।
+    ভালো করতে হলে আমাদের এই এলাকার আসল ছবি দরকার।</p>
+    <p class="bn">আপনি রাজি থাকলে আমরা আপনার খেতের <b>শুধু পাতার ছবি</b> তুলব, আর কৃষি কর্মকর্তা
+    দেখে রোগের নাম লিখে দেবেন।</p>
+
+    <p class="bn" style="margin:4mm 0 2mm"><b>আমরা যা নেব</b></p>
+    <p class="bn">পাতার ছবি · রোগের নাম · জেলা ও উপজেলার নাম · কোন মাস</p>
+
+    <p class="bn" style="margin:4mm 0 2mm"><b>আমরা যা নেব না</b></p>
+    <p class="bn">আপনার নাম, ফোন নম্বর বা ঠিকানা ছবির সঙ্গে যাবে না। ছবিতে কারও মুখ, হাত বা বাড়ি
+    থাকলে আমরা ছবিটি আবার তুলব। ছবির ভেতরে লুকানো জায়গার তথ্য (জিপিএস) মুছে দেওয়া হবে।</p>
+
+    <p class="bn" style="margin:4mm 0 2mm"><b>ছবিগুলো কী কাজে লাগবে</b></p>
+    <p class="bn">শুধু ধানের রোগ চেনার এই অ্যাপটিকে শেখাতে। অন্য কোনো কাজে লাগাতে হলে আমরা
+    আপনাকে আবার জিজ্ঞাসা করব। আমরা ছবি বিক্রি করব না।</p>
+
+    <p class="bn" style="margin:4mm 0 2mm"><b>মত বদলাতে পারবেন</b></p>
+    <p class="bn">যেকোনো দিন বলতে পারেন — ছবিগুলো মুছে ফেলা হবে। এই কাগজের নিচে একটি নম্বর
+    আছে; সেটি বললেই আমরা আপনার ছবি খুঁজে পাব। এই কাগজের একটি কপি আপনি নিজের কাছে রাখবেন।</p>
+    <p class="bn">ছবি না দিলেও অ্যাপটি আপনি আগের মতোই ব্যবহার করতে পারবেন। কোনো অসুবিধা হবে না।</p>
+  </div>
+
+  <div class="fieldrow" style="margin-top:3.5mm">
+    <div class="field"><span class="lbl bn">কৃষকের নাম</span><div class="line"></div></div>
+    <div class="field" style="flex:0 0 52mm"><span class="lbl bn">বয়স ১৮ বছরের বেশি?&nbsp;&nbsp; হ্যাঁ ☐&nbsp; না ☐</span><div class="line"></div></div>
+  </div>
+  <div class="fieldrow">
+    <div class="field"><span class="lbl bn">গ্রাম ও ইউনিয়ন</span><div class="line"></div></div>
+    <div class="field"><span class="lbl bn">উপজেলা ও জেলা</span><div class="line"></div></div>
+  </div>
+  <div class="fieldrow">
+    <div class="field"><span class="lbl bn">মোবাইল নম্বর (ইচ্ছা হলে — শুধু ছবি মুছতে বললে কাজে লাগবে)</span><div class="line"></div></div>
+    <div class="field" style="flex:0 0 46mm"><span class="lbl bn">কয়টি ছবি</span><div class="line"></div></div>
+  </div>
+  <div class="fieldrow">
+    <div class="field"><span class="lbl bn">রোগের নাম (কৃষি কর্মকর্তা যা নিশ্চিত করলেন)</span><div class="line"></div></div>
+    <div class="field"><span class="lbl bn">কৃষি কর্মকর্তার নাম ও পদবি</span><div class="line"></div></div>
+  </div>
+  <div class="fieldrow">
+    <div class="field" style="flex:0 0 60mm"><span class="lbl bn">তারিখ ও সময়</span><div class="line"></div></div>
+    <div class="field"><span class="lbl bn">আপনার নম্বর (ছবি মুছতে বলার জন্য)</span><div class="line"></div></div>
+  </div>
+
+  <div class="two" style="margin-top:2.5mm">
+    <div>
+      <span class="lbl bn" style="font-size:9pt">কৃষকের স্বাক্ষর বা টিপসই</span>
+      <div class="sigbox"></div>
+    </div>
+    <div>
+      <span class="lbl bn" style="font-size:9pt">যিনি ছবি তুললেন — নাম ও স্বাক্ষর</span>
+      <div class="sigbox"></div>
+    </div>
+  </div>
+
+  <p class="bn small" style="margin-top:3mm">এই কাগজটি দুই কপি হবে — একটি কৃষকের কাছে, একটি ফিউটেলসের কাছে।</p>
+
+  <div class="foot">Futels Technology · page 3 of 6 · draft for legal review, not for publication</div>
+</div>
+
+<!-- ======================= PAGE 4 ======================= -->
+<div class="page">
+  <h1>Consent form — English</h1>
+  <div class="rule"></div>
+  <p class="lead">A translation of page 3, for the lawyer and for the record. The Bangla version is
+  the one farmers sign.</p>
+
+  <div class="box form">
+    <p><b>What we are asking</b></p>
+    <p>We are building an app that recognises rice leaf disease. It still gets a lot wrong. To make it
+    better we need real photos from this area.</p>
+    <p>If you agree, we will photograph <b>only the leaf</b> from your field, and the agriculture
+    officer will write down the name of the disease.</p>
+    <p><b>What we take:</b> the photo of the leaf · the name of the disease · the district and upazila · the month.</p>
+    <p><b>What we do not take:</b> your name, phone number and address never travel with the photo. If a
+    person's face, hand or house is in the frame we take the photo again. Hidden location information
+    (GPS) inside the photo file is deleted.</p>
+    <p><b>What the photos are for:</b> only to teach this rice disease app. If we ever want to use them
+    for something else, we will ask you again. We will not sell them.</p>
+    <p><b>You can change your mind:</b> tell us any day and the photos will be deleted. There is a code at
+    the bottom of this paper; quote it and we can find your photos. Keep your copy of this paper.</p>
+    <p>You can go on using the app just as before if you say no. Nothing changes for you.</p>
+  </div>
+
+  <div class="fieldrow" style="margin-top:3.5mm">
+    <div class="field"><span class="lbl">Farmer's name</span><div class="line"></div></div>
+    <div class="field" style="flex:0 0 52mm"><span class="lbl">Over 18?&nbsp;&nbsp; Yes ☐&nbsp; No ☐</span><div class="line"></div></div>
+  </div>
+  <div class="fieldrow">
+    <div class="field"><span class="lbl">Village and union</span><div class="line"></div></div>
+    <div class="field"><span class="lbl">Upazila and district</span><div class="line"></div></div>
+  </div>
+  <div class="fieldrow">
+    <div class="field"><span class="lbl">Mobile number (optional — only to act on a deletion request)</span><div class="line"></div></div>
+    <div class="field" style="flex:0 0 46mm"><span class="lbl">Number of photos</span><div class="line"></div></div>
+  </div>
+  <div class="fieldrow">
+    <div class="field"><span class="lbl">Disease confirmed by the agriculture officer</span><div class="line"></div></div>
+    <div class="field"><span class="lbl">Officer's name and post</span><div class="line"></div></div>
+  </div>
+  <div class="fieldrow">
+    <div class="field" style="flex:0 0 60mm"><span class="lbl">Date and time</span><div class="line"></div></div>
+    <div class="field"><span class="lbl">Your code (for a deletion request)</span><div class="line"></div></div>
+  </div>
+
+  <div class="two" style="margin-top:2.5mm">
+    <div><span class="lbl">Farmer's signature or thumbprint</span><div class="sigbox"></div></div>
+    <div><span class="lbl">Collector — name and signature</span><div class="sigbox"></div></div>
+  </div>
+
+  <h2>Rules for the collector</h2>
+  <ol>
+    <li>Read the form aloud. Many farmers will not read it, and a signature on something unread is
+    not informed consent under section 5.</li>
+    <li>If the farmer is under 18, stop. Do not collect. Section 9 needs a guardian's consent and the
+    pilot is not set up for it.</li>
+    <li>Check the frame before every shot. A face, a hand, a house, a vehicle number plate — reshoot.</li>
+    <li>Never promise money, seed, fertiliser or priority support for photos. Consent must be
+    voluntary (section 5); a reward makes it something else.</li>
+    <li>Give the farmer their copy before you leave. Without it they cannot ask for deletion.</li>
+    <li>Keep the signed forms in one locked place. Never photograph the form onto the same phone as
+    the leaf photos.</li>
+  </ol>
+
+  <div class="foot">Futels Technology · page 4 of 6 · draft for legal review, not for publication</div>
+</div>
+
+<!-- ======================= PAGE 5 ======================= -->
+<div class="page">
+  <h1>Later: the in-app wording</h1>
+  <div class="rule"></div>
+  <p class="lead">Only if the pilot proves worthwhile. Off by default, no pre-ticked box, and existing
+  users told before it appears — the app currently promises the opposite. <span class="tag grey">NOT BUILT</span></p>
+
+  <div class="box form">
+    <p class="bn" style="font-size:12pt; margin-bottom:3mm"><b>আপনার ছবি দিয়ে অ্যাপটিকে শেখাতে দেবেন?</b></p>
+    <p class="bn">এখন আপনার তোলা ছবি আপনার ফোনেই থাকে, কোথাও যায় না। এটি বদলাবে না — যদি না আপনি
+    নিজে চালু করেন।</p>
+    <p class="bn">চালু করলে শুধু <b>পাতার ছবিটি</b> আমাদের কাছে আসবে, যাতে অ্যাপটি রোগ চিনতে আরও
+    ভালো শেখে।</p>
+    <p class="bn">• ছবির সঙ্গে আপনার নাম বা ফোন নম্বর যাবে না<br>
+    • ছবির ভেতরের জায়গার তথ্য (জিপিএস) মুছে দেওয়া হবে<br>
+    • ছবিতে যেন কারও মুখ বা বাড়ি না থাকে — শুধু পাতা<br>
+    • শুধু এই রোগ-চেনার কাজে লাগবে, অন্য কিছুতে নয়<br>
+    • যেকোনো দিন বন্ধ করতে পারেন, আর আগের ছবিগুলোও মুছে যাবে</p>
+    <p class="bn">বন্ধ রাখলেও অ্যাপ আগের মতোই পুরোপুরি কাজ করবে।</p>
+    <p class="bn" style="margin-top:3.5mm">☐ &nbsp;আমার বয়স ১৮ বছরের বেশি, আর আমি রাজি আছি</p>
+    <p class="bn small">এই লেখাটি ১ম সংস্করণ · ২৪ ডিসেম্বর ২০২৬</p>
+  </div>
+
+  <div class="box form">
+    <p style="font-size:11.5pt; margin-bottom:3mm"><b>Let your photos teach the app?</b></p>
+    <p>Right now the photos you take stay on your phone and go nowhere. That does not change unless
+    you turn this on yourself.</p>
+    <p>If you turn it on, <b>only the photo of the leaf</b> comes to us, so the app learns to recognise
+    disease better.</p>
+    <p>• Your name and phone number never travel with the photo<br>
+    • Hidden location information (GPS) in the photo is deleted<br>
+    • Keep faces and houses out of the frame — just the leaf<br>
+    • Used only to recognise rice disease, nothing else<br>
+    • Turn it off any day, and the photos already sent are deleted too</p>
+    <p>The app works exactly the same with this off.</p>
+    <p style="margin-top:3.5mm">☐ &nbsp;I am over 18 and I agree</p>
+    <p class="small">Consent text version 1 · 24 December 2026</p>
+  </div>
+
+  <h3>How this must be built, if it is built</h3>
+  <ul>
+    <li>Off by default. The switch starts off and the app never nags.</li>
+    <li>A stored record of each yes: which words they saw, the version, the date and time.</li>
+    <li>Changing a single word means a new version number, and consent must be asked again. The
+    Futels AI switch already works this way — a test holds the hash of the wording.</li>
+    <li>Turning it off deletes what was already sent. Not "stops sending more".</li>
+    <li>Existing users told before the switch appears, because the current promise is the opposite.</li>
+  </ul>
+
+  <div class="foot">Futels Technology · page 5 of 6 · draft for legal review, not for publication</div>
+</div>
+
+<!-- ======================= PAGE 6 ======================= -->
+<div class="page">
+  <h1>Questions for the lawyer</h1>
+  <div class="rule"></div>
+  <p class="lead">These are about photos. The eight questions about chat messages are in
+  <i>Futels-AI-Privacy-Wording.pdf</i> and still stand.</p>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>1.</b> Is a photo of a rice leaf, with GPS stripped and no person in frame, personal
+  data under the Act once a signed form links it to a named farmer through a code? Does the answer
+  change if we destroy the forms after the pilot?</div>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>2.</b> Does a read-aloud paper form with a signature or thumbprint meet section 5's
+  "informed, specific, voluntary and provable"? Is a thumbprint enough where the farmer cannot read?</div>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>3.</b> Section 19 requires records kept five years. Does that cover the consent forms
+  themselves, and may we keep a farmer's name that long when the photo no longer carries it?</div>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>4.</b> Without accounts, is a written code enough to honour the section 13 right to
+  withdraw and have data deleted, or must we be able to identify the person independently?</div>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>5.</b> Section 9 and under-18s: is "over 18" ticked on the form enough, or must the
+  collector verify age? What if a farmer sends their teenage child out to the field to meet us?</div>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>6.</b> <b>If a farmer withdraws after a model is trained on their photo, is deleting the
+  photo enough, or must the model be retrained or withdrawn?</b> This decides whether withdrawal is a
+  cheap operation or an expensive one, and it is the question we most need answered.</div>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>7.</b> Could we later publish the collected photos as an open dataset under CC BY, as
+  the ten collections we train on are published? Or is that a new purpose under section 6 needing
+  fresh consent from every farmer?</div>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>8.</b> The photos would sit on servers outside Bangladesh. The Act's transfer rules
+  were not issued as of November 2026. What should we do in the meantime — keep them in the country,
+  or is a contractual safeguard enough?</div>
+
+  <div class="q" style="margin-bottom:2.4mm"><b>9.</b> The app and the privacy page currently promise photos never leave the phone.
+  What notice is owed to existing users before that changes, and does an in-app switch discharge it?</div>
+
+  <h2>What the Act says, in short</h2>
+  <table>
+    <tr><th style="width:22%">Section</th><th>What it requires</th></tr>
+    <tr><td>s.5</td><td>Consent must be informed, specific, voluntary and provable.</td></tr>
+    <tr><td>ss.6, 40</td><td>A new purpose needs new consent. This is why photos cannot later become
+    training data for a different product without asking again.</td></tr>
+    <tr><td>s.9</td><td>Under-18s need a parent's or guardian's consent.</td></tr>
+    <tr><td>s.13</td><td>Withdrawal at any time, and deletion once withdrawn.</td></tr>
+    <tr><td>s.19</td><td>Records kept five years.</td></tr>
+    <tr><td>s.23, ss.31–35</td><td>Chief Data Officer, complaints, fines and compensation — not yet in
+    force; they start on a date the government sets by gazette.</td></tr>
+  </table>
+  <p class="small">Personal Data Protection Act 2026 (Act 63 of 2026), official text at
+  bdlaws.minlaw.gov.bd/act-1692.html, read 22 December 2026. The duties above already apply; only the
+  penalties are pending. The regulator, the National Data Management Authority, is still being set up,
+  and the detailed rules had not been issued as of November 2026, so some of this will move.</p>
+
+  <div class="box warn">
+    <p style="margin:0"><b>This document was drafted by Futels' engineering side, not by a lawyer.</b>
+    It is a starting point for the review, not advice. No photo should be collected from any farmer
+    until a Bangladeshi lawyer has been through it.</p>
+  </div>
+
+  <div class="foot">Futels Technology · page 6 of 6 · draft for legal review, not for publication</div>
+</div>
+
+</body>
+</html>

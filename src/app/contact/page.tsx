@@ -1,5 +1,6 @@
 import { ContactPage } from "@/components/pages/contact";
 import { isContactTopic } from "@/lib/contact-topics";
+import { kindLine } from "@/lib/developer-page";
 import { webServiceNames } from "@/lib/web-services";
 import { pageMetadata } from "@/lib/seo";
 
@@ -12,6 +13,6 @@ export const metadata = pageMetadata({
 });
 
 export default async function Page({ searchParams }: PageProps<"/contact">) {
-  const { topic, services } = await searchParams;
-  return <ContactPage lang="bn" defaultTopic={isContactTopic(topic) ? topic : undefined} services={webServiceNames(services)} />;
+  const { topic, services, kind } = await searchParams;
+  return <ContactPage lang="bn" defaultTopic={isContactTopic(topic) ? topic : undefined} services={webServiceNames(services)} opening={kindLine(kind, "bn")} />;
 }

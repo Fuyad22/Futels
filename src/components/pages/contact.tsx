@@ -18,10 +18,16 @@ const STEPS = [
 ];
 
 /** The contact page, in Bangla (/contact) or English (/en/contact). */
-export function ContactPage({ lang, defaultTopic, services = [] }: { lang: Lang; defaultTopic?: ContactTopic; services?: string[] }) {
+export function ContactPage({ lang, defaultTopic, services = [], opening }: {
+  lang: Lang;
+  defaultTopic?: ContactTopic;
+  services?: string[];
+  /** The kind of business picked on /futels-developer, as the message's first line. */
+  opening?: string;
+}) {
   const t = translator(lang);
   // Services picked on /futels-web arrive as ?services=…: start the message with them.
-  const defaultMessage = services.length ? `${t("I’m interested in:")} ${services.map((s) => t(s)).join(", ")}${lang === "bn" ? "।" : "."}\n\n` : undefined;
+  const defaultMessage = services.length ? `${t("I’m interested in:")} ${services.map((s) => t(s)).join(", ")}${lang === "bn" ? "।" : "."}\n\n` : opening && `${opening}\n\n`;
   return (
     <div className="futels-marketing" lang={lang}>
       <SiteNav lang={lang} />

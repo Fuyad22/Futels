@@ -1,0 +1,44 @@
+{
+  "note": "The three sample ledgers on /futels-developer. brand/developer-desk/ledger.py writes them on the paper by hand and src/components/ledger-desk.tsx shows them as software, so both always say the same. Positions are parts of the page's width and height.",
+  "lines": { "title": 0.095, "head": [0.145, 0.23], "first": 0.23, "step": 0.0855, "foot": [0.8285, 0.914] },
+  "sales": {
+    "wide": [["no", 0.018, 0.062, "center"], ["name", 0.076, 0.274, "left"], ["goods", 0.288, 0.482, "left"], ["price", 0.53, 0.668, "right"], ["paid", 0.68, 0.818, "right"], ["due", 0.83, 0.968, "right"]],
+    "tall": [["name", 0.05, 0.47, "left"], ["price", 0.48, 0.705, "right"], ["due", 0.73, 0.95, "right"]],
+    "rows": [
+      { "name": ["রহিম স্টোর", "Rahim Store"], "goods": ["মিনিকেট ১০ বস্তা", "Miniket, 10 sacks"], "price": 38000, "paid": 26000 },
+      { "name": ["করিম ট্রেডার্স", "Karim Traders"], "goods": ["মসুর ডাল ৪ বস্তা", "Lentils, 4 sacks"], "price": 24000, "paid": 24000 },
+      { "name": ["মায়ের দোয়া স্টোর", "Mayer Doa Store"], "goods": ["সয়াবিন ৬ কার্টন", "Oil, 6 cartons"], "price": 22200, "paid": 10000 },
+      { "name": ["নাসিমা বেগম", "Nasima Begum"], "goods": ["চিনি ২ বস্তা", "Sugar, 2 sacks"], "price": 12400, "paid": 12400 },
+      { "name": ["শাপলা হোটেল", "Shapla Hotel"], "goods": ["আটাশ ৫ বস্তা", "Atash, 5 sacks"], "price": 15500, "paid": 5500 },
+      { "name": ["জামাল ভাই", "Jamal Bhai"], "goods": ["লবণ ৮ বস্তা", "Salt, 8 sacks"], "price": 7600, "paid": 7600 },
+      { "name": ["বিসমিল্লাহ স্টোর", "Bismillah Store"], "goods": ["পেঁয়াজ ৩ বস্তা", "Onions, 3 sacks"], "price": 9000, "paid": 6000 }
+    ]
+  },
+  "stock": {
+    "wide": [["no", 0.018, 0.062, "center"], ["name", 0.076, 0.31, "left"], ["before", 0.33, 0.47, "right"], ["came", 0.53, 0.668, "right"], ["went", 0.68, 0.818, "right"], ["left", 0.83, 0.968, "right"]],
+    "tall": [["name", 0.05, 0.47, "left"], ["went", 0.48, 0.68, "right"], ["left", 0.71, 0.95, "right"]],
+    "low": 5,
+    "rows": [
+      { "name": ["মিনিকেট চাল", "Miniket rice"], "before": 40, "came": 20, "went": 35 },
+      { "name": ["আটাশ চাল", "Atash rice"], "before": 30, "came": 0, "went": 22 },
+      { "name": ["মসুর ডাল", "Lentils"], "before": 18, "came": 10, "went": 12 },
+      { "name": ["সয়াবিন তেল", "Soybean oil"], "before": 25, "came": 0, "went": 21 },
+      { "name": ["চিনি", "Sugar"], "before": 15, "came": 10, "went": 9 },
+      { "name": ["লবণ", "Salt"], "before": 20, "came": 0, "went": 17 },
+      { "name": ["পেঁয়াজ", "Onions"], "before": 12, "came": 15, "went": 14 }
+    ]
+  },
+  "staff": {
+    "wide": [["no", 0.018, 0.062, "center"], ["name", 0.076, 0.31, "left"], ["rate", 0.33, 0.47, "right"], ["d0", 0.528, 0.572, "center"], ["d1", 0.576, 0.62, "center"], ["d2", 0.624, 0.668, "center"], ["d3", 0.672, 0.716, "center"], ["d4", 0.72, 0.764, "center"], ["d5", 0.768, 0.812, "center"], ["pay", 0.83, 0.968, "right"]],
+    "tall": [["name", 0.05, 0.47, "left"], ["days", 0.48, 0.67, "right"], ["pay", 0.71, 0.95, "right"]],
+    "rows": [
+      { "name": ["রাসেল মিয়া", "Rasel Mia"], "rate": 650, "days": "111111" },
+      { "name": ["সুমন আলী", "Sumon Ali"], "rate": 600, "days": "110111" },
+      { "name": ["শরিফুল ইসলাম", "Shariful Islam"], "rate": 700, "days": "111111" },
+      { "name": ["মনির হোসেন", "Monir Hossain"], "rate": 600, "days": "100111" },
+      { "name": ["আছিয়া খাতুন", "Achia Khatun"], "rate": 550, "days": "111111" },
+      { "name": ["জসিম উদ্দিন", "Jasim Uddin"], "rate": 650, "days": "111101" },
+      { "name": ["রোজিনা আক্তার", "Rozina Akter"], "rate": 550, "days": "111111" }
+    ]
+  }
+}

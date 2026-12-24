@@ -1,23 +1,272 @@
-/* Styles only the futels-developer page uses. Its component imports this right after marketing.css. */
-.futels-marketing .page-sec { margin-top: clamp(48px, 7vw, 80px); }
-.futels-marketing .page-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
-.futels-marketing .page-card { margin: 0; }
-.futels-marketing .page-card-icon { background: #f6e3cb; color: #8a5314; }
-@media (max-width: 900px) {
-  .futels-marketing .page-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Styles only the futels-developer page uses. Its component imports this right after marketing.css.
+   1 the words, 2 the desk, 3 one bill, 4 kinds of business, 5 steps and quote, 6 questions and contact.
+   The lines on this page are a ledger's: blue rules across, red lines between columns. */
+.futels-marketing.fdv-page { --amber: #d17f12; --amber-ink: #8f5206; --pen-red: #b3262b; --rule: #ccd8e5; --column: #dca7a2; }
+.futels-marketing .fdv-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ===== 1. the words ===== */
+.futels-marketing .fdv-top {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px clamp(40px, 6vw, 96px); align-items: end;
+  padding-block: clamp(24px, 2.8vw, 40px) clamp(28px, 2.6vw, 38px);
 }
-@media (max-width: 600px) {
-  .futels-marketing .page-cards { grid-template-columns: minmax(0, 1fr); }
+.futels-marketing .fdv-brand { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 19px; font-weight: 500; }
+.futels-marketing .fdv-brand .prod-sub { color: #706f75; }
+.futels-marketing .fdv-brand img { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 6px 14px -8px rgba(20, 20, 30, 0.35); }
+.futels-marketing .fdv-brand .tool-chip { position: static; margin-left: 4px; }
+.futels-marketing .fdv-top h1 { font-size: clamp(2.6rem, 4.4vw, 4rem); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
+.futels-marketing:lang(bn) .fdv-top h1 { font-size: clamp(2.3rem, 4.1vw, 3.75rem); line-height: 1.24; letter-spacing: -0.015em; }
+.futels-marketing .fdv-intro { max-width: 32em; margin: 0; color: #55535a; font-size: 18px; }
+.futels-marketing .fdv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* ===== 2. the desk (components/ledger-desk.tsx; pictures from brand/developer-desk) =====
+   --at is where the line stands. The two pictures share one camera, so page and screen lie in the same place;
+   everything on the screen is measured in parts of the picture. */
+@property --at { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.futels-marketing .fdv-desk { margin: 0; }
+.futels-marketing .fdv-stage {
+  --at: 50%;
+  position: relative; container-type: size; height: clamp(45vw, 78svh, min(88vw, 760px)); overflow: hidden;
+  background: #54341f; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none;
+  animation: fdv-open 1.9s 4s cubic-bezier(0.62, 0, 0.18, 1) both; /* only if the script hasn't started it by then */
 }
-.futels-marketing .page-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; padding: clamp(26px, 4vw, 44px); border-radius: 30px; background: var(--soft); }
-.futels-marketing .page-split .fw-group-intro { margin-bottom: 0; }
-.futels-marketing .page-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.futels-marketing .page-ticks li { position: relative; padding-left: 38px; font-size: 17px; line-height: 1.5; color: #2b2a2e; }
-.futels-marketing .page-ticks li::before {
-  content: ""; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background-color: #121212;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9'/%3E%3C/svg%3E");
-  background-size: 100%;
+.futels-marketing .fdv-stage[data-ready] { animation: fdv-open-now 1.9s 0.4s cubic-bezier(0.62, 0, 0.18, 1) both; }
+.futels-marketing .fdv-stage[data-used] { animation: none; }
+@keyframes fdv-open { from { --at: 97%; } }
+@keyframes fdv-open-now { from { --at: 97%; } }
+.futels-marketing .fdv-stage[data-glide] { transition: --at 0.45s var(--ease-out); }
+.futels-marketing .fdv-scene {
+  --w: max(100cqw, 200cqh);
+  position: absolute; left: 50%; top: 50%; width: var(--w); height: calc(var(--w) / 2); translate: -50% -50%; font-size: calc(var(--w) * 0.0108);
 }
-@media (max-width: 800px) {
-  .futels-marketing .page-split { grid-template-columns: minmax(0, 1fr); }
+.futels-marketing .fdv-stage img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+/* the paper side slides like a drawer while its picture stays still: only moves, nothing is painted again */
+.futels-marketing .fdv-paper { position: absolute; inset: 0; overflow: hidden; transform: translateX(calc(var(--at) - 100%)); will-change: transform; }
+.futels-marketing .fdv-still { position: absolute; inset: 0; transform: translateX(calc(100% - var(--at))); will-change: transform; }
+/* the stock and attendance pages lie over the sales page; a new page fades in on top of the old one */
+.futels-marketing .fdv-sheet { position: absolute; left: 24.75%; top: 15.25%; width: 50.625%; height: 69.5%; opacity: 0; transition: opacity 0.3s ease; }
+.futels-marketing .fdv-sheet[data-on] { z-index: 1; opacity: 1; }
+.futels-marketing .fdv-paper:not([data-ledger="sales"]) .fdv-sheet:not([data-on]) { transition: opacity 0s 0.3s; }
+.futels-marketing .fdv-line { position: absolute; inset: 0; transform: translateX(calc(var(--at) - 50%)); will-change: transform; pointer-events: none; }
+.futels-marketing .fdv-line span { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #ffffff; box-shadow: 0 0 0 1px rgba(20, 10, 4, 0.14), 0 0 22px rgba(20, 10, 4, 0.45); }
+/* the label is two halves that meet on the line; each is cut off there, so neither casts a shadow on the other */
+.futels-marketing .fdv-grip { position: absolute; left: clamp(102px, var(--at), calc(100% - 128px)); top: 18px; color: #121212; font-size: 15.5px; font-weight: 500; line-height: 1; }
+.futels-marketing .fdv-grip span {
+  position: absolute; left: 0; display: flex; align-items: center; gap: 11px; box-sizing: border-box; height: 48px; padding: 0 22px 0 6px; border-radius: 0 24px 24px 0;
+  background: #ffffff; box-shadow: 0 14px 30px -10px rgba(20, 10, 4, 0.7); clip-path: inset(-40px -40px -40px 0); white-space: nowrap;
+}
+.futels-marketing .fdv-grip span:first-child { left: auto; right: 0; padding: 0 6px 0 22px; border-radius: 24px 0 0 24px; clip-path: inset(-40px 0 -40px -40px); }
+.futels-marketing .fdv-grip svg { width: 10px; height: 16px; fill: none; stroke: var(--amber-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.futels-marketing .fdv-range { position: absolute; left: 0; top: 18px; width: 100%; height: 48px; margin: 0; opacity: 0; pointer-events: none; }
+.futels-marketing .fdv-stage:has(.fdv-range:focus-visible) .fdv-grip span { box-shadow: 0 0 0 3px #24160d, 0 0 0 6px #ffffff; }
+.futels-marketing .fdv-tabs { position: relative; z-index: 1; display: flex; gap: 2px; box-sizing: border-box; width: fit-content; height: 48px; margin: -66px auto 18px; padding: 4px; border-radius: 26px; background: #24160d; box-shadow: 0 14px 30px -10px rgba(20, 10, 4, 0.7); cursor: default; }
+.futels-marketing .fdv-tabs button { height: 40px; padding: 0 20px; border: 0; border-radius: 20px; background: none; color: #ffffff; font: inherit; font-size: 15.5px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 0.2s ease; }
+.futels-marketing .fdv-tabs button:hover { background: rgba(255, 255, 255, 0.14); }
+.futels-marketing .fdv-tabs button[aria-pressed="true"] { background: #ffffff; color: #121212; }
+.futels-marketing .fdv-tabs button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.futels-marketing .fdv-desk figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 40px; padding-top: 22px; }
+.futels-marketing .fdv-desk figcaption p { margin: 0; font-size: 20px; font-weight: 500; }
+.futels-marketing .fdv-desk figcaption small { color: #68666b; font-size: 15px; }
+@media (scripting: none) { .futels-marketing :is(.fdv-tabs, .fdv-grip) { display: none; } }
+
+/* the software on the tablet */
+.futels-marketing .fdv-app { position: absolute; left: 24.914%; top: 15.69%; width: 50.17%; height: 68.62%; overflow: hidden; border-radius: 0.3em; background: #ffffff; color: #17130f; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.futels-marketing .fdv-app.fdv-tall { display: none; }
+.futels-marketing .fdv-grid { position: absolute; inset: -0.36%; animation: fdv-page 0.3s ease both; }
+@keyframes fdv-page { from { opacity: 0; } }
+.futels-marketing :is(.fdv-bar, .fdv-row) { position: absolute; left: 0; right: 0; }
+.futels-marketing .fdv-row { box-sizing: border-box; border-bottom: 1px solid #efebe5; }
+.futels-marketing .fdv-cell { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; white-space: nowrap; }
+.futels-marketing .fdv-cell[data-side="right"] { justify-content: flex-end; }
+.futels-marketing .fdv-cell[data-side="center"] { justify-content: center; }
+.futels-marketing .fdv-cell b { font-weight: 600; }
+.futels-marketing .fdv-title { font-size: 1.5em; font-weight: 600; letter-spacing: -0.01em; }
+.futels-marketing .fdv-date { color: #6b655f; font-size: 0.92em; }
+.futels-marketing .fdv-action { padding: 0.6em 1.05em; border-radius: 0.65em; background: #e5982f; color: #17130f; font-size: 0.9em; font-weight: 600; line-height: 1.2; }
+.futels-marketing .fdv-heads { border-block: 1px solid #e6e1d9; background: #faf8f5; color: #6b655f; font-size: 0.88em; }
+.futels-marketing .fdv-app b:is(.fdv-due, .fdv-low) { margin-right: -0.5em; padding: 0.2em 0.5em; border-radius: 0.5em; }
+.futels-marketing .fdv-due { background: #fdebcd; color: #7d4500; }
+.futels-marketing .fdv-low { background: #fde2de; color: #9b201c; }
+.futels-marketing .fdv-clear { display: inline-flex; align-items: center; gap: 0.25em; color: #206a45; }
+.futels-marketing .fdv-app svg { flex: none; width: 1em; height: 1em; }
+.futels-marketing .fdv-here { display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: #dff0e6; color: #206a45; }
+.futels-marketing .fdv-away { box-sizing: border-box; width: 1.5em; height: 1.5em; border: 0.13em dashed #cf6a62; border-radius: 50%; }
+.futels-marketing .fdv-foot { border: 0; background: #17130f; color: #ffffff; font-size: 1.06em; }
+.futels-marketing .fdv-foot b { color: #ffbe5c; }
+.futels-marketing .fdv-status { border: 0; color: #5f5a55; font-size: 0.9em; }
+.futels-marketing .fdv-status svg { margin-right: 0.35em; color: #206a45; }
+
+/* ===== 3. one bill, four places (components/one-bill.tsx) ===== */
+.futels-marketing :is(.fdv-once, .fdv-kinds, .fdv-how, .fdv-faq) { padding-block: clamp(72px, 8vw, 112px); }
+.futels-marketing :is(.fdv-once, .fdv-kinds, .fdv-how, .fdv-faq, .fdv-contact) h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.futels-marketing:lang(bn) :is(.fdv-once, .fdv-kinds, .fdv-how, .fdv-faq, .fdv-contact) h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); line-height: 1.3; letter-spacing: -0.01em; }
+.futels-marketing .fdv-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px clamp(40px, 6vw, 96px); align-items: end; margin-bottom: clamp(32px, 4vw, 52px); }
+.futels-marketing .fdv-head p { margin: 0; color: #55535a; }
+.futels-marketing .fdv-bill { display: grid; grid-template-columns: minmax(0, 5fr) clamp(48px, 8vw, 112px) minmax(0, 7fr); }
+.futels-marketing .fdv-form { padding: 28px 30px 26px; border-radius: 26px; background: #17130f; color: #ffffff; }
+.futels-marketing .fdv-form-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 20px; }
+.futels-marketing .fdv-form-head b { font-size: 22px; font-weight: 600; }
+.futels-marketing .fdv-form-head span { color: #b9b2aa; font-size: 15px; }
+.futels-marketing .fdv-form fieldset { min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
+.futels-marketing .fdv-form :is(legend, #fdv-count-label) { padding: 0; color: #b9b2aa; font-size: 15px; }
+.futels-marketing .fdv-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.futels-marketing .fdv-options label { position: relative; cursor: pointer; }
+.futels-marketing .fdv-options input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.futels-marketing .fdv-options span { display: block; padding: 10px 16px; border-radius: 12px; background: #322b25; font-size: 16px; line-height: 1.5; transition: background-color 0.2s ease, color 0.2s ease; }
+.futels-marketing .fdv-options label:hover span { background: #453c34; }
+.futels-marketing .fdv-options input:checked + span { background: #f0a43c; color: #17130f; font-weight: 500; }
+.futels-marketing .fdv-options input:focus-visible + span { outline: 2px solid #ffffff; outline-offset: 2px; }
+.futels-marketing .fdv-count { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.futels-marketing .fdv-count > div { display: flex; align-items: center; gap: 6px; }
+.futels-marketing .fdv-count output { min-width: 6.2em; text-align: center; font-size: 19px; font-weight: 500; }
+.futels-marketing .fdv-count button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: #322b25; color: #ffffff; cursor: pointer; transition: background-color 0.2s ease; }
+.futels-marketing .fdv-count button:hover:not(:disabled) { background: #453c34; }
+.futels-marketing .fdv-count button:disabled { opacity: 0.4; cursor: default; }
+.futels-marketing .fdv-count button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.futels-marketing .fdv-count svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.futels-marketing .fdv-total { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 0 0; padding-top: 18px; border-top: 1px solid #453c34; }
+.futels-marketing .fdv-total b { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.futels-marketing .fdv-wires { width: 100%; height: 100%; min-height: 0; fill: none; stroke-width: 2; }
+.futels-marketing .fdv-wires > path { stroke: #ded7cd; }
+.futels-marketing .fdv-wires g path { stroke: var(--amber); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.22 2; stroke-dashoffset: 0.24; animation: fdv-run 0.8s cubic-bezier(0.4, 0, 0.3, 1) both; }
+@keyframes fdv-run { to { stroke-dashoffset: -1.02; } }
+.futels-marketing .fdv-places { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
+.futels-marketing .fdv-places li { display: grid; grid-template-columns: 11em minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+.futels-marketing .fdv-places li > p { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 14px 0; line-height: 1.5; }
+.futels-marketing .fdv-places li > p:first-child b { font-weight: 500; font-size: 18px; }
+.futels-marketing .fdv-places li > p:first-child span { color: #68666b; font-size: 15.5px; }
+/* the lines from the bill end at the edge, a little before the words */
+.futels-marketing .fdv-places li > p:first-child { padding-left: 16px; }
+.futels-marketing .fdv-places li > p + p { flex-flow: row wrap; align-items: center; align-content: center; justify-content: flex-start; gap: 4px 16px; padding-left: 26px; border-left: 3px double var(--column); }
+.futels-marketing .fdv-sum { font-size: clamp(19px, 2vw, 25px); font-variant-numeric: tabular-nums; }
+.futels-marketing .fdv-sum s { color: #77716a; text-decoration: none; background: linear-gradient(var(--pen-red), var(--pen-red)) 0 56% / 100% 2px no-repeat; animation: fdv-cross 0.4s ease-out both; }
+@keyframes fdv-cross { from { background-size: 0 2px; } }
+.futels-marketing .fdv-sum strong { font-weight: 600; animation: fdv-write 0.45s 0.2s ease-out both; }
+@keyframes fdv-write { from { opacity: 0; translate: -6px 0; } }
+.futels-marketing .fdv-sum em { color: #9b201c; font-size: 16px; font-style: normal; }
+.futels-marketing .fdv-places .fdv-sms { font-size: 16.5px; animation: fdv-write 0.45s 0.3s ease-out both; }
+
+/* ===== 4. kinds of business: pick one, see its ledgers (no script needed) ===== */
+.futels-marketing .fdv-kinds { background: var(--soft); }
+.futels-marketing .fdv-pick { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.futels-marketing .fdv-pick fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.futels-marketing .fdv-pick label { position: relative; display: block; cursor: pointer; }
+.futels-marketing .fdv-pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.futels-marketing .fdv-pick label span { display: block; padding: 9px 0 9px 22px; border-left: 3px solid #dad5cc; color: #645f59; font-size: clamp(20px, 2vw, 25px); line-height: 1.45; transition: color 0.2s ease, border-color 0.2s ease; }
+.futels-marketing .fdv-pick label:hover span { color: #121212; }
+.futels-marketing .fdv-pick input:checked + span { border-color: var(--amber); color: #121212; font-weight: 500; }
+.futels-marketing .fdv-pick input:focus-visible + span { outline: 2px solid #121212; outline-offset: 2px; }
+.futels-marketing .fdv-panel table { width: 100%; margin: 0; border-collapse: collapse; background: #ffffff; box-shadow: 0 0 0 1px rgba(70, 45, 20, 0.08), 0 30px 50px -40px rgba(70, 45, 20, 0.55); text-align: left; }
+.futels-marketing .fdv-panel caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.futels-marketing .fdv-panel :is(th, td) { padding: 19px 26px; border-bottom: 1px solid var(--rule); font-size: 17.5px; font-weight: 400; line-height: 1.55; vertical-align: top; }
+.futels-marketing .fdv-panel tr > :first-child { width: 34%; border-right: 3px double var(--column); }
+.futels-marketing .fdv-panel tbody th { font-weight: 500; }
+.futels-marketing .fdv-panel tbody td { color: #38353a; }
+.futels-marketing .fdv-panel thead th { padding-block: 13px; color: #68666b; font-size: 15.5px; }
+.futels-marketing .fdv-panel tbody tr:last-child > * { border-bottom: 0; }
+.futels-marketing .fdv-panel .pill { margin-top: 26px; }
+.futels-marketing .fdv-panel + .fdv-panel { margin-top: 48px; }
+@supports selector(:has(*)) {
+  .futels-marketing .fdv-panel { display: none; }
+  .futels-marketing .fdv-panel + .fdv-panel { margin-top: 0; }
+  .futels-marketing .fdv-pick:has([value="shop"]:checked) [data-kind="shop"],
+  .futels-marketing .fdv-pick:has([value="factory"]:checked) [data-kind="factory"],
+  .futels-marketing .fdv-pick:has([value="restaurant"]:checked) [data-kind="restaurant"],
+  .futels-marketing .fdv-pick:has([value="service"]:checked) [data-kind="service"],
+  .futels-marketing .fdv-pick:has([value="transport"]:checked) [data-kind="transport"],
+  .futels-marketing .fdv-pick:has([value="office"]:checked) [data-kind="office"],
+  .futels-marketing .fdv-pick:has([value="ai"]:checked) [data-kind="ai"] { display: block; }
+}
+.futels-marketing .fdv-else { max-width: 46em; margin: clamp(36px, 4vw, 52px) 0 0; color: #55535a; }
+.futels-marketing :is(.fdv-else, .fdv-answers p) a { color: #121212; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ===== 5. four steps, and what the quote says ===== */
+.futels-marketing .fdv-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 7vw, 104px); align-items: start; }
+.futels-marketing .fdv-how ol { margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; counter-reset: step; }
+.futels-marketing .fdv-how li { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding: 18px 0; border-top: 1px solid #e4e1db; counter-increment: step; }
+.futels-marketing .fdv-how li::before { content: counter(step); grid-row: span 2; color: var(--amber-ink); font-size: 34px; line-height: 1.1; }
+.futels-marketing:lang(bn) .fdv-how li::before { content: counter(step, bengali); }
+.futels-marketing .fdv-how h3 { font-size: 20px; }
+.futels-marketing .fdv-how li p { margin: 4px 0 0; color: #55535a; font-size: 16.5px; }
+.futels-marketing .fdv-quote { padding: clamp(24px, 3.4vw, 44px); background: #ffffff; box-shadow: 0 0 0 1px rgba(70, 45, 20, 0.12), 0 50px 70px -52px rgba(70, 45, 20, 0.6); }
+.futels-marketing .fdv-quote-head { display: flex; align-items: center; justify-content: space-between; margin: 0; }
+.futels-marketing .fdv-quote-head b { font-size: 30px; font-weight: 600; line-height: 1.3; }
+.futels-marketing .fdv-quote-head span { padding: 5px 14px 3px; border: 2.5px solid currentColor; border-radius: 6px; color: var(--pen-red); font-size: 20px; font-weight: 600; line-height: 1.35; rotate: -7deg; opacity: 0.86; }
+.futels-marketing .fdv-quote > p:nth-child(2) { margin: 10px 0 22px; color: #55535a; font-size: 16.5px; }
+.futels-marketing .fdv-quote dl { margin: 0; border-bottom: 1px solid var(--rule); }
+.futels-marketing .fdv-quote dl > div { display: grid; grid-template-columns: 8.2em minmax(0, 1fr); border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.55; }
+.futels-marketing .fdv-quote :is(dt, dd) { margin: 0; padding: 13px 0; }
+.futels-marketing .fdv-quote dt { font-weight: 500; }
+.futels-marketing .fdv-quote dd { padding-left: 22px; border-left: 3px double var(--column); color: #38353a; }
+
+/* ===== 6. questions and contact ===== */
+.futels-marketing .fdv-faq { padding-top: 0; }
+.futels-marketing .fdv-faq .fdv-two { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.futels-marketing .fdv-faq .guide-link { margin-top: 18px; }
+.futels-marketing .fdv-answers { border-top: 1px solid rgba(0, 0, 0, 0.12); }
+.futels-marketing .fdv-answers details { border-bottom: 1px solid rgba(0, 0, 0, 0.12); }
+.futels-marketing .fdv-answers summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 18px; font-weight: 500; line-height: 1.45; list-style: none; cursor: pointer; }
+.futels-marketing .fdv-answers summary::-webkit-details-marker { display: none; }
+.futels-marketing .fdv-answers summary span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: #46454a; transition: rotate 0.4s var(--ease-out), background-color 0.25s ease, color 0.25s ease; }
+.futels-marketing .fdv-answers details[open] summary span { rotate: 180deg; background: #121212; color: #ffffff; }
+.futels-marketing .fdv-answers p { max-width: 60ch; margin: 0; padding: 0 50px 24px 0; color: #55535a; }
+.futels-marketing .band-dark { --bg: var(--mkt-ink); --fg: #f5f5f5; --muted: #a5a3a8; --accent: #e2a253; }
+.futels-marketing .particles { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.futels-marketing .fdv-contact { padding-block: clamp(80px, 8vw, 112px); text-align: center; }
+.futels-marketing .fdv-contact h2 span { display: inline-block; }
+.futels-marketing .fdv-contact p { max-width: 34em; margin: 18px auto 32px; color: var(--muted); font-size: 18px; }
+
+/* ===== smaller screens ===== */
+@media (max-width: 960px) {
+  .futels-marketing :is(.fdv-top, .fdv-head, .fdv-two), .futels-marketing .fdv-faq .fdv-two { grid-template-columns: minmax(0, 1fr); }
+  .futels-marketing .fdv-bill { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .futels-marketing .fdv-wires { display: none; }
+  .futels-marketing .fdv-places { grid-template-rows: none; }
+  .futels-marketing .fdv-places li > p:first-child { padding-left: 0; }
+  .futels-marketing .fdv-pick { grid-template-columns: minmax(0, 1fr); }
+  .futels-marketing .fdv-pick fieldset { display: flex; flex-wrap: wrap; gap: 8px; }
+  .futels-marketing .fdv-pick label span { padding: 10px 16px; border: 0; border-radius: 12px; background: #ffffff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); color: #38353a; font-size: 16px; }
+  .futels-marketing .fdv-pick input:checked + span { background: #17130f; box-shadow: none; color: #ffffff; }
+}
+@media (max-width: 699px) {
+  .futels-marketing .fdv-top { padding-block: 18px 26px; gap: 18px; }
+  .futels-marketing .fdv-brand { flex-wrap: wrap; gap: 6px 10px; margin-bottom: 16px; font-size: 18px; white-space: nowrap; }
+  .futels-marketing .fdv-intro { font-size: 17px; }
+  .futels-marketing .fdv-actions { gap: 10px; }
+  .futels-marketing .fdv-actions .pill { flex: 1 1 auto; justify-content: center; padding-inline: 18px; }
+  .futels-marketing .fdv-stage { height: clamp(111vw, 82svh, 138vw); }
+  .futels-marketing .fdv-scene { --w: max(100cqw, 72cqh); height: calc(var(--w) * 1.3889); font-size: calc(var(--w) * 0.0375); }
+  .futels-marketing .fdv-app.fdv-wide { display: none; }
+  .futels-marketing .fdv-app.fdv-tall { display: block; left: 10.43%; top: 11.04%; width: 79.13%; height: 77.93%; }
+  .futels-marketing .fdv-tall .fdv-grid { inset: -1.15%; }
+  .futels-marketing:lang(en) .fdv-tall .fdv-title { font-size: 1.34em; } /* ends before the line when it stands in the middle */
+  .futels-marketing .fdv-sheet { left: 10.5556%; top: 9.6%; width: 80.5556%; height: 80.4%; }
+  .futels-marketing .fdv-tabs { width: auto; height: 52px; margin: 16px 20px 0; box-shadow: none; }
+  .futels-marketing .fdv-tabs button { flex: 1 1 auto; height: 44px; padding: 0 8px; border-radius: 22px; }
+  .futels-marketing .fdv-grip { top: 6px; font-size: 15px; }
+  .futels-marketing .fdv-grip span { height: 44px; }
+  .futels-marketing .fdv-range { top: 6px; }
+  .futels-marketing .fdv-top h1 { font-size: clamp(1.9rem, 9.5vw, 2.6rem); }
+  .futels-marketing :is(.fdv-once, .fdv-kinds, .fdv-how, .fdv-faq, .fdv-contact) h2 { font-size: clamp(1.65rem, 7.6vw, 2rem); }
+  .futels-marketing:lang(bn) .fdv-top h1 { font-size: clamp(1.8rem, 9.2vw, 2.3rem); }
+  .futels-marketing .fdv-desk figcaption { flex-direction: column; padding-top: 18px; }
+  .futels-marketing .fdv-desk figcaption p { font-size: 18px; }
+  .futels-marketing .fdv-form { padding: 22px 18px 20px; border-radius: 22px; }
+  .futels-marketing .fdv-options span { padding: 9px 13px; }
+  .futels-marketing .fdv-count output { min-width: 5em; }
+  .futels-marketing .fdv-places li { grid-template-columns: 7.6em minmax(0, 1fr); }
+  .futels-marketing .fdv-places li > p + p { padding-left: 16px; }
+  .futels-marketing .fdv-places .fdv-sms { font-size: 15.5px; }
+  .futels-marketing .fdv-panel :is(th, td) { padding: 15px 14px; font-size: 16px; }
+  .futels-marketing .fdv-panel tr > :first-child { width: 36%; }
+  .futels-marketing .fdv-panel .pill { width: 100%; box-sizing: border-box; justify-content: center; }
+  .futels-marketing .fdv-how li { grid-template-columns: 44px minmax(0, 1fr); }
+  .futels-marketing .fdv-quote dl > div { grid-template-columns: 6.4em minmax(0, 1fr); font-size: 16px; }
+  .futels-marketing .fdv-quote dd { padding-left: 14px; }
+  .futels-marketing .fdv-answers p { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .futels-marketing .fdv-stage, .futels-marketing .fdv-stage[data-ready] { animation: none; }
+  .futels-marketing .fdv-stage[data-glide], .futels-marketing .fdv-paper .fdv-sheet { transition: none; }
+  .futels-marketing .fdv-wires g { display: none; }
+  .futels-marketing :is(.fdv-grid, .fdv-sum s, .fdv-sum strong, .fdv-places .fdv-sms) { animation: none; }
 }

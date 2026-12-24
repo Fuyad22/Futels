@@ -9,6 +9,8 @@
   --time-budget-min N   save everything and stop cleanly before N minutes have passed, so a session
                         with a time limit (Kaggle: 9 hours on TPU) ends as a success and the next
                         session can continue from its output
+  --no-warm-cache       don't read the token files through once in the background at the start (on
+                        Kaggle's input disk that read is what lets training run at full speed early on)
 
 Every device holds a slice of every weight and of the optimizer state (fully sharded data parallel),
 so models too big for one chip still train. The data folders come from scripts/web_tokens.py; the
@@ -47,7 +49,7 @@ from jax.sharding import Mesh, NamedSharding, PartitionSpec as P  # noqa: E402
 
 from qavor import jax_model as jm  # noqa: E402
 from qavor.config import ModelConfig  # noqa: E402
-from qavor.webdata import Mixture, TokenSource  # noqa: E402
+from qavor.webdata import Mixture, TokenSource, warm_page_cache  # noqa: E402
 
 TRAIN_DEFAULTS = {
     "global_batch": 64,  # sequences per optimizer step
@@ -325,6 +327,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--resume-from")
     ap.add_argument("--time-budget-min", type=float)
+    ap.add_argument("--no-warm-cache", action="store_true",
+                    help="don't read the token files through once in the background at the start")
     ap.add_argument("--max-steps", type=int)
     ap.add_argument("--stop-at-step", type=int, help="stop (saving, as for the time budget) after this step")
     ap.add_argument("--dry-run", action="store_true",
@@ -357,6 +361,10 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("give at least one --data NAME=DIR")
     mixture_w = mixture_w or {n: 1.0 for n in sources}
     mixture = Mixture(sources, mixture_w, tc["seed"])
+    if not args.no_warm_cache:  # most-read files first: the most sequences per token of the source
+        share = dict(zip(mixture.names, mixture.probs))
+        by_use = sorted(share, key=lambda n: share[n] / max(1, sources[n].train_tokens), reverse=True)
+        warm_page_cache([p for n in by_use for p in sources[n].train_paths])
     first = sources[mixture.names[0]]
     tokenizer = first.dir / "tokenizer.json"
     if first.meta["vocab_size"] > cfg.vocab_size:

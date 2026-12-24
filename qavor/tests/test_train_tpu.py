@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 from qavor import checkpoint  # noqa: E402
 from qavor.tokenizer import train_tokenizer  # noqa: E402
-from qavor.webdata import Mixture, TokenSource  # noqa: E402
+from qavor.webdata import Mixture, TokenSource, warm_page_cache  # noqa: E402
 
 TEXT = ["আমার সোনার বাংলা, আমি তোমায় ভালোবাসি।", "Futels AI works in Bangla and English.",
         "দাম ৳১,২৫০ মাত্র; ফোন করুন।", "The quick brown fox jumps over the lazy dog."] * 20
@@ -131,3 +131,25 @@ def test_a_source_made_in_parts(setup, tmp_path):
         TokenSource([p1, p2])
     with pytest.raises(ValueError, match="different sources"):
         TokenSource([p1, b])
+
+
+def test_warming_the_cache_reads_the_files_and_changes_no_batch(setup):
+    """The warm-up only reads the token files through once; the windows each step draws stay the same."""
+    _, _, a, b = setup
+    mix = lambda: Mixture({"a": TokenSource(a), "b": TokenSource(b)}, {"a": 0.6, "b": 0.4}, seed=7)
+    before = mix().batch(3, 8, 33)
+    said = []
+    paths = TokenSource(a).train_paths + TokenSource(b).train_paths
+    thread = warm_page_cache(paths, readers=2, log=lambda m, **_: said.append(m))
+    thread.join(timeout=60)
+    assert not thread.is_alive()
+    assert any("read 2 token files" in m for m in said), said
+    np.testing.assert_array_equal(before, mix().batch(3, 8, 33))
+    # a budget too small for the second file: only the first (the most used) is read
+    said.clear()
+    size = paths[0].stat().st_size
+    warm_page_cache(paths, budget_bytes=size + 1, log=lambda m, **_: said.append(m)).join(timeout=60)
+    assert any("1 token files" in m and "left out" in m for m in said), said
+    assert any("read 1 token files" in m for m in said), said
+    assert warm_page_cache(paths, budget_bytes=0, log=lambda m, **_: said.append(m)) is None
+

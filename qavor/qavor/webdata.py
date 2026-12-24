@@ -16,6 +16,9 @@ on (seed, step): a run that stops and resumes sees exactly the windows it would 
 from __future__ import annotations
 
 import json
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -55,8 +58,8 @@ class TokenSource:
             self.meta["files_done"] = sorted(seen)
             self.meta["parts"] = [{"dir": str(d), **{k: m.get(k) for k in ("train_tokens", "files_done", "complete")}}
                                   for d, m in zip(self.dirs, metas)]
-        self.train = [np.memmap(d / f, dtype=TOKEN_DTYPE, mode="r") for d, m in zip(self.dirs, metas)
-                      for f in m["train_files"]]
+        self.train_paths = [d / f for d, m in zip(self.dirs, metas) for f in m["train_files"]]
+        self.train = [np.memmap(p, dtype=TOKEN_DTYPE, mode="r") for p in self.train_paths]
         self.lengths = np.array([len(m) for m in self.train], dtype=np.int64)
         self.val = np.memmap(self.dir / self.meta["val_file"], dtype=TOKEN_DTYPE, mode="r")
         if not self.train or self.lengths.sum() == 0:
@@ -119,3 +122,71 @@ class Mixture:
             if rows.size:
                 out[rows] = self.sources[name].sample_windows(rng, rows.size, length)
         return out
+
+
+def free_memory_bytes() -> int | None:
+    """Memory the system can still give out, page cache included (Linux); None where unknown."""
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) * 1024
+    except OSError:
+        pass
+    return None
+
+
+def warm_page_cache(paths: list, readers: int = 8, share_of_free_memory: float = 0.6,
+                    budget_bytes: int | None = None, log=print) -> threading.Thread | None:
+    """Read each file through once in the background, so the system keeps it in memory.
+
+    Training reads short windows at random places in the token files. On Kaggle the inputs sit on a
+    network disk where the first read of every part of a file is slow: the first Qavor Mini 2 session
+    trained at 16,000 tokens a second at the start and reached its full 108,000 only after about four
+    hours, as more of the files had been read once. Reading them straight through, several at a time,
+    fills the cache far sooner. Which windows are drawn does not change, only how soon they arrive.
+
+    Give the paths most-used first: files beyond the memory budget (a share of the free memory, or
+    budget_bytes) are left out, as reading them would only push the others out again. Returns the
+    thread (a daemon, so it never holds up the end of a run), or None when there is nothing to read."""
+    if budget_bytes is None:
+        free = free_memory_bytes()
+        budget_bytes = int(free * share_of_free_memory) if free is not None else 1 << 30
+    chosen, left_out, total = [], [], 0
+    for p in map(Path, paths):
+        size = p.stat().st_size
+        if total + size <= budget_bytes:
+            chosen.append(p)
+            total += size
+        else:
+            left_out.append(size)
+    if left_out:
+        log(f"page cache: {len(left_out)} token files ({sum(left_out) / 1e9:.1f} GB) left out, more than the "
+            f"memory budget of {budget_bytes / 1e9:.1f} GB", flush=True)
+    if not chosen:
+        return None
+
+    def read_through(path: Path) -> int:
+        buf = bytearray(16 << 20)
+        done = 0
+        with open(path, "rb", buffering=0) as f:
+            while n := f.readinto(buf):
+                done += n
+        return done
+
+    def run() -> None:
+        t0 = time.time()
+        try:
+            with ThreadPoolExecutor(max_workers=readers) as pool:
+                done = sum(pool.map(read_through, chosen))
+        except Exception as e:  # only ever a speed-up: training goes on either way
+            log(f"page cache: reading the token files stopped ({e!r}); training is unaffected", flush=True)
+            return
+        took = time.time() - t0
+        log(f"page cache: read {len(chosen)} token files ({done / 1e9:.1f} GB) in {took:.0f} s "
+            f"({done / 1e6 / max(took, 1e-3):.0f} MB/s)", flush=True)
+
+    log(f"page cache: reading {len(chosen)} token files ({total / 1e9:.1f} GB) once in the background, "
+        f"{readers} at a time, so training does not wait for the disk", flush=True)
+    thread = threading.Thread(target=run, name="warm-page-cache", daemon=True)
+    thread.start()
+    return thread

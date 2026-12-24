@@ -499,7 +499,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned: 87/100 on our test, against 69/100 for the model as released; run 3 passes every safety task (`runs/built-on/2026-12-23.md`) |
+| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned: 95/100 on our test (as corrected on 24 December), against 72/100 for the model as released; run 4 passes every safety, writing and general task (`runs/built-on/2026-12-23.md`) |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -612,5 +612,10 @@ First result (23 December 2026, `runs/built-on/2026-12-23.md`): Gemma 4 E4B pass
 as released and 87 after 66 minutes of training on one T4. Writing went from 12 to 23 of 24, facts about
 Futels from 7 to 12 of 16 and Bangla from 36 to 45 of 50, and every reply kept to the length asked.
 Qavor Mini passes 3. Run 3 (one pass, with 30 more exam and safety examples) also passed 87 in about half
-the training time, now with every safety task right. Exam questions are its weakest part (10 of 16), and two
-test items about Futels Agriculture's photo check are out of date (the check is now in the web app).
+the training time, now with every safety task right. Five test checks were then corrected (the released model
+passes 72 on the corrected test), and run 4, with 16 more examples written for run 3's three real mistakes,
+passed 95. Its one real mistake left: asked whether Futels Agriculture finds rice diseases from a photo, it says
+a plain yes, where the photo check gives a short list whose first guess is right about one time in three. The
+test is now nearly full and its word checks alone move a score by about 4 points between runs, so the next
+measure is a new test kept apart from the training examples, and public Bangla benchmarks that international
+models are measured on.

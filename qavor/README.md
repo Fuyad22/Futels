@@ -499,7 +499,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Training data ready (four Kaggle notebooks); first pretraining session queued for the TPU | Fine-tuned: 87/100 on our test, against 69/100 for the model as released; run 3 passes every safety task (`runs/built-on/2026-12-23.md`) |
+| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned: 87/100 on our test, against 69/100 for the model as released; run 3 passes every safety task (`runs/built-on/2026-12-23.md`) |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -565,10 +565,14 @@ logs the held-out loss and bits per byte for each source, keeps the best model i
 safetensors, and each step's batch depends only on the step number, so a resumed run sees exactly
 the data an uninterrupted one would.
 
-**Estimates, to be replaced with measured numbers after the first TPU run:** Qavor Mini 2 at about
-200,000 tokens per second, about 5-6B tokens per 9-hour session, so its 10.5B tokens take two or three
-sessions; Qavor (1.16B) at about 65,000 tokens per second, so its 26B tokens take about 5-6 weeks of
-Kaggle's free TPU time.
+**Measured in the first TPU session** (`runs/mini-350m-tpu/2026-12-24.md`), replacing the earlier
+estimates: Qavor Mini 2 trains at 108,000 tokens per second (17% of the chips' peak) once its data is in
+memory. That session reached full speed only after about four hours of waiting on Kaggle's input disk,
+which the trainer now avoids by reading the token files through once at the start. At full speed a 9-hour
+session is about 3.3B tokens, so Mini 2's 10.5B tokens take four sessions in all (the first gave 2.6B).
+Qavor (1.16B) needs 3.3 times the work per token: using the chips as well, it would train at about 30,000
+tokens per second, so its 26B tokens would take about 240 hours of TPU time, some three months of
+Kaggle's free 20 hours a week. Its size, token count or hardware should be settled once Mini 2 is done.
 
 To try the trainer on a CPU (8 simulated devices). `tpu-tiny-cpu` expects a 4,096-token tokenizer, so make one
 first with `scripts/web_tokens.py tokenizer --vocab-size 4096`, then token files with `scripts/web_tokens.py tokens`:

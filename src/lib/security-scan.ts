@@ -4,6 +4,7 @@ import http from "node:http";
 import https from "node:https";
 import net from "node:net";
 import type { TLSSocket } from "node:tls";
+import { gradeOf, type Grade } from "@/lib/security-grade";
 
 /**
  * Futels Security's free website check. It only looks at what any visitor's browser sees:
@@ -34,7 +35,7 @@ export type ScanResult = {
   httpStatus: number;
   scannedAt: string;
   score: number;
-  grade: "A" | "B" | "C" | "D" | "F";
+  grade: Grade;
   checks: Check[];
 };
 
@@ -51,7 +52,8 @@ export const banglaNumbers = (check: Check): Check => ({
 });
 
 export class ScanError extends Error {
-  constructor(public code: "bad-url" | "private" | "unreachable" | "timeout") {
+  /** `secure`: the encrypted connection was there, only the answer didn't come. So it says nothing against HTTPS. */
+  constructor(public code: "bad-url" | "private" | "unreachable" | "timeout", public secure = false) {
     super(code);
   }
 }
@@ -139,6 +141,7 @@ const MAX_BODY = 512 * 1024;
 function requestOnce(url: URL, readBody = false): Promise<Hop> {
   return new Promise((resolve, reject) => {
     const lib = url.protocol === "https:" ? https : http;
+    let secure = false;
     const req = lib.request(
       url,
       {
@@ -197,7 +200,8 @@ function requestOnce(url: URL, readBody = false): Promise<Hop> {
         res.on("close", done);
       },
     );
-    req.on("timeout", () => req.destroy(new ScanError("timeout")));
+    req.on("socket", (socket) => socket.once("secureConnect", () => { secure = true; }));
+    req.on("timeout", () => req.destroy(new ScanError("timeout", secure)));
     req.on("error", (error) => {
       if (error instanceof ScanError) return reject(error);
       if ((error as NodeJS.ErrnoException).code === "EFUTELSPRIVATE") return reject(new ScanError("private"));
@@ -207,12 +211,27 @@ function requestOnce(url: URL, readBody = false): Promise<Hop> {
   });
 }
 
+/** Connections get cut now and then, at healthy sites too. So a site is asked up to three times before that counts. */
+async function request(url: URL, readBody: boolean): Promise<Hop> {
+  const start = Date.now();
+  for (const pause of [300, 900]) {
+    try {
+      return await requestOnce(url, readBody);
+    } catch (error) {
+      const cut = error instanceof ScanError && error.code === "unreachable";
+      if (!cut || Date.now() - start > 4000) throw error;
+      await new Promise((resolve) => setTimeout(resolve, pause));
+    }
+  }
+  return requestOnce(url, readBody);
+}
+
 /** Follows redirects by hand (each hop re-checked), up to MAX_REDIRECTS. */
 async function follow(start: URL, readBody = false): Promise<Hop[]> {
   const hops: Hop[] = [];
   let url = start;
   for (let i = 0; i <= MAX_REDIRECTS; i++) {
-    const hop = await requestOnce(url, readBody);
+    const hop = await request(url, readBody);
     hops.push(hop);
     const location = hop.headers.location;
     if (hop.status < 300 || hop.status >= 400 || !location) return hops;
@@ -236,6 +255,8 @@ function siteDomain(host: string): string {
   return host.replace(/^www\./, "");
 }
 
+const noRecord = (error: unknown) => ["ENODATA", "ENOTFOUND"].includes((error as NodeJS.ErrnoException).code ?? "");
+
 /** null = the name servers didn't answer, which isn't the same as having no record. */
 async function txtRecords(name: string): Promise<string[] | null> {
   try {
@@ -245,19 +266,19 @@ async function txtRecords(name: string): Promise<string[] | null> {
     ]);
     return records.map((parts) => parts.join(""));
   } catch (error) {
-    return ["ENODATA", "ENOTFOUND"].includes((error as NodeJS.ErrnoException).code ?? "") ? [] : null;
+    return noRecord(error) ? [] : null;
   }
 }
 
-async function caaRecords(name: string): Promise<string[]> {
+async function caaRecords(name: string): Promise<string[] | null> {
   try {
     const records = await Promise.race([
       dns.resolveCaa(name),
       new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000)),
     ]);
     return [...new Set(records.map((r) => r.issue ?? r.issuewild ?? "").filter(Boolean))];
-  } catch {
-    return [];
+  } catch (error) {
+    return noRecord(error) ? [] : null;
   }
 }
 
@@ -290,7 +311,7 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
   let page: Hop | null = null;
   if (httpsHops instanceof Error) {
     if (httpsHops.code === "private") throw httpsHops;
-    if (!httpHops) throw new ScanError(httpsHops.code === "timeout" ? "timeout" : "unreachable");
+    if (!httpHops || httpsHops.secure) throw new ScanError(httpsHops.code === "timeout" ? "timeout" : "unreachable");
     checks.push({
       id: "https", group: "connection", status: "fail",
       title: "The site doesn’t open over HTTPS",
@@ -368,7 +389,7 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
   }
 
   // 2c. CAA: which certificate authorities may issue certificates for the domain
-  checks.push(
+  if (caa) checks.push(
     caa.length
       ? { id: "caa", group: "connection", status: "pass", title: "Only chosen authorities may issue certificates", detail: "A CAA record names who can issue certificates for {domain}: {issuers}.", vars: { domain: siteDomain(host), issuers: caa.slice(0, 4).join(", ") } }
       : {
@@ -644,22 +665,6 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
         : { id: "dmarc", group: "email", status: "pass", title: "DMARC tells receivers to block fake email", detail: "Policy: {policy}.", vars: { policy: dmarcPolicy || "set" } },
   );
 
-  // Score: each check is worth points; warnings cost half, failures all of them. Info is free.
-  const weight: Record<string, number> = {
-    https: 25, certificate: 15, tls: 6, redirect: 8, hsts: 8, csp: 10, frames: 6, nosniff: 4, versions: 4,
-    mixed: 8, forms: 8, thirdparty: 2, cookies: 6, spf: 7, dmarc: 7,
-  };
-  let possible = 0;
-  let earned = 0;
-  for (const check of checks) {
-    const w = weight[check.id] ?? 0;
-    if (check.status === "info") continue;
-    possible += w;
-    earned += check.status === "pass" ? w : check.status === "warn" ? w / 2 : 0;
-  }
-  const score = possible ? Math.round((earned / possible) * 100) : 0;
-  const hardFail = checks.some((c) => c.status === "fail" && ["https", "certificate", "tls", "forms"].includes(c.id));
-  const grade: ScanResult["grade"] = hardFail ? "F" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : score >= 40 ? "D" : "F";
-
+  const { score, grade } = gradeOf(checks);
   return { host, finalUrl: page.url.href, httpStatus: page.status, scannedAt: new Date().toISOString(), score, grade, checks };
 }

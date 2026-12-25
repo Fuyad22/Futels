@@ -4,8 +4,10 @@ import { Fragment, useActionState, useEffect, useRef, useState, useTransition, t
 import { Turnstile } from "@/components/turnstile";
 import { href, type Lang } from "@/lib/i18n-paths";
 import { securityCheckAction, type SecurityCheckState, type ShownCheck } from "@/lib/security-actions";
+import { alwaysF, gradeOf, GRADES, type Grade } from "@/lib/security-grade";
 import {
-  answer, exactLine, EXAMPLES, fill, fixesOf, FRONT, joined, LOCK_STATES, lockOf, LOCKS, REPORT, SAMPLE_HOST, stateOf, type LockState,
+  answer, exactLine, EXAMPLES, fill, fixesOf, FRONT, GRADE_WORDS, joined, LOCK_STATES, lockOf, LOCKS, REPORT, SAMPLE_HOLDS, SAMPLE_HOST, stateOf, wayUp,
+  type LockState,
 } from "@/lib/security-page";
 
 const INITIAL: SecurityCheckState = { status: "idle" };
@@ -28,6 +30,11 @@ function readRecent(): string[] {
 const files = (name: string) => ({
   sizes: "(max-width: 699px) 29vw, 200px", srcSet: `/media/security/${name}-s.webp 200w, /media/security/${name}.webp 400w`, src: `/media/security/${name}.webp`,
 });
+// The grade is a picture too: a sign on two chains over the shutter, and the same enamel as a plate in the report.
+const signFiles = (grade: Grade) => ({
+  sizes: "(max-width: 699px) 56vw, (max-width: 1099px) 340px, 27vw", srcSet: `/media/security/grade-${grade.toLowerCase()}-s.webp 360w, /media/security/grade-${grade.toLowerCase()}.webp 720w`, src: `/media/security/grade-${grade.toLowerCase()}.webp`,
+});
+const plateFile = (grade: Grade) => `/media/security/rung-${grade.toLowerCase()}.webp`;
 const lockPhoto = (group: ShownCheck["group"], state: LockState) => `lock-${LOCKS.findIndex((l) => l.group === group) + 1}-${state}`;
 
 /** A picture of a lock, or of what it hangs from (made by brand/security-shutter). */
@@ -58,7 +65,7 @@ function Fix({ check, lang, first, copied, onCopy }: { check: ShownCheck; lang: 
     <li id={`fix-${check.id}`}>
       <div>
         {first && <span className="sfs-shot" aria-hidden="true"><Hanging name={lockPhoto(check.group, state)} /></span>}
-        <h3>{check.title}</h3>
+        <h4>{check.title}</h4>
         <p className={`sfs-tag is-${state}`}>
           <span><StateIcon state={state} />{LOCK_STATES[state][lang]}</span> {LOCKS.find((l) => l.group === check.group)!.name[lang]}
         </p>
@@ -72,6 +79,30 @@ function Fix({ check, lang, first, copied, onCopy }: { check: ShownCheck; lang: 
         )}
       </div>
     </li>
+  );
+}
+
+/** The grades from A to F. The site's own is the big plate; on a better one it says how many fixes lead there. */
+function Ladder({ grade, marks, steps, first, lang }: { grade: Grade; marks: string; steps: ReturnType<typeof wayUp>; first?: string; lang: Lang }) {
+  return (
+    <ul className="sfs-ladder" aria-label={REPORT.scale[lang]}>
+      {GRADES.map((g) => {
+        const word = GRADE_WORDS[g][lang];
+        const n = steps.find((step) => step.grade === g)?.fixes;
+        return g === grade ? (
+          <li key={g} className="sfs-here" aria-current="true">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small static file */}
+            <img src={plateFile(g)} alt={g} width={1030} height={370} loading="lazy" decoding="async" />
+            <p><strong>{marks}</strong> {word}</p>
+          </li>
+        ) : (
+          <li key={g}>
+            <b>{g}</b> {word}
+            {n && <a href={`#fix-${first}`}>{fill((n === 1 ? REPORT.fixOne : n === 2 ? REPORT.fixTwo : REPORT.fixMore)[lang], { n: n.toLocaleString(lang === "bn" ? "bn-BD" : "en-GB") })}</a>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -247,6 +278,8 @@ export function ShopFront({ lang, sample }: { lang: Lang; sample: ShownCheck[] }
       const { srcSet, ...picture } = files(lockPhoto(group, lockOf(state.checks, group).state));
       Object.assign(new Image(), { srcset: srcSet, ...picture });
     }
+    const { srcSet, ...picture } = signFiles(state.grade);
+    Object.assign(new Image(), { srcset: srcSet, ...picture });
     const timers = still() ? [setTimeout(() => setSeen({ at, count: LAST }), 0)]
       : Array.from({ length: LAST }, (_, i) => setTimeout(() => setSeen({ at, count: i + 1 }), 420 * (i + 1)));
     try {
@@ -282,6 +315,18 @@ export function ShopFront({ lang, sample }: { lang: Lang; sample: ShownCheck[] }
   const holds = checks.filter((c) => c.status === "pass");
   const notes = checks.filter((c) => c.status === "info");
   const headline = done ? answer(done.checks, lang) : null;
+
+  // The grade: what it hangs on, and what the next fixes would make of it.
+  const rated = result ? checks : [...checks, ...SAMPLE_HOLDS];
+  const { score, grade, byPoints } = gradeOf(rated);
+  const steps = wayUp(rated);
+  const marks = say(FRONT.marks, { score: number(score) });
+  const cause = fixes.find(alwaysF);
+  const why = !cause ? "" : cause.id === "https" ? say(REPORT.again) : byPoints === "F" ? "" : say(REPORT.byPoints, { grade: byPoints });
+  const next = steps[0];
+  const outlook = cause ? `${cause.title}${lang === "bn" ? "।" : "."} ${say(FRONT.alone)}`
+    : next ? say(next.fixes === 1 ? FRONT.nextOne : FRONT.next, { n: number(next.fixes), grade: next.grade })
+    : fixes.length ? say(fixes.length === 1 ? FRONT.leftOne : FRONT.left, { n: number(fixes.length) }) : "";
   const before = recent.filter((host) => host !== result?.host);
   const ask = `${href(lang, "/contact")}?topic=security${result ? `&site=${encodeURIComponent(result.host)}` : ""}`;
 
@@ -291,6 +336,7 @@ export function ShopFront({ lang, sample }: { lang: Lang; sample: ShownCheck[] }
     if (!result) return;
     const lines = [
       `Futels Security: ${say(FRONT.score, { host: result.host, score: number(result.score) })} ${say(FRONT.grade, { grade: result.grade })}${lang === "bn" ? "।" : "."} ${say(FRONT.when, { when: result.when })}`,
+      ...(why ? [why] : []),
       ...(refused ? [refused] : []),
       ...(fixes.length ? ["", say(REPORT.title), ...fixes.map((c, i) => `${number(i + 1)}. ${c.title}${c.fix ? `\n   ${say(REPORT.how)} ${c.fix}` : ""}`)] : []),
       "", say(REPORT.holds), ...holds.map((c) => `- ${c.title}`),
@@ -324,14 +370,18 @@ export function ShopFront({ lang, sample }: { lang: Lang; sample: ShownCheck[] }
             {headline ? <><span>{headline[0]}</span> <span>{headline[1]}</span></> : say(FRONT.question)}
           </h1>
           {done ? (
-            <div className="sfs-result">
-              <p className={`sfs-grade is-${done.grade}`} role="img" aria-label={say(FRONT.grade, { grade: done.grade })}>{done.grade}</p>
-              <p>
-                {say(FRONT.score, { host: done.host, score: number(done.score) })}
+            <>
+              <p key={done.at} className="sfs-sign" role="img" aria-label={`${say(FRONT.grade, { grade })}, ${marks}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- small static files, already in two sizes */}
+                <img {...signFiles(grade)} alt="" width={720} height={1000} decoding="async" />
+                <span>{marks}</span>
+              </p>
+              {outlook && <p className="sfs-outlook">{outlook}</p>}
+              <p className="sfs-next">
+                <a href="#report">{say(fixes.length ? FRONT.seeFixes : FRONT.seeReport)}</a>
                 <small>{say(FRONT.when, { when: done.when })}</small>
               </p>
-              <a href="#report">{say(fixes.length ? FRONT.seeFixes : FRONT.seeReport)}</a>
-            </div>
+            </>
           ) : <p className="sfs-intro">{say(FRONT.intro)}</p>}
         </div>
 
@@ -392,31 +442,34 @@ export function ShopFront({ lang, sample }: { lang: Lang; sample: ShownCheck[] }
 
       <section id="report" className="sfs-report" aria-labelledby="sfs-report-title" aria-busy={busy || undefined}>
         <div className="wrap sfs-sheet">
-          <div className="sfs-sheet-head">
-            <h2 id="sfs-report-title">{say(!result ? REPORT.sampleTitle : fixes.length ? REPORT.title : REPORT.cleanTitle)}</h2>
-            {(!result || !fixes.length) && <p>{say(result ? REPORT.cleanText : REPORT.sampleText)}</p>}
+          <div className="sfs-side">
+            <div className="sfs-rating">
+              <h2 id="sfs-report-title">{result?.host ?? say(REPORT.sampleTitle)}</h2>
+              <p>{result ? say(REPORT.made, { when: result.when }) : say(REPORT.sampleText)}</p>
+              {!result && <p className="sfs-sample">{say(REPORT.sample, { host: SAMPLE_HOST })}</p>}
+              <Ladder grade={grade} marks={marks} steps={steps} first={fixes[0]?.id} lang={lang} />
+              {why && <p>{why}</p>}
+            </div>
+            {result && (
+              <div className="sfs-do">
+                {fixes.length ? <a className="pill pill-dark pill-lg" href={ask}>{say(REPORT.ask)}</a> : <a className="pill pill-dark pill-lg" href="#plans">{say(REPORT.cleanAsk)}</a>}
+                <div>
+                  <button type="button" onClick={copyReport}>{say(copied === "report" ? REPORT.copied : REPORT.copy)}</button>
+                  <button type="button" onClick={share}>{say(copied === "link" ? REPORT.copied : REPORT.share)}</button>
+                </div>
+                {fixes.length > 0 && <p>{say(REPORT.cost)}</p>}
+              </div>
+            )}
           </div>
-          <div className="sfs-sheet-list">
-            {!result && <p className="sfs-sample">{say(REPORT.sample, { host: SAMPLE_HOST })}</p>}
-            {fixes.length > 0 && (
+          <div className="sfs-list">
+            <h3>{say(fixes.length ? REPORT.title : REPORT.cleanTitle)}</h3>
+            {fixes.length ? (
               <ol className="sfs-fixes">
                 {fixes.map((c, i) => <Fix key={c.id} check={c} lang={lang} first={fixes.findIndex((f) => f.group === c.group) === i} copied={copied === c.id} onCopy={copy} />)}
               </ol>
-            )}
+            ) : <p>{say(REPORT.cleanText)}</p>}
             <Folded id="holds" title={say(REPORT.holds)} checks={holds} lang={lang} open={!fixes.length} />
             <Folded id="notes" title={say(REPORT.notes)} checks={notes} lang={lang} />
-          </div>
-          <div className="sfs-sheet-do">
-            {result && (
-              <>
-                {fixes.length > 0 && <p>{say(REPORT.text)}</p>}
-                {fixes.length ? <a className="pill pill-dark pill-lg" href={ask}>{say(REPORT.ask)}</a> : <a className="pill pill-dark pill-lg" href="#plans">{say(REPORT.cleanAsk)}</a>}
-                <p>
-                  <button type="button" onClick={copyReport}>{say(copied === "report" ? REPORT.copied : REPORT.copy)}</button>
-                  <button type="button" onClick={share}>{say(copied === "link" ? REPORT.copied : REPORT.share)}</button>
-                </p>
-              </>
-            )}
             <p className="sfs-honest">{say(REPORT.honest)}</p>
           </div>
         </div>

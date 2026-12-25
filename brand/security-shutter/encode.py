@@ -45,4 +45,11 @@ for name in ["hasp", "ring"] + [f"lock-{n}-{state}" for n in range(1, 6) for sta
     im = soften(Image.open(src / f"{name}.png"))
     save(im, name, 78, 76)
     save(im.resize((200, 300), Image.LANCZOS), f"{name}-s", 82, 78)
+for letter in "abcdf":  # the grade: the sign that hangs over the shutter, and the plate in the report
+    im = soften(Image.open(src / f"grade-{letter}.png"))
+    save(im, f"grade-{letter}", 80, 78)
+    save(im.resize((360, 500), Image.LANCZOS), f"grade-{letter}-s", 84, 80)
+    r, g, b, a = Image.open(src / f"rung-{letter}.png").convert("RGBA").split()
+    r, g, b = (c.point(lambda v: min(255, round(v * 1.12))) for c in (r, g, b))  # on a white page its white has to be white too
+    save(Image.merge("RGBA", (r, g, b, a)), f"rung-{letter}", 86)
 print(f"{'together':16} {total / 1024:.1f} KB")

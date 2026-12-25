@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- The letters on the grade signs (shutter.py reads letters.png: white = the letter). DIN, like the lettering on street signs.
+     Remake (Windows): chrome --headless=new --window-size=4000,800 --screenshot=letters.png letters.html -->
+<style>
+  body { margin: 0; background: #000; color: #fff; display: flex; font: 700 1000px/800px Bahnschrift; }
+  div { width: 800px; height: 800px; text-align: center; overflow: hidden; }
+  div::before { content: ""; display: block; height: 52px; }
+</style>
+<div>A</div><div>B</div><div>C</div><div>D</div><div>F</div>

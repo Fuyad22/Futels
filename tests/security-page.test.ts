@@ -1,9 +1,13 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { translator } from "@/lib/i18n";
 import { takeOutOfAddress } from "@/lib/private-address";
-import { answer, exactLine, FAQ, fill, FIX_ORDER, fixesOf, FRONT, joined, LOCKS, lockOf, REPORT, SAMPLE_CHECKS, SAMPLE_HOST, SERVICE, stateOf } from "@/lib/security-page";
+import { ALWAYS_F, GRADES, gradeOf, POINTS } from "@/lib/security-grade";
+import {
+  answer, exactLine, FAQ, fill, FIX_ORDER, fixesOf, FRONT, GRADE_WORDS, joined, LOCKS, lockOf, REPORT, SAMPLE_CHECKS, SAMPLE_HOLDS, SAMPLE_HOST, SERVICE,
+  stateOf, wayUp,
+} from "@/lib/security-page";
 import { securityLine } from "@/lib/security-plans";
 import { banglaNumbers, checkText, type Check, type CheckGroup, type CheckStatus } from "@/lib/security-scan";
 import { siteWatchEmail } from "@/lib/site-watch-email";
@@ -43,6 +47,41 @@ describe("the five locks", () => {
     expect(answer([found("hsts", "headers", "warn"), found("dmarc", "email", "warn")], "en").join(" ")).toBe("Almost. Two locks aren’t quite shut.");
     expect(answer(LOCKS.map((l) => found("x", l.group, "fail")), "en").join(" ")).toBe("Not yet. All five locks are open.");
     expect(answer([found("hsts", "headers", "warn")], "bn").join(" ")).toBe("প্রায়। একটা তালা পুরো লাগেনি।");
+  });
+});
+
+describe("the grade", () => {
+  const site = (changes: Record<string, CheckStatus> = {}) => Object.keys(POINTS).map((id) => ({ id, status: changes[id] ?? ("pass" as CheckStatus) }));
+
+  it("counts every problem the scanner can find", () => {
+    const problems = new Set([...scanner.matchAll(/id: "(\w+)", group: "\w+", status: (.+)/g)].filter((m) => /"(fail|warn)"/.test(m[2])).map((m) => m[1]));
+    expect(problems.size).toBeGreaterThan(12);
+    expect([...problems].filter((id) => !POINTS[id])).toEqual([]);
+  });
+
+  it("takes all the points for a problem, half for something to improve and none for a note", () => {
+    expect(gradeOf(site())).toEqual({ score: 100, grade: "A", byPoints: "A" });
+    expect(gradeOf(site({ mixed: "fail" })).score).toBe(94);
+    expect(gradeOf(site({ csp: "warn" })).score).toBe(96);
+    expect(gradeOf(site({ cookies: "info", spf: "info" })).score).toBe(100);
+    expect(gradeOf(site({ csp: "warn", hsts: "warn", dmarc: "warn", spf: "warn" }))).toEqual({ score: 87, grade: "B", byPoints: "B" });
+  });
+
+  it("is F when the connection or a form isn't safe, whatever the points", () => {
+    for (const id of ALWAYS_F) expect(gradeOf(site({ [id]: "fail" })).grade, id).toBe("F");
+    expect(gradeOf(site({ forms: "fail" })).byPoints).toBe("A");
+    expect(gradeOf(site({ certificate: "warn" })).grade).toBe("A");
+  });
+
+  it("says after how many fixes the next grades come", () => {
+    expect(wayUp(site({ forms: "fail", mixed: "fail", redirect: "warn", dmarc: "warn", spf: "warn", cookies: "warn", hsts: "warn", csp: "warn" }))).toEqual([{ grade: "B", fixes: 1 }, { grade: "A", fixes: 5 }]);
+    expect(wayUp(site({ csp: "warn" }))).toEqual([]); // already an A
+    expect(wayUp(site({ https: "fail", dmarc: "warn" }))).toEqual([]); // over HTTPS there is more to check
+    expect(wayUp([...SAMPLE_CHECKS, ...SAMPLE_HOLDS])).toEqual([{ grade: "A", fixes: 1 }]);
+  });
+
+  it("has its pictures", () => {
+    for (const grade of GRADES) for (const file of [`grade-${grade}`, `grade-${grade}-s`, `rung-${grade}`]) expect(existsSync(`public/media/security/${file.toLowerCase()}.webp`), file).toBe(true);
   });
 });
 
@@ -96,7 +135,7 @@ describe("the report", () => {
 describe("the words of /futels-security", () => {
   it("are there in both languages, with the same blanks to fill in", () => {
     const blanks = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
-    const texts = [...Object.values(FRONT), ...Object.values(REPORT), ...SERVICE, ...FAQ.flatMap((f) => [f.q, f.a]), ...LOCKS.flatMap((l) => [l.name, l.hint, l.stands])];
+    const texts = [...Object.values(FRONT), ...Object.values(REPORT), ...Object.values(GRADE_WORDS), ...SERVICE, ...FAQ.flatMap((f) => [f.q, f.a]), ...LOCKS.flatMap((l) => [l.name, l.hint, l.stands])];
     for (const text of texts) {
       expect(text.bn, text.en).toMatch(BANGLA);
       expect(blanks(text.bn), text.en).toBe(blanks(text.en));

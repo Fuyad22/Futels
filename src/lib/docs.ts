@@ -946,14 +946,14 @@ export const DOC_GUIDES: DocGuide[] = [
       bn: "Futels Security-র ফ্রি ওয়েবসাইট চেক ব্যবহারের নিয়ম: কী কী দেখে, গ্রেড কীভাবে বুঝবেন, এটা নিরাপদ ও গোপন কি না, আর সমস্যা কীভাবে ঠিক করাবেন।",
     },
     open: { label: { en: "Check my website", bn: "আমার ওয়েবসাইট চেক করুন" }, href: "/futels-security" },
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     en: [
       {
         title: "Run a check",
         steps: [
           "Open [Futels Security](/futels-security).",
           "Type your website’s address, for example yourshop.com, and tap Check my website.",
-          "In about ten seconds you get a grade and a list of problems, most urgent first, each with what it means and how to fix it.",
+          "In about ten seconds you get a grade from A to F and a list of problems, most urgent first, each with what it means and how to fix it.",
         ],
         after: ["It is free, with no sign-up."],
       },
@@ -971,6 +971,7 @@ export const DOC_GUIDES: DocGuide[] = [
         title: "Read the result",
         text: [
           "The five padlocks stand for the five parts above. A lock that hangs open has a problem. One that isn’t quite shut has something to improve.",
+          "The grade comes from points. Everything we check has some, and 90 or more out of 100 is an A, 75 a B, 60 a C and 40 a D. If the connection or a form isn’t safe, the grade is F whatever the points. Next to the better grades, the report says how many fixes take you there.",
           "The grade shows how well the site is protected from the outside, not whether it has been hacked. Start at the top of the list: the open locks come first. Many problems take only minutes for whoever runs your site.",
         ],
       },
@@ -994,7 +995,7 @@ export const DOC_GUIDES: DocGuide[] = [
         steps: [
           "[Futels Security](/futels-security) খুলুন।",
           "আপনার ওয়েবসাইটের ঠিকানা লিখুন, যেমন yourshop.com, তারপর “আমার ওয়েবসাইট চেক করুন” বোতাম চাপুন।",
-          "প্রায় দশ সেকেন্ডে একটা গ্রেড আর সমস্যার তালিকা পাবেন, সবচেয়ে জরুরিটা আগে, প্রতিটার মানে আর ঠিক করার উপায়সহ।",
+          "প্রায় দশ সেকেন্ডে A থেকে F-এর মধ্যে একটা গ্রেড আর সমস্যার তালিকা পাবেন, সবচেয়ে জরুরিটা আগে, প্রতিটার মানে আর ঠিক করার উপায়সহ।",
         ],
         after: ["ফ্রি, সাইন আপ লাগে না।"],
       },
@@ -1012,6 +1013,7 @@ export const DOC_GUIDES: DocGuide[] = [
         title: "ফলাফল বোঝার নিয়ম",
         text: [
           "পাঁচটা তালা মানে ওপরের পাঁচটা অংশ। যে তালা খোলা ঝুলছে, সেখানে সমস্যা আছে। যেটা পুরো লাগেনি, সেখানে কিছু ঠিক করা দরকার।",
+          "গ্রেড আসে নম্বর থেকে। যা যা চেক করি সবকিছুর নম্বর আছে: ১০০-তে ৯০ বা তার বেশি পেলে A, ৭৫ পেলে B, ৬০ পেলে C, ৪০ পেলে D। সংযোগ বা কোনো ফর্ম নিরাপদ না হলে নম্বর যতই হোক, গ্রেড F। কয়টা সমস্যা ঠিক করলে গ্রেড কত হবে, রিপোর্টে সেটাও লেখা থাকে।",
           "গ্রেড বলে বাইরে থেকে সাইটটা কতটা সুরক্ষিত, সাইট হ্যাক হয়েছে কি না তা নয়। তালিকার ওপর থেকে শুরু করুন: খোলা তালাগুলো আগে থাকে। আপনার সাইট যিনি চালান, তাঁর কাছে অনেক সমস্যা ঠিক করতে কয়েক মিনিটই লাগে।",
         ],
       },

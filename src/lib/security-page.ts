@@ -1,10 +1,12 @@
 // The words on /futels-security (src/components/pages/futels-security.tsx and src/components/shop-front.tsx) and the
 // small rules behind its report. The sentences about each problem come from the scanner itself (lib/security-scan.ts).
 import type { Lang } from "@/lib/i18n-paths";
+import { GRADES, gradeOf, type Grade } from "@/lib/security-grade";
 import type { Check, CheckGroup, CheckStatus } from "@/lib/security-scan";
 
 export type Text = { en: string; bn: string };
-type Found = { id: string; group: CheckGroup; status: CheckStatus };
+type Rated = { id: string; status: CheckStatus };
+type Found = Rated & { group: CheckGroup };
 
 // ───────────────────────────────────────────── five locks, one for each part of the check
 
@@ -93,6 +95,34 @@ export function answer(checks: Found[], lang: Lang): [string, string] {
   return lang === "bn" ? ["বাইরে থেকে দেখে, হ্যাঁ।", "সব তালা ঠিকমতো বন্ধ।"] : ["From the outside, yes.", "Every lock holds."];
 }
 
+// ───────────────────────────────────────────── the grade
+
+export const GRADE_WORDS: Record<Grade, Text> = {
+  A: { en: "Strong", bn: "মজবুত" },
+  B: { en: "Good", bn: "ভালো" },
+  C: { en: "Fair", bn: "মোটামুটি" },
+  D: { en: "Weak", bn: "দুর্বল" },
+  F: { en: "At risk", bn: "ঝুঁকিতে" },
+};
+
+/**
+ * The way up: which better grades the site can reach, and after how many fixes from the top of the list. Nothing comes
+ * back for a site without HTTPS: over HTTPS there is more to check, so nobody can know its next grade yet.
+ */
+export function wayUp(checks: Rated[]): { grade: Grade; fixes: number }[] {
+  const todo = fixesOf(checks).map((c) => c.id);
+  if (todo.includes("https")) return [];
+  const steps: { grade: Grade; fixes: number }[] = [];
+  let now = gradeOf(checks).grade;
+  for (let n = 1; n <= todo.length; n++) {
+    const done = todo.slice(0, n);
+    // A few scripts from well-known services will stay on the page, and the scanner gives no points for those.
+    const { grade } = gradeOf(checks.map((c) => (done.includes(c.id) ? { ...c, status: c.id === "thirdparty" ? "info" : "pass" } : c)));
+    if (GRADES.indexOf(grade) < GRADES.indexOf(now)) steps.push({ grade: (now = grade), fixes: n });
+  }
+  return steps;
+}
+
 // ───────────────────────────────────────────── the report
 
 /** What to fix first: what visitors would feel today, then what a stranger could misuse, then the finer settings. */
@@ -102,8 +132,8 @@ export const FIX_ORDER = [
 ];
 
 /** Everything that needs work, open locks first, each in the order above. */
-export function fixesOf<T extends Found>(checks: T[]): T[] {
-  const rank = (c: Found) => (c.status === "fail" ? 0 : 100) + (FIX_ORDER.indexOf(c.id) + 1 || 99);
+export function fixesOf<T extends Rated>(checks: T[]): T[] {
+  const rank = (c: Rated) => (c.status === "fail" ? 0 : 100) + (FIX_ORDER.indexOf(c.id) + 1 || 99);
   return checks.filter(needsWork).sort((a, b) => rank(a) - rank(b));
 }
 
@@ -152,6 +182,9 @@ export const SAMPLE_CHECKS: Check[] = [
     vars: { domain: SAMPLE_HOST },
   },
 ];
+/** Everything else holds on that shop, so its grade can be worked out like a real one. */
+export const SAMPLE_HOLDS = ["https", "tls", "redirect", "hsts", "csp", "frames", "nosniff", "versions", "mixed", "thirdparty", "cookies", "spf"]
+  .map((id): Rated => ({ id, status: "pass" }));
 
 // ───────────────────────────────────────────── the shop front
 
@@ -160,8 +193,8 @@ export const EXAMPLES = ["futels.com", "google.com", "github.com"];
 export const FRONT = {
   question: { en: "Is your website safe?", bn: "আপনার ওয়েবসাইট কি নিরাপদ?" },
   intro: {
-    en: "A night guard tugs at every lock on the street. We do that for your website: from the outside only, in about ten seconds, free.",
-    bn: "রাতের পাহারাদার যেমন প্রতিটা দোকানের তালা টেনে দেখেন, আমরা তেমনি আপনার ওয়েবসাইটের তালাগুলো বাইরে থেকে টেনে দেখি। দশ সেকেন্ডের মতো লাগে, কোনো টাকা লাগে না।",
+    en: "A night guard tugs at every lock on the street. We do that for your website and grade it from A to F. It takes about ten seconds and it’s free.",
+    bn: "রাতের পাহারাদার যেমন প্রতিটা তালা টেনে দেখেন, আমরা তেমনি আপনার ওয়েবসাইটের তালাগুলো দেখি, তারপর A থেকে F গ্রেড দিই। দশ সেকেন্ডের মতো লাগে, কোনো টাকা লাগে না।",
   },
   address: { en: "Website address", bn: "ওয়েবসাইটের ঠিকানা" },
   check: { en: "Check my website", bn: "আমার ওয়েবসাইট চেক করুন" },
@@ -174,7 +207,13 @@ export const FRONT = {
   toFix: { en: "{n} to fix", bn: "{n}টা ঠিক করতে হবে" },
   nothing: { en: "Nothing to check", bn: "দেখার কিছু নেই" },
   grade: { en: "Grade {grade}", bn: "গ্রেড {grade}" },
+  marks: { en: "{score} out of 100", bn: "১০০-তে {score}" },
   score: { en: "{host} scores {score} out of 100.", bn: "{host} ১০০-তে {score} পেয়েছে।" },
+  alone: { en: "That alone makes the grade F.", bn: "শুধু এই একটা কারণেই গ্রেড F।" },
+  nextOne: { en: "Fix the first problem and the grade becomes {grade}.", bn: "প্রথম সমস্যাটা ঠিক করলেই গ্রেড হবে {grade}।" },
+  next: { en: "Fix the first {n} problems and the grade becomes {grade}.", bn: "প্রথম {n}টা সমস্যা ঠিক করলেই গ্রেড হবে {grade}।" },
+  leftOne: { en: "The top grade, with one thing left to fix.", bn: "সেরা গ্রেড, তবে একটা জিনিস ঠিক করা বাকি।" },
+  left: { en: "The top grade, with {n} things left to fix.", bn: "সেরা গ্রেড, তবে {n}টা জিনিস ঠিক করা বাকি।" },
   when: { en: "Checked {when}", bn: "চেক করা হয়েছে {when}" },
   refused: {
     en: "The site showed our check an error page ({status}), so parts of this report may be about that page.",
@@ -185,14 +224,27 @@ export const FRONT = {
 } satisfies Record<string, Text>;
 
 export const REPORT = {
-  sampleTitle: { en: "You get a list, worst first", bn: "একটা তালিকা পাবেন, সবচেয়ে জরুরিটা আগে" },
+  made: { en: "Report made {when}", bn: "রিপোর্ট তৈরি হয়েছে {when}" },
+  scale: { en: "Grades from A to F", bn: "A থেকে F গ্রেড" },
+  fixOne: { en: "if you fix number 1", bn: "১ নম্বরটা ঠিক করলে" },
+  fixTwo: { en: "if you fix numbers 1 and 2", bn: "১ আর ২ নম্বর ঠিক করলে" },
+  fixMore: { en: "if you fix numbers 1 to {n}", bn: "১ থেকে {n} নম্বর ঠিক করলে" },
+  byPoints: {
+    en: "By points alone the grade would be {grade}. But when the connection or a form isn’t safe, it’s always F.",
+    bn: "শুধু নম্বর দেখলে গ্রেড হতো {grade}। কিন্তু সংযোগ বা কোনো ফর্ম নিরাপদ না হলে গ্রেড সবসময় F।",
+  },
+  again: {
+    en: "Fix number 1, then check again. Some things can only be checked over HTTPS.",
+    bn: "১ নম্বরটা ঠিক করে আবার চেক করুন। কিছু জিনিস HTTPS চালু থাকলেই শুধু দেখা যায়।",
+  },
+  sampleTitle: { en: "You get a grade, and a list of what to fix", bn: "একটা গ্রেড পাবেন, আর কী কী ঠিক করতে হবে তার তালিকা" },
   sampleText: {
     en: "Each problem comes with what can go wrong, how to fix it and, where there is one, the exact line to copy.",
     bn: "প্রতিটা সমস্যার সাথে লেখা থাকে এতে কী ক্ষতি হতে পারে, কীভাবে ঠিক করবেন, আর কোনো লাইন বসাতে হলে সেটাও।",
   },
   sample: { en: "Sample report for {host}", bn: "নমুনা রিপোর্ট: {host}" },
   title: { en: "Fix these, starting at the top", bn: "ওপর থেকে একটা একটা করে ঠিক করুন" },
-  text: { en: "Want us to do it? Send us the address. We tell you the cost before we start.", bn: "আমরা ঠিক করে দেবো? ঠিকানাটা পাঠান। কাজ শুরুর আগেই খরচ জানিয়ে দেবো।" },
+  cost: { en: "We tell you the cost before we start.", bn: "কাজ শুরুর আগেই খরচ জানিয়ে দেবো।" },
   ask: { en: "Ask us to fix these", bn: "আমাদের ঠিক করতে বলুন" },
   cleanTitle: { en: "Nothing to fix from the outside", bn: "বাইরে থেকে ঠিক করার কিছু নেই" },
   cleanText: {
@@ -249,6 +301,13 @@ export const FAQ: { q: Text; a: Text }[] = [
     a: {
       en: "Not necessarily. The grade shows how well the site is protected, not whether it has been attacked. Most problems take minutes to fix.",
       bn: "গ্রেড কম মানেই হ্যাক নয়। গ্রেড দেখায় সাইটটা কতটা সুরক্ষিত, হামলা হয়েছে কি না তা নয়। বেশিরভাগ সমস্যা কয়েক মিনিটেই ঠিক করা যায়।",
+    },
+  },
+  {
+    q: { en: "How is the grade worked out?", bn: "গ্রেড কীভাবে ঠিক হয়?" },
+    a: {
+      en: "Everything we check has points: most for HTTPS and the certificate, few for the small browser settings. A problem costs all its points, something to improve costs half. Out of 100, 90 or more is an A, 75 a B, 60 a C and 40 a D. If the connection or a form isn’t safe, the grade is F whatever the points.",
+      bn: "যা যা চেক করি, সবকিছুর নম্বর আছে: HTTPS আর সার্টিফিকেটের বেশি, ব্রাউজারের ছোট সেটিংগুলোর কম। সমস্যা থাকলে পুরো নম্বর কাটা যায়, আরেকটু ভালো করার মতো হলে অর্ধেক। ১০০-তে ৯০ বা তার বেশি পেলে A, ৭৫ পেলে B, ৬০ পেলে C, ৪০ পেলে D। তবে সংযোগ বা কোনো ফর্ম নিরাপদ না হলে নম্বর যতই হোক, গ্রেড F।",
     },
   },
   {

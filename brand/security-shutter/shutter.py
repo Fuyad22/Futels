@@ -4,8 +4,9 @@ toolbox is shared with brand/web-example/products.py. One unit is 1 cm, and the 
 without perspective, so the page can put the locks wherever it needs them.
 Run (Blender 4.2):
   blender -b --factory-startup --python brand/security-shutter/shutter.py -- <out folder> <names> [scale %] [samples]
-names: wide, tall (the shutter), plate, plate-wide (the address plate), and "locks": hasp, ring and lock-<1 to 5>-<shut|loose|open>.
-All but the shutter have a clear background, and the locks bring their own shadow. encode.py makes the .webp files.
+names: wide, tall (the shutter), plate, plate-wide (the address plate), "locks": hasp, ring and lock-<1 to 5>-<shut|loose|open>, and
+"grades": grade-<a to f> (the hanging sign) and rung-<a to f> (the plate in the report); letters.png holds their letters.
+All but the shutter have a clear background; the locks and the grade signs bring their own shadow. encode.py makes the .webp files.
 """
 import math
 import os
@@ -150,8 +151,28 @@ def charcoal(name="charcoal", colour="#23272e"):
     return g.done(g.skin(c, g.mix(worn, "#787878", "#6e6e6e"), n, spec=0.5, metal=g.calc("MULTIPLY", worn, 0.85), coat=0.15, coat_rough=0.32))
 
 
-def enamel(half=6.0, name="enamel"):
-    """Glass on iron, like a house number: white, with a blue line, chipped at its corners. `half` is half its width."""
+def lettering(g, letter, x, y, tall):
+    """Where the paint of one letter is (letters.png), `tall` high and with its middle at x, y."""
+    im = bpy.data.images.load(os.path.join(HERE, "letters.png"), check_existing=True)
+    im.colorspace_settings.name = "Non-Color"
+    cell, (wide, high) = "ABCDF".index(letter.upper()), im.size
+    px = np.empty(wide * high * 4, "f")
+    im.pixels.foreach_get(px)
+    ink = px.reshape(high, wide, 4)[:, cell * high:(cell + 1) * high, 0] > 0.5
+    cols, rows = np.where(ink.any(0))[0], np.where(ink.any(1))[0]
+    k = 710 / tall                                              # all letters have the same size: 710 is how high an F is
+    at = g.node("ShaderNodeSeparateXYZ", {"Vector": g.pos})
+    u = g.calc("MULTIPLY_ADD", g.calc("SUBTRACT", at.outputs[0], x), k / high, (cols[0] + cols[-1] + 1) / 2 / high)
+    v = g.calc("MULTIPLY_ADD", g.calc("SUBTRACT", at.outputs[1], y), k / high, (rows[0] + rows[-1] + 1) / 2 / high)
+    spot = g.node("ShaderNodeCombineXYZ", {"X": g.calc("DIVIDE", g.calc("ADD", u, float(cell)), wide / high), "Y": v}).outputs[0]
+    paint = g.node("ShaderNodeTexImage", {"Vector": spot}, image=im, extension="CLIP").outputs[0]
+    return g.calc("MULTIPLY", paint, g.calc("LESS_THAN", g.calc("ABSOLUTE", g.calc("SUBTRACT", u, 0.5)), 0.5))
+
+
+def enamel(half=6.0, name="enamel", field="#f3f3ec", ink="#27427a", letter=None, paper=None, gloss=1.0):
+    """Glass on iron, like a house number: white, with a blue line, chipped at its corners. `half` is half its width.
+    On a grade sign the ink is white, and there is more of it: the letter (which one, its middle, its height) and an empty
+    field to write on, `paper`: from there to the right (0) or down (1)."""
     g = P.Shader(name)
     inset = g.attr("inset")
     mul, add, sub = (lambda a, b, op=op: g.calc(op, a, b) for op in ("MULTIPLY", "ADD", "SUBTRACT"))
@@ -159,9 +180,14 @@ def enamel(half=6.0, name="enamel"):
     x = sub(g.calc("ABSOLUTE", at.outputs[0]), half - 6.0)   # so that both ends look the same on a plate of any width
     wob = mul(sub(g.noise(3.0, 3), 0.5), 0.018)
     line = g.ease(g.calc("ABSOLUTE", add(sub(inset, 0.47), wob)), 0.075, 0.060)
-    c = g.mix(line, "#f3f3ec", "#27427a")
+    if letter:
+        way, start = paper
+        side = 0.02 if way == 0 else -0.02
+        empty = mul(g.ease(add(at.outputs[way], wob), start - side, start + side), g.ease(inset, 0.45, 0.49))
+        line = g.calc("MAXIMUM", g.calc("MAXIMUM", line, empty), lettering(g, *letter))
+    c = g.mix(line, field, ink)
     end = g.ease(x, 3.9, 5.2)
-    c = g.mix(mul(g.ease(g.noise(0.8, 6, 0.65, 0.6), 0.52, 0.76, 0, 0.30), end), c, "#cdbf9f")
+    c = g.mix(mul(g.ease(g.noise(0.8, 6, 0.65, 0.6), 0.52, 0.76, 0, 0.30), end), c, "#cdbf9f" if not letter else P.tint(field, -0.35))
     big = add(mul(g.noise(1.15, 6, 0.62, 0.3), 0.84), mul(g.noise(9, 3, 0.7), 0.16))
     chip_v = add(big, add(g.ease(inset, 0.42, 0.0, 0, 0.11), g.ease(x, 4.0, 5.6, -0.30, 0.025)))
     chip, halo = g.ease(chip_v, 0.652, 0.660), g.ease(chip_v, 0.630, 0.652)
@@ -169,7 +195,9 @@ def enamel(half=6.0, name="enamel"):
     c = g.mix(chip, c, g.mix(g.ease(g.noise(5, 5, 0.7), 0.4, 0.62), "#1b1310", "#5a2f1a"))
     n = g.bump(g.noise(0.35, 2), 0.010)   # any more, and the room mirrored in it breaks up into blotches
     n = g.bump(chip, -0.05, n)
-    return g.done(g.skin(c, g.mix(chip, "#1f1f1f", "#d0d0d0"), n, spec=0.4, coat=g.ease(chip, 0, 1, 0.25, 0.0), coat_rough=0.16))
+    if letter:
+        n = g.bump(line, 0.012, n)
+    return g.done(g.skin(c, g.mix(chip, "#1f1f1f", "#d0d0d0"), n, spec=0.4 * gloss, coat=g.ease(chip, 0, 1, 0.25 * gloss, 0.0), coat_rough=0.16))
 
 
 def concrete():
@@ -265,7 +293,7 @@ def slats(x0, x1, z0, z1, mat, seed=3, columns=300):
 
 
 # ---------------------------------------------------------------- light and camera
-def scene(clear=False, exposure=0.0):
+def scene(clear=False, exposure=0.0, turn=20):
     s = P.stage()
     s.view_settings.view_transform, s.view_settings.look = "AgX", "AgX - Medium High Contrast"
     s.view_settings.exposure = exposure
@@ -276,7 +304,7 @@ def scene(clear=False, exposure=0.0):
     env = nt.nodes.new("ShaderNodeTexEnvironment")
     env.image = bpy.data.images.load(os.path.join(bpy.utils.resource_path("LOCAL"), "datafiles", "studiolights", "world", "interior.exr"))
     co, mp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Rotation"].default_value = (0, 0, math.radians(20))
+    mp.inputs["Rotation"].default_value = (0, 0, math.radians(turn))   # what the enamel and the metal mirror
     nt.links.new(co.outputs["Generated"], mp.inputs[0])
     nt.links.new(mp.outputs[0], env.inputs[0])
     nt.links.new(env.outputs[0], nt.nodes["Background"].inputs[0])
@@ -452,13 +480,15 @@ def lock(n, state, layer="lock"):
 
 
 # ---------------------------------------------------------------- the address plate
-def plate(name="plate", w=12.0, h=4.8, size=(480, 192)):
-    """`plate` is cut in nine by the page (phones, the grade); `plate-wide` is as wide as the form on a computer."""
-    s = scene(True)
-    m = enamel(w / 2)
-    dish = [(k, 0.42 + 0.10 * (1 - math.exp(-(k - 0.18) / 0.35))) for k in np.linspace(0.18, 1.9, 30)]
-    prof = [(9, 0.0), (0.02, 0.0), (0.0, 0.05), (0.0, 0.30), (0.05, 0.37), (0.11, 0.405)] + dish + [(9, 0.52)]
-    plate_of("plate", box(w - 0.4, h - 0.4, 0.62), prof, m, (0, 0, 0), crisp=70)
+DISH = [(9, 0.0), (0.02, 0.0), (0.0, 0.05), (0.0, 0.30), (0.05, 0.37), (0.11, 0.405)] + [(k, 0.42 + 0.10 * (1 - math.exp(-(k - 0.18) / 0.35))) for k in np.linspace(0.18, 1.9, 30)] + [(9, 0.52)]
+
+
+def plate(name="plate", w=12.0, h=4.8, size=(480, 192), grade=None):
+    """`plate` is cut in nine by the page (phones); `plate-wide` is as wide as the form on a computer. With a grade it is
+    the one in the report: the letter on the left, and room for the score on the right."""
+    s = scene(True, turn=10 if grade else 20)
+    m = enamel(w / 2, "grade", GRADES[grade], WHITE, (grade, 4.22 - w / 2, 0.0, 4.9), (0, 7.7 - w / 2), 0.4) if grade else enamel(w / 2)
+    plate_of("plate", box(w - 0.4, h - 0.4, 0.62), DISH, m, (0, 0, 0), crisp=70)
     st = metal("screw", "#b9bec6", "#5d5f66", 0.28, 0.45, dirt="#0c0d10")
     dark = P.plain("slot", "#0b0b0c", 0.9)
     rnd = random.Random(3)
@@ -470,13 +500,56 @@ def plate(name="plate", w=12.0, h=4.8, size=(480, 192)):
     shoot(s, name, (0, 0), w, size)
 
 
+# ---------------------------------------------------------------- the grade
+WHITE = "#f3f3ec"
+GRADES = {"a": "#126b3d", "b": "#126b3d", "c": "#9c5800", "d": "#a3161b", "f": "#a3161b"}
+
+
+def link(at, side_on, mat, r=0.27, half=0.33, wire=0.105):
+    """One link of a chain, seen from the front or from its side."""
+    a = np.concatenate([np.linspace(0, math.pi, 17), np.linspace(math.pi, math.tau, 17), [0.0]])
+    up = np.concatenate([np.full(17, half), np.full(17, -half), [half]])
+    f = np.linspace(0, math.tau, 14, endpoint=False)[:, None]
+    n = np.stack([np.cos(a), np.sin(a)], -1)
+    V = np.empty((14, len(a), 3))
+    V[..., 0], V[..., 1], V[..., 2] = (r + wire * np.cos(f)) * n[:, 0], (r + wire * np.cos(f)) * n[:, 1] + up, wire * np.sin(f)
+    if side_on:
+        V = np.stack([V[..., 2], V[..., 1], -V[..., 0]], -1)
+    return P.grid("link", V, mat, at, STAND)
+
+
+def sign(letter):
+    """The grade, on two chains in front of the shutter. The page writes the score on the white field at its foot."""
+    s = scene(True, turn=18)                                    # the room shines on its right edge only, so the colour stays deep
+    w, h, away = 12.0, 13.4, -2.6                               # `away`: how far it hangs from the shutter
+    slats(-16, 16, -6 * PITCH, 5 * PITCH, P.plain("wall", PAINT, 0.6), columns=60).is_shadow_catcher = True
+    plate_of("sign", box(w - 0.4, h - 0.4, 0.75), DISH, enamel(w / 2, "sign", GRADES[letter], WHITE, (letter, 0.0, 1.40, 7.5), (1, -3.35), 0.4), (0, away, 0), crisp=70)
+    st = metal("steel", "#b9bec6", "#5d5f66", 0.28, 0.45, dirt="#0c0d10")
+    dark = P.plain("hole", "#050506", 0.9)
+    for x in (-4.75, 4.75):
+        top = h / 2 - 1.12
+        dome("eye", 0.46, 0.09, st, (x, away - 0.50, top))
+        dome("hole", 0.30, 0.02, dark, (x, away - 0.595, top))
+        z = top + 0.52
+        link((x, away - 0.36, z), True, st, r=0.36, half=0.42)   # through the hole and over the edge
+        for i in range(12):
+            z += 0.98
+            link((x, away - 0.36, z), i % 2, st)
+    shoot(s, f"grade-{letter}", (0, 1.25), 18.0, (720, 1000))
+
+
 JOBS = {"wide": lambda: front("wide", 76.8, 44.8, (2400, 1400)), "tall": lambda: front("tall", 33.0, 77.0, (900, 2100)), "plate": plate, "plate-wide": lambda: plate("plate-wide", 41.79, 5.79, (1560, 216)), "hasp": lambda: lock(1, "shut", "hasp"), "ring": lambda: lock(1, "shut", "ring")}
 for n in range(1, 6):
     for state in STATES:
         JOBS[f"lock-{n}-{state}"] = lambda n=n, state=state: lock(n, state)
+for letter in GRADES:
+    JOBS[f"grade-{letter}"] = lambda letter=letter: sign(letter)
+    JOBS[f"rung-{letter}"] = lambda letter=letter: plate(f"rung-{letter}", 20.6, 7.4, (1030, 370), letter)
 if __name__ == "__main__":
     names = P.NAMES or []
     if "locks" in names:
         names = ["hasp", "ring"] + [k for k in JOBS if k.startswith("lock-")]
+    if "grades" in names:
+        names = [k for k in JOBS if k.startswith(("grade-", "rung-"))]
     for key in names:
         JOBS[key]()

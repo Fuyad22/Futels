@@ -11,6 +11,8 @@ type TurnstileOptions = {
   callback?: (token: string) => void;
   "expired-callback"?: () => void;
   "error-callback"?: () => void;
+  "before-interactive-callback"?: () => void;
+  "after-interactive-callback"?: () => void;
 };
 
 declare global {
@@ -47,7 +49,9 @@ function loadScript(): Promise<void> {
   return scriptPromise;
 }
 
-type Props = Omit<TurnstileOptions, "sitekey" | "callback" | "expired-callback" | "error-callback"> & {
+type Props = Pick<TurnstileOptions, "theme" | "appearance" | "size" | "language"> & {
+  /** Told when Cloudflare starts and stops showing its "tick the box" check. Pass a function that stays the same (a state setter). */
+  onBox?: (showing: boolean) => void;
   className?: string;
   style?: CSSProperties;
 };
@@ -64,7 +68,7 @@ type Props = Omit<TurnstileOptions, "sitekey" | "callback" | "expired-callback" 
  *    its "tick the box" check, which then sends the form once ticked.
  *  - Tokens work once, so a fresh one is fetched after every submit.
  */
-export function Turnstile({ className, style, theme = "auto", appearance = "always", size = "normal", language }: Props) {
+export function Turnstile({ className, style, theme = "auto", appearance = "always", size = "normal", language, onBox }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -114,6 +118,8 @@ export function Turnstile({ className, style, theme = "auto", appearance = "alwa
               token = "";
               release();
             },
+            "before-interactive-callback": () => onBox?.(true),
+            "after-interactive-callback": () => onBox?.(false),
           });
         })
         .catch((error) => {
@@ -168,7 +174,7 @@ export function Turnstile({ className, style, theme = "auto", appearance = "alwa
       form?.removeEventListener("submit", handleSubmit, { capture: true });
       if (widgetId) window.turnstile?.remove(widgetId);
     };
-  }, [theme, appearance, size, language]);
+  }, [theme, appearance, size, language, onBox]);
 
   if (!SITE_KEY) return null;
   return <div ref={containerRef} className={className ? `captcha-box ${className}` : "captcha-box"} style={style} />;

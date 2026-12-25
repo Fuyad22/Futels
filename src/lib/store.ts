@@ -177,7 +177,7 @@ export const STORE_APPS: StoreApp[] = [
       { en: "Every problem comes with how to fix it", bn: "প্রতিটা সমস্যার সঙ্গে ঠিক করার উপায়" },
     ],
     facts: { en: "Runs in your browser, no account", bn: "ব্রাউজারেই চলে, অ্যাকাউন্ট লাগে না" },
-    get: { label: { en: "Check my website", bn: "আমার ওয়েবসাইট দেখুন" }, href: "/futels-security" },
+    get: { label: { en: "Check my website", bn: "আমার ওয়েবসাইট চেক করুন" }, href: "/futels-security" },
   },
 ];
 

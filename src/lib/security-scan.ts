@@ -44,6 +44,12 @@ export function checkText(check: Check, t: (en: string) => string): { title: str
   return { title: fill(check.title), detail: fill(check.detail), ...(check.fix ? { fix: fill(check.fix) } : {}) };
 }
 
+/** The same check with Bangla digits for the numbers inside its text ("আর ৬ দিন"). */
+export const banglaNumbers = (check: Check): Check => ({
+  ...check,
+  vars: Object.fromEntries(Object.entries(check.vars ?? {}).map(([key, value]) => [key, typeof value === "number" ? value.toLocaleString("bn-BD") : value])),
+});
+
 export class ScanError extends Error {
   constructor(public code: "bad-url" | "private" | "unreachable" | "timeout") {
     super(code);
@@ -137,6 +143,7 @@ function requestOnce(url: URL, readBody = false): Promise<Hop> {
       url,
       {
         method: "GET",
+        agent: false, // a new connection every time: on a resumed TLS session Node can't show the certificate
         lookup: safeLookup,
         headers: { "User-Agent": USER_AGENT, Accept: "text/html,*/*;q=0.8", "Accept-Encoding": "identity" },
         timeout: TIMEOUT_MS,
@@ -229,15 +236,16 @@ function siteDomain(host: string): string {
   return host.replace(/^www\./, "");
 }
 
-async function txtRecords(name: string): Promise<string[]> {
+/** null = the name servers didn't answer, which isn't the same as having no record. */
+async function txtRecords(name: string): Promise<string[] | null> {
   try {
     const records = await Promise.race([
       dns.resolveTxt(name),
       new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000)),
     ]);
     return records.map((parts) => parts.join(""));
-  } catch {
-    return [];
+  } catch (error) {
+    return ["ENODATA", "ENOTFOUND"].includes((error as NodeJS.ErrnoException).code ?? "") ? [] : null;
   }
 }
 
@@ -602,10 +610,11 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
 
   // 11. Email spoofing (SPF, DMARC)
   const domain = siteDomain(host);
-  const hasSpf = spf.some((r) => /^v=spf1/i.test(r));
-  const dmarcRecord = dmarc.find((r) => /^v=DMARC1/i.test(r)) ?? "";
+  const hasSpf = spf?.some((r) => /^v=spf1/i.test(r));
+  const dmarcRecord = dmarc?.find((r) => /^v=DMARC1/i.test(r)) ?? "";
   const dmarcPolicy = dmarcRecord.match(/;\s*p=(\w+)/i)?.[1]?.toLowerCase() ?? "";
-  checks.push(
+  if (!spf || !dmarc) checks.push({ id: "dns", group: "email", status: "info", title: "The email records of {domain} couldn’t be read", detail: "The domain’s name servers didn’t answer in time. Check again in a minute.", vars: { domain } });
+  if (spf) checks.push(
     hasSpf
       ? { id: "spf", group: "email", status: "pass", title: "SPF lists who may send email for {domain}", detail: "Receivers can tell real mail from fakes.", vars: { domain } }
       : {
@@ -616,7 +625,7 @@ export async function scanWebsite(input: string): Promise<ScanResult> {
           vars: { domain },
         },
   );
-  checks.push(
+  if (dmarc) checks.push(
     !dmarcRecord
       ? {
           id: "dmarc", group: "email", status: "warn",

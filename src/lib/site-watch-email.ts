@@ -1,7 +1,7 @@
 import { escapeHtml } from "./email";
 import { translator } from "./i18n";
 import { formatDhakaTime } from "./news";
-import { checkText, type Check } from "./security-scan";
+import { banglaNumbers, checkText, type Check } from "./security-scan";
 import type { Alert } from "./site-watch";
 
 // The email a customer gets when their watched website needs attention, in their language and in plain words.
@@ -9,7 +9,7 @@ import type { Alert } from "./site-watch";
 const SITE = "https://www.futels.com";
 
 /** "১৪ ডিসেম্বর ২০২৬, সকাল ৮:৩১ মিনিটে": the part of the day in words, as people say it. */
-function bnTime(at: Date): string {
+export function bnTime(at: Date): string {
   const part = (options: Intl.DateTimeFormatOptions, type: string) =>
     new Intl.DateTimeFormat("bn-BD", { ...options, timeZone: "Asia/Dhaka" }).formatToParts(at).find((p) => p.type === type)?.value ?? "";
   const date: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" };
@@ -18,12 +18,6 @@ function bnTime(at: Date): string {
   const when = hour < 4 || hour >= 20 ? "রাত" : hour < 6 ? "ভোর" : hour < 12 ? "সকাল" : hour < 15 ? "দুপুর" : hour < 18 ? "বিকাল" : "সন্ধ্যা";
   return `${part(date, "day")} ${part(date, "month")} ${part(date, "year")}, ${when} ${part(time, "hour")}:${part(time, "minute")} মিনিটে`;
 }
-
-/** Bangla digits for the numbers inside a check's text ("আর ৬ দিন"). */
-const bnNumbers = (check: Check): Check => ({
-  ...check,
-  vars: Object.fromEntries(Object.entries(check.vars ?? {}).map(([key, value]) => [key, typeof value === "number" ? value.toLocaleString("bn-BD") : value])),
-});
 
 export function siteWatchEmail(host: string, lang: "en" | "bn", alert: Alert, at: Date): { subject: string; html: string; text: string } {
   const bn = lang === "bn";
@@ -70,7 +64,7 @@ export function siteWatchEmail(host: string, lang: "en" | "bn", alert: Alert, at
     "ঠিক করতে সাহায্য লাগলে, বা চেক বন্ধ করতে চাইলে, এই ইমেইলের রিপ্লাই দিন।",
   );
 
-  const shown = items.map((check) => checkText(bn ? bnNumbers(check) : check, t));
+  const shown = items.map((check) => checkText(bn ? banglaNumbers(check) : check, t));
   const html = `<div lang="${lang}" style="font-family:system-ui,sans-serif;font-size:16px;line-height:1.6;color:#121212;max-width:540px">
 <h1 style="font-size:21px;line-height:1.35;margin:0 0 12px">${escapeHtml(subject)}</h1>
 <p>${escapeHtml(intro)}</p>${whatNow ? `\n<p>${escapeHtml(whatNow)}</p>` : ""}

@@ -5,6 +5,7 @@
 // button is "Ask to start" and goes to the contact form, so nobody is shown a Subscribe button that can't take money.
 // The checks and the alert emails run from lib/site-watch-run.ts (customers are added in /admin/security). Still by
 // hand: the monthly report and Guard's monthly fix. So the page says "Early access".
+import type { Lang } from "./i18n-paths";
 import { PAYMENTS_LIVE, type Bilingual } from "./store";
 
 export type SecurityPlan = {
@@ -45,4 +46,16 @@ export const SECURITY_PLANS: SecurityPlan[] = [
 export function planAction(plan: SecurityPlan): { label: Bilingual; href: string } {
   if (PAYMENTS_LIVE) return { label: { en: "Subscribe", bn: "সাবস্ক্রাইব করুন" }, href: `/contact?topic=security&plan=${plan.id}` };
   return { label: { en: "Ask to start", bn: "শুরু করতে জানান" }, href: `/contact?topic=security&plan=${plan.id}` };
+}
+
+/** The first line of a contact message that starts on the Security page: /contact?topic=security&plan=watch or &site=yourshop.com. */
+export function securityLine(plan: unknown, site: unknown, lang: Lang): string | undefined {
+  const bn = lang === "bn";
+  const picked = SECURITY_PLANS.find((p) => p.id === plan);
+  const host = typeof site === "string" && site.length <= 253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/i.test(site) ? site.toLowerCase() : "";
+  const lines = [
+    picked && (bn ? `আমি ${picked.name.bn} প্ল্যানটা শুরু করতে চাই।` : `I’d like to start the ${picked.name.en} plan.`),
+    host && (bn ? `আমার ওয়েবসাইট: ${host}` : `My website: ${host}`),
+  ].filter(Boolean);
+  return lines.length ? lines.join("\n") : undefined;
 }

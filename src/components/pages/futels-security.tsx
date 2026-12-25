@@ -1,189 +1,135 @@
-import { ProductHero } from "@/components/product-hero";
+import { GuideLink } from "@/components/guide-link";
+import { MarketingMotion } from "@/components/marketing-motion";
+import { Particles } from "@/components/particles";
+import { PrivateAddress } from "@/components/private-address";
+import { ShopFront } from "@/components/shop-front";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
-import { SecurityCheck, type SecurityCheckLabels } from "@/components/security-check";
 import { href, translator, type Lang } from "@/lib/i18n";
+import { FAQ, joined, LOCKS, SAMPLE_CHECKS, SAMPLE_HOST, SERVICE, type Text } from "@/lib/security-page";
 import { SECURITY_PLANS, planAction } from "@/lib/security-plans";
+import { banglaNumbers, checkText } from "@/lib/security-scan";
+import { CHECK_EVERY } from "@/lib/site-watch";
+import { siteWatchEmail } from "@/lib/site-watch-email";
 import { taka } from "@/lib/store";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-security.css";
 
-const EXAMPLES = ["futels.com", "google.com", "github.com"];
+const MONTH = Array.from({ length: 30 }, (_, day) => day);
 
-const HOW = [
-  { title: "Type your address", text: "Your shop, school or company website. Nothing to install, no account." },
-  { title: "We look from the outside", text: "The same things a visitor’s browser sees: the connection, settings, page and email records." },
-  { title: "Fix what matters", text: "Each problem comes with what it means and how to fix it, most urgent first." },
-];
-
-// Icons are simple strokes on a 24×24 grid.
-const WHAT_WE_CHECK = [
-  { title: "Connection", text: "HTTPS, the certificate and its expiry, the TLS version, and whether http:// sends people to https://.", icon: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2" },
-  { title: "Browser protection", text: "The security headers that stop injected scripts, clickjacking, file-type tricks and camera or location requests.", icon: "M12 3 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z" },
-  { title: "Page content", text: "Insecure http:// files and forms, code loaded from other websites, and a contact for reporting holes.", icon: "M4 5h16v14H4zM4 9h16M8 13h5M8 16h8" },
-  { title: "Cookies", text: "Whether cookies are limited to HTTPS and kept away from other sites.", icon: "M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3ZM9 13h.01M14 16h.01M10 17.5h.01" },
-  { title: "Email protection", text: "SPF and DMARC, which stop people sending fake email in your name.", icon: "M3 6h18v12H3zM3 7l9 6 9-6" },
-];
-
-const SERVICE = [
-  "Fix everything this check finds: HTTPS, security headers, cookies and email records",
-  "Look for the common holes in sign-in, forms and admin pages (the OWASP Top 10)",
-  "Update old plugins, themes and packages that have known holes",
-  "Turn on two-step login and backups for your team’s email and accounts",
-  "A short report in plain words: what we found, what we fixed, what’s left",
-];
-
-const FAQ = [
-  {
-    q: "Is it safe to check a website?",
-    a: "Yes. The check only reads what any browser sees when it opens the site. It doesn’t log in, fill in forms or try any attack, so it can’t harm the site.",
-  },
-  {
-    q: "Do you keep the results?",
-    a: "No. We don’t save which sites you check. A result is kept for five minutes only, so checking the same site again is quick. Your recent checks are remembered in your own browser.",
-  },
-  {
-    q: "My site got a low grade. Is it hacked?",
-    a: "Not necessarily. The grade shows how well the site is protected, not whether it has been attacked. Most problems take minutes to fix.",
-  },
-  {
-    q: "What does a full security check cost?",
-    a: "It depends on the site. Send us the address and what it does, and we’ll tell you the cost before we start.",
-  },
-];
-
-/** Futels Security: a free website check, and the paid "we fix it" service. */
+/** Futels Security: the free website check, the monthly plans and the paid "we fix it" service (/futels-security, /en/futels-security). */
 export function FutelsSecurityPage({ lang }: { lang: Lang }) {
-  const t = translator(lang);
   const bn = lang === "bn";
-  const to =(path: string) => href(lang, path);
-  const fixHref = to("/contact?topic=security");
-  const labels: SecurityCheckLabels = {
-    label: t("Website address"),
-    placeholder: t("yourshop.com"),
-    check: t("Check my website"),
-    checking: t("Checking…"),
-    tryLabel: t("Try:"),
-    recentLabel: t("Your recent checks:"),
-    steps: [t("Finding the website"), t("Checking the connection and certificate"), t("Reading the security settings"), t("Looking at the page and cookies"), t("Checking email protection")],
-    resultFor: t("Security check for"),
-    checkedAt: t("checked"),
-    score: t("Score"),
-    groups: { connection: t("Connection"), headers: t("Browser protection"), content: t("Page content"), cookies: t("Cookies"), email: t("Email protection") },
-    statuses: { pass: t("Good"), warn: t("Needs work"), fail: t("Problem"), info: t("Note") },
-    counts: { fail: t("problems"), warn: t("to improve"), pass: t("good"), info: t("notes") },
-    filters: { all: t("All"), fix: t("To fix"), good: t("Good"), notes: t("Notes") },
-    howToFix: t("How to fix:"),
-    summaryGood: t("Well set up. Nothing important to fix from the outside."),
-    summaryWork: t("{count} things to fix. None of them is hard, and each one closes a real gap."),
-    summaryBad: t("There’s a serious problem that visitors can see. Fix the red items first."),
-    fixTitle: t("Want us to fix these for you?"),
-    fixBody: t("Send us the address. We’ll fix what this check found and tell you the cost first."),
-    fixCta: t("Ask for a security check"),
-    fixHref,
-    again: t("Check another site"),
-    copy: t("Copy report"),
-    copied: t("Report copied"),
-    share: t("Share link"),
-    shared: t("Link copied"),
-    nothingHere: t("Nothing in this list."),
-  };
-
+  const t = translator(lang);
+  const x = (text: Text) => joined(text[lang]);
+  const to = (path: string) => href(lang, path);
+  const n = (value: number) => value.toLocaleString(bn ? "bn-BD" : "en-GB");
+  const sample = SAMPLE_CHECKS.map((c) => ({ id: c.id, group: c.group, status: c.status, ...checkText(bn ? banglaNumbers(c) : c, t) }));
+  // The same function writes the real alerts, so the sample can't promise a different email.
+  const certificate = SAMPLE_CHECKS.find((c) => c.id === "certificate")!;
+  const email = siteWatchEmail(SAMPLE_HOST, lang, { certificate, worse: [] }, new Date("2026-12-20T02:31:00Z"));
+  const [emailIntro, emailItem, , emailHelp] = email.text.split("\n\n");
   return (
-    <div className="futels-marketing" lang={lang}>
+    <div className="futels-marketing sfs-page" lang={lang}>
+      <PrivateAddress name="url" />
+      <MarketingMotion />
       <SiteNav lang={lang} />
-      <main id="top" className="band band-light legal-sec sec-page">
-        <div className="wrap">
-          <ProductHero
-            guide={{ slug: "futels-security", lang }}
-            icon="futels-security" name="Futels Security" color="#27365a"
-            chip={bn ? "ফ্রি চেক" : "Free check"} chipClass="chip-in-development"
-            title={t("Is your website safe?")}
-            intro={t("Type your website’s address. In about ten seconds we check its HTTPS, security settings, page, cookies and email protection, and tell you what to fix in plain words. Free, no sign-up.")}
-          />
+      <main id="top" className="band band-light">
+        <ShopFront lang={lang} sample={sample} />
 
-          <SecurityCheck lang={lang} labels={labels} examples={EXAMPLES} />
-
-          <p className="sec-honest">
-            {t("This is a quick check from the outside: it only looks at what any visitor’s browser can see. It doesn’t try passwords, test your forms or touch your server, so it isn’t a full security audit.")}
-          </p>
-
-          <section className="sec-how" aria-labelledby="sec-how-title">
-            <h2 id="sec-how-title" className="fw-section-title">{t("How it works")}</h2>
-            <ol>
-              {HOW.map((step, i) => (
-                <li key={step.title}>
-                  <span className="sec-how-num" aria-hidden="true">{t(String(i + 1))}</span>
-                  <h3>{t(step.title)}</h3>
-                  <p>{t(step.text)}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section aria-labelledby="sec-what-title">
-            <h2 id="sec-what-title" className="fw-section-title">{t("What the free check looks at")}</h2>
-            <div className="sec-what">
-              {WHAT_WE_CHECK.map((item) => (
-                <article key={item.title} className="sec-what-card">
-                  <span className="sec-what-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d={item.icon} /></svg>
-                  </span>
-                  <h3>{t(item.title)}</h3>
-                  <p>{t(item.text)}</p>
-                </article>
-              ))}
+        <section id="plans" className="sfs-plans" aria-labelledby="sfs-plans-title">
+          <div className="wrap">
+            <div className="sfs-head">
+              <h2 id="sfs-plans-title">{bn ? "একবারের চেক মানে একদিনের\u00a0খবর" : "One check shows one\u00a0day"}</h2>
+              <p>
+                {bn
+                  ? "মাসিক প্ল্যানে আমরা বারবার চেক করি, আর কিছু খারাপ হলে আপনাকে ইমেইল করি। এটা এখন শুরুর ধাপে: আপনি জানান, আমরা চালু করে দেবো।"
+                  : "With a monthly plan we keep checking, and email you when something gets worse. It’s early access: tell us you want it and we’ll set it up for you."}
+              </p>
             </div>
-          </section>
-
-          <section aria-labelledby="sec-plans-title">
-            <h2 id="sec-plans-title" className="fw-section-title">{t("Keep watching your website")}</h2>
-            <p className="sec-honest sec-plans-intro">
-              {t("A check shows one day. A monthly plan checks again and again, and emails you when something changes. Early access: tell us you want it and we’ll set it up for you.")}
-            </p>
-            <div className="work-grid sec-plans">
-              {SECURITY_PLANS.map((plan) => {
-                const action = planAction(plan);
-                return (
-                  <article key={plan.id} className="work-card sec-plan">
-                    <h3 className="work-name">{bn ? plan.name.bn : plan.name.en}</h3>
-                    <p className="work-summary">
-                      <strong>{taka(plan.priceBdt, bn)}</strong>
-                      {bn ? " প্রতি মাসে" : " per month"} · {bn ? `${plan.sites.toLocaleString("bn-BD")}টা ওয়েবসাইট` : `${plan.sites} ${plan.sites === 1 ? "website" : "websites"}`}
+            {SECURITY_PLANS.map((plan) => {
+              const go = planAction(plan);
+              const checks = MONTH.filter((day) => day % CHECK_EVERY[plan.id] === 0).length;
+              return (
+                <article key={plan.id} className="sfs-plan">
+                  <h3>{x(plan.name)}</h3>
+                  <p className="sfs-price">{taka(plan.priceBdt, bn)} <span>{bn ? "প্রতি মাসে" : "a month"}</span></p>
+                  <div className="sfs-month">
+                    <div aria-hidden="true">{MONTH.map((day) => <i key={day} data-check={day % CHECK_EVERY[plan.id] === 0 || undefined} />)}</div>
+                    <p>
+                      <b>{bn ? `৩০ দিনে ${n(checks)}টা চেক` : `${n(checks)} checks in 30 days`}</b>
+                      <span>{bn ? `${n(plan.sites)}টা ওয়েবসাইট` : `${n(plan.sites)} ${plan.sites === 1 ? "website" : "websites"}`}</span>
                     </p>
-                    <ul className="work-highlights">
-                      {plan.points.map((p) => <li key={p.en}>{bn ? p.bn : p.en}</li>)}
-                    </ul>
-                    <a className="pill pill-dark card-link" href={to(action.href)}>{bn ? action.label.bn : action.label.en}</a>
-                  </article>
-                );
-              })}
+                  </div>
+                  <ul>{plan.points.map((point) => <li key={point.en}>{x(point)}</li>)}</ul>
+                  <a className="pill pill-dark" href={to(go.href)}>{x(go.label)}<span className="sfs-hidden">{`: ${x(plan.name)}`}</span></a>
+                </article>
+              );
+            })}
+            <div className="sfs-mail">
+              <div>
+                <h3>{bn ? "ইমেইলটা দেখতে এরকম" : "What the email looks like"}</h3>
+                <p>{bn ? "কী বদলেছে, তাতে কী হতে পারে আর কীভাবে ঠিক করবেন, সব একসাথে।" : "What changed, what it can lead to and how to fix it, all in one place."} {t("Cancel any time. No contract.")}</p>
+              </div>
+              <blockquote>
+                <p className="sfs-from"><b>Futels Security</b><span>{bn ? "নমুনা" : "Sample"}</span></p>
+                <p className="sfs-subject">{email.subject}</p>
+                <p>{emailIntro}</p>
+                <p className="sfs-item">{emailItem.replace(/^- /, "")}</p>
+                <p>{emailHelp}</p>
+              </blockquote>
             </div>
-            <p className="sec-plans-note">{t("Cancel any time. No contract.")}</p>
-          </section>
+          </div>
+        </section>
 
-          <section className="work-cta" aria-labelledby="sec-service-title">
-            <h2 id="sec-service-title">{t("We find the holes and fix them")}</h2>
-            <p>{t("The free check is a start. When we do a security check for your business, we:")}</p>
-            <ul className="work-highlights sec-service">
-              {SERVICE.map((item) => <li key={item}>{t(item)}</li>)}
-            </ul>
-            <p className="sec-permission">{t("We only test websites and systems you own, or that you have written permission to have tested.")}</p>
-            <a className="pill pill-dark pill-lg" href={fixHref}>{t("Ask for a security check")}</a>
-          </section>
-
-          <section className="sec-faq" aria-labelledby="sec-faq-title">
-            <h2 id="sec-faq-title" className="fw-section-title">{t("Questions")}</h2>
-            {FAQ.map((item) => (
-              <details key={item.q}>
-                <summary>{t(item.q)}</summary>
-                <p>{t(item.a)}</p>
+        <section className="sfs-faq" aria-labelledby="sfs-faq-title">
+          <div className="wrap sfs-two">
+            <div>
+              <h2 id="sfs-faq-title">{bn ? "যা জানতে চাইতে পারেন" : "Questions you may have"}</h2>
+              <GuideLink slug="futels-security" lang={lang} />
+            </div>
+            <div className="sfs-answers">
+              <details>
+                <Question>{bn ? "পাঁচটা তালা কীসের?" : "What do the five locks stand for?"}</Question>
+                <dl>{LOCKS.map((lock) => <div key={lock.group}><dt>{x(lock.name)}</dt><dd>{x(lock.stands)}</dd></div>)}</dl>
               </details>
-            ))}
-          </section>
-        </div>
+              {FAQ.map((item) => (
+                <details key={item.q.en}>
+                  <Question>{x(item.q)}</Question>
+                  <p>{x(item.a)}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
+
+      <section id="service" className="band band-dark sfs-service" aria-labelledby="sfs-service-title">
+        <Particles tone="dark" />
+        <div className="wrap sfs-two">
+          <div>
+            <h2 id="sfs-service-title"><span>{bn ? "ফাঁক খুঁজে বের করি," : "We find the holes"}</span> <span>{bn ? "তারপর ঠিক করি" : "and fix them"}</span></h2>
+            <p>{t("We only test websites and systems you own, or that you have written permission to have tested.")}</p>
+            <a className="pill pill-dark pill-lg" href={to("/contact?topic=security")} data-magnetic>{t("Ask for a security check")}</a>
+          </div>
+          <div>
+            <p>{t("The free check is a start. When we do a security check for your business, we:")}</p>
+            <ul>{SERVICE.map((item) => <li key={item.en}>{x(item)}</li>)}</ul>
+          </div>
+        </div>
+      </section>
       <SiteFooter lang={lang} product="Security" icon="futels-security" instagram="security" />
     </div>
+  );
+}
+
+function Question({ children }: { children: string }) {
+  return (
+    <summary>
+      {children}
+      <span aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M5 7.5l5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </span>
+    </summary>
   );
 }

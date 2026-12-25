@@ -945,14 +945,14 @@ export const DOC_GUIDES: DocGuide[] = [
       en: "How to use the free Futels Security website check: what it looks at, how to read the grade, whether it is safe and private, and how to get the problems fixed.",
       bn: "Futels Security-র ফ্রি ওয়েবসাইট চেক ব্যবহারের নিয়ম: কী কী দেখে, গ্রেড কীভাবে বুঝবেন, এটা নিরাপদ ও গোপন কি না, আর সমস্যা কীভাবে ঠিক করাবেন।",
     },
-    open: { label: { en: "Check my website", bn: "আমার ওয়েবসাইট দেখুন" }, href: "/futels-security" },
-    updated: "2026-12-08",
+    open: { label: { en: "Check my website", bn: "আমার ওয়েবসাইট চেক করুন" }, href: "/futels-security" },
+    updated: "2026-12-25",
     en: [
       {
         title: "Run a check",
         steps: [
           "Open [Futels Security](/futels-security).",
-          "Type your website’s address, for example yourshop.com, and tap Check.",
+          "Type your website’s address, for example yourshop.com, and tap Check my website.",
           "In about ten seconds you get a grade and a list of problems, most urgent first, each with what it means and how to fix it.",
         ],
         after: ["It is free, with no sign-up."],
@@ -961,8 +961,8 @@ export const DOC_GUIDES: DocGuide[] = [
         title: "What it looks at",
         list: [
           "Connection: HTTPS, the certificate and when it expires, the TLS version, and whether http:// sends visitors to https://.",
-          "Browser protection: the security headers that stop injected scripts, clickjacking and other tricks.",
-          "The page: insecure http:// files and forms, code loaded from other websites, and a contact for reporting holes.",
+          "Browser: the security headers that stop injected scripts, clickjacking and other tricks.",
+          "Page: insecure http:// files and forms, code loaded from other websites, and a contact for reporting holes.",
           "Cookies: whether they are limited to HTTPS and kept away from other sites.",
           "Email: SPF and DMARC, which stop people sending fake email in your name.",
         ],
@@ -970,7 +970,8 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "Read the result",
         text: [
-          "The grade shows how well the site is protected from the outside, not whether it has been hacked. Fix the red items first: they are the ones visitors and attackers can see. Many problems take only minutes for whoever runs your site.",
+          "The five padlocks stand for the five parts above. A lock that hangs open has a problem. One that isn’t quite shut has something to improve.",
+          "The grade shows how well the site is protected from the outside, not whether it has been hacked. Start at the top of the list: the open locks come first. Many problems take only minutes for whoever runs your site.",
         ],
       },
       {
@@ -992,7 +993,7 @@ export const DOC_GUIDES: DocGuide[] = [
         title: "চেক করুন",
         steps: [
           "[Futels Security](/futels-security) খুলুন।",
-          "আপনার ওয়েবসাইটের ঠিকানা লিখুন, যেমন yourshop.com, তারপর চেক বোতাম চাপুন।",
+          "আপনার ওয়েবসাইটের ঠিকানা লিখুন, যেমন yourshop.com, তারপর “আমার ওয়েবসাইট চেক করুন” বোতাম চাপুন।",
           "প্রায় দশ সেকেন্ডে একটা গ্রেড আর সমস্যার তালিকা পাবেন, সবচেয়ে জরুরিটা আগে, প্রতিটার মানে আর ঠিক করার উপায়সহ।",
         ],
         after: ["ফ্রি, সাইন আপ লাগে না।"],
@@ -1000,9 +1001,9 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "কী কী দেখে",
         list: [
-          "কানেকশন: HTTPS, সার্টিফিকেট আর তার মেয়াদ, TLS সংস্করণ, আর http:// দিয়ে ঢুকলে https://-এ পাঠায় কি না।",
-          "ব্রাউজার সুরক্ষা: যে সিকিউরিটি হেডার বাইরের স্ক্রিপ্ট ঢোকানো, ক্লিকজ্যাকিং আর এমন কৌশল আটকায়।",
-          "পাতা: অনিরাপদ http:// ফাইল আর ফর্ম, অন্য সাইট থেকে আনা কোড, আর নিরাপত্তার ফাঁক জানানোর ঠিকানা।",
+          "সংযোগ: HTTPS, সার্টিফিকেট আর তার মেয়াদ, TLS সংস্করণ, আর http:// দিয়ে ঢুকলে https://-এ পাঠায় কি না।",
+          "ব্রাউজার: যে সিকিউরিটি হেডার বাইরের স্ক্রিপ্ট ঢোকানো, ক্লিকজ্যাকিং আর এমন কৌশল আটকায়।",
+          "পেজ: অনিরাপদ http:// ফাইল আর ফর্ম, অন্য সাইট থেকে আনা কোড, আর নিরাপত্তার ফাঁক জানানোর ঠিকানা।",
           "কুকি: শুধু HTTPS-এ চলে কি না, আর অন্য সাইট থেকে আলাদা রাখা কি না।",
           "ইমেইল: SPF আর DMARC, যা আপনার নামে ভুয়া ইমেইল পাঠানো ঠেকায়।",
         ],
@@ -1010,7 +1011,8 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "ফলাফল বোঝার নিয়ম",
         text: [
-          "গ্রেড বলে বাইরে থেকে সাইটটা কতটা সুরক্ষিত, সাইট হ্যাক হয়েছে কি না তা নয়। লালগুলো আগে ঠিক করুন: ওগুলো দর্শক আর হামলাকারী দুজনেই দেখতে পায়। আপনার সাইট যিনি চালান, তাঁর কাছে অনেক সমস্যা ঠিক করতে কয়েক মিনিটই লাগে।",
+          "পাঁচটা তালা মানে ওপরের পাঁচটা অংশ। যে তালা খোলা ঝুলছে, সেখানে সমস্যা আছে। যেটা পুরো লাগেনি, সেখানে কিছু ঠিক করা দরকার।",
+          "গ্রেড বলে বাইরে থেকে সাইটটা কতটা সুরক্ষিত, সাইট হ্যাক হয়েছে কি না তা নয়। তালিকার ওপর থেকে শুরু করুন: খোলা তালাগুলো আগে থাকে। আপনার সাইট যিনি চালান, তাঁর কাছে অনেক সমস্যা ঠিক করতে কয়েক মিনিটই লাগে।",
         ],
       },
       {

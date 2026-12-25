@@ -4,6 +4,10 @@ checks as scripts/evaluate.py, so a Track B model, the model it is built on and 
   python scripts/evaluate_hf.py --base google/gemma-4-E4B-it --out out/eval/gemma-4-e4b-it
   python scripts/evaluate_hf.py --base google/gemma-4-E4B-it --adapter out/futels-ai-lora/adapter \\
       --out out/futels-ai-lora/eval
+  python scripts/evaluate_hf.py ... --facts data/chat-built-on/futels-facts.txt --built-on "Google's Gemma 4"
+
+--facts sends the facts sheet first, as the system message, the way the model is meant to be used (and
+trained, scripts/sft_lora.py). Compare a model with the sheet only with others scored with the same sheet.
 
 - pass rate: the model writes its own reply (greedy, so results repeat) and every check for the task must
   pass: the right language, a list where one is asked for, the facts that must appear, a refusal for scams
@@ -17,6 +21,7 @@ Writes eval-replies.jsonl and eval-summary.json into --out.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import math
@@ -80,13 +85,14 @@ def load(base: str, adapter: str | None, dtype_arg: str, four_bit: bool):
 
 
 @torch.no_grad()
-def reference_losses(model, tok, items: list[dict], end: str, batch: int) -> list[tuple[float, int, int]]:
+def reference_losses(model, tok, items: list[dict], end: str, batch: int, system: str = "") -> list[tuple[float, int, int]]:
     """(nats, tokens, bytes) of each reference answer, given its prompt."""
     where = model.get_input_embeddings().weight.device
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     encoded = []
     for it in items:
-        enc = hf_chat.encode_chat(tok, it["messages"] + [{"role": "assistant", "content": it["reference"]}], end)
+        conv = hf_chat.with_system(it["messages"], system) + [{"role": "assistant", "content": it["reference"]}]
+        enc = hf_chat.encode_chat(tok, conv, end)
         if enc is None:
             raise SystemExit(f"{it['id']}: the reference answer is not found in the rendered conversation")
         encoded.append(enc)
@@ -109,11 +115,11 @@ def reference_losses(model, tok, items: list[dict], end: str, batch: int) -> lis
 
 
 @torch.no_grad()
-def replies(model, tok, items: list[dict], end: str, max_new: int, batch: int) -> list[str]:
+def replies(model, tok, items: list[dict], end: str, max_new: int, batch: int, system: str = "") -> list[str]:
     where = model.get_input_embeddings().weight.device
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     stops = hf_chat.stop_ids(tok, end)
-    prompts = [hf_chat.prompt_ids(tok, it["messages"]) for it in items]
+    prompts = [hf_chat.prompt_ids(tok, hf_chat.with_system(it["messages"], system)) for it in items]
     order = sorted(range(len(items)), key=lambda i: len(prompts[i]))  # similar lengths together
     out = [""] * len(items)
     for k in range(0, len(order), batch):
@@ -145,7 +151,11 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="only the first N items (quick checks)")
     ap.add_argument("--dtype", default="auto", choices=["auto", "fp16", "bf16", "fp32"])
     ap.add_argument("--4bit", dest="four_bit", action="store_true", help="load the base model in 4 bits")
+    ap.add_argument("--facts", help="facts sheet to send first as the system message, e.g. data/chat-built-on/futels-facts.txt")
+    ap.add_argument("--built-on", help="the base model's name for the sheet, e.g. \"Google's Gemma 4\"")
+    ap.add_argument("--built-on-bn", help="the same in Bangla, if the sheet uses it")
     args = ap.parse_args()
+    facts = hf_chat.facts_text(args.facts, args.built_on, args.built_on_bn) if args.facts else ""
 
     items = [json.loads(line) for line in Path(args.eval).read_text(encoding="utf-8").splitlines() if line.strip()]
     if args.limit:
@@ -153,8 +163,8 @@ def main() -> None:
     t0 = time.time()
     model, tok, dtype = load(args.base, args.adapter, args.dtype, args.four_bit)
     end = hf_chat.end_marker(tok)
-    losses = reference_losses(model, tok, items, end, max(1, args.batch // 2))
-    texts = replies(model, tok, items, end, args.max_new_tokens, args.batch)
+    losses = reference_losses(model, tok, items, end, max(1, args.batch // 2), facts)
+    texts = replies(model, tok, items, end, args.max_new_tokens, args.batch, facts)
 
     per_cat = defaultdict(lambda: {"n": 0, "passed": 0, "nll": 0.0, "tokens": 0, "bytes": 0})
     per_check = defaultdict(lambda: [0, 0])
@@ -179,6 +189,8 @@ def main() -> None:
         "model": args.label or args.adapter or args.base, "base": args.base, "adapter": args.adapter,
         "parameters": sum(p.numel() for p in base_params.parameters()), "dtype": str(dtype).replace("torch.", ""),
         "four_bit": args.four_bit, "items": len(items), "minutes": round((time.time() - t0) / 60, 1),
+        "facts": {"file": Path(args.facts).name, "sha256": hashlib.sha256(facts.encode("utf-8")).hexdigest()[:12]}
+        if facts else None,
         "by_category": {k: {"pass_rate": round(v["passed"] / v["n"], 3), "passed": v["passed"], "n": v["n"],
                             "reference_loss": round(v["nll"] / max(1, v["tokens"]), 3),
                             "bits_per_byte": round(v["nll"] / math.log(2) / max(1, v["bytes"]), 3)}
@@ -191,7 +203,8 @@ def main() -> None:
                                             encoding="utf-8")
     (out / "eval-summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\n{summary['model']}: {summary['by_category']['all']['passed']}/{len(items)} passed "
-          f"({summary['minutes']} min, {summary['dtype']})")
+          f"({summary['minutes']} min, {summary['dtype']}"
+          + (f", facts sheet {summary['facts']['sha256']} sent first)" if facts else ")"))
     for k, v in summary["by_category"].items():
         print(f"  {k:<10} {v['passed']:>3}/{v['n']:<3} ref.loss {v['reference_loss']:.3f} nats/token, "
               f"{v['bits_per_byte']:.3f} bits/byte")

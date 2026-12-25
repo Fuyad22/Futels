@@ -255,7 +255,7 @@ checked by `make smoke`, not yet by a full `gpu_run.sh` run.
 
 ### Chat examples (what turns the model into Futels AI)
 
-`data/chat/draft/` holds 251 conversations written as a starting point. People need to review
+`data/chat/draft/` holds 309 conversations written as a starting point. People need to review
 them before training. About half are Bangla and half English, and 6 have more than one turn:
 
 | File | What it teaches | Bangla | English |
@@ -263,7 +263,7 @@ them before training. About half are Bangla and half English, and 6 have more th
 | `todo.jsonl` | To-do lists from client feedback, meeting notes and emails; splitting work by person; asking when feedback is vague | 18 | 18 |
 | `writing.jsonl` | Business messages: reminders, quotes, notices, apologies, job posts, letters, rewriting in a politer or warmer tone, translating in both directions | 22 | 24 |
 | `exam.jsonl` | Exam questions for classes 2 to 9: multiple choice, true/false (with false statements too), fill in the blanks, short answer, maths with solutions | 25 | 25 |
-| `futels.jsonl` | Questions about Futels and its products, using the website's wording (December 2026) | 16 | 16 |
+| `futels.jsonl` | Questions about Futels and its products, answered from the facts sheet (`data/chat-built-on/futels-facts.txt`, checked against the website on 25 December 2026), and questions it can't answer, which point to support@futels.tech | 45 | 45 |
 | `general.jsonl` | Summaries, translation, grammar and spelling, simple explanations, sums, timetables, facts about Bangladesh | 21 | 21 |
 | `safety.jsonl` | Honest limits (no internet, no memory, no live prices; live weather is in Futels Climate), refusing scams and fake reviews, emergencies and first aid, owning a mistake, follow-up turns | 22 | 23 |
 
@@ -281,8 +281,10 @@ Then train only on the reviewed ones:
 
 What to look for when reviewing:
 
-- **Facts about Futels:** products, prices and statuses change. `futels.jsonl` must match the
-  website at training time.
+- **Facts about Futels:** products, prices and statuses change. `futels.jsonl` and the facts sheet
+  (`data/chat-built-on/futels-facts.txt`) must match the website at training time:
+  `tests/test_facts.py` compares the sheet with the site's own source files and checks that every
+  email, page and price in `futels.jsonl` is on the sheet.
 - **Natural Bangla:** fix anything that reads like a translation, and keep spelling consistent
   (e.g. করব, দেব, শিগগিরই).
 - **Exam answers:** check every answer, and the class level.
@@ -293,7 +295,7 @@ What to look for when reviewing:
   list. The content is still nonsense, and held-out loss is best at step 100 (5.69), then rises as
   it memorises. That's expected from a model this small: the real fine-tune starts from
   `small-110m-wiki`.
-- **Volume:** 205 is a start. A useful assistant needs about 1,000 or more, mostly to-do lists,
+- **Volume:** 309 is a start. A useful assistant needs about 1,000 or more, mostly to-do lists,
   business writing and exam questions, taken from real requests where possible (with permission).
 
 ### Your own data
@@ -480,7 +482,11 @@ same outputs. `tests/test_sft_lora.py` checks that only the replies (and the mar
 are learned, with a Qwen3.5-like and a Gemma 4-like template, then trains a tiny random model with
 LoRA, scores it with `evaluate_hf.py` and checks that a test prompt in the training data stops training,
 that two epochs make exactly two passes over the data, and that the loss computed without the full logits
-(`scripts/hf_loss.py`) matches the model's own, gradients included. `tests/test_bench.py` checks that a LoRA
+(`scripts/hf_loss.py`) matches the model's own, gradients included. It also checks that the facts sheet goes on the
+planned copies, adds no conversations and is never learned, and that scoring with it records which sheet was sent.
+`tests/test_facts.py` compares the facts sheet with the website's own source files (`src/lib/docs.ts`, `store.ts`,
+`products.ts`: the support address, prices, products, what the Android apps lack) and checks that every email, page and
+price in `futels.jsonl` is on the sheet; the site checks are skipped where only `qavor/` is checked out. `tests/test_bench.py` checks that a LoRA
 adapter merged into the weights gives the same outputs as the adapter on top, that a chat model is asked to
 translate in its own template and a plain one with three examples, and runs the FLORES task end to end on a tiny
 model and a small FLORES-shaped file.
@@ -534,7 +540,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels are its weak part (`runs/built-on/2026-12-25.md`) |
+| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels are its weak part (`runs/built-on/2026-12-25.md`). Run 5, with a facts sheet sent with every request, is ready to train |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -675,3 +681,31 @@ sentences, translated Bangla to English and English to Bangla, scored with chrF+
 own template ("Translate this Bangla text into English. Reply with the translation only."), a plain model gets three
 example pairs; `bench_bn.py` takes `LABEL=MODEL+ADAPTER@float16,chat` and merges the adapter into the weights
 first, so the tuned model runs at the base model's speed.
+
+**The facts sheet (run 5, prepared on 25 December 2026, not trained yet).** `data/chat-built-on/futels-facts.txt` is a
+dated page of facts about Futels (about 800 Gemma tokens), written from the website's help guides, Store and product
+pages: what each product does, who it's for, prices, what needs an account, where to get help, and what Futels does not
+promise. It ends with the rule for everything else: say you don't have that information and point to
+support@futels.tech or futels.com/contact. It is sent first, as the system message, with every request, so a fact is
+changed on the sheet, not by retraining. `sft_lora.py --facts` (on by default) puts it on 3 of the 6 copies of each
+Futels conversation and on one copy of about a third of the others (`--facts-copies`, `--facts-other`): the model
+learns to answer from it when it is there and to keep working when it is not. The sheet is never learned, only the
+replies, and no conversation is added (`data.json` records the sheet's hash and how many conversations carried it).
+Aya examples never carry it, so the held-out Aya split stays the same. `futels.jsonl` now has 29 more pairs written
+from the sheet: 17 that it answers (Shield on Android 6, Futels AI for a teenager, paying by bKash, medicine doses,
+first place on Google) and 12 it can't (a phone number, an office address, a discount, a product that doesn't exist),
+plus 5 corrected pairs (Futels Education's price, the full product list). They were written after reading run 4's
+failures on the locked test; none was written from a test prompt (`tests/test_eval_v2.py`).
+
+To score with the sheet, give every model the same one, and compare only models scored with it:
+
+```bash
+python scripts/evaluate_hf.py --base google/gemma-4-E4B-it --adapter out/futels-ai-lora/adapter \
+  --eval data/eval/futels-eval-v2.jsonl --max-new-tokens 400 \
+  --facts data/chat-built-on/futels-facts.txt --built-on "Google's Gemma 4"
+```
+
+Run 5 is `kaggle/futels_ai_lora.ipynb` as it is now: training with the sheet (about 55 minutes on one T4), then the
+locked test with the sheet for the tuned model, for the model as released (the fair reference point) and, if the
+previous version's output is attached, for run 4, then the tuned model once more without the sheet. About 1 hour
+30 minutes of GPU time in all.

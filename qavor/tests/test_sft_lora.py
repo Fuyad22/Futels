@@ -2,6 +2,7 @@
 (scripts/sft_lora.py) and the test-set scorer for Hugging Face models (scripts/evaluate_hf.py), with a
 tiny random model and the repo's own tokenizer, so nothing is downloaded."""
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -118,6 +119,55 @@ def test_two_epochs_take_two_passes_over_the_data(tmp_path):
     assert len(json.loads((lora / "data.json").read_text(encoding="utf-8"))["by_source"]) == 2  # ours, identity
     assert [r["epoch"] for r in rows if "held_out_loss" in r] == [1, 2]
     assert json.loads((lora / "adapter" / "futels.json").read_text(encoding="utf-8"))["steps"] == 3
+
+
+def test_the_facts_sheet_needs_the_base_models_name(tmp_path):
+    sheet = tmp_path / "facts.txt"
+    sheet.write_text("You are built on {base} ({base_bn}).\n", encoding="utf-8")
+    assert hf_chat.facts_text(sheet, "M", "ম") == "You are built on M (ম)."
+    with pytest.raises(SystemExit):
+        hf_chat.facts_text(sheet, None)
+    sheet.write_text("{base} {oops}", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        hf_chat.facts_text(sheet, "M", "ম")
+    hi = [{"role": "user", "content": "hi"}]
+    assert hf_chat.with_system(hi, "") == hi and hf_chat.with_system(hi, "S")[0] == {"role": "system", "content": "S"}
+    own = [{"role": "system", "content": "Answer in Bangla."}] + hi
+    assert hf_chat.with_system(own, "S") == [{"role": "system", "content": "S\n\nAnswer in Bangla."}] + hi
+
+
+def test_the_facts_sheet_goes_on_the_planned_copies(tmp_path):
+    """Every Futels conversation (identity answers included) carries the sheet on --facts-copies of its copies,
+    about --facts-other of the others on one copy; copies carry it, none are added, and it is never learned."""
+    common = ["--base", tiny_base(tmp_path), "--built-on", "Test Model 1", "--built-on-bn", "টেস্ট মডেল ১",
+              "--aya-bn", "0", "--aya-en", "0", "--repeat-ours", "4", "--max-len", "2048", "--data-only"]
+    r = run("scripts/sft_lora.py", "--out", tmp_path / "with", "--facts-copies", "2", "--facts-other", "0.5", *common)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    r = run("scripts/sft_lora.py", "--out", tmp_path / "without", "--facts", "", *common)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    with_, without = (json.loads((tmp_path / d / "data.json").read_text(encoding="utf-8")) for d in ("with", "without"))
+    assert without["facts"] is None and not (tmp_path / "with" / "adapter").exists()
+    facts = with_["facts"]
+    assert with_["train_conversations"] == without["train_conversations"]
+    assert with_["learned_tokens"] == without["learned_tokens"]
+    assert with_["train_tokens"] > without["train_tokens"] + 0.95 * facts["train_conversations"] * facts["tokens"]
+    assert facts["copies_of_futels_conversations"] == 2 and facts["too_long_with_it"] == 0
+    others = with_["train_conversations"] // 4 - facts["futels_conversations"]
+    assert 0.3 * others < facts["train_conversations"] - 2 * facts["futels_conversations"] < 0.7 * others
+    sent = hf_chat.facts_text(ROOT / "data/chat-built-on/futels-facts.txt", "Test Model 1", "টেস্ট মডেল ১")
+    assert "Test Model 1" in sent and facts["sha256"] == hashlib.sha256(sent.encode("utf-8")).hexdigest()[:12]
+
+
+def test_score_with_the_facts_sheet(tmp_path):
+    base = tiny_base(tmp_path)
+    args = ["scripts/evaluate_hf.py", "--base", base, "--out", tmp_path / "eval", "--limit", "2",
+            "--max-new-tokens", "3", "--batch", "2", "--facts", "data/chat-built-on/futels-facts.txt"]
+    r = run(*args)
+    assert r.returncode != 0 and "--built-on" in r.stderr  # the sheet names the base model
+    r = run(*args, "--built-on", "Test Model 1")
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    summary = json.loads((tmp_path / "eval" / "eval-summary.json").read_text(encoding="utf-8"))
+    assert summary["facts"]["file"] == "futels-facts.txt" and "facts sheet" in r.stdout
 
 
 def test_a_test_prompt_in_the_training_data_stops_training(tmp_path):

@@ -16,6 +16,12 @@ Training data:
 If a prompt from either test (data/eval/futels-eval.jsonl, and the locked data/eval/futels-eval-v2.jsonl)
 appears word for word in the training data, the run stops.
 
+The facts sheet (--facts, data/chat-built-on/futels-facts.txt) goes first as the system message, as it will
+with every request when the model is in use: on --facts-copies of the copies of every Futels conversation
+(identity answers included), and on one copy of a share (--facts-other) of the others, so the model also
+sees it beside questions it has nothing to do with. Aya examples never carry it. The other copies go
+without it, so the model still answers when no sheet is sent. --facts "" trains as before the sheet.
+
 On a GPU the base model is loaded in 4 bits (QLoRA) unless --no-4bit. Where the GPU has no bfloat16
 (the T4) it computes in float16; if the model overflows in float16 (Gemma models can), it computes in
 float32 instead: slower, but correct.
@@ -29,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import gc
+import hashlib
 import inspect
 import json
 import math
@@ -161,6 +168,12 @@ def main() -> None:
     ap.add_argument("--chat", nargs="*", default=[str(ROOT / "data/chat/draft"), str(ROOT / "data/sample/chat.jsonl")])
     ap.add_argument("--identity", default=str(ROOT / "data/chat-built-on/identity.jsonl"))
     ap.add_argument("--repeat-ours", type=int, default=6, help="times our own examples and the identity answers are used per epoch")
+    ap.add_argument("--facts", default=str(ROOT / "data/chat-built-on/futels-facts.txt"),
+                    help='facts sheet sent first as the system message ("" for none)')
+    ap.add_argument("--facts-copies", type=int, default=3,
+                    help="how many of the --repeat-ours copies of each Futels conversation carry the facts sheet")
+    ap.add_argument("--facts-other", type=float, default=0.34,
+                    help="share of our other conversations that carry it on one of their copies")
     ap.add_argument("--aya-bn", default="all", help="Bangla Aya examples: a number, all, or 0")
     ap.add_argument("--aya-en", default="1500", help="English Aya examples: a number, all, or 0")
     ap.add_argument("--eval", nargs="*", help="the test sets, kept out of training", default=[
@@ -180,6 +193,7 @@ def main() -> None:
     ap.add_argument("--device-map", help='"auto" to spread a model too big for one GPU over several')
     ap.add_argument("--no-checkpointing", action="store_true", help="faster, but needs more GPU memory")
     ap.add_argument("--log-every", type=int, default=10)
+    ap.add_argument("--data-only", action="store_true", help="write data.json (what would be trained on) and stop")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     out = Path(args.out)
@@ -212,41 +226,82 @@ def main() -> None:
     tok = AutoTokenizer.from_pretrained(args.base)
     end = hf_chat.end_marker(tok)
     pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+    facts = hf_chat.facts_text(args.facts, args.built_on, args.built_on_bn) if args.facts else ""
+    if args.facts_copies < 0 or not 0 <= args.facts_other <= 1:
+        raise SystemExit("--facts-copies must be 0 or more, and --facts-other 0 to 1")
+    facts_copies = min(args.facts_copies, args.repeat_ours)
     skipped = Counter()
 
-    def encode(convs: list[dict]) -> list[tuple]:
+    def encode1(c: dict, system: str = "") -> tuple[tuple | None, str]:
+        enc = hf_chat.encode_chat(tok, hf_chat.with_system(c["messages"], system), end)
+        if enc is None:
+            return None, "not found in the rendered text"
+        if len(enc[0]) > args.max_len:
+            return None, f"longer than {args.max_len} tokens"
+        return (enc[0], enc[1], c["source"]), ""
+
+    def encode(convs: list[dict]) -> list[tuple[dict, tuple]]:
         done = []
         for c in convs:
-            enc = hf_chat.encode_chat(tok, c["messages"], end)
+            enc, why = encode1(c)
             if enc is None:
-                skipped[f"{c['source']}: not found in the rendered text"] += 1
-            elif len(enc[0]) > args.max_len:
-                skipped[f"{c['source']}: longer than {args.max_len} tokens"] += 1
+                skipped[f"{c['source']}: {why}"] += 1
             else:
-                done.append((enc[0], enc[1], c["source"]))
+                done.append((c, enc))
         return done
 
     core = encode(identity + ours)
-    extra = encode(pool_aya)
+    extra = [enc for _, enc in encode(pool_aya)]
     if skipped and sum(skipped.values()) > 0.05 * (len(identity) + len(ours) + len(pool_aya)) + 5:
         raise SystemExit(f"too many conversations left out: {dict(skipped)}")
+
+    # Which copies carry the facts sheet (see the top of this file). Its own random choice, so the Aya
+    # held-out split is the same with the sheet as without it.
+    n_facts, with_facts, facts_too_long = [0] * len(core), [None] * len(core), 0
+    if facts:
+        others = [i for i, (c, _) in enumerate(core) if c.get("category") != "futels"]
+        picked = set(random.Random(f"facts-{args.seed}").sample(others, round(args.facts_other * len(others))))
+        for i, (c, _) in enumerate(core):
+            want = facts_copies if c.get("category") == "futels" else int(i in picked)
+            if want:
+                enc, _ = encode1(c, facts)
+                if enc is None:
+                    facts_too_long += 1  # trained on without the sheet
+                else:
+                    n_facts[i], with_facts[i] = want, enc
+
+    def copies(idx) -> list[tuple]:
+        """--repeat-ours copies of these conversations, in passes; conversation i has the sheet on its first n_facts[i]."""
+        return [with_facts[i] if k < n_facts[i] else core[i][1] for k in range(args.repeat_ours) for i in idx]
+
     rng.shuffle(extra)
     if extra:  # held out from Aya, so all of our own few hundred examples are trained on
         n_val = min(max(8, int(args.val_fraction * (len(core) + len(extra)))), max(1, len(extra) // 2))
-        val, train = extra[:n_val], core * args.repeat_ours + extra[n_val:]
+        trained = list(range(len(core)))
+        val, train = extra[:n_val], copies(trained) + extra[n_val:]
     else:
-        rng.shuffle(core)
+        order = list(range(len(core)))
+        rng.shuffle(order)
         n_val = max(2, len(core) // 10)
-        val, train = core[:n_val], core[n_val:] * args.repeat_ours
+        trained = order[n_val:]
+        val, train = [core[i][1] for i in order[:n_val]], copies(trained)
     sources = Counter(s for *_, s in train)
     train = [(a, b) for a, b, _ in train]
     val = [(a, b) for a, b, _ in val]
     info = {"base": args.base, "built_on": args.built_on, "built_on_bn": args.built_on_bn, "end_marker": end,
             "train_conversations": len(train), "by_source": dict(sources), "held_out": len(val),
             "train_tokens": sum(len(a) for a, _ in train), "learned_tokens": sum(sum(x != -100 for x in b) for _, b in train),
-            "our_answers_replaced_by_identity": len(ours_all) - len(ours), "left_out": dict(skipped)}
+            "our_answers_replaced_by_identity": len(ours_all) - len(ours), "left_out": dict(skipped),
+            "facts": {"file": Path(args.facts).name, "sha256": hashlib.sha256(facts.encode("utf-8")).hexdigest()[:12],
+                      "tokens": len(tok(facts, add_special_tokens=False)["input_ids"]),
+                      "copies_of_futels_conversations": facts_copies, "share_of_others": args.facts_other,
+                      "train_conversations": sum(n_facts[i] for i in trained),
+                      "futels_conversations": sum(1 for i in trained if core[i][0].get("category") == "futels"),
+                      "too_long_with_it": facts_too_long} if facts else None}
     (out / "data.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(info, ensure_ascii=False), flush=True)
+    if args.data_only:
+        return
 
     # --- model
     device = "cuda" if torch.cuda.is_available() else "cpu"

@@ -8,12 +8,43 @@ Replies are found in the rendered text, not by rendering the conversation up to 
 templates render the same reply differently depending on whether it is the last one (Qwen3.5 puts an
 empty thinking block only before the last reply), so a shorter rendering is not always a prefix of the
 full one.
+
+The facts sheet about Futels goes first, as the system message (facts_text, with_system): the model reads
+facts from it instead of having to remember them, and is taught to say so when a fact is not there.
 """
 
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
 # Qwen3.x templates: plain replies without a thinking block. Other templates ignore the variable.
 TEMPLATE_KW = {"enable_thinking": False}
+
+
+def facts_text(path: str | Path, built_on: str | None, built_on_bn: str | None = None) -> str:
+    """The facts sheet (data/chat-built-on/futels-facts.txt) with the base model's name filled in. It is sent as
+    the system message: in training (scripts/sft_lora.py) as in scoring (scripts/evaluate_hf.py --facts)."""
+    text = Path(path).read_text(encoding="utf-8").strip()
+    for key, value in (("{base_bn}", built_on_bn), ("{base}", built_on)):
+        if key in text:
+            if not value:
+                raise SystemExit(f"{path} names the base model ({key}): give --built-on and --built-on-bn")
+            text = text.replace(key, value)
+    left = re.findall(r"\{[a-z_]+\}", text)
+    if left:
+        raise SystemExit(f"{path}: unknown placeholders {sorted(set(left))}")
+    return text
+
+
+def with_system(messages: list[dict], system: str) -> list[dict]:
+    """The conversation with system first (nothing changes if it is empty). A conversation that has its own system
+    message ("Answer in Bangla.") keeps it, after the sheet, in the one system message templates allow."""
+    if not system:
+        return list(messages)
+    if messages and messages[0]["role"] == "system":
+        return [{"role": "system", "content": system + "\n\n" + messages[0]["content"]}] + list(messages[1:])
+    return [{"role": "system", "content": system}] + list(messages)
 
 
 def clean(messages: list[dict]) -> list[dict]:

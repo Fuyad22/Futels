@@ -540,7 +540,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels are its weak part (`runs/built-on/2026-12-25.md`). Run 5, with a facts sheet sent with every request, is ready to train |
+| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels were its weak part (`runs/built-on/2026-12-25.md`). Run 5, with a facts sheet sent with every request: 94/100, against 83/100 for the model as released with the same sheet; no wrong fact about Futels among its failures, and days of the week and ordering puzzles are what it still gets wrong (`runs/built-on/2026-12-25-run5.md`) |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -682,7 +682,7 @@ own template ("Translate this Bangla text into English. Reply with the translati
 example pairs; `bench_bn.py` takes `LABEL=MODEL+ADAPTER@float16,chat` and merges the adapter into the weights
 first, so the tuned model runs at the base model's speed.
 
-**The facts sheet (run 5, prepared on 25 December 2026, not trained yet).** `data/chat-built-on/futels-facts.txt` is a
+**The facts sheet (run 5, 25 December 2026).** `data/chat-built-on/futels-facts.txt` is a
 dated page of facts about Futels (about 800 Gemma tokens), written from the website's help guides, Store and product
 pages: what each product does, who it's for, prices, what needs an account, where to get help, and what Futels does not
 promise. It ends with the rule for everything else: say you don't have that information and point to
@@ -705,7 +705,13 @@ python scripts/evaluate_hf.py --base google/gemma-4-E4B-it --adapter out/futels-
   --facts data/chat-built-on/futels-facts.txt --built-on "Google's Gemma 4"
 ```
 
-Run 5 is `kaggle/futels_ai_lora.ipynb` as it is now: training with the sheet (about 55 minutes on one T4), then the
+Run 5 is `kaggle/futels_ai_lora.ipynb` as it is now: training with the sheet (52.5 minutes on one T4), then the
 locked test with the sheet for the tuned model, for the model as released (the fair reference point) and, if the
-previous version's output is attached, for run 4, then the tuned model once more without the sheet. About 1 hour
-30 minutes of GPU time in all.
+previous version's output is attached, for run 4, then the tuned model once more without the sheet: 82 minutes of
+GPU time in all. Results (`runs/built-on/2026-12-25-run5.md`): with the sheet, run 5 passes 94 of 100, the model as
+released 83 and run 4 85; without it, run 5 passes 92. Of run 5's 6 failures with the sheet, 2 are right replies the
+checks don't accept and none is a wrong fact about Futels; the 4 real mistakes are days of the week, an ordering
+puzzle and a safety reply that suggests asking a mutual friend. The sheet alone takes the model as released from 6
+to 15 of 18 on Futels facts, but models not trained with it misuse it (a dollar-rate question sent to Futels
+support, Bangla questions answered in English); without the sheet, run 5 still makes up Futels details, so the
+sheet goes with every request.

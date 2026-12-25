@@ -376,6 +376,9 @@ praise such as "ভুলতে পারবো না" does not. List items are
 needs a space after it, so a **bold** line is not an item, and (1), ☐ and ✅ items count. Scoring old replies
 again could move a first-test score by a task or so. Score with `--eval data/eval/futels-eval-v2.jsonl`.
 
+First scores (25 December 2026, `runs/built-on/2026-12-25.md`): Gemma 4 E4B-it as released 62/100, Track B's run
+4 86/100. 11 of run 4's 14 failures are real mistakes, most of them made-up facts about Futels and slips in sums.
+
 ### Serve the model (API for the Futels AI app)
 
 ```bash
@@ -531,7 +534,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned: 95/100 on our test (as corrected on 24 December), against 72/100 for the model as released; run 4 passes every safety, writing and general task (`runs/built-on/2026-12-23.md`) |
+| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels are its weak part (`runs/built-on/2026-12-25.md`) |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -549,6 +552,10 @@ questions per test (scores within about ±5 points are ties; chance is 25%):
 Gemma 4 E4B is the best open model on Bangla, so it is Track B's base. Qavor Mini already predicts Bangla text
 better than Qwen3.5-0.8B with a seventh of the parameters, but at 110M parameters and 0.42B tokens of Wikipedia
 it cannot yet answer questions (chance level); Qavor Mini 2 is the step that should change that.
+
+The chat models, measured the same way on 25 December 2026 (`runs/built-on/2026-12-25.md`): Gemma 4 E4B-it as
+released scores 79.8 on Belebele and 52.8 on MMLU in Bangla, and Futels AI built on it (Track B, run 4) 76.0 and
+56.2.
 
 ### The 49k tokenizer: Bangla in fewer tokens
 
@@ -652,10 +659,17 @@ test is now nearly full and its word checks alone move a score by about 4 points
 measure is a new test kept apart from the training examples, and public Bangla benchmarks that international
 models are measured on.
 
-That measure is ready (24 December 2026), not yet run: `kaggle/futels_ai_scores.ipynb` (2 × T4, about 1.5 hours,
-nothing trained) takes run 4's adapter from the `futels-ai-lora` notebook's output and scores the model as released
-and the tuned one on [the locked test](#the-locked-test-24-december-2026), then on Belebele, Global-MMLU-Lite and
-FLORES-200 with `bench_bn.py`, the script and settings of the 22 December benchmark. FLORES-200 (Meta, CC BY-SA 4.0)
+That measure was run on 25 December 2026 (`runs/built-on/2026-12-25.md`): `kaggle/futels_ai_scores.ipynb` (2 × T4,
+43 minutes, nothing trained) takes run 4's adapter from the `futels-ai-lora` notebook's output and scores the model
+as released and the tuned one on [the locked test](#the-locked-test-24-december-2026), then on Belebele,
+Global-MMLU-Lite and FLORES-200 with `bench_bn.py`, the script and settings of the 22 December benchmark. On the
+locked test run 4 passes 86 against 62 for the model as released: the same gain as on the first test, now on
+questions no training example was written from. Facts about Futels are its weakest part (12 of 18): where it does
+not know, it makes something up (an email address, a product with a price), and it still says the Android app has
+the photo check. The next step is a short facts sheet sent with every request, and examples that answer from it.
+On the public benchmarks the tuning kept reading and translation within the margin (Belebele in Bangla 79.8 → 76.0,
+in English 93.8 → 92.0; FLORES chrF++ into Bangla 48.1 → 46.3, into English 60.1 → 60.2) and raised MMLU (Bangla
+52.8 → 56.2, English 60.5 → 70.0, back near the base model's 71.2). FLORES-200 (Meta, CC BY-SA 4.0)
 is read from Meta's public download, as the Hugging Face copies need a sign-in: the first 400 of its 1,012 test
 sentences, translated Bangla to English and English to Bangla, scored with chrF++ (`sacrebleu`). A chat model is asked in its
 own template ("Translate this Bangla text into English. Reply with the translation only."), a plain model gets three

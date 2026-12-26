@@ -1343,7 +1343,6 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .legal-sec:has(.page-hero) { padding-top: clamp(28px, 4vw, 44px); }
 /* Sections on these pages: the same rhythm everywhere, and a slightly bigger title. */
 .futels-marketing .legal-sec:has(.page-hero) .fw-section-title { font-size: clamp(24px, 2.8vw, 32px); }
-.futels-marketing .fin-page .fw-steps li { padding: 28px; border-radius: 26px; }
 /* ===== one family: the older page tops (Store, Shield, Work, Contact, News, Founder) wear the same soft panel
    as components/product-hero.tsx, and cards lose their outline for the soft surface used on the home page. ===== */
 .futels-marketing .legal-sec .wrap > :is(.work-head, .founder-hero) {
@@ -1390,16 +1389,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 .futels-marketing .giant-small { margin-top: clamp(36px, 5vw, 64px); font-size: clamp(30px, 7.2vw, 96px); line-height: 1; }
 .futels-marketing .giant-sub { color: #8d8b90; font-weight: 500; }
 .futels-marketing .giant-gap { display: inline-block; width: 0.24em; }
-/* Whole-card click everywhere else (Finance, Security plans, the Store's custom-software card):
-   the card's main link (.card-link) stretches over the card; every other link in it sits above. */
-.futels-marketing :is(.fin-info-card):has(.card-link) { position: relative; cursor: pointer; }
-.futels-marketing :is(.fin-info-card) .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.futels-marketing :is(.work-card, .fin-info-card):has(.card-link) a:not(.card-link) { position: relative; z-index: 2; }
-.futels-marketing :is(.fin-info-card) .card-link:focus-visible { outline: none; }
-.futels-marketing :is(.fin-info-card):has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (hover: none) {
-  .futels-marketing :is(.fin-info-card):has(.card-link):active { scale: 0.985; transition: scale 0.15s var(--ease-out); }
-}
+.futels-marketing .work-card:has(.card-link) a:not(.card-link) { position: relative; z-index: 2; }
 /* ===== endless animations rest while off screen (components/offscreen-pause.tsx) ===== */
 .futels-marketing .anim-off,
 .futels-marketing .anim-off::before,

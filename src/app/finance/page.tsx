@@ -3,8 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/finance",
-  title: "Futels Finance: বাজেট, হিসাব আর টাকার টুল",
-  description: "Futels Finance: ছোট ব্যবসার বাজেট, ক্যাশ ফ্লো পরিকল্পনা, দাম ঠিক করা আর হিসাব রাখার ব্যবস্থা, সাথে টাকার হিসাবের সফটওয়্যার।",
+  title: "Futels Finance: লাভ, লোনের কিস্তি আর টাকার পরিকল্পনা",
+  description: "১০০ টাকা বেচলে আপনার কত থাকে, দেখুন। লাভ, লোনের কিস্তি আর সঞ্চয়ের ফ্রি হিসাব, সাথে ছোট ব্যবসার টাকার পরিকল্পনা, দাম ঠিক করা আর ব্যাংক লোনের কাগজে সাহায্য।",
   lang: "bn",
 });
 

@@ -1,240 +1,168 @@
 import Link from "next/link";
-import { FinanceIcon } from "@/components/finance-graphics";
-import { FinanceNav } from "@/components/finance-nav";
+import { GuideLink } from "@/components/guide-link";
 import { LoanChecklist } from "@/components/loan-checklist";
 import { MarketingMotion } from "@/components/marketing-motion";
-import { MoneyDesk } from "@/components/money-desk";
-import { ProductHero } from "@/components/product-hero";
+import { MoneyTray } from "@/components/money-tray";
+import { Particles } from "@/components/particles";
+import { PolicyRate } from "@/components/policy-rate";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
-import { BB_LINKS, BB_POLICY_RATE, FINANCE_CONSULTING, FINANCE_FAQ, FINANCE_INQUIRY_HREF, FINANCE_STEPS, FINANCE_TOOLS, LOAN_PAPERS } from "@/lib/finance";
-import { formatDate, href, translator, type Lang } from "@/lib/i18n";
-import { PROJECT_INQUIRY_HREF } from "@/lib/products";
+import { BB_LINKS, FINANCE_FAQ, FINANCE_INQUIRY_HREF, FINANCE_SOON, LOAN_PAPERS, NEEDS } from "@/lib/finance";
+import { formatDate, href, type Lang } from "@/lib/i18n";
+import type { Text } from "@/lib/money-tray";
+import { dhakaToday } from "@/lib/news";
+import { BB_POLICY_RATES } from "@/lib/policy-rate";
 import "@/app/marketing.css";
 import "@/app/marketing-finance.css";
 
-/** Futels Finance: a money desk (profit, loan, savings), planning help and finance tools,
- * in Bangla (/finance) or English (/en/finance). */
+/** Futels Finance: where every ৳100 goes (a tray of coins), money planning, and help with the bank. Bangla (/finance) or English (/en/finance). */
 export function FinancePage({ lang }: { lang: Lang }) {
-  const t = translator(lang);
+  const bn = lang === "bn";
+  const x = (text: Text) => text[lang];
   const to = (path: string) => href(lang, path);
-  const digits = (text: string) => (lang === "bn" ? text.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : text);
   const outside = { target: "_blank", rel: "noopener noreferrer" } as const;
-  const sections = [
-    { id: "tools", label: t("Calculators") },
-    { id: "planning", label: t("Planning") },
-    { id: "bank-loan", label: t("Bank loan") },
-    { id: "software", label: t("Software") },
-    { id: "bank-help", label: t("Bank problems") },
-    { id: "questions", label: t("Questions") },
-  ];
+  const plan = { href: to(FINANCE_INQUIRY_HREF), label: bn ? "টাকার পরিকল্পনা নিন" : "Get a money plan" };
   return (
-    <div className="futels-marketing" lang={lang}>
+    <div className="futels-marketing ffn-page" lang={lang}>
       <MarketingMotion />
       <SiteNav lang={lang} />
-      <FinanceNav label={t("On this page")} items={sections} />
-      <main id="top" className="band band-light legal-sec fw-page fn-page">
-        <div className="wrap">
-          <ProductHero
-            guide={{ slug: "futels-finance", lang }}
-            icon="futels-finance" name="Futels Finance" color="#d17f12"
-            chip={t("Available now")} chipClass="chip-in-development"
-            title={t("Profit, loans and savings, worked out in one place")}
-            intro={t("Move the sliders and see the answer straight away. When you want a proper plan for your business, we’ll make it with you.")}
-          />
-
-          <section id="tools" className="fn-section fn-tools" aria-label={t("Calculators")}>
-            <MoneyDesk
-              lang={lang}
-              labels={{
-                tabs: { profit: t("Profit"), loan: t("Loan instalment"), savings: t("Savings") },
-                tablist: t("Calculators"),
-                example: t("Example numbers. Change them to yours."),
-                privacy: t("Worked out on your phone. Nothing you type is sent or saved."),
-                advice: t("A quick check, not financial advice."),
-                fullPlan: t("Get a full plan"),
-                fullPlanHref: to(FINANCE_INQUIRY_HREF),
-                profit: {
-                  cost: t("Cost of one item"),
-                  price: t("Your selling price"),
-                  units: t("Items sold in a month"),
-                  fixed: t("Fixed costs in a month"),
-                  fixedHint: t("Rent, salaries, electricity: costs you pay even if you sell nothing."),
-                  headline: t("Profit in a month"),
-                  lossHeadline: t("Loss in a month"),
-                  perItem: t("Profit on each item"),
-                  margin: t("Margin"),
-                  breakEven: t("Break even at"),
-                  breakEvenValue: t("{n} items a month"),
-                  never: t("Never, at this price"),
-                  sales: t("Sales"),
-                  goods: t("Cost of goods"),
-                  fixedShort: t("Fixed costs"),
-                  keep: t("Profit"),
-                  loss: t("Loss"),
-                  verdictProfit: t("You make a profit each month."),
-                  verdictLoss: t("You’re losing money each month. Sell more, cut costs or raise the price."),
-                  verdictBelow: t("Your price is below your cost, so every sale loses money."),
-                },
-                loan: {
-                  amount: t("Loan amount"),
-                  rate: t("Interest a year"),
-                  rateHint: t("Ask your bank for its rate. Small business loans usually cost more than the policy rate below."),
-                  months: t("Months to repay"),
-                  monthsValue: t("{n} months"),
-                  headline: t("Each month"),
-                  totalInterest: t("Interest in total"),
-                  totalPaid: t("You pay back in total"),
-                  principal: t("Loan"),
-                  interest: t("Interest"),
-                  owedTitle: t("Still owed at the end of each year"),
-                  yearShort: t("Year {n}"),
-                  summary: t("{monthly} a month for {n} months"),
-                },
-                savings: {
-                  perMonth: t("Saved each month"),
-                  rate: t("Profit rate a year"),
-                  rateHint: t("Ask your bank or scheme for its rate."),
-                  years: t("For how many years"),
-                  yearsValue: t("{n} years"),
-                  headline: t("You’d have"),
-                  deposited: t("You put in"),
-                  earned: t("Profit earned"),
-                  growthTitle: t("How it grows, year by year"),
-                  yearShort: t("Year {n}"),
-                  summary: t("{earned} more than you put in, after {n} years"),
-                  note: t("Banks and savings schemes take tax and fees out of the profit, so you’ll get a little less."),
-                },
-              }}
-            />
-          </section>
-
-          <section id="planning" className="fn-section" aria-labelledby="fn-plan-title">
-            <div className="fn-head">
-              <h2 id="fn-plan-title" className="fw-section-title">{t("Planning with you")}</h2>
-              <p className="fw-group-intro">{t("Available now. We sit down with your numbers and give you a clear, written plan.")}</p>
+      <main id="top" className="band band-light">
+        <header className="wrap ffn-top">
+          <div>
+            <p className="ffn-brand">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+              <img src="/icons/products/futels-finance.svg" alt="" width={40} height={40} />
+              <span>Futels <span className="prod-sub">Finance</span></span>
+              <span className="tool-chip chip-in-development">{bn ? "এখনই পাওয়া যাচ্ছে" : "Available now"}</span>
+            </p>
+            <h1><span>{bn ? "১০০ টাকা বেচলে" : "You sell ৳100."}</span> <span>{bn ? "আপনার কত থাকে?" : "How much do you keep?"}</span></h1>
+          </div>
+          <div>
+            <p className="ffn-intro">
+              {bn
+                ? "নিজের হিসাব বসান, দেখুন প্রতি ১০০ টাকা কোথায় যায়। ব্যবসার পুরো পরিকল্পনা বা ব্যাংক লোনের কাগজ লাগলে আমরা আপনার সাথে বসে বানাই।"
+                : "Put in your numbers and see where every ৳100 goes. When you need a proper plan for the business, or papers for a bank loan, we write them with you."}
+            </p>
+            <div className="ffn-actions">
+              <a className="pill pill-dark pill-lg" href={plan.href}>{plan.label}</a>
+              <a className="pill pill-soft pill-lg" href="#bank-loan">{bn ? "ব্যাংক লোনের কাগজ" : "Bank loan papers"}</a>
             </div>
-            <ul className="fn-rows">
-              {FINANCE_CONSULTING.map((item) => (
-                <li key={item.slug} id={item.slug} className="fn-row">
-                  <FinanceIcon name={item.slug} />
-                  <div className="fn-row-main">
-                    <h3>{t(item.name)}</h3>
-                    <p>{t(item.summary)}</p>
-                  </div>
-                  <ul className="fn-row-gets" aria-label={t("What you get")}>
-                    {item.includes.map((line) => <li key={line}>{t(line)}</li>)}
-                  </ul>
+          </div>
+        </header>
+
+        <MoneyTray lang={lang} plan={plan} />
+
+        <section id="planning" className="ffn-needs" aria-labelledby="ffn-needs-title">
+          <div className="wrap">
+            <div className="ffn-head">
+              <h2 id="ffn-needs-title">{bn ? "কোনটা আপনার সাথে মেলে?" : "Which of these sounds like you?"}</h2>
+              <p>{bn ? "একটা বেছে নিয়ে ব্যবসার কথা লিখুন। আপনার হিসাব দেখে, আপনার সাথে বসেই আমরা পরিকল্পনাটা লিখি, আর আপনার লোকদের দেখিয়ে দিই কীভাবে চালাতে হয়।" : "Pick one and tell us about your business. We go through your numbers, write the plan with you, and show your team how to use it."}</p>
+            </div>
+            <ul>
+              {NEEDS.map((need) => (
+                <li key={need.slug} id={need.slug}>
+                  <h3><a href={to(`${FINANCE_INQUIRY_HREF}&need=${need.slug}`)}>{x(need.worry)}<span className="ffn-hidden">{bn ? " এটা নিয়ে লিখুন" : " Write to us about this"}</span></a></h3>
+                  <p><b>{x(need.name)}</b> {x(need.gets)}</p>
+                  <span aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M7.5 5l5 5-5 5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </span>
                 </li>
               ))}
             </ul>
-            <a className="pill pill-dark fn-plan-cta" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about finance planning")}</a>
-          </section>
+          </div>
+        </section>
 
-          <section id="bank-loan" className="fn-section" aria-labelledby="fn-loan-title">
-            <div className="fn-head">
-              <h2 id="fn-loan-title" className="fw-section-title">{t("Getting a bank loan")}</h2>
-              <p className="fw-group-intro">{t("Check the instalment in the calculator above, then get your papers ready.")}</p>
-            </div>
-            <div className="fn-loan">
-              <article className="fn-rate">
-                <p className="fn-rate-label">{t("Bangladesh Bank policy rate")}</p>
-                <p className="fn-rate-big">{digits(BB_POLICY_RATE.percent)}%</p>
-                <p className="fn-small">
-                  {t("Set on {date}. Banks lend above this rate, so ask your bank for its own.").replace("{date}", formatDate(BB_POLICY_RATE.asOf, lang))}
+        <section id="bank-loan" className="ffn-bank" aria-labelledby="ffn-loan-title">
+          <div className="wrap">
+            <div className="ffn-loan">
+              <div>
+                <h2 id="ffn-loan-title">{bn ? "লোনের জন্য ব্যাংকে যাচ্ছেন?" : "Going to the bank for a loan?"}</h2>
+                <p>{bn ? "আগে কিস্তিটা দেখে নিন, তারপর কাগজগুলো গুছান।" : "Check the instalment first, then get your papers together."}</p>
+                <a className="pill pill-dark pill-lg" href="#loan">{bn ? "কিস্তি হিসাব করুন" : "Work out the instalment"}</a>
+                <PolicyRate lang={lang} built={dhakaToday()} starts={BB_POLICY_RATES.map((rate) => formatDate(rate.from, lang))} />
+              </div>
+              <div className="ffn-sheet">
+                <h3>{bn ? "যে কাগজগুলো আছে, টিক দিন" : "Tick the papers you already have"}</h3>
+                <LoanChecklist lang={lang} items={LOAN_PAPERS.map(x)} />
+                <p>
+                  {bn ? "একেক ব্যাংকের তালিকা একটু আলাদা, তাই নিজের ব্যাংকে জেনে নিন। আরও আছে " : "Each bank’s list is a little different, so check with yours. There is more on "}
+                  <a href={BB_LINKS.smePortal} {...outside}>{bn ? "বাংলাদেশ ব্যাংকের এসএমই পোর্টালে" : "Bangladesh Bank’s SME portal"}</a>{bn ? "।" : "."}
                 </p>
-                <a className="fn-small-link" href="#loan">{t("Work out your instalment")}</a>
-              </article>
-              <article className="fn-papers">
-                <h3>{t("Tick the papers you already have")}</h3>
-                <LoanChecklist
-                  lang={lang}
-                  items={LOAN_PAPERS.map((paper) => t(paper))}
-                  progress={t("{done} of {total} ready")}
-                  allDone={t("All ready. Take them to your bank.")}
-                />
-                <p className="fn-small">
-                  {t("Each bank’s list is a little different, so check with yours.")}{" "}
-                  <a href={BB_LINKS.smePortal} {...outside}>{t("Bangladesh Bank SME Portal")}</a>
+                <p>
+                  {bn ? "ব্যবসার পরিকল্পনা নেই? " : "No business plan yet? "}
+                  <a href={to(`${FINANCE_INQUIRY_HREF}&need=budget`)}>{bn ? "আমরা আপনার সাথে বসে লিখে দিই" : "We’ll write it with you"}</a>{bn ? "।" : "."}
                 </p>
-              </article>
-              <article className="fn-plan-card">
-                <h3>{t("Need a business plan for the bank?")}</h3>
-                <p>{t("We’ll make one with you: income, costs and how you’ll repay, written the way banks want to see it.")}</p>
-                <a className="pill pill-soft" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about a business plan")}</a>
-              </article>
+              </div>
             </div>
-          </section>
 
-          <section id="software" className="fn-section" aria-labelledby="fn-tools-title">
-            <div className="fn-head">
-              <h2 id="fn-tools-title" className="fw-section-title">{t("Software tools")}</h2>
-              <p className="fw-group-intro">{t("Simple apps for your business’s money. The first ones are being planned now, and custom tools can be built for you today.")}</p>
+            <div id="bank-help" className="ffn-help">
+              <div>
+                <h2>{bn ? "ব্যাংক নিয়ে সমস্যা?" : "Trouble with your bank?"}</h2>
+                <p>{bn ? "অ্যাকাউন্ট, লোন, কার্ড বা কোনো ফি নিয়ে সমস্যা হলে আগে নিজের ব্যাংকে জানান। সমাধান না হলে বাংলাদেশ ব্যাংকে অভিযোগ করতে পারেন।" : "If it’s about an account, a loan, a card or a fee, tell your own bank first. If they don’t sort it out, you can complain to Bangladesh Bank."}</p>
+              </div>
+              <div>
+                <p><a href={`tel:${BB_LINKS.hotline}`}><strong>{bn ? "১৬২৩৬" : BB_LINKS.hotline}</strong> {bn ? "বাংলাদেশ ব্যাংকের হটলাইন" : "Bangladesh Bank’s hotline"}</a></p>
+                <p>
+                  <a href={BB_LINKS.complaintForm} {...outside}>{bn ? "অনলাইনে অভিযোগ করুন" : "Complain online"}</a>
+                  <a href={BB_LINKS.unclaimed} {...outside}>{bn ? "পুরোনো অ্যাকাউন্টে পড়ে থাকা টাকা খুঁজুন" : "Find money left in an old account"}</a>
+                </p>
+                <p>{bn ? "এগুলো বাংলাদেশ ব্যাংকের নিজস্ব সেবা। Futels-এর সাথে যুক্ত নয়।" : "These are Bangladesh Bank’s own services. Futels isn’t part of them."}</p>
+              </div>
             </div>
-            <div className="fn-apps">
-              {FINANCE_TOOLS.map((item) => (
-                <article key={item.slug} id={item.slug} className={`fn-app${item.soon ? "" : " fn-app-now"}`}>
-                  <div className="fn-app-top">
-                    <FinanceIcon name={item.slug} />
-                    <span className={`fn-status${item.soon ? "" : " fn-status-now"}`}>{t(item.soon ? "Coming soon" : "Available now")}</span>
-                  </div>
-                  <h3>{t(item.name)}</h3>
-                  <p>{t(item.summary)}</p>
-                  {!item.soon && (
-                    <Link className="fn-small-link" href={to(PROJECT_INQUIRY_HREF)}>{t("Ask for a custom tool")}</Link>
-                  )}
-                </article>
-              ))}
+          </div>
+        </section>
+
+        <section id="software" className="ffn-soft" aria-labelledby="ffn-soft-title">
+          <div className="wrap ffn-two">
+            <div>
+              <h2 id="ffn-soft-title">{bn ? "হিসাবের সফটওয়্যার লাগবে?" : "Need software for it?"}</h2>
+              <p>
+                {bn
+                  ? "ঋণের খাতা, বেতনের শিট, স্টকের হিসাব: আপনি যেভাবে কাজ করেন, Futels Developer সেভাবেই বানিয়ে দেয়। খরচ আর সময় ঠিক হয় কাজ শুরুর আগেই।"
+                  : "A loan register, a payroll sheet, the value of your stock: Futels Developer builds it around the way you work. You agree the cost and the time before we start."}
+              </p>
+              <Link className="pill pill-soft pill-lg" href={to("/futels-developer")}>{bn ? "Futels Developer দেখুন" : "See Futels Developer"}</Link>
             </div>
-          </section>
-
-          <section id="bank-help" className="fin-help fn-section" aria-labelledby="fin-help-title">
-            <div className="fin-help-text">
-              <p className="fin-help-kicker">{t("Free help from Bangladesh Bank")}</p>
-              <h2 id="fin-help-title">{t("Problem with your bank?")}</h2>
-              <p>{t("If your bank won’t sort out a problem with your account, a loan, a card or a fee, you can complain to Bangladesh Bank for free.")}</p>
-              <p className="fin-help-note">{t("This is Bangladesh Bank’s own service. Futels isn’t part of it; we just want you to know about it.")}</p>
+            <div>
+              <h3>{bn ? "সবার জন্য শীঘ্রই আসছে" : "Coming soon, for everyone"}</h3>
+              <dl>
+                {FINANCE_SOON.map((tool) => <div key={tool.name.en}><dt>{x(tool.name)}</dt><dd>{x(tool.text)}</dd></div>)}
+              </dl>
             </div>
-            <ul className="fin-help-list">
-              <li><a href={`tel:${BB_LINKS.hotline}`}><b>{digits(BB_LINKS.hotline)}</b><span>{t("Call the hotline")}</span></a></li>
-              <li><a href={BB_LINKS.complaintForm} {...outside}><b>{t("Complain online")}</b><span>{t("Bangladesh Bank’s complaint form")}</span></a></li>
-              <li><a href={BB_LINKS.complaintApp} {...outside}><b>{t("Complaint app")}</b><span>{t("Bangladesh Bank’s Android app")}</span></a></li>
-              <li><a href={BB_LINKS.unclaimed} {...outside}><b>{t("Money left in an old account?")}</b><span>{t("Find unclaimed bank money")}</span></a></li>
-            </ul>
-          </section>
+          </div>
+        </section>
 
-          <section className="fn-section fw-how" aria-labelledby="fn-how-title">
-            <h2 id="fn-how-title" className="fw-section-title">{t("How planning works")}</h2>
-            <ol className="fw-steps">
-              {FINANCE_STEPS.map((step, i) => (
-                <li key={step.title}>
-                  <span className="fw-step-num" aria-hidden="true">{digits(String(i + 1))}</span>
-                  <h3>{t(step.title)}</h3>
-                  <p>{t(step.body)}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section id="questions" className="fn-section" aria-labelledby="fn-faq-title">
-            <h2 id="fn-faq-title" className="fw-section-title">{t("Questions")}</h2>
-            <div className="fn-faq">
+        <section id="questions" className="ffn-faq" aria-labelledby="ffn-faq-title">
+          <div className="wrap ffn-two">
+            <div>
+              <h2 id="ffn-faq-title">{bn ? "যা জানতে চাইতে পারেন" : "Questions you may have"}</h2>
+              <GuideLink slug="futels-finance" lang={lang} />
+            </div>
+            <div className="ffn-answers">
               {FINANCE_FAQ.map((item) => (
-                <details key={item.q}>
-                  <summary>{t(item.q)}</summary>
-                  <p>{t(item.a)}</p>
+                <details key={item.q.en}>
+                  <summary>
+                    {x(item.q)}
+                    <span aria-hidden="true">
+                      <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M5 7.5l5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </span>
+                  </summary>
+                  <p>{x(item.a)}</p>
                 </details>
               ))}
             </div>
-          </section>
-
-          <section className="work-cta" aria-labelledby="fin-cta-title">
-            <h2 id="fin-cta-title">{t("Want help with your business’s money?")}</h2>
-            <p>{t("Tell us a little about your business, and we’ll tell you how we can help, the cost and the time.")}</p>
-            <a className="pill pill-dark pill-lg" href={to(FINANCE_INQUIRY_HREF)}>{t("Ask about finance planning")}</a>
-          </section>
-        </div>
+          </div>
+        </section>
       </main>
+
+      <section className="band band-dark ffn-contact" aria-labelledby="ffn-cta-title">
+        <Particles tone="dark" />
+        <div className="wrap-narrow">
+          <h2 id="ffn-cta-title"><span>{bn ? "আপনার ১০০ টাকা কোথায় যায়," : "Let’s find out"}</span> <span>{bn ? "চলুন দেখি" : "where your ৳100 goes"}</span></h2>
+          <p>{bn ? "ব্যবসার কথা একটু লিখে পাঠান। কীভাবে সাহায্য করতে পারি, কত খরচ আর কত দিন লাগবে, জানিয়ে দেবো। জিজ্ঞেস করতে টাকা লাগে না।" : "Tell us a little about your business. We’ll say how we can help, what it costs and how long it takes. Asking is free."}</p>
+          <a className="pill pill-dark pill-lg" href={plan.href} data-magnetic>{plan.label}</a>
+        </div>
+      </section>
       <SiteFooter lang={lang} product="Finance" icon="futels-finance" instagram="finance" />
     </div>
   );

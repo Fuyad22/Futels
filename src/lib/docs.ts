@@ -1040,48 +1040,58 @@ export const DOC_GUIDES: DocGuide[] = [
     icon: "futels-finance",
     group: "services",
     summary: {
-      en: "Money planning for small businesses, with free break-even and loan calculators.",
-      bn: "ছোট ব্যবসার টাকার পরিকল্পনা, সাথে লাভ-ক্ষতি আর ঋণের ফ্রি হিসাবযন্ত্র।",
+      en: "See what you keep of every ৳100, work out a loan or savings, and get help with a money plan.",
+      bn: "১০০ টাকা বেচলে কত থাকে দেখুন, লোনের কিস্তি আর সঞ্চয়ের হিসাব করুন, আর টাকার পরিকল্পনায় সাহায্য নিন।",
     },
     description: {
-      en: "How Futels Finance helps a small business: the free profit and break-even check, the loan instalment calculator, help from Bangladesh Bank, and how to ask us for a written money plan.",
-      bn: "Futels Finance কীভাবে ছোট ব্যবসাকে সাহায্য করে: লাভ আর সমান-সমান বিক্রির ফ্রি হিসাব, ঋণের কিস্তির হিসাবযন্ত্র, বাংলাদেশ ব্যাংকের সাহায্য, আর লিখিত পরিকল্পনার জন্য কীভাবে বলবেন।",
+      en: "How to use Futels Finance: the coin tray that shows what you keep of every ৳100, the loan and savings calculators, papers for a bank loan, and how to ask us for a written money plan.",
+      bn: "Futels Finance কীভাবে ব্যবহার করবেন: ১০০ টাকায় আপনার কত থাকে তা দেখানো কয়েনের ট্রে, লোনের কিস্তি আর সঞ্চয়ের হিসাব, ব্যাংক লোনের কাগজ, আর লিখিত পরিকল্পনার জন্য কীভাবে বলবেন।",
     },
     open: { label: { en: "Open Futels Finance", bn: "Futels Finance খুলুন" }, href: "/finance" },
-    updated: "2026-12-08",
+    updated: "2026-12-26",
     en: [
       {
         title: "What it is",
         text: [
-          "[Futels Finance](/finance) helps small businesses plan their money: budgets, cash flow, prices and simple bookkeeping. You can use the free calculators on the page yourself, or ask us to sit down with your numbers and give you a clear, written plan.",
+          "[Futels Finance](/finance) helps small businesses with their money. The calculators at the top of the page are free: they show where every ৳100 goes. When you need more than that, we sit down with your numbers and write a plan with you: budgets, money in and money out, prices and simple bookkeeping.",
         ],
       },
       {
-        title: "Check your profit and break-even",
+        title: "See what you keep of every ৳100",
         steps: [
-          "On the Futels Finance page, type your fixed costs for a month (rent, salaries, electricity: what you pay even if you sell nothing).",
-          "Type your price and what each sale costs you.",
-          "See your monthly profit or loss, and how much you need to sell to break even.",
+          "Put in what one item costs you and what you sell it for.",
+          "Put in how many you sell in a month, and your fixed costs: rent, salaries, electricity, what you pay even if you sell nothing.",
+          "Look at the tray. Each coin is one taka out of ৳100 you sell: copper pays for the goods, steel for the fixed costs, and gold is yours.",
         ],
-        after: ["Nothing you type leaves the page. It is a quick check, not financial advice."],
-      },
-      {
-        title: "Work out a loan instalment",
-        text: [
-          "Type the loan amount, the interest rate and the number of months to see what you would pay each month before you go to the bank. The page also lists the papers banks usually ask for and shows Bangladesh Bank’s policy rate. Ask your bank for its own rate: small business loans usually cost more than the policy rate, and your bank’s figure may differ a little because of fees.",
+        after: [
+          "The big line under the tray says what you keep, and it changes while you move the sliders. The page also says how many you need to sell before you make a profit, and gives you one price to try. Press Try it to see what changes. No gold in the tray means no profit.",
+          "Nothing you type is sent or saved. It is a quick check, not financial advice.",
         ],
       },
       {
-        title: "Help from Bangladesh Bank",
+        title: "Work out a loan or your savings",
         text: [
-          "If your bank won’t sort out a problem with an account, a loan, a card or a fee, you can complain to Bangladesh Bank for free. The page links to its complaint form and its app. That is Bangladesh Bank’s own service; Futels isn’t part of it.",
+          "Choose Loan instalment above the tray and put in the amount, the interest and the number of months. You see what you’d pay each month, the interest in all, and what you’d save by paying it back sooner. Choose Savings to see what a monthly amount grows to. Both have a year-by-year table underneath.",
+          "Ask your bank for its own rate: small business loans usually cost more than the policy rate, and your bank’s figure may differ a little because of fees.",
+        ],
+      },
+      {
+        title: "Get ready for the bank",
+        text: [
+          "The page lists the papers banks usually ask for. Tick the ones you have: the ticks stay in your browser, so they’re there when you come back. It also shows Bangladesh Bank’s policy rate, and when the next one starts if it has been announced.",
+        ],
+      },
+      {
+        title: "If you have trouble with your bank",
+        text: [
+          "Tell your own bank first. If it doesn’t sort out a problem with an account, a loan, a card or a fee, you can complain to Bangladesh Bank: call its hotline, 16236, or use the complaint form the page links to. That is Bangladesh Bank’s own service; Futels isn’t part of it.",
         ],
       },
       {
         title: "Ask for a money plan",
         text: [
-          "Tell us about your business through the [contact form](/contact) and we’ll tell you how we can help, the cost and the time. We can also write a business plan for a bank loan with you.",
-          "We help with business planning and bookkeeping. We don’t give investment advice, and for tax returns or audits you still need a licensed accountant or tax adviser.",
+          "Pick the worry on the page that sounds like yours, and the [contact form](/contact) opens with it already written. We’ll tell you how we can help, the cost and the time. We can also write a business plan for a bank loan with you.",
+          "We don’t give loans or investment advice, and for tax returns or audits you still need a licensed accountant or tax adviser.",
         ],
       },
     ],
@@ -1089,35 +1099,45 @@ export const DOC_GUIDES: DocGuide[] = [
       {
         title: "Futels Finance কী",
         text: [
-          "[Futels Finance](/finance) ছোট ব্যবসার টাকার পরিকল্পনায় সাহায্য করে: বাজেট, টাকা আসা-যাওয়া, দাম ঠিক করা আর সহজ হিসাব রাখা। পাতার ফ্রি হিসাবযন্ত্র নিজেই ব্যবহার করতে পারেন, অথবা আমাদের বলতে পারেন: আমরা আপনার হিসাব নিয়ে বসে একটা পরিষ্কার লিখিত পরিকল্পনা দেব।",
+          "[Futels Finance](/finance) ছোট ব্যবসার টাকার হিসাবে সাহায্য করে। পাতার উপরের হিসাবগুলো ফ্রি: প্রতি ১০০ টাকা কোথায় যায়, সেটা দেখায়। এর চেয়ে বেশি লাগলে আপনার হিসাব নিয়ে আপনার সাথে বসে আমরা লিখিত পরিকল্পনা বানাই: বাজেট, টাকা আসা-যাওয়া, দাম ঠিক করা আর সহজে হিসাব রাখা।",
         ],
       },
       {
-        title: "লাভ আর সমান-সমান বিক্রি দেখুন",
+        title: "১০০ টাকায় আপনার কত থাকে, দেখুন",
         steps: [
-          "Futels Finance পাতায় মাসের বাঁধা খরচ লিখুন (দোকান ভাড়া, বেতন, বিদ্যুৎ: কিছু না বেচলেও যা দিতে হয়)।",
-          "আপনার বিক্রির দাম আর প্রতিটা বিক্রিতে নিজের খরচ লিখুন।",
-          "দেখুন মাসে লাভ হচ্ছে না ক্ষতি, আর লাভ-ক্ষতি সমান হতে কতটা বেচতে হবে।",
+          "একটা পণ্যে আপনার খরচ কত আর কত দামে বেচেন, লিখুন।",
+          "মাসে কয়টা বিক্রি হয় আর মাসের বাঁধা খরচ কত, লিখুন। বাঁধা খরচ মানে ভাড়া, বেতন, বিদ্যুৎ: কিছু না বেচলেও যা দিতে হয়।",
+          "ট্রের দিকে দেখুন। প্রতিটা কয়েন আপনার ১০০ টাকা বিক্রির এক টাকা: তামার কয়েন যায় পণ্যের খরচে, স্টিলেরগুলো বাঁধা খরচে, আর সোনালিগুলো আপনার।",
         ],
-        after: ["আপনার লেখা কিছুই পাতার বাইরে যায় না। এটা দ্রুত একটা হিসাব, আর্থিক পরামর্শ নয়।"],
-      },
-      {
-        title: "ঋণের কিস্তি হিসাব করুন",
-        text: [
-          "ঋণের পরিমাণ, সুদের হার আর কয় মাসে শোধ করবেন লিখুন, ব্যাংকে যাওয়ার আগেই দেখে নিন প্রতি মাসে কত দিতে হবে। পাতায় ব্যাংক সাধারণত কোন কাগজ চায় তার তালিকা আর বাংলাদেশ ব্যাংকের নীতি সুদহারও আছে। নিজের ব্যাংকের হার জেনে নিন: ছোট ব্যবসার ঋণে সাধারণত নীতি হারের চেয়ে বেশি লাগে, আর ফি-র কারণে ব্যাংকের হিসাব একটু আলাদা হতে পারে।",
+        after: [
+          "ট্রের নিচে বড় করে লেখা থাকে আপনার কত থাকছে, স্লাইডার সরালে সেটাও বদলায়। মাসে কয়টা বেচলে লাভ শুরু হবে, তাও পাবেন, সাথে একটা দামের পরামর্শ। “বসিয়ে দেখুন” চাপলে দেখবেন কী বদলায়। ট্রেতে সোনালি কয়েন না থাকলে বুঝবেন, কোনো লাভ থাকছে না।",
+          "যা লেখেন, তা কোথাও পাঠানো বা রাখা হয় না। এটা চটজলদি একটা হিসাব, আর্থিক পরামর্শ নয়।",
         ],
       },
       {
-        title: "বাংলাদেশ ব্যাংকের সাহায্য",
+        title: "লোনের কিস্তি আর সঞ্চয়ের হিসাব",
         text: [
-          "অ্যাকাউন্ট, ঋণ, কার্ড বা ফি নিয়ে সমস্যা ব্যাংক না মেটালে বাংলাদেশ ব্যাংকে বিনা খরচে অভিযোগ করতে পারেন। পাতায় তাদের অভিযোগের ফর্ম আর অ্যাপের লিংক আছে। এটা বাংলাদেশ ব্যাংকের নিজের সেবা, Futels এর অংশ নয়।",
+          "ট্রের উপরে “লোনের কিস্তি” বেছে নিয়ে লোনের পরিমাণ, সুদের হার আর কত মাসে শোধ করবেন, লিখুন। দেখবেন মাসে কত দিতে হবে, মোট সুদ কত, আর আগে শোধ করলে কত বাঁচবে। “সঞ্চয়” বেছে নিলে দেখবেন মাসে মাসে রাখা টাকা বেড়ে কত হয়। দুটোর নিচেই বছর ধরে হিসাবের একটা তালিকা আছে।",
+          "নিজের ব্যাংকের হারটা জেনে নিন: ছোট ব্যবসার লোনে সুদ সাধারণত পলিসি রেটের চেয়ে বেশি হয়, আর ফি-র কারণে ব্যাংকের হিসাব একটু আলাদা হতে পারে।",
         ],
       },
       {
-        title: "টাকার পরিকল্পনা চান",
+        title: "ব্যাংকে যাওয়ার আগে",
         text: [
-          "[যোগাযোগ ফর্মে](/contact) আপনার ব্যবসার কথা লিখুন, আমরা জানাব কীভাবে সাহায্য করতে পারি, খরচ কত আর কত দিন লাগবে। ব্যাংক ঋণের জন্য ব্যবসার পরিকল্পনাও আপনার সাথে লিখে দিতে পারি।",
-          "আমরা ব্যবসার পরিকল্পনা আর হিসাব রাখায় সাহায্য করি। বিনিয়োগের পরামর্শ দিই না, আর আয়কর রিটার্ন বা অডিটের জন্য লাইসেন্সধারী হিসাবরক্ষক বা কর পরামর্শক লাগবে।",
+          "ব্যাংক সাধারণত যে কাগজগুলো চায়, পাতায় তার তালিকা আছে। যেগুলো আছে, টিক দিন। টিকগুলো আপনার ব্রাউজারেই থাকে, পরে এলে আবার পাবেন। বাংলাদেশ ব্যাংকের পলিসি রেটও দেখা যায়, আর নতুন হার ঘোষণা হলে সেটা কবে থেকে চালু হবে তা-ও।",
+        ],
+      },
+      {
+        title: "ব্যাংক নিয়ে সমস্যা হলে",
+        text: [
+          "আগে নিজের ব্যাংকে জানান। অ্যাকাউন্ট, লোন, কার্ড বা ফি নিয়ে সমস্যার সমাধান না হলে বাংলাদেশ ব্যাংকে অভিযোগ করতে পারেন: হটলাইন ১৬২৩৬ নম্বরে কল করুন, বা পাতায় দেওয়া অভিযোগের ফর্ম ব্যবহার করুন। এটা বাংলাদেশ ব্যাংকের নিজস্ব সেবা, Futels-এর সাথে যুক্ত নয়।",
+        ],
+      },
+      {
+        title: "টাকার পরিকল্পনা চাইলে",
+        text: [
+          "পাতায় যে সমস্যাটা আপনার সাথে মেলে সেটা বেছে নিন, [যোগাযোগ ফর্মে](/contact) সেটা আগে থেকেই লেখা থাকবে। আমরা জানাবো কীভাবে সাহায্য করতে পারি, খরচ কত আর কত দিন লাগবে। ব্যাংক লোনের জন্য ব্যবসার পরিকল্পনাও আপনার সাথে বসে লিখে দিই।",
+          "আমরা লোন দিই না, বিনিয়োগের পরামর্শও দিই না। আয়কর রিটার্ন বা অডিটের জন্য লাইসেন্সধারী হিসাবরক্ষক বা কর পরামর্শক লাগবে।",
         ],
       },
     ],

@@ -1,5 +1,6 @@
-// The sums behind the Finance page's money desk. Plain functions, no React, so they're easy to
-// test (tests/money.test.ts) and the page only ships the little it needs.
+// The sums behind the Finance page's coin tray. Plain functions, no React, so they're easy to
+// test (tests/money.test.ts) and the page only ships the little it needs. What the page says about
+// the results is in money-tray.ts.
 
 /** A typed number, Bangla digits included; anything unreadable counts as 0. */
 export function toNumber(text: string): number {
@@ -70,4 +71,37 @@ export function savings(perMonth: number, yearlyRate: number, years: number) {
       return { deposited: perMonth * m, value: valueAfter(m) };
     }),
   };
+}
+
+/** Shares of a hundred in whole numbers that always add up to 100: everyone gets their whole part, and
+ * the ones left over go to whoever was cut the most. All zero when there is nothing to share. */
+export function outOfHundred(parts: number[]): number[] {
+  const real = parts.map((part) => (Number.isFinite(part) && part > 0 ? part : 0));
+  const total = real.reduce((a, b) => a + b, 0);
+  if (total <= 0) return real.map(() => 0);
+  const exact = real.map((part) => (part / total) * 100);
+  const whole = exact.map(Math.floor);
+  const left = 100 - whole.reduce((a, b) => a + b, 0);
+  const cut = exact.map((share, i) => ({ i, by: share - whole[i] })).sort((a, b) => b.by - a.by);
+  for (const { i } of cut.slice(0, left)) whole[i]++;
+  return whole;
+}
+
+/** The stops of a slider from min to max: every whole number up to a hundred, then steps that grow with the
+ * number (5, 10, 50, 100…), so ৳60 and ৳6,00,000 are both easy to reach on one line. */
+export function stops(min: number, max: number): number[] {
+  const all: number[] = [];
+  for (let n = min; n < max; ) {
+    all.push(n);
+    const step = 10 ** Math.max(Math.floor(Math.log10(n)) - 1, 0);
+    n += n >= 100 && n < step * 20 ? step / 2 : step;
+  }
+  return [...all, max];
+}
+
+/** The place of the stop closest to a number. */
+export function nearest(all: number[], n: number): number {
+  let best = 0;
+  for (let i = 1; i < all.length; i++) if (Math.abs(all[i] - n) < Math.abs(all[best] - n)) best = i;
+  return best;
 }

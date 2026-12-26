@@ -42,7 +42,7 @@ export function formatDate(date: string, lang: Lang): string {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  });
+  }).replace("রী", "রি"); // Node writes জানুয়ারী and ফেব্রুয়ারী, the older spelling
 }
 
 function splitSuffix(path: string): [string, string] {

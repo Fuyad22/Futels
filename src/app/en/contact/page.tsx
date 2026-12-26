@@ -2,6 +2,7 @@ import { ContactPage } from "@/components/pages/contact";
 import { PrivateAddress } from "@/components/private-address";
 import { isContactTopic } from "@/lib/contact-topics";
 import { kindLine } from "@/lib/developer-page";
+import { needLine } from "@/lib/finance";
 import { securityLine } from "@/lib/security-plans";
 import { webServiceNames } from "@/lib/web-services";
 import { pageMetadata } from "@/lib/seo";
@@ -14,11 +15,11 @@ export const metadata = pageMetadata({
 });
 
 export default async function Page({ searchParams }: PageProps<"/en/contact">) {
-  const { topic, services, kind, plan, site } = await searchParams;
+  const { topic, services, kind, need, plan, site } = await searchParams;
   return (
     <>
       <PrivateAddress name="site" />
-      <ContactPage lang="en" defaultTopic={isContactTopic(topic) ? topic : undefined} services={webServiceNames(services)} opening={kindLine(kind, "en") ?? securityLine(plan, site, "en")} />
+      <ContactPage lang="en" defaultTopic={isContactTopic(topic) ? topic : undefined} services={webServiceNames(services)} opening={kindLine(kind, "en") ?? needLine(need, "en") ?? securityLine(plan, site, "en")} />
     </>
   );
 }

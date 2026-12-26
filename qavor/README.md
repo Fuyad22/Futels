@@ -65,9 +65,9 @@ machine.
 | `scripts/smoke.sh` | The whole pipeline end to end on a tiny CPU model (CI runs it) |
 | `Dockerfile.train` | GPU training image: the tested versions and the code, runs `gpu_run.sh` |
 | `Makefile` | One entry point: `make help` |
-| `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki-16gb` (the first GPU run, done on Kaggle), `mini-350m-tpu` and `base-1b-tpu` (for the TPU, **not yet run**), `small-110m-wiki`, `small-110m` and `base-1b` (**not yet run**) |
+| `configs/` | Model sizes: `tiny-cpu` and `wiki-cpu` (tested on CPU), `small-110m-wiki-16gb` (the first GPU run, done on Kaggle), `mini-350m-tpu` (for the TPU, in training) and `base-1b-tpu` (for the TPU, **not yet run**), `small-110m-wiki`, `small-110m` and `base-1b` (**not yet run**) |
 | `data/sample/chat.jsonl` | 30 hand-written Bangla/English chat examples about Futels (for the tiny demo) |
-| `data/chat/draft/` | 251 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
+| `data/chat/draft/` | 309 draft chat examples for Futels AI, in 6 categories, **waiting for people to review them** |
 | `scripts/chat_data.py` | Checks chat examples, and exports them to a spreadsheet for review and imports the edits back |
 | `qavor/config.py` | The model's shape (`ModelConfig`), shared by the PyTorch and JAX code |
 | `qavor/jax_model.py`, `qavor/webdata.py`, `scripts/train_tpu.py` | Training on a TPU with JAX: see [Two tracks](#two-tracks-december-2026) |
@@ -540,7 +540,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Qavor Mini 2 pretraining: 1 of about 4 sessions done, step 5,020 of 20,000 (2.6B tokens), held-out loss 4.69 → 3.38 and still falling (`runs/mini-350m-tpu/2026-12-24.md`); session 2 queued for the TPU | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels were its weak part (`runs/built-on/2026-12-25.md`). Run 5, with a facts sheet sent with every request: 94/100, against 83/100 for the model as released with the same sheet; no wrong fact about Futels among its failures, and days of the week and ordering puzzles are what it still gets wrong (`runs/built-on/2026-12-25-run5.md`) |
+| Status | Qavor Mini 2 pretraining: 2 of 4 sessions done, step 11,420 of 20,000 (6.0B tokens), held-out loss 4.69 → 3.25 and still falling (`runs/mini-350m-tpu/2026-12-26.md`); session 3 queued for the TPU | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels were its weak part (`runs/built-on/2026-12-25.md`). Run 5, with a facts sheet sent with every request: 94/100, against 83/100 for the model as released with the same sheet; no wrong fact about Futels among its failures, and days of the week and ordering puzzles are what it still gets wrong (`runs/built-on/2026-12-25-run5.md`) |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -597,7 +597,9 @@ vocabulary five times smaller.
    `configs/mini-350m-tpu.json` (55% Bangla web, 5% Bangla Wikipedia, 40% English web) and stops
    itself with everything saved before Kaggle's 9-hour limit. To continue, attach the notebook's own
    last version as well and run it again: training resumes at the saved step with the same data
-   order.
+   order. Kaggle keeps the version that was first attached, so before each new session use ⋮ → Check
+   for updates on that input in the editor (session 3 would otherwise have started again from session
+   1's state).
 3. **Benchmark (2 × T4):** `kaggle/qavor_bench.ipynb` scores the Qavor runs attached to it next to
    the open models, all measured the same way.
 
@@ -614,7 +616,10 @@ the data an uninterrupted one would.
 estimates: Qavor Mini 2 trains at 108,000 tokens per second (17% of the chips' peak) once its data is in
 memory. That session reached full speed only after about four hours of waiting on Kaggle's input disk,
 which the trainer now avoids by reading the token files through once at the start. At full speed a 9-hour
-session is about 3.3B tokens, so Mini 2's 10.5B tokens take four sessions in all (the first gave 2.6B).
+session is about 3.3B tokens, so Mini 2's 10.5B tokens take four sessions in all (the first gave 2.6B). In the
+second session (`runs/mini-350m-tpu/2026-12-26.md`) the token files were read in 35 seconds and training ran
+at full speed from the second minute: 6,400 steps, 3.36B tokens, held-out loss 3.38 → 3.25. The fourth
+session needs only about 3 hours.
 Qavor (1.16B) needs 3.3 times the work per token: using the chips as well, it would train at about 30,000
 tokens per second, so its 26B tokens would take about 240 hours of TPU time, some three months of
 Kaggle's free 20 hours a week. Its size, token count or hardware should be settled once Mini 2 is done.

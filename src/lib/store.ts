@@ -1,12 +1,13 @@
 // Futels Store: the apps and software Futels gives away or sells (page: /store, English: /en/store).
 //
-// To add an app, add one entry to STORE_APPS. Nothing else needs to change.
+// To add an app, add one entry to STORE_APPS. Nothing else needs to change: it stands on the shelf with its own icon until it
+// has a picture of its own (brand/store-shelf makes those; then set `photo`). Four apps fill a shelf on a computer, two on a phone.
 //  - priceBdt 0 = free. Any other number = a paid app, sold as a SUBSCRIPTION: priceBdt is the price per month in
 //    Taka (shown as ৳499 / month). Add yearlyBdt too if there is a yearly price (shown as "or ৳4,990 / year").
 //  - Only list what really exists. No ratings, review counts or download counts: show real data or nothing.
 //  - An Android file (APK) or a Windows installer (.exe or .msi) goes in apk/ (served at /downloads, which needs a login);
-//    link it in `get` with `download: true` (see shield.ts for the version, size and SHA-256 of Futels Shield's files,
-//    and keep them in step with the files). A desktop app uses platforms: ["windows"], and `facts` names the Windows version.
+//    link it in `get` with `download: true` and give its size in `mb` (see shield.ts for the version, size and SHA-256 of
+//    Futels Shield's files, and keep them in step with the files). A desktop app uses platforms: ["windows"].
 import { SHIELD_APK } from "./shield";
 
 export type Bilingual = { en: string; bn: string };
@@ -25,17 +26,22 @@ export type StoreApp = {
   priceBdt: number;
   /** The price for a year, in Taka, if there is one. */
   yearlyBdt?: number;
-  /** A paid app people can start using before they pay, e.g. "First month free": shown on the card, and the button opens the app. */
+  /** A paid app people can start using before they pay, e.g. "First month free": shown with the app, and the button opens the app. */
   trial?: Bilingual;
   /** Still being built and tested: shown as "Early access". */
   early: boolean;
-  icon: "shield" | "leaf" | "sparkle" | "cap" | "lock" | "cloud";
-  tone: "ink" | "sage" | "brass" | "soft";
+  /** One sentence: what it does for you. */
   tagline: Bilingual;
-  /** Two or three short points. */
-  points: Bilingual[];
-  /** One small line: version, size, what it needs. */
-  facts: Bilingual;
+  /** How big the download is, in megabytes (a million bytes). The box on the shelf is as big as this; an app without it stands there as a card. */
+  mb?: number;
+  /** One small line: what it runs on, or what you need for it. */
+  needs: Bilingual;
+  /** Anything else worth knowing before you get it. */
+  note?: Bilingual;
+  /** The page that tells more about it. */
+  page: string;
+  /** There is a picture of it on the shelf: public/media/store/<slug without "futels-">-<width>.webp. */
+  photo: boolean;
   /** The main button. `download` makes the browser save the file instead of opening it. */
   get: { label: Bilingual; href: string; download?: boolean };
   /** An optional second link. */
@@ -45,6 +51,11 @@ export type StoreApp = {
 /** The Futels Climate widget app (apk/futels-climate.apk). Keep in step with the file and scripts/app-releases.json. */
 export const CLIMATE_APK = { file: "/updates/futels-climate.apk", version: "0.1.2", size: "0.5 MB", sizeBn: "০.৫ MB" };
 
+const DOWNLOAD: Bilingual = { en: "Download (APK)", bn: "নামান (APK)" };
+const IN_BROWSER: Bilingual = { en: "Open in the browser", bn: "ব্রাউজারে খুলুন" };
+const ANDROID_7: Bilingual = { en: "Android 7+", bn: "অ্যান্ড্রয়েড ৭+" };
+const NO_ACCOUNT: Bilingual = { en: "No account needed", bn: "অ্যাকাউন্ট লাগে না" };
+
 export const STORE_APPS: StoreApp[] = [
   {
     slug: "futels-shield",
@@ -52,23 +63,16 @@ export const STORE_APPS: StoreApp[] = [
     platforms: ["android"],
     priceBdt: 0,
     early: true,
-    icon: "shield",
-    tone: "ink",
     tagline: {
       en: "Tells you if a message or link is a scam, and stops calls from numbers you block.",
       bn: "কোন মেসেজ বা লিংক প্রতারণা, বলে দেয়। আপনার ব্লক করা নম্বরের কলও কেটে দেয়।",
     },
-    points: [
-      { en: "Check an SMS or link, in Bangla", bn: "এসএমএস বা লিংক বাংলায় যাচাই করুন" },
-      { en: "Scam calls are hung up before they ring", bn: "প্রতারণার কল বাজার আগেই কেটে যায়" },
-      { en: "Everything stays on your phone, no account", bn: "সব ফোনেই থাকে, অ্যাকাউন্ট লাগে না" },
-    ],
-    facts: {
-      en: `Version ${SHIELD_APK.version} · ${SHIELD_APK.main.size} · Android 7 or newer`,
-      bn: `সংস্করণ ${SHIELD_APK.version} · ${SHIELD_APK.main.size} · অ্যান্ড্রয়েড ৭ বা নতুন`,
-    },
-    get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: SHIELD_APK.main.file, download: true },
-    more: { label: { en: "Install steps and details", bn: "ইনস্টলের নিয়ম" }, href: "/futels-shield" },
+    mb: parseFloat(SHIELD_APK.main.size),
+    needs: ANDROID_7,
+    page: "/futels-shield",
+    photo: true,
+    get: { label: DOWNLOAD, href: SHIELD_APK.main.file, download: true },
+    more: { label: { en: "What it can do", bn: "কী কী করতে পারে" }, href: "/futels-shield" },
   },
   {
     slug: "futels-agriculture",
@@ -76,40 +80,17 @@ export const STORE_APPS: StoreApp[] = [
     platforms: ["android", "web"],
     priceBdt: 0,
     early: true,
-    icon: "leaf",
-    tone: "sage",
     tagline: {
-      en: "A Bangla app for farmers: local weather, a rice disease guide and a crop price notebook.",
-      bn: "কৃষকের বাংলা অ্যাপ: এলাকার আবহাওয়া, ধানের রোগের গাইড আর ফসলের দামের খাতা।",
+      en: "For farmers: local weather, a rice disease guide and a notebook for crop prices.",
+      bn: "কৃষকের জন্য: এলাকার আবহাওয়া, ধানের রোগের গাইড আর ফসলের দাম লেখার খাতা।",
     },
-    points: [
-      { en: "Weather for your union and ward", bn: "ইউনিয়ন আর ওয়ার্ড ধরে আবহাওয়া" },
-      { en: "A guide to common rice diseases", bn: "ধানের সাধারণ রোগের গাইড" },
-      { en: "A notebook for crop prices", bn: "ফসলের দাম লিখে রাখার খাতা" },
-    ],
-    facts: { en: "ফসলবন্ধু · 57 MB · Android, or in your browser", bn: "ফসলবন্ধু · 57 MB · অ্যান্ড্রয়েডে, অথবা ব্রাউজারে" },
-    get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: "/downloads/fosholbondhu.apk", download: true },
-    more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-agriculture/app" },
-  },
-  {
-    slug: "futels-ai",
-    name: "Futels AI",
-    platforms: ["web"],
-    priceBdt: 0,
-    early: true,
-    icon: "sparkle",
-    tone: "brass",
-    tagline: {
-      en: "Chat, writing help, to-do lists and exam questions, in Bangla and English.",
-      bn: "বাংলা ও ইংরেজিতে চ্যাট, লেখায় সাহায্য, কাজের তালিকা আর পরীক্ষার প্রশ্ন।",
-    },
-    points: [
-      { en: "Chat in Bangla or English", bn: "বাংলা বা ইংরেজিতে চ্যাট" },
-      { en: "Turn a long client chat into a to-do list", bn: "লম্বা ক্লায়েন্ট চ্যাট থেকে কাজের তালিকা" },
-      { en: "Make exam questions", bn: "পরীক্ষার প্রশ্ন বানানো" },
-    ],
-    facts: { en: "Runs in your browser, nothing to install", bn: "ব্রাউজারেই চলে, কিছু ইনস্টল করতে হয় না" },
-    get: { label: { en: "Open Futels AI", bn: "Futels AI খুলুন" }, href: "/futels-ai" },
+    mb: 60,
+    needs: ANDROID_7,
+    note: { en: "Called ফসলবন্ধু on your phone", bn: "ফোনে নাম দেখাবে ফসলবন্ধু" },
+    page: "/futels-agriculture",
+    photo: true,
+    get: { label: DOWNLOAD, href: "/downloads/fosholbondhu.apk", download: true },
+    more: { label: IN_BROWSER, href: "/futels-agriculture/app" },
   },
   {
     slug: "futels-climate",
@@ -117,23 +98,16 @@ export const STORE_APPS: StoreApp[] = [
     platforms: ["android", "web"],
     priceBdt: 0,
     early: true,
-    icon: "cloud",
-    tone: "soft",
     tagline: {
       en: "Your own union’s weather, air quality and warnings, right on your phone’s home screen.",
-      bn: "আপনার নিজের ইউনিয়নের আবহাওয়া, বাতাসের মান আর সতর্কতা, সরাসরি ফোনের হোম স্ক্রিনে।",
+      bn: "আপনার নিজের ইউনিয়নের আবহাওয়া, বাতাসের মান আর সতর্কতা, ফোনের হোম স্ক্রিনেই।",
     },
-    points: [
-      { en: "A home screen widget, in Bangla or English", bn: "হোম স্ক্রিনে উইজেট, বাংলা বা ইংরেজিতে" },
-      { en: "Warnings for heat, cold nights, heavy rain and bad air", bn: "তীব্র গরম, ঠান্ডা রাত, ভারী বৃষ্টি আর খারাপ বাতাসের সতর্কতা" },
-      { en: "Finds your union by your location, if you allow it, or choose it from the list. No account.", bn: "অনুমতি দিলে লোকেশন দেখে আপনার ইউনিয়ন চিনে নেয়, চাইলে তালিকা থেকে বেছে নিন। অ্যাকাউন্ট লাগে না" },
-    ],
-    facts: {
-      en: `Version ${CLIMATE_APK.version} · ${CLIMATE_APK.size} · Android 7 or newer`,
-      bn: `সংস্করণ ${CLIMATE_APK.version} · ${CLIMATE_APK.sizeBn} · অ্যান্ড্রয়েড ৭ বা নতুন`,
-    },
-    get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: CLIMATE_APK.file, download: true },
-    more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-climate" },
+    mb: parseFloat(CLIMATE_APK.size),
+    needs: ANDROID_7,
+    page: "/futels-climate",
+    photo: true,
+    get: { label: DOWNLOAD, href: CLIMATE_APK.file, download: true },
+    more: { label: IN_BROWSER, href: "/futels-climate" },
   },
   {
     slug: "futels-education",
@@ -144,20 +118,31 @@ export const STORE_APPS: StoreApp[] = [
     yearlyBdt: 10000,
     trial: { en: "First month free", bn: "প্রথম মাস ফ্রি" },
     early: false,
-    icon: "cap",
-    tone: "soft",
     tagline: {
       en: "Attendance, fees, receipts and results for schools and coaching centres.",
       bn: "স্কুল আর কোচিং সেন্টারের হাজিরা, বেতন, রসিদ আর পরীক্ষার ফল।",
     },
-    points: [
-      { en: "Take attendance in seconds", bn: "কয়েক সেকেন্ডে হাজিরা নিন" },
-      { en: "Collect fees and print receipts", bn: "বেতন তুলুন, রসিদ প্রিন্ট করুন" },
-      { en: "Guardians see reports in Bangla, no app needed", bn: "অভিভাবক বাংলায় রিপোর্ট দেখেন, অ্যাপ লাগে না" },
-    ],
-    facts: { en: "Version 0.1.0 · 45 MB · Android, or in your browser", bn: "সংস্করণ 0.1.0 · 45 MB · অ্যান্ড্রয়েডে, অথবা ব্রাউজারে" },
-    get: { label: { en: "Download (APK)", bn: "নামান (APK)" }, href: "/updates/futels-education.apk", download: true },
-    more: { label: { en: "Open the web version", bn: "ওয়েবে খুলুন" }, href: "/futels-education" },
+    mb: 47,
+    needs: ANDROID_7,
+    page: "/futels-education",
+    photo: true,
+    get: { label: DOWNLOAD, href: "/updates/futels-education.apk", download: true },
+    more: { label: IN_BROWSER, href: "/futels-education" },
+  },
+  {
+    slug: "futels-ai",
+    name: "Futels AI",
+    platforms: ["web"],
+    priceBdt: 0,
+    early: true,
+    tagline: {
+      en: "Chat, writing help, to-do lists and exam questions, in Bangla and English.",
+      bn: "বাংলা ও ইংরেজিতে চ্যাট, লেখায় সাহায্য, কাজের তালিকা আর পরীক্ষার প্রশ্ন।",
+    },
+    needs: { en: "Needs a free Futels account", bn: "ফ্রি Futels অ্যাকাউন্ট লাগে" },
+    page: "/futels-ai",
+    photo: true,
+    get: { label: { en: "Open Futels AI", bn: "Futels AI খুলুন" }, href: "/futels-ai" },
   },
   {
     slug: "futels-security",
@@ -165,19 +150,29 @@ export const STORE_APPS: StoreApp[] = [
     platforms: ["web"],
     priceBdt: 0,
     early: false,
-    icon: "lock",
-    tone: "soft",
     tagline: {
-      en: "Check how safe your website is, free, in about ten seconds.",
-      bn: "আপনার ওয়েবসাইট কতটা নিরাপদ, প্রায় দশ সেকেন্ডে বিনামূল্যে দেখে নিন।",
+      en: "See how safe your website is, in about ten seconds, and how to fix what is wrong.",
+      bn: "আপনার ওয়েবসাইট কতটা নিরাপদ, প্রায় দশ সেকেন্ডে দেখে নিন। সমস্যা পেলে ঠিক করার উপায়ও বলে দেয়।",
     },
-    points: [
-      { en: "Connection, browser protection and cookies", bn: "কানেকশন, ব্রাউজার সুরক্ষা আর কুকি" },
-      { en: "Email protection against fake senders", bn: "ভুয়া ইমেইল ঠেকানোর সুরক্ষা" },
-      { en: "Every problem comes with how to fix it", bn: "প্রতিটা সমস্যার সঙ্গে ঠিক করার উপায়" },
-    ],
-    facts: { en: "Runs in your browser, no account", bn: "ব্রাউজারেই চলে, অ্যাকাউন্ট লাগে না" },
-    get: { label: { en: "Check my website", bn: "আমার ওয়েবসাইট চেক করুন" }, href: "/futels-security" },
+    needs: NO_ACCOUNT,
+    page: "/futels-security",
+    photo: true,
+    get: { label: { en: "Check my website", bn: "ওয়েবসাইট চেক করুন" }, href: "/futels-security" },
+  },
+  {
+    slug: "futels-library",
+    name: "Futels Library",
+    platforms: ["web"],
+    priceBdt: 0,
+    early: true,
+    tagline: {
+      en: "Find any book and read the free ones right there: Bangla classics, research and theses.",
+      bn: "যেকোনো বই খুঁজুন, ফ্রি বই ওখানেই পড়ুন: বাংলা ক্লাসিক, গবেষণা আর থিসিস।",
+    },
+    needs: NO_ACCOUNT,
+    page: "/futels-library",
+    photo: true,
+    get: { label: { en: "Open the library", bn: "লাইব্রেরি খুলুন" }, href: "/futels-library" },
   },
 ];
 
@@ -195,7 +190,10 @@ export function priceLabel(app: StoreApp, bn: boolean): { main: string; yearly?:
   return { main, yearly };
 }
 
-/** What a card's main button does. A paid app's button is "Subscribe" (a request to us) until payments are live,
+/** "16.4 MB" (Bangla digits on the Bangla page). */
+export const sizeLabel = (mb: number, bn: boolean) => `${mb.toLocaleString(bn ? "bn-BD" : "en-BD")} MB`;
+
+/** What an app's main button does. A paid app's button is "Subscribe" (a request to us) until payments are live,
  * unless it starts with a free trial: then the button opens the app, because nothing is charged yet. */
 export function getAction(app: StoreApp): { label: Bilingual; href: string; download?: boolean } {
   if (isFree(app) || app.trial || PAYMENTS_LIVE) return app.get;

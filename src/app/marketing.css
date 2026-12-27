@@ -1241,17 +1241,6 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
   counter-increment: tip; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
   padding: 12px 14px 12px 46px; position: relative; border-radius: 14px; background: #faf9f6; color: #2c2b2f; font-size: 15px;
 }
-/* ===== /store: Futels Store (src/components/pages/store.tsx) ===== */
-.futels-marketing .store { position: relative; }
-/* The filter radios sit before the cards (siblings), so the stylesheet can hide the cards that don't
-   match, with no JavaScript. They are visually hidden but still reachable with the keyboard. */
-.futels-marketing .store > input[type="radio"] {
-  position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none;
-}
-.futels-marketing .store-card .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.futels-marketing .store-card .store-actions > :not(.card-link), .futels-marketing .store-card .store-price { position: relative; z-index: 2; }
-.futels-marketing .store-card .card-link:focus-visible { outline: none; }
-.futels-marketing .store-card:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .futels-marketing .prod-sub { color: #77767c; font-weight: 400; }
 .futels-marketing .prod-note { position: absolute; right: 52px; bottom: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(21, 21, 21, 0.74); color: #fff; font-size: 11.5px; }
 .futels-marketing .prod-services { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid rgba(0, 0, 0, 0.09); }
@@ -1368,7 +1357,7 @@ html[data-bn-hint="off"] .futels-marketing .bn-hint { display: none; }
 /* cards: soft surface, no outline */
 .futels-marketing .work-card { border: 0; background: var(--soft); box-shadow: none; border-radius: 30px; }
 .futels-marketing .work-card:hover { background: #efede8; }
-.futels-marketing .work-card .work-status-code, .futels-marketing .work-card .work-tags span, .futels-marketing .work-card .store-price-free { background: #ffffff; }
+.futels-marketing .work-card .work-status-code, .futels-marketing .work-card .work-tags span { background: #ffffff; }
 .futels-marketing .contact-card, .futels-marketing .contact-form-card { border-color: transparent; }
 .futels-marketing .founder-builds .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .futels-marketing .founder-builds .card-link:focus-visible { outline: none; }

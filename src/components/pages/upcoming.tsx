@@ -5,15 +5,14 @@ import { SiteNav } from "@/components/site-nav";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { UPCOMING_APPS, UPCOMING_STATUS, etaLabel, type UpcomingApp } from "@/lib/upcoming";
 import "@/app/marketing.css";
-import "@/app/marketing-store.css";
 import "@/app/marketing-upcoming.css";
 
 function UpcomingCard({ app, lang }: { app: UpcomingApp; lang: Lang }) {
   const bn = lang === "bn";
   return (
     <article className="work-card upcoming-card" data-status={app.status}>
-      <div className="store-card-top">
-        <span className="store-icon">
+      <div className="upcoming-card-top">
+        <span className="upcoming-icon">
           {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG; next/image adds nothing here */}
           <img src={`/icons/products/${app.icon}.svg`} alt="" width={56} height={56} loading="lazy" decoding="async" />
         </span>
@@ -23,7 +22,7 @@ function UpcomingCard({ app, lang }: { app: UpcomingApp; lang: Lang }) {
         </span>
       </div>
       <h2 className="work-name">{app.name}</h2>
-      <p className="store-meta">
+      <p className="upcoming-meta">
         {app.platform[lang]}
         <span className={`upcoming-status upcoming-status-${app.status}`}>{UPCOMING_STATUS[app.status][lang]}</span>
       </p>
@@ -55,7 +54,7 @@ export function UpcomingPage({ lang }: { lang: Lang }) {
             </p>
           </header>
 
-          <ol className="work-grid store-grid upcoming-grid" aria-label={bn ? "আসছে এমন অ্যাপ, আনুমানিক তারিখের ক্রমে" : "Upcoming apps, by expected date"}>
+          <ol className="work-grid upcoming-grid" aria-label={bn ? "আসছে এমন অ্যাপ, আনুমানিক তারিখের ক্রমে" : "Upcoming apps, by expected date"}>
             {UPCOMING_APPS.map((app) => (
               <li key={app.name}>
                 <UpcomingCard app={app} lang={lang} />
@@ -63,10 +62,10 @@ export function UpcomingPage({ lang }: { lang: Lang }) {
             ))}
           </ol>
 
-          <section className="store-info store-panel upcoming-cta" aria-labelledby="upcoming-next">
+          <section className="upcoming-cta" aria-labelledby="upcoming-next">
             <h2 id="upcoming-next" className="fw-section-title">{bn ? "চালু হলে জানতে চান?" : "Want to know when they launch?"}</h2>
             <div>
-            <p className="store-info-text">
+            <p className="upcoming-note">
               {bn
                 ? "নতুন অ্যাপ চালু হলে খবর পাতায় জানাই, আর সেটা স্টোরে চলে আসে। কোনো একটা অ্যাপ আগে দরকার, বা আপনার ব্যবসার মতো করে চান? আমাদের বলুন।"
                 : "When an app launches, we post it on the news page and it moves to the Store. Need one of these sooner, or made to fit your business? Tell us."}

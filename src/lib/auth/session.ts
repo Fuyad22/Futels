@@ -78,9 +78,19 @@ export async function getUserEmail(userId: string): Promise<string | null> {
   }
 }
 
-/** Only same-site paths: "/x" yes; "//evil.com" and "/\evil.com" no. */
+/**
+ * Only same-site paths: "/x" yes; "//evil.com" and "/\\evil.com" no. The address is read the way a browser reads
+ * it, because browsers drop tabs and line breaks: "/<tab>/evil.com" would open evil.com.
+ */
 export function safeNext(next: unknown, fallback = "/dashboard"): string {
   if (typeof next !== "string" || !next.startsWith("/")) return fallback;
-  if (next.startsWith("//") || next.startsWith("/\\")) return fallback;
-  return next;
+  const here = "https://www.futels.com";
+  let url: URL;
+  try {
+    url = new URL(next, here);
+  } catch {
+    return fallback;
+  }
+  const path = url.pathname + url.search + url.hash;
+  return url.origin !== here || path.startsWith("//") ? fallback : path;
 }

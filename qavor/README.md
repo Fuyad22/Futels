@@ -540,7 +540,7 @@ a low cost per reply.
 | Hardware | Kaggle's free TPU v5e-8 (8 chips, about 20 hours a week) | Kaggle's free GPUs (2 × T4, 30 hours a week) |
 | Sizes | Qavor Mini 2 (316M parameters), then Qavor (1.16B) | Gemma 4 E4B, the strongest on Bangla of Qwen3.5 (0.8B-4B), Qwen3-4B and Gemma 4 (E2B, E4B) in the benchmark below |
 | Shown as | Qavor by Futels | "Built on" the base model; its public name waits for the trademark registration |
-| Status | Qavor Mini 2 pretraining: 2 of 4 sessions done, step 11,420 of 20,000 (6.0B tokens), held-out loss 4.69 → 3.25 and still falling (`runs/mini-350m-tpu/2026-12-26.md`); session 3 queued for the TPU | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels were its weak part (`runs/built-on/2026-12-25.md`). Run 5, with a facts sheet sent with every request: 94/100, against 83/100 for the model as released with the same sheet; no wrong fact about Futels among its failures, and days of the week and ordering puzzles are what it still gets wrong (`runs/built-on/2026-12-25-run5.md`) |
+| Status | Qavor Mini 2 pretraining: 3 of 4 sessions done, step 17,820 of 20,000 (9.3B tokens), held-out loss 4.69 → 3.14, falling faster since the learning rate began to come down at step 16,000 (`runs/mini-350m-tpu/2026-12-29.md`); session 4, about 3 hours, finishes it | Fine-tuned (run 4): 86/100 on the locked test, against 62/100 for the model as released (95 and 72 on the first test); facts about Futels were its weak part (`runs/built-on/2026-12-25.md`). Run 5, with a facts sheet sent with every request: 94/100, against 83/100 for the model as released with the same sheet; no wrong fact about Futels among its failures, and days of the week and ordering puzzles are what it still gets wrong (`runs/built-on/2026-12-25-run5.md`) |
 
 ### Benchmark: where Qavor stands (22 December 2026)
 
@@ -618,7 +618,9 @@ memory. That session reached full speed only after about four hours of waiting o
 which the trainer now avoids by reading the token files through once at the start. At full speed a 9-hour
 session is about 3.3B tokens, so Mini 2's 10.5B tokens take four sessions in all (the first gave 2.6B). In the
 second session (`runs/mini-350m-tpu/2026-12-26.md`) the token files were read in 35 seconds and training ran
-at full speed from the second minute: 6,400 steps, 3.36B tokens, held-out loss 3.38 → 3.25. The fourth
+at full speed from the second minute: 6,400 steps, 3.36B tokens, held-out loss 3.38 → 3.25. The third
+(`runs/mini-350m-tpu/2026-12-29.md`) trained the same 6,400 steps; once the learning rate started to fall at
+step 16,000, the held-out loss fell about five times as fast (3.21 → 3.14 by step 17,500). The fourth
 session needs only about 3 hours.
 Qavor (1.16B) needs 3.3 times the work per token: using the chips as well, it would train at about 30,000
 tokens per second, so its 26B tokens would take about 240 hours of TPU time, some three months of

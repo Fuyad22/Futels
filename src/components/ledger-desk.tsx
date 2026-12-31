@@ -231,7 +231,7 @@ export function LedgerDesk({ lang }: { lang: Lang }) {
         onPointerDown={press} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { drag.current = null; }}
       >
         <div className="fdv-scene" aria-hidden="true">
-          <Shot name="tablet" />
+          <Shot name="tablet" fetchPriority="high" />
           <Screen ledger={ledger} shape="wide" lang={lang} />
           <Screen ledger={ledger} shape="tall" lang={lang} />
         </div>

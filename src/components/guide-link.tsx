@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { href, type Lang } from "@/lib/i18n-paths";
 
 /** "Read the guide": a quiet link from a product page to its help guide (/docs/<slug>, src/lib/docs.ts). */

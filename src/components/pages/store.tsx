@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { preload } from "react-dom";
+import { Link } from "@/components/link";
 import { ShelfTurn } from "@/components/shelf-turn";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { href, isAppPage, translator, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import { siteUrl } from "@/lib/site-url";
 import { STORE_ORIGIN, storeSiteLink } from "@/lib/store-host";
@@ -147,7 +148,7 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
   // Files under /downloads are for people with a Futels account (see app/downloads); say so before they press the button.
   const names = STORE_APPS.filter((app) => app.get.href.startsWith("/downloads/")).map((app) => app.name);
   const login = names.length > 1 ? `${names.slice(0, -1).join(", ")} ${bn ? "আর" : "and"} ${names.at(-1)}` : names[0];
-  preload("/media/store/board.webp", { as: "image" });
+  preload("/media/store/board.webp", { as: "image", fetchPriority: "high" });
   return (
     <div className="futels-marketing fst-page" lang={lang}>
       <script
@@ -183,7 +184,7 @@ export function StorePage({ lang, origin }: { lang: Lang; origin?: string }) {
           </ul>
           <ShelfTurn />
 
-          <div className="fst-help">
+          <div className="fst-help" {...later(870, 390)}>
             <section aria-labelledby="fst-install">
               <h2 id="fst-install">{bn ? "ফোনে ইনস্টল করব কীভাবে?" : "How do I install one on my phone?"}</h2>
               <ol>

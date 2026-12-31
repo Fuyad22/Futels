@@ -8,6 +8,7 @@ import { API_PLANS, COST } from "@/lib/api/plans";
 import { PATHS } from "@/lib/api/paths";
 import { CLIMATE_COPY } from "@/lib/climate/copy";
 import { highlight, type Lang as CodeLang } from "@/lib/docs-highlight";
+import { later } from "@/lib/later";
 import { taka } from "@/lib/store";
 import "@/app/marketing.css";
 import "@/app/marketing-developers.css";
@@ -111,7 +112,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section aria-labelledby="dev-plugins">
+          <section aria-labelledby="dev-plugins" {...later(2020, 970)}>
             <h2 id="dev-plugins" className="fw-section-title">{bn ? "প্লাগইন" : "Plugins"}</h2>
             <div className="dev-plugins">
               <article id="weather-box" className="dev-plugin dev-plugin-wide">
@@ -142,7 +143,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section aria-labelledby="dev-plans">
+          <section aria-labelledby="dev-plans" {...later(1310, 550)}>
             <h2 id="dev-plans" className="fw-section-title">{bn ? "প্ল্যান ও দাম" : "Plans and prices"}</h2>
             <p className="dev-lead">
               {bn
@@ -167,7 +168,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
             <p className="dev-small">{bn ? "মাসে মাসে, কোনো চুক্তি নেই। আরও বেশি লাগলে লিখুন। টাকা পাঠানো হয় বিকাশ বা ব্যাংকে; কার্ডে অনলাইন পেমেন্ট আসছে।" : "Month to month, no contract. Need more? Write to us. Payment by bKash or bank transfer; online card payment is coming."}</p>
           </section>
 
-          <section id="docs" className="dev-docs" aria-labelledby="dev-docs-title">
+          <section id="docs" className="dev-docs" aria-labelledby="dev-docs-title" {...later(1250, 750)}>
             <h2 id="dev-docs-title" className="fw-section-title">{bn ? "ডকুমেন্টেশন" : "Documentation"}</h2>
             <p className="dev-lead">
               {bn ? "মূল ঠিকানা " : "Base URL "}<code>{ORIGIN}/api/v1</code>.{" "}
@@ -187,7 +188,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section className="sec-faq" aria-labelledby="dev-faq">
+          <section className="sec-faq" aria-labelledby="dev-faq" {...later(510, 490)}>
             <h2 id="dev-faq" className="fw-section-title">{bn ? "প্রশ্ন" : "Questions"}</h2>
             {FAQ.map(([q, a]) => (
               <details key={q.en}>
@@ -197,7 +198,7 @@ export function DevelopersPage({ lang }: { lang: Lang }) {
             ))}
           </section>
 
-          <section className="work-cta" aria-labelledby="dev-cta">
+          <section className="work-cta" aria-labelledby="dev-cta" {...later(210, 190)}>
             <h2 id="dev-cta">{bn ? "আপনার কী নিন" : "Get your key"}</h2>
             <p>{bn ? "কী বানাতে চান আর কোন প্ল্যান লাগবে লিখুন। আমরা টাকা পাঠানোর তথ্য জানাবো, তারপর কী পাঠিয়ে দেবো।" : "Tell us what you're building and which plan you need. We'll send the payment details, then your key."}</p>
             <a className="pill pill-dark pill-lg" href={buy}>{bn ? "API কী কিনতে চাই" : "Ask to buy a key"}</a>

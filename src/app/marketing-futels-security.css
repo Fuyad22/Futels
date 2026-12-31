@@ -174,7 +174,7 @@
 .futels-marketing .sfs-tag.is-open span { color: var(--open); }
 .futels-marketing .sfs-fixes .sfs-how { color: #232126; }
 .futels-marketing .sfs-how b { font-weight: 500; }
-.futels-marketing .sfs-how code { color: #27427a; font-family: var(--font-google-sans-code), ui-monospace, monospace; font-size: 0.9em; }
+.futels-marketing .sfs-how code { color: #27427a; font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; font-size: 0.9em; }
 .futels-marketing .sfs-how code span { display: inline-block; max-width: 100%; } /* a header like max-age=… stays in one piece */
 .futels-marketing .sfs-copy { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 7px 14px 7px 11px; border: 1px solid #c6c9d4; border-radius: 9px; background: #ffffff; color: #27427a; font: inherit; font-size: 15.5px; font-weight: 500; line-height: 1.5; cursor: pointer; }
 .futels-marketing .sfs-copy:hover { border-color: #27427a; }

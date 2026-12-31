@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ClerkProvider } from "@clerk/nextjs";
 import { clerkAppearance } from "@/lib/clerk-appearance";
+import "@/app/workspace.css";
 
 /**
  * Clerk for the pages that show sign-in UI: log in, sign up and the signed-in pages.

@@ -1,19 +1,19 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { Particles } from "@/components/particles";
 import { HeroFilm } from "@/components/hero-film";
-import { LayOutLater } from "@/components/lay-out-later";
 import "@/app/marketing-scroll-frames.css";
 import { ArrowRightIcon } from "@/components/icons";
 import { PRODUCT_LINES, STATUS_LABEL, type Product } from "@/lib/products";
 import { STORE_APPS } from "@/lib/store";
 import { FOUNDER, founderPersonJsonLd } from "@/lib/founder";
 import { href, isAppPage, translator, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
 import "@/app/marketing-home.css";
@@ -88,7 +88,6 @@ export function HomePage({ lang }: { lang: Lang }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(lang)).replace(/</g, "\\u003c") }}
       />
       <MarketingMotion />
-      <LayOutLater parts=".hm-page :is(.hm-products, .hm-services, .hm-bd, .hm-about, .hm-faq, .site-footer)" />
       <SiteNav lang={lang} />
 
       <main id="top">
@@ -122,7 +121,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* the apps: two big cards, then four small ones, each with its app icon */}
-        <section id="tools" className="band band-light hm-products">
+        <section id="tools" className="band band-light hm-products" {...later(1510, 1060)}>
           <div className="wrap">
             <div className="hm-head" data-reveal>
               <h2>{t("Our products")}</h2>
@@ -159,7 +158,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* made to order: the services, on the same cards */}
-        <section id="services" className="band band-light hm-services">
+        <section id="services" className="band band-light hm-services" {...later(730, 550)}>
           <div className="wrap">
             <div className="hm-head" data-reveal>
               <h2>{t("Need software of your own?")} <span>{t("We build that too.")}</span></h2>
@@ -180,7 +179,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* why Futels: a dark band across the page, with the country drawn in dots (brand/scripts/home_map.py) */}
-        <section id="approach" className="hm-bd" aria-labelledby="approach-title">
+        <section id="approach" className="hm-bd" aria-labelledby="approach-title" {...later(1010, 780)}>
           <div className="wrap hm-bd-grid">
             <h2 id="approach-title" data-reveal>{t("Made for how")} <span>{t("Bangladesh works.")}</span></h2>
             <ul>
@@ -201,7 +200,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* the founder, in one row that opens the founder page */}
-        <section id="about" className="band band-light hm-about">
+        <section id="about" className="band band-light hm-about" {...later(280, 200)}>
           <div className="wrap">
             <div className="hm-founder" data-reveal>
               <Image src={FOUNDER.photo} alt={`${t(FOUNDER.name)}, ${t(FOUNDER.role)}, Futels`} width={300} height={300} sizes="150px" />
@@ -216,7 +215,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* faq */}
-        <section id="faq" className="band band-light hm-faq">
+        <section id="faq" className="band band-light hm-faq" {...later(540, 430)}>
           <div className="wrap faq-grid">
             <h2 data-reveal>{t("Questions people ask")}</h2>
             <div className="faq-list">
@@ -236,7 +235,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* contact: a dark band across the page */}
-        <section id="contact" className="band band-dark hm-contact">
+        <section id="contact" className="band band-dark hm-contact" {...later(330, 300)}>
           <Particles tone="dark" />
           <div className="grain" aria-hidden="true" />
           <div className="wrap-narrow" data-reveal>

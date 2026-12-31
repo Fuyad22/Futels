@@ -1,0 +1,19 @@
+/* Our colours and fonts as Tailwind classes (bg-paper, text-ink, font-display), for globals.css and workspace.css. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brass: var(--brass);
+  --color-brass-ink: var(--brass-ink);
+  --color-sage: var(--sage);
+  --color-sage-bg: var(--sage-bg);
+  --color-sage-text: var(--sage-text);
+  --color-gold-bg: var(--gold-bg);
+  --color-gold-text: var(--gold-text);
+
+  --font-sans: var(--font-bengali), var(--font-google-sans);
+  --font-display: var(--font-bengali), var(--font-google-sans-flex);
+  --font-mono: var(--font-google-sans-code);
+}

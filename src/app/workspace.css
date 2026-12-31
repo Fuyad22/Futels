@@ -1,0 +1,6 @@
+/* Tailwind's classes for the pages behind the sign-in: dashboard, approvals, admin and the sign-in pages themselves. Loaded by
+   components/clerk-root.tsx and by the two such pages without it (app/r/[token], app/oauth/authorize). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("..");
+@import "./tailwind-theme.css";

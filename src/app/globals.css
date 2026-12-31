@@ -1,4 +1,11 @@
-@import "tailwindcss";
+/* Every page loads this file, so it stays small: the public pages have their own styles (marketing*.css) and use only a few of
+   Tailwind's classes. The pages behind the sign-in use hundreds; theirs are in workspace.css. */
+@import "tailwindcss" source(none);
+@import "./tailwind-theme.css";
+@source "./layout.tsx";
+@source "../components";
+@source not "../components/{admin,auth,ui}";
+@source not "../components/{app-header,dashboard-view,oauth-consent,status-pill}.tsx";
 
 :root {
   --paper: #f6f5f2;
@@ -13,25 +20,6 @@
   --sage-text: #3f5d50;
   --gold-bg: rgba(184, 134, 46, 0.14);
   --gold-text: #8a611e;
-}
-
-@theme inline {
-  --color-paper: var(--paper);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-brass: var(--brass);
-  --color-brass-ink: var(--brass-ink);
-  --color-sage: var(--sage);
-  --color-sage-bg: var(--sage-bg);
-  --color-sage-text: var(--sage-text);
-  --color-gold-bg: var(--gold-bg);
-  --color-gold-text: var(--gold-text);
-
-  --font-sans: var(--font-bengali), var(--font-google-sans);
-  --font-display: var(--font-bengali), var(--font-google-sans-flex);
-  --font-mono: var(--font-google-sans-code);
 }
 
 body {

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/icons";
+import { Link } from "@/components/link";
 import { LogoMark } from "@/components/logo";
 import { href, isAppPage, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES } from "@/lib/products";
@@ -125,7 +125,7 @@ export function SiteFooter({ lang = "en", origin, big = false, product, icon, in
       </div>
       <div className="foot-bottom">
         <div className="wrap foot-bottom-row">
-          <span className="mono">&copy; {new Date().getFullYear()} Futels Technology &middot; {t("Made in Bangladesh")}</span>
+          <span>&copy; {new Date().getFullYear()} Futels Technology &middot; {t("Made in Bangladesh")}</span>
           <span className="foot-bottom-links">
             <Link href={to("/privacy")}>{t("Privacy")}</Link>
             <Link href={to("/terms")}>{t("Terms")}</Link>

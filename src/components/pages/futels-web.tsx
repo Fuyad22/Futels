@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import { GuideLink } from "@/components/guide-link";
+import { Link } from "@/components/link";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { Particles } from "@/components/particles";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,6 +8,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SpeedCheck } from "@/components/speed-check";
 import { WebBuilder } from "@/components/web-builder";
 import { href, translator, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import { WEB_INQUIRY_HREF } from "@/lib/products";
 import { sampleSites } from "@/lib/web-examples";
 import { WEB_FAQ, WEB_SERVICE_GROUPS, WEB_STEPS } from "@/lib/web-services";
@@ -78,7 +79,7 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
         {/* Google's speed test needs an API key (Google allows no tests without one), so the box
             only appears once PAGESPEED_API_KEY is set in Vercel (and the site rebuilt). */}
         {speedCheckOn && (
-          <section className="fwb-speed" aria-labelledby="spd-title">
+          <section className="fwb-speed" aria-labelledby="spd-title" {...later(390, 220)}>
             <div className="wrap fwb-two">
               <div>
                 <h2 id="spd-title">{t("How fast is your website?")}</h2>
@@ -150,7 +151,7 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
           </section>
         )}
 
-        <section className="fwb-how" aria-labelledby="fwb-how-title">
+        <section className="fwb-how" aria-labelledby="fwb-how-title" {...later(790, 480)}>
           <div className="wrap">
             <h2 id="fwb-how-title">{t("How it works")}</h2>
             <ol>
@@ -169,7 +170,7 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="fwb-faq" aria-labelledby="fwb-faq-title">
+        <section className="fwb-faq" aria-labelledby="fwb-faq-title" {...later(410, 300)}>
           <div className="wrap fwb-two">
             <h2 id="fwb-faq-title">{t("Questions people ask")}</h2>
             <div className="fwb-answers">
@@ -189,7 +190,7 @@ export function FutelsWebPage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <section id="contact" className="band band-dark fwb-contact" aria-labelledby="fwb-cta-title">
+      <section id="contact" className="band band-dark fwb-contact" aria-labelledby="fwb-cta-title" {...later(200, 200)}>
         <Particles tone="dark" />
         <div className="wrap-narrow" data-reveal>
           <h2 id="fwb-cta-title">{t("Tell us about your project")}</h2>

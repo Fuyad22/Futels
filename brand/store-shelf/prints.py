@@ -63,7 +63,7 @@ for name, (w, h), inside, kind in faces:
     x += round(w * CM) + 20
 
 CSS = f"""
-@font-face {{ font-family: Flex; src: url("{(ROOT / 'src/fonts/google-sans-flex.woff2').as_uri()}"); font-weight: 400 700; }}
+@font-face {{ font-family: Flex; src: url("{(ROOT / 'brand/source/GoogleSansFlex-headings.woff2').as_uri()}"); font-weight: 400 700; }}
 * {{ box-sizing: border-box; font-style: normal; text-decoration: none; }}
 body {{ margin: 0; background: #888; font: 600 {2.3 * CM}px/1 Flex; letter-spacing: -.02em; color: #121212; }}
 div {{ position: absolute; top: 0; background: #fff; overflow: hidden; }}

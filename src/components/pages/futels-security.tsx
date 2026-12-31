@@ -6,6 +6,7 @@ import { ShopFront } from "@/components/shop-front";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { href, translator, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import { FAQ, joined, LOCKS, SAMPLE_CHECKS, SAMPLE_HOST, SERVICE, type Text } from "@/lib/security-page";
 import { SECURITY_PLANS, planAction } from "@/lib/security-plans";
 import { banglaNumbers, checkText } from "@/lib/security-scan";
@@ -37,7 +38,7 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
       <main id="top" className="band band-light">
         <ShopFront lang={lang} sample={sample} />
 
-        <section id="plans" className="sfs-plans" aria-labelledby="sfs-plans-title">
+        <section id="plans" className="sfs-plans" aria-labelledby="sfs-plans-title" {...later(1600, 1030)}>
           <div className="wrap">
             <div className="sfs-head">
               <h2 id="sfs-plans-title">{bn ? "একবারের চেক মানে একদিনের\u00a0খবর" : "One check shows one\u00a0day"}</h2>
@@ -82,7 +83,7 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="sfs-faq" aria-labelledby="sfs-faq-title">
+        <section className="sfs-faq" aria-labelledby="sfs-faq-title" {...later(590, 450)}>
           <div className="wrap sfs-two">
             <div>
               <h2 id="sfs-faq-title">{bn ? "যা জানতে চাইতে পারেন" : "Questions you may have"}</h2>
@@ -104,7 +105,7 @@ export function FutelsSecurityPage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <section id="service" className="band band-dark sfs-service" aria-labelledby="sfs-service-title">
+      <section id="service" className="band band-dark sfs-service" aria-labelledby="sfs-service-title" {...later(850, 350)}>
         <Particles tone="dark" />
         <div className="wrap sfs-two">
           <div>

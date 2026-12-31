@@ -6,6 +6,7 @@ import { SiteNav } from "@/components/site-nav";
 import { CLIMATE_COPY } from "@/lib/climate/copy";
 import { CLIMATE_APK } from "@/lib/store";
 import type { Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-climate.css";
 
@@ -32,7 +33,7 @@ export function FutelsClimatePage({ lang }: { lang: Lang }) {
 
           <ClimateDashboard lang={lang} copy={copy} />
 
-          <section className="clim-about" aria-labelledby="clim-about-title">
+          <section className="clim-about" aria-labelledby="clim-about-title" {...later(1220, 660)}>
             <h2 id="clim-about-title" className="clim-h2">{copy.aboutTitle}</h2>
             <p>
               {copy.aboutSource}{" "}

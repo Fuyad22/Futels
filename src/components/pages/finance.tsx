@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { GuideLink } from "@/components/guide-link";
+import { Link } from "@/components/link";
 import { LoanChecklist } from "@/components/loan-checklist";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { MoneyTray } from "@/components/money-tray";
@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { BB_LINKS, FINANCE_FAQ, FINANCE_INQUIRY_HREF, FINANCE_SOON, LOAN_PAPERS, NEEDS } from "@/lib/finance";
 import { formatDate, href, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import type { Text } from "@/lib/money-tray";
 import { dhakaToday } from "@/lib/news";
 import { BB_POLICY_RATES } from "@/lib/policy-rate";
@@ -52,7 +53,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
 
         <MoneyTray lang={lang} plan={plan} />
 
-        <section id="planning" className="ffn-needs" aria-labelledby="ffn-needs-title">
+        <section id="planning" className="ffn-needs" aria-labelledby="ffn-needs-title" {...later(1150, 740)}>
           <div className="wrap">
             <div className="ffn-head">
               <h2 id="ffn-needs-title">{bn ? "কোনটা আপনার সাথে মেলে?" : "Which of these sounds like you?"}</h2>
@@ -72,7 +73,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="bank-loan" className="ffn-bank" aria-labelledby="ffn-loan-title">
+        <section id="bank-loan" className="ffn-bank" aria-labelledby="ffn-loan-title" {...later(1670, 890)}>
           <div className="wrap">
             <div className="ffn-loan">
               <div>
@@ -112,7 +113,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="software" className="ffn-soft" aria-labelledby="ffn-soft-title">
+        <section id="software" className="ffn-soft" aria-labelledby="ffn-soft-title" {...later(700, 320)}>
           <div className="wrap ffn-two">
             <div>
               <h2 id="ffn-soft-title">{bn ? "হিসাবের সফটওয়্যার লাগবে?" : "Need software for it?"}</h2>
@@ -132,7 +133,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="questions" className="ffn-faq" aria-labelledby="ffn-faq-title">
+        <section id="questions" className="ffn-faq" aria-labelledby="ffn-faq-title" {...later(510, 380)}>
           <div className="wrap ffn-two">
             <div>
               <h2 id="ffn-faq-title">{bn ? "যা জানতে চাইতে পারেন" : "Questions you may have"}</h2>
@@ -155,7 +156,7 @@ export function FinancePage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <section className="band band-dark ffn-contact" aria-labelledby="ffn-cta-title">
+      <section className="band band-dark ffn-contact" aria-labelledby="ffn-cta-title" {...later(270, 220)}>
         <Particles tone="dark" />
         <div className="wrap-narrow">
           <h2 id="ffn-cta-title"><span>{bn ? "আপনার ১০০ টাকা কোথায় যায়," : "Let’s find out"}</span> <span>{bn ? "চলুন দেখি" : "where your ৳100 goes"}</span></h2>

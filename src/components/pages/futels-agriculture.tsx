@@ -3,6 +3,7 @@ import { GuideLink } from "@/components/guide-link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import type { Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import apps from "../../../public/downloads/apps.json";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-agriculture.css";
@@ -144,7 +145,7 @@ export function FutelsAgriculturePage({ lang }: { lang: Lang }) {
       </header>
 
       <main>
-        <section className="agri-sec agri-sage" aria-labelledby="agri-what">
+        <section className="agri-sec agri-sage" aria-labelledby="agri-what" {...later(650, 690)}>
           <div className="wrap">
             <p className="agri-eyebrow">{bn ? "যা করে" : "What it does"}</p>
             <h2 id="agri-what" className="agri-h2">{bn ? "খেতের দরকারি চার কাজ, এক জায়গায়" : "Four things a farmer needs, in one place"}</h2>
@@ -165,7 +166,7 @@ export function FutelsAgriculturePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="agri-sec" aria-labelledby="agri-how">
+        <section className="agri-sec" aria-labelledby="agri-how" {...later(750, 340)}>
           <div className="wrap">
             <p className="agri-eyebrow">{bn ? "কীভাবে চলে" : "How it works"}</p>
             <h2 id="agri-how" className="agri-h2">{bn ? "শুরু করতে এক মিনিটও লাগে না" : "Getting started takes under a minute"}</h2>
@@ -181,7 +182,7 @@ export function FutelsAgriculturePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="agri-get-wrap" aria-labelledby="agri-get">
+        <section className="agri-get-wrap" aria-labelledby="agri-get" {...later(420, 550)}>
           <div className="wrap">
             <div className="agri-panel">
               <div>
@@ -204,7 +205,7 @@ export function FutelsAgriculturePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="agri-sec agri-know" aria-labelledby="agri-know">
+        <section className="agri-sec agri-know" aria-labelledby="agri-know" {...later(890, 340)}>
           <div className="wrap">
             <p className="agri-eyebrow">{bn ? "জেনে রাখুন" : "Good to know"}</p>
             <h2 id="agri-know" className="agri-h2">{bn ? "ব্যবহারের আগে" : "Before you use it"}</h2>

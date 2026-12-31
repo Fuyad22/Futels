@@ -46,24 +46,19 @@ export function LogoMark({ className, style }: { className?: string; style?: CSS
   );
 }
 
-/** Mark + "Futels" lockup. The text takes the surrounding colour (white on dark, ink on light).
- *  With `product`, the product's name follows in a lighter weight: "Futels Education". */
-export function Wordmark({ size = 19, product }: { size?: number | string; product?: string }) {
+// The word "Futels" as a shape: the heading font at weight 680, made by brand/scripts/draw_wordmark.py. It is there with the
+// first paint and looks the same on every page, whichever fonts that page loads. 1000 units to the font size, baseline at 840.
+const WORD =
+  "M74 840L74 124L513 124L513 267L228 267L228 840ZM162 564L162 431L497 431L497 564ZM749 857Q659 857 608 806Q558 755 558 661L558 326L709 326L709 637Q709 689 733 716Q757 743 801 743Q847 743 878 708Q909 673 909 622L909 326L1061 326L1061 840L918 840L918 703L987 772L914 772Q893 810 850 834Q806 857 749 857ZM1364 857Q1282 857 1236 814Q1190 770 1190 684L1190 186L1340 186L1340 663Q1340 700 1356 718Q1372 737 1402 737Q1415 737 1430 734Q1445 730 1464 723L1464 841Q1435 849 1412 853Q1390 857 1364 857ZM1112 441L1112 326L1463 326L1463 441ZM1767 857Q1643 857 1570 781Q1497 705 1497 585Q1497 465 1572 388Q1647 310 1769 310Q1879 310 1952 383Q2024 456 2024 578Q2024 591 2023 602Q2022 613 2019 630L1568 630L1568 519L1879 519Q1873 478 1844 452Q1816 427 1769 427Q1714 427 1680 467Q1645 507 1645 578Q1645 657 1684 702Q1722 746 1788 746Q1831 746 1866 728Q1900 709 1928 673L2010 746Q1965 801 1908 829Q1851 857 1767 857ZM2084 840L2084 124L2236 124L2236 840ZM2525 857Q2445 857 2386 830Q2328 802 2282 742L2374 667Q2404 707 2442 726Q2481 745 2532 745Q2570 745 2590 732Q2611 719 2611 694Q2611 674 2592 661Q2572 648 2494 629Q2395 606 2350 568Q2306 529 2306 469Q2306 394 2367 352Q2428 309 2522 309Q2591 309 2645 332Q2699 354 2742 402L2655 476Q2628 448 2595 434Q2562 420 2522 420Q2489 420 2468 432Q2446 443 2446 465Q2446 484 2466 496Q2486 508 2566 527Q2665 550 2709 589Q2753 628 2753 688Q2753 764 2691 810Q2629 857 2525 857Z";
+
+/** Mark + "Futels" lockup. The word takes the surrounding colour (white on dark, ink on light). */
+export function Wordmark({ size = 19 }: { size?: number | string }) {
   return (
     <span className="inline-flex items-center" style={{ fontSize: size, gap: "0.28em", lineHeight: 1 }}>
       <LogoMark style={{ height: "0.92em", width: "auto", flex: "none" }} />
-      <span
-        style={{
-          fontFamily: "var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif",
-          // A product lockup matches the product apps' own logo (e.g. Futels Education):
-          // a lighter "Futels" and the product name in grey.
-          fontWeight: product ? 500 : 680,
-          letterSpacing: product ? "-0.02em" : "-0.03em",
-        }}
-      >
-        Futels
-        {product && <span style={{ fontWeight: 400, color: "#66656b" }}> {product}</span>}
-      </span>
+      <svg viewBox="0 0 2748 1000" role="img" aria-label="Futels" style={{ width: "2.748em", height: "1em", flex: "none", overflow: "visible", fill: "currentColor" }}>
+        <path d={WORD} />
+      </svg>
     </span>
   );
 }

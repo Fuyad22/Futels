@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { CONTACT_TOPICS, type ContactTopic } from "@/lib/contact-topics";
 import { href, translator, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import { SOCIAL_LINKS } from "@/lib/social";
 import "@/app/marketing.css";
 import "@/app/marketing-contact.css";
@@ -105,7 +106,7 @@ export function ContactPage({ lang, defaultTopic, services = [], opening }: {
             </aside>
           </div>
 
-          <section className="fw-how" aria-labelledby="contact-next-title">
+          <section className="fw-how" aria-labelledby="contact-next-title" {...later(620, 240)}>
             <h2 id="contact-next-title" className="fw-section-title">{t("What happens next")}</h2>
             <ol className="fw-steps contact-steps">
               {STEPS.map((step, i) => (

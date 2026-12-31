@@ -14,8 +14,9 @@ const PHONE = "(max-width: 760px)";
  * A scroll-scrubbed 3D scene. The section is a few screens tall; its stage sticks to the screen and a
  * canvas draws the pre-rendered frame that matches how far you have scrolled, while short text beats
  * change beside it. Frames start loading only when the section is near, coarse frames first so a fast
- * scroll always has something close to draw. Reduced motion or data saver: the finished last frame and
- * all beats, with no tall scroll and no frame downloads.
+ * scroll always has something close to draw; most of them wait for the first touch or scroll, so they
+ * don't hold up the page on a slow phone. Reduced motion or data saver: the finished last frame and all
+ * beats, with no tall scroll and no frame downloads.
  */
 export function ScrollFrames({
   id,
@@ -70,6 +71,7 @@ export function ScrollFrames({
     let queue: number[] = [];
     let inFlight = 0;
     let started = false;
+    let all = false; // every fourth frame at first; the others when the visitor starts to move, or after a few seconds
     let near = false;
     let cur = 0;
     let target = 0;
@@ -88,7 +90,7 @@ export function ScrollFrames({
     };
 
     const pump = () => {
-      while (inFlight < 6 && queue.length) {
+      while (inFlight < 6 && queue.length && (all || queue[0] % 4 === 0)) {
         const i = queue.shift()!;
         const img = new Image();
         img.decoding = "async";
@@ -185,6 +187,15 @@ export function ScrollFrames({
       onScroll();
     };
 
+    const rest = () => {
+      if (all) return;
+      all = true;
+      if (started) pump();
+    };
+    const restTimer = setTimeout(rest, 4000);
+    const moves = ["touchstart", "wheel", "keydown", "scroll"] as const;
+    moves.forEach((name) => window.addEventListener(name, rest, { passive: true, once: true }));
+
     const io = new IntersectionObserver(
       ([e]) => {
         near = e.isIntersecting;
@@ -201,6 +212,8 @@ export function ScrollFrames({
     window.addEventListener("resize", onResize);
     return () => {
       io.disconnect();
+      clearTimeout(restTimer);
+      moves.forEach((name) => window.removeEventListener(name, rest));
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", onResize);
       cancelAnimationFrame(raf);

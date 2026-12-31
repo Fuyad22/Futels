@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Link } from "@/components/link";
 import { ProductName, Wordmark } from "@/components/logo";
 import { href, isAppPage, switchHref, type Lang } from "@/lib/i18n-paths";
 import type { ProductStatus } from "@/lib/products";
@@ -47,6 +47,10 @@ function hasSignInCookie() {
 export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; labels: NavLabels; links: NavLink[]; products: NavProduct[]; origin?: string }) {
   const [productOpen, setProductOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // The two hidden parts of the menu are built when they are first opened. Built with every page, they were 170 elements a
+  // phone had to read before showing anything. The footer has the same links for search engines and without JavaScript.
+  const [productBuilt, setProductBuilt] = useState(false);
+  const [mobileBuilt, setMobileBuilt] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const signedIn = useSyncExternalStore(noSubscribe, hasSignInCookie, () => false);
   const pathname = usePathname();
@@ -154,7 +158,10 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
             className="nav-trigger"
             aria-expanded={productOpen}
             aria-controls="nav-product"
-            onClick={() => setProductOpen((open) => !open)}
+            onClick={() => {
+              setProductBuilt(true);
+              setProductOpen((open) => !open);
+            }}
           >
             {labels.product}
             <ChevronDown />
@@ -188,6 +195,7 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
             aria-controls="nav-mobile"
             aria-label={mobileOpen ? labels.closeMenu : labels.openMenu}
             onClick={() => {
+              setMobileBuilt(true);
               setMobileOpen((open) => !open);
               setProductOpen(false);
             }}
@@ -198,66 +206,69 @@ export function NavBar({ lang, labels, links, products, origin }: { lang: Lang; 
       </div>
 
       <div id="nav-product" className="nav-panel" hidden={!productOpen}>
-        <div className="panel-inner">
-          <div className="panel-intro">
-            <p className="panel-title">{labels.tagline}</p>
-            <Link className="pill pill-soft" href={h(href(lang, "/#tools"))} onClick={close}>{labels.allProducts}</Link>
-          </div>
-          <div className="panel-list">
-            <p className="panel-label">{labels.products}</p>
-            <div className="panel-grid">
-              {products.map((product) => (
-                <ProductLink key={product.key} className="panel-item" product={product} onClick={close}>
-                  <span>
-                    <span className="panel-item-title">
-                      <span className="sr-only">{product.name}</span>
-                      <span aria-hidden="true"><ProductName size={17}>{product.brand}</ProductName></span> <span className={`panel-tag tag-${product.status}`}>{product.statusLabel}</span>
+        {productBuilt && (
+          <div className="panel-inner">
+            <div className="panel-intro">
+              <p className="panel-title">{labels.tagline}</p>
+              <Link className="pill pill-soft" href={h(href(lang, "/#tools"))} onClick={close}>{labels.allProducts}</Link>
+            </div>
+            <div className="panel-list">
+              <p className="panel-label">{labels.products}</p>
+              <div className="panel-grid">
+                {products.map((product) => (
+                  <ProductLink key={product.key} className="panel-item" product={product} onClick={close}>
+                    <span>
+                      <span className="panel-item-title">
+                        <span className="sr-only">{product.name}</span>
+                        <span aria-hidden="true"><ProductName size={17}>{product.brand}</ProductName></span> <span className={`panel-tag tag-${product.status}`}>{product.statusLabel}</span>
+                      </span>
+                      <span className="panel-item-desc">{product.summary}</span>
                     </span>
-                    <span className="panel-item-desc">{product.summary}</span>
-                  </span>
-                </ProductLink>
-              ))}
+                  </ProductLink>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
       <div className="nav-scrim" hidden={!productOpen} aria-hidden="true" onClick={close} />
 
       <div id="nav-mobile" className="nav-sheet" hidden={!mobileOpen}>
-        <ul>
-          <li>
-            <Link href={switchTo} hrefLang={other} lang={other} onClick={close}>
-              <span aria-hidden="true">🌐 </span>{switchLabel}
-            </Link>
-          </li>
-          {products.map((product) => (
-            <li key={product.key}>
-              <ProductLink product={product} onClick={close}>
-                <span className="sr-only">{product.name}</span>
-                <span aria-hidden="true"><ProductName size={18}>{product.brand}</ProductName></span> <span className={`panel-tag tag-${product.status}`}>{product.statusLabel}</span>
-              </ProductLink>
-            </li>
-          ))}
-          {links.map((link) => (
-            <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>
-          ))}
-          <li><Link href={h(href(lang, "/contact"))} onClick={close}>{labels.contact}</Link></li>
-          {signedIn ? (
-            <li><a href={h("/dashboard")} onClick={close}>{labels.dashboard}</a></li>
-          ) : (
-            <li><Link href={loginHref} onClick={close}>{labels.logIn}</Link></li>
-          )}
-        </ul>
-        <Link className="pill pill-dark sheet-cta" href={h(href(lang, "/contact"))} onClick={close}>{labels.contactUs}</Link>
+        {mobileBuilt && (
+          <>
+            <ul>
+              <li>
+                <Link href={switchTo} hrefLang={other} lang={other} onClick={close}>
+                  <span aria-hidden="true">🌐 </span>{switchLabel}
+                </Link>
+              </li>
+              {products.map((product) => (
+                <li key={product.key}>
+                  <ProductLink product={product} onClick={close}>
+                    <span className="sr-only">{product.name}</span>
+                    <span aria-hidden="true"><ProductName size={18}>{product.brand}</ProductName></span> <span className={`panel-tag tag-${product.status}`}>{product.statusLabel}</span>
+                  </ProductLink>
+                </li>
+              ))}
+              {links.map((link) => (
+                <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>
+              ))}
+              <li><Link href={h(href(lang, "/contact"))} onClick={close}>{labels.contact}</Link></li>
+              {signedIn ? (
+                <li><a href={h("/dashboard")} onClick={close}>{labels.dashboard}</a></li>
+              ) : (
+                <li><Link href={loginHref} onClick={close}>{labels.logIn}</Link></li>
+              )}
+            </ul>
+            <Link className="pill pill-dark sheet-cta" href={h(href(lang, "/contact"))} onClick={close}>{labels.contactUs}</Link>
+          </>
+        )}
       </div>
     </header>
     </>
   );
 }
 
-// "Read in Bangla" line above the bar on English pages that have a Bangla version. Closing it
-// is remembered in this browser; the inline script hides it before the first paint, so a
-// closed line never flashes. It's plain HTML and CSS, so it costs nothing while scrolling.
 function ChevronDown() {
   return (
     <svg className="nav-chevron" viewBox="0 0 20 20" fill="none" width="14" height="14" aria-hidden="true">

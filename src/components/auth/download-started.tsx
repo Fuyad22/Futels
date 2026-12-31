@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 
 /** True when the place to open after login is an app file (a download), not a page. */
 export const isFileDestination = (destination: string) => destination.startsWith("/downloads/");

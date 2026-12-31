@@ -23,14 +23,20 @@ export function Particles({ tone = "light" }: { tone?: "light" | "dark" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    // The dashes are decoration, so they start once the page has loaded and the browser is idle.
-    // Starting at once competes with hydration and delays the first usable screen on phones.
+    // The dashes are decoration, so they start once the page has loaded and the browser is idle (starting at once competes
+    // with hydration and delays the first usable screen on phones), and only when their block comes near the screen: they
+    // sit at the end of a page, and measuring them before that would lay out everything above.
     let cleanup: (() => void) | undefined;
     let cancelled = false;
     let idleHandle = 0;
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      cleanup = setup();
+    }, { rootMargin: "400px 0px" });
     const begin = () => {
       const run = () => {
-        if (!cancelled) cleanup = setup();
+        if (!cancelled && canvasRef.current) near.observe(canvasRef.current);
       };
       if ("requestIdleCallback" in window) idleHandle = window.requestIdleCallback(run, { timeout: 1500 });
       else idleHandle = setTimeout(run, 400) as unknown as number;
@@ -358,6 +364,7 @@ export function Particles({ tone = "light" }: { tone?: "light" | "dark" }) {
       window.removeEventListener("load", begin);
       if ("cancelIdleCallback" in window) window.cancelIdleCallback(idleHandle);
       clearTimeout(idleHandle);
+      near.disconnect();
       cleanup?.();
     };
   }, [tone]);

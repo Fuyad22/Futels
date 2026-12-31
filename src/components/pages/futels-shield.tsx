@@ -5,6 +5,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SHIELD_APK } from "@/lib/shield";
 import type { Lang } from "@/lib/i18n";
 import { href } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-shield.css";
 
@@ -90,7 +91,7 @@ export function FutelsShieldPage({ lang }: { lang: Lang }) {
         }
         cta={{ label: bn ? "অ্যাপ নামান" : "Get the app", href: "#shield-get" }}
       />
-      <main className="band band-light legal-sec">
+      <main className="band band-light legal-sec" {...later(2140, 1290)}>
         <div className="wrap">
           {/* Four features, two by two, each with its own icon (a row of three left the fourth alone). */}
           <div className="work-grid shield-features">

@@ -82,7 +82,7 @@
 /* ===== 404 and error pages ===== */
 .futels-marketing .oops-sec { min-height: 62vh; display: grid; align-items: center; }
 .futels-marketing .oops-code {
-  margin: 0 0 8px; font-family: var(--font-bengali), var(--font-google-sans-code), ui-monospace, monospace; font-size: 14px; color: var(--muted);
+  margin: 0 0 8px; font-size: 14px; color: var(--muted);
 }
 .futels-marketing .oops-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .futels-marketing .oops-links { margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }

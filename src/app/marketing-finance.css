@@ -47,6 +47,12 @@
   .futels-marketing .ffn-coins i[data-was="steel"]::before, .futels-marketing .ffn-coins i[data-metal="steel"]::after, .futels-marketing .ffn-groups li[data-metal="steel"] i { background-image: url("/media/finance/steel.webp"); }
   .futels-marketing .ffn-coins i[data-was="gold"]::before, .futels-marketing .ffn-coins i[data-metal="gold"]::after, .futels-marketing .ffn-groups li[data-metal="gold"] i { background-image: url("/media/finance/gold.webp"); }
 }
+/* Until the scripts are there every coin one sees is gold. The pictures of the other two (160 KB on a phone) come with them: asked for
+   sooner, they held up the picture of the tray and the menu. A link to one calculator (/finance#loan, data-whole) needs them at once. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not([data-whole]) .futels-marketing .ffn-stage:not([data-play]) .ffn-coins i:is([data-metal="copper"], [data-metal="steel"])::after,
+  html:not([data-whole]) .futels-marketing .ffn-stage:not([data-play]) .ffn-groups li:is([data-metal="copper"], [data-metal="steel"]) i { background-image: none; }
+}
 .futels-marketing [data-play="still"] .ffn-coins [data-turn="0"]::before { display: none; }
 .futels-marketing [data-play="still"] .ffn-coins [data-turn="0"]::after { animation: none; }
 /* A new animation name starts it again, so the turns take two names by turns. */

@@ -66,8 +66,13 @@ const nextConfig: NextConfig = {
       // The weather box other websites put on their pages (src/app/embed): any site may frame it. A
       // frame-ancestors rule wins over the X-Frame-Options: DENY above in every current browser.
       { source: "/embed/:path*", headers: [{ key: "Content-Security-Policy", value: EMBED_POLICY }, { key: "X-Frame-Options", value: "ALLOWALL" }] },
-      // The home page's looping film and the pictures of the home, Futels Developer, Futels Security, Futels Finance and Futels Store pages: browsers keep them for a day instead of asking again on every visit.
-      { source: "/media/:folder(home|home-hero|developer|security|finance|store)/:file", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      // Pictures, films, icons and the domain check: browsers keep them for a day instead of asking again on every page.
+      ...["/media/:path*", "/icons/:path*", "/screens/:path*", "/team/:path*", "/domain-guard.js"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      })),
+      // Fonts have a fingerprint in their name (brand/scripts/trim_fonts.py), so a changed font is a new file: kept for a year.
+      { source: "/fonts/:file(.+\\.[0-9a-f]{8}\\.woff2)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // The farmer app and Futels Climate may ask for the phone's location (to find the local weather) on their
       // own pages only; everywhere else it stays off. Later rules override earlier ones.
       ...["/futels-agriculture/app", "/futels-agriculture/app/:path*", "/futels-climate", "/en/futels-climate"].map((source) => ({

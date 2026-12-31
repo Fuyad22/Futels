@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { GuideLink } from "@/components/guide-link";
 import { LedgerDesk } from "@/components/ledger-desk";
+import { Link } from "@/components/link";
 import { MarketingMotion } from "@/components/marketing-motion";
 import { OneBill } from "@/components/one-bill";
 import { Particles } from "@/components/particles";
@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { FAQ, KINDS, QUOTE, STEPS, type Text } from "@/lib/developer-page";
 import { href, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import { PROJECT_INQUIRY_HREF } from "@/lib/products";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-developer.css";
@@ -49,7 +50,7 @@ export function FutelsDeveloperPage({ lang }: { lang: Lang }) {
 
         <LedgerDesk lang={lang} />
 
-        <section className="fdv-once" aria-labelledby="fdv-once-title">
+        <section className="fdv-once" aria-labelledby="fdv-once-title" {...later(1200, 690)}>
           <div className="wrap">
             <div className="fdv-head">
               <h2 id="fdv-once-title">{bn ? "একবার লিখুন, চার\u00a0জায়গায় উঠে\u00a0যাবে" : "Write it once. Four\u00a0places\u00a0follow."}</h2>
@@ -63,7 +64,7 @@ export function FutelsDeveloperPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="fdv-kinds" aria-labelledby="fdv-kinds-title">
+        <section className="fdv-kinds" aria-labelledby="fdv-kinds-title" {...later(930, 590)}>
           <div className="wrap">
             <div className="fdv-head">
               <h2 id="fdv-kinds-title">{bn ? "আপনি কোন খাতাগুলো রাখেন?" : "Which ledgers do you keep?"}</h2>
@@ -104,7 +105,7 @@ export function FutelsDeveloperPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="fdv-how" aria-labelledby="fdv-how-title">
+        <section className="fdv-how" aria-labelledby="fdv-how-title" {...later(1300, 560)}>
           <div className="wrap fdv-two">
             <div>
               <h2 id="fdv-how-title">{bn ? "খাতা থেকে সফটওয়্যার, চার ধাপে" : "From ledger to software in four steps"}</h2>
@@ -127,7 +128,7 @@ export function FutelsDeveloperPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="fdv-faq" aria-labelledby="fdv-faq-title">
+        <section className="fdv-faq" aria-labelledby="fdv-faq-title" {...later(420, 300)}>
           <div className="wrap fdv-two">
             <div>
               <h2 id="fdv-faq-title">{bn ? "যা জানতে চাইতে পারেন" : "Questions you may have"}</h2>
@@ -150,7 +151,7 @@ export function FutelsDeveloperPage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <section id="contact" className="band band-dark fdv-contact" aria-labelledby="fdv-cta-title">
+      <section id="contact" className="band band-dark fdv-contact" aria-labelledby="fdv-cta-title" {...later(270, 220)}>
         <Particles tone="dark" />
         <div className="wrap-narrow">
           <h2 id="fdv-cta-title"><span>{bn ? "খাতাটা দেখান," : "Show us the ledger."}</span> <span>{bn ? "সফটওয়্যার আমরা বানাই" : "We’ll build the software."}</span></h2>

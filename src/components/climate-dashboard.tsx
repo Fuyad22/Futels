@@ -19,6 +19,7 @@ import { ClimateSky, useSkyMotion } from "@/components/climate-sky";
 import { useLive, useMinute } from "@/components/use-live";
 import { useMyPlace } from "@/components/use-my-place";
 import type { Lang } from "@/lib/i18n-paths";
+import { later } from "@/lib/later";
 
 // Futels Climate: the forecast for the chosen union (from /api/climate/place/…) and for all 64 districts (from
 // /api/climate). The top is a living sky that follows the chosen place's weather and time of day (lib/climate/sky.ts),
@@ -160,6 +161,9 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
   const [dateChoice, setDateChoice] = useState<string | null>(null);
   // The place chosen last time on this device (read after the page has loaded, so the built page matches).
   const savedText = useSyncExternalStore(subscribeNothing, readSaved, () => "");
+  // The 64 district shapes (68 KB) are drawn in the browser, from this script: in the page's own text they made a phone wait
+  // for them before it could show the weather above the map.
+  const inBrowser = useSyncExternalStore(subscribeNothing, () => true, () => false);
   const saved = useMemo(() => savedPlace(savedText), [savedText]);
   const [picked, setPicked] = useState<KeptPlace | null>(null);
   const home = picked ?? saved ?? DHAKA;
@@ -526,7 +530,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
               aria-label={copy.mapLabel.replace("{metric}", metricLabel)}
               onMouseLeave={() => setHovered(null)}
             >
-              {DISTRICTS.map((d) => (
+              {inBrowser && DISTRICTS.map((d) => (
                 <path
                   key={d.key}
                   d={DISTRICT_PATHS[d.key]}
@@ -539,7 +543,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
                 </path>
               ))}
               {/* the selected district's outline again, on top, so its border isn't hidden by its neighbours */}
-              <path d={DISTRICT_PATHS[selected]} className="clim-map-outline" />
+              {inBrowser && <path d={DISTRICT_PATHS[selected]} className="clim-map-outline" />}
               {/* right now: each division town's weather, as small pictures on the map */}
               {data && metric === "now" && DISTRICTS.filter((d) => d.key === d.division && d.key !== focusKey).map((d) => {
                 const c = nows.get(d.key);
@@ -651,7 +655,7 @@ export function ClimateDashboard({ lang, copy }: { lang: Lang; copy: ClimateCopy
       {data && <ClimateNotify lang={lang} copy={copy} district={selected} />}
 
       {/* every district */}
-      <div className="clim-table-wrap">
+      <div className="clim-table-wrap" {...later(730, 660)}>
         <div className="clim-table-head">
           <h2 className="clim-h2">{copy.tableTitle}</h2>
           <input

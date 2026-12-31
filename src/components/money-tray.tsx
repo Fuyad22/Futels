@@ -142,8 +142,10 @@ export function MoneyTray({ lang, plan }: { lang: Lang; plan: { href: string; la
   // The opening waits until the coins have arrived and most of the tray can be seen.
   useEffect(() => {
     const el = tray.current;
-    if (!el) return;
-    const sheets = new Set([...el.querySelectorAll("i")].flatMap((coin) => ["::before", "::after"].map((side) => /url\("(.+?)"\)/.exec(getComputedStyle(coin, side).backgroundImage)?.[1])));
+    if (!el || !alive) return; // before that the styles name only the gold coins (marketing-finance.css)
+    // One coin of each kind is enough to know the pictures: asking about all hundred took a slow phone a moment.
+    const kinds = new Map([...el.querySelectorAll<HTMLElement>("i")].map((coin) => [`${coin.dataset.metal} ${coin.dataset.was}`, coin]));
+    const sheets = new Set([...kinds.values()].flatMap((coin) => ["::before", "::after"].map((side) => /url\("(.+?)"\)/.exec(getComputedStyle(coin, side).backgroundImage)?.[1])));
     const arrived = Promise.all([...sheets].map((src) => (src ? Object.assign(new Image(), { src }).decode().catch(() => {}) : null)));
     const seen = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.intersectionRatio >= 0.6 || entry.intersectionRect.height > window.innerHeight / 2)) return;
@@ -152,7 +154,7 @@ export function MoneyTray({ lang, plan }: { lang: Lang; plan: { href: string; la
     }, { threshold: [0.2, 0.4, 0.6] });
     seen.observe(el);
     return () => seen.disconnect();
-  }, []);
+  }, [alive]);
 
   // Screen readers hear the answer once it has settled, not every step on the way.
   const main = read.main.replace("{n}", num(read.n));

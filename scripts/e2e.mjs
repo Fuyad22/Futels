@@ -179,6 +179,10 @@ const NEEDS_DATABASE = /\/api\/climate\/(air|push)(\?|$)/;
 let OWN_SERVER = false;
 const expectedMissing = (text) => OWN_SERVER && NEEDS_DATABASE.test(text);
 
+// The fonts the first screen is written in (src/lib/fonts.ts).
+const TEXT_FONT = /\/google-sans\.\w+\.woff2$/;
+const FIRST_FONTS = { bn: /\/(google-sans|tiro-bangla|tiro-bangla-phone)\.\w+\.woff2$/, en: /\/(google-sans|google-sans-flex|tiro-bangla-few)\.\w+\.woff2$/ };
+
 async function checkPage(tab, path, width, mobile, links) {
   const where = `${path} @${width}`;
   const errors = [];
@@ -195,6 +199,10 @@ async function checkPage(tab, path, width, mobile, links) {
   tab.on(onEvent);
   await tab.size(width, mobile);
   const res = await fetch(ORIGIN + path, { redirect: "manual" });
+  // What the page asks for before its styles are read: tags in the head or, on pages made anew for each visit, a header (in which React
+  // writes the commas of a media rule as %2C, and browsers ignore such a request).
+  const head = (await res.text()).split("</head>")[0];
+  const asked = [...(head.match(/<link [^>]*as="font"[^>]*>/g) ?? []), ...(res.headers.get("link") ?? "").split(/,\s*(?=<)/).filter((l) => !l.includes("%2C"))].join(" ");
   check(res.status === 200, `${where}: answered ${res.status}`);
   await tab.go(ORIGIN + path);
   const info = await tab.ev(`(() => {
@@ -202,11 +210,15 @@ async function checkPage(tab, path, width, mobile, links) {
     const imgs = [...document.images].filter(i => i.offsetParent !== null && !i.hasAttribute('alt')).map(i => i.src);
     const wide = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > innerWidth + 2 && getComputedStyle(e).position !== 'fixed'; })
       .filter(e => !e.closest('[aria-hidden=true], .marquee, [data-scroll-x]')).slice(0, 3).map(e => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''));
+    const faces = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } }).filter(r => r instanceof CSSFontFaceRule).map(r => r.style);
+    const used = (file) => faces.some(f => f.getPropertyValue('src').includes(file) && [...document.fonts].some(d => d.status === 'loaded' && d.family.replaceAll('"', '') === f.getPropertyValue('font-family').replaceAll('"', '') && d.unicodeRange.toUpperCase() === (f.getPropertyValue('unicode-range') || 'U+0-10FFFF').toUpperCase()));
+    const early = [...document.querySelectorAll('link[rel=preload][as=font]')].filter(l => !l.media || matchMedia(l.media).matches).map(l => new URL(l.href).pathname);
     return {
       title: document.title,
       lang: document.querySelector('[lang]')?.getAttribute('lang') ?? document.documentElement.lang,
       canon, h1: document.querySelectorAll('h1').length,
-      scrollW: document.documentElement.scrollWidth, innerW: innerWidth, wide, imgs,
+      scrollW: document.documentElement.scrollWidth, innerW: innerWidth, wide, imgs, unusedFonts: early.filter(file => !used(file)),
+      hidden: getComputedStyle(document.body).display === 'none', pageLang: document.querySelector('.futels-marketing[lang]')?.lang, fonts: performance.getEntriesByType('resource').map(r => new URL(r.name).pathname).filter(p => p.endsWith('.woff2')),
       links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')),
     };
   })()`);
@@ -216,6 +228,10 @@ async function checkPage(tab, path, width, mobile, links) {
   check(Boolean(info.lang), `${where}: no lang attribute`);
   check(info.scrollW <= info.innerW + 1, `${where}: page scrolls sideways (${info.scrollW}px > ${info.innerW}px) ${info.wide.join(", ")}`);
   check(info.imgs.length === 0, `${where}: images without alt: ${info.imgs.join(", ")}`);
+  check(info.unusedFonts.length === 0, `${where}: asks early for fonts it doesn't use: ${info.unusedFonts.join(", ")}`);
+  check(!info.hidden, `${where}: the page stays hidden (it waits for its letters)`);
+  const late = info.fonts.filter((file) => (FIRST_FONTS[info.pageLang] ?? TEXT_FONT).test(file) && !asked.includes(file));
+  check(late.length === 0, `${where}: doesn't ask early for a font of its first screen: ${late.join(", ")}`);
   await sleep(300);
   tab.off(onEvent);
   check(errors.length === 0, `${where}: JavaScript errors: ${[...new Set(errors)].join(" | ")}`);

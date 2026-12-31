@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
-import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import { LegalPage } from "@/components/legal-page";
+import { Link } from "@/components/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { DOC_GROUPS, DOC_GUIDES, type DocGuide, type DocSection } from "@/lib/docs";

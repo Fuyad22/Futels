@@ -1,5 +1,7 @@
-import { OffscreenPause } from "@/components/offscreen-pause";
+import { FirstFonts } from "@/components/first-fonts";
+import { LayOutLater } from "@/components/lay-out-later";
 import { NavBar, type NavLabels, type NavLink, type NavProduct } from "@/components/nav-bar";
+import { OffscreenPause } from "@/components/offscreen-pause";
 import { href, translator, type Lang } from "@/lib/i18n";
 import { PRODUCT_LINES, STATUS_LABEL } from "@/lib/products";
 import { storeSiteLink } from "@/lib/store-host";
@@ -43,8 +45,10 @@ export function SiteNav({ lang = "en", origin }: { lang?: Lang; origin?: string 
   }));
   return (
     <>
+      <FirstFonts lang={lang} />
       <NavBar lang={lang} labels={labels} links={links} products={products} origin={origin} />
       <OffscreenPause />
+      <LayOutLater />
     </>
   );
 }

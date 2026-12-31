@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { LIBRARY_COPY } from "@/lib/library/copy";
 import type { Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import "@/app/marketing.css";
 import "@/app/marketing-futels-library.css";
 
@@ -17,7 +18,7 @@ export function FutelsLibraryPage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <ProductHero icon="futels-library" name="Futels Library" color="#a8402f" chip={copy.chip} chipClass="chip-in-development" title={copy.title} intro={copy.intro} />
           <Library lang={lang} copy={copy} />
-          <section className="lib-about" aria-labelledby="lib-about-title">
+          <section className="lib-about" aria-labelledby="lib-about-title" {...later(350, 200)}>
             <h2 id="lib-about-title">{copy.aboutTitle}</h2>
             {copy.about.map((p) => <p key={p}>{p}</p>)}
           </section>

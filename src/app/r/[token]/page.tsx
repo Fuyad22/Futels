@@ -8,6 +8,7 @@ import { getApprovalRequestByToken } from "@/lib/data";
 import { approveRequestAction, requestChangesAction } from "@/lib/actions";
 import { formatDate, formatTime, formatUsd } from "@/lib/format";
 import type { ApprovalRequest } from "@/lib/types";
+import "../../workspace.css";
 
 // Private links for one client: keep them out of search results.
 export const metadata = {

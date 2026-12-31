@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
+import { Link } from "@/components/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { href, translator, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import { UPCOMING_APPS, UPCOMING_STATUS, etaLabel, type UpcomingApp } from "@/lib/upcoming";
 import "@/app/marketing.css";
 import "@/app/marketing-upcoming.css";
@@ -55,14 +56,14 @@ export function UpcomingPage({ lang }: { lang: Lang }) {
           </header>
 
           <ol className="work-grid upcoming-grid" aria-label={bn ? "আসছে এমন অ্যাপ, আনুমানিক তারিখের ক্রমে" : "Upcoming apps, by expected date"}>
-            {UPCOMING_APPS.map((app) => (
-              <li key={app.name}>
+            {UPCOMING_APPS.map((app, i) => (
+              <li key={app.name} {...(i > 2 ? later(380, 440) : {})}>
                 <UpcomingCard app={app} lang={lang} />
               </li>
             ))}
           </ol>
 
-          <section className="upcoming-cta" aria-labelledby="upcoming-next">
+          <section className="upcoming-cta" aria-labelledby="upcoming-next" {...later(270, 120)}>
             <h2 id="upcoming-next" className="fw-section-title">{bn ? "চালু হলে জানতে চান?" : "Want to know when they launch?"}</h2>
             <div>
             <p className="upcoming-note">

@@ -3,6 +3,7 @@
 import { Fragment, useActionState, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { Turnstile } from "@/components/turnstile";
 import { href, type Lang } from "@/lib/i18n-paths";
+import { later } from "@/lib/later";
 import { securityCheckAction, type SecurityCheckState, type ShownCheck } from "@/lib/security-actions";
 import { alwaysF, gradeOf, GRADES, type Grade } from "@/lib/security-grade";
 import {
@@ -38,9 +39,9 @@ const plateFile = (grade: Grade) => `/media/security/rung-${grade.toLowerCase()}
 const lockPhoto = (group: ShownCheck["group"], state: LockState) => `lock-${LOCKS.findIndex((l) => l.group === group) + 1}-${state}`;
 
 /** A picture of a lock, or of what it hangs from (made by brand/security-shutter). */
-function Photo({ name, className }: { name: string; className?: string }) {
+function Photo({ name, className, lazy }: { name: string; className?: string; lazy?: boolean }) {
   // eslint-disable-next-line @next/next/no-img-element -- small static files, already in two sizes
-  return <img {...files(name)} alt="" width={400} height={600} decoding="async" className={className} />;
+  return <img loading={lazy ? "lazy" : undefined} {...files(name)} alt="" width={400} height={600} decoding="async" className={className} />;
 }
 
 function StateIcon({ state }: { state: LockState }) {
@@ -52,9 +53,9 @@ function StateIcon({ state }: { state: LockState }) {
   );
 }
 
-/** The fixture and one lock on it, in the state that was found. */
-function Hanging({ name }: { name: string }) {
-  return <><Photo name="hasp" /><Photo name={name} className="sfs-body" /><Photo name="ring" /></>;
+/** The fixture and one lock on it, in the state that was found. `lazy` in the report, which is far below the shutter. */
+function Hanging({ name, lazy }: { name: string; lazy?: boolean }) {
+  return <><Photo name="hasp" lazy={lazy} /><Photo name={name} className="sfs-body" lazy={lazy} /><Photo name="ring" lazy={lazy} /></>;
 }
 
 /** One thing to fix: what it is, what can go wrong, how to fix it. The first one of every lock shows that lock. */
@@ -64,7 +65,7 @@ function Fix({ check, lang, first, copied, onCopy }: { check: ShownCheck; lang: 
   return (
     <li id={`fix-${check.id}`}>
       <div>
-        {first && <span className="sfs-shot" aria-hidden="true"><Hanging name={lockPhoto(check.group, state)} /></span>}
+        {first && <span className="sfs-shot" aria-hidden="true"><Hanging name={lockPhoto(check.group, state)} lazy /></span>}
         <h4>{check.title}</h4>
         <p className={`sfs-tag is-${state}`}>
           <span><StateIcon state={state} />{LOCK_STATES[state][lang]}</span> {LOCKS.find((l) => l.group === check.group)!.name[lang]}
@@ -440,7 +441,7 @@ export function ShopFront({ lang, sample }: { lang: Lang; sample: ShownCheck[] }
         <div className="sfs-night" aria-hidden="true"><div ref={torch} /></div>
       </section>
 
-      <section id="report" className="sfs-report" aria-labelledby="sfs-report-title" aria-busy={busy || undefined}>
+      <section id="report" className="sfs-report" aria-labelledby="sfs-report-title" aria-busy={busy || undefined} {...later(1890, 990)}>
         <div className="wrap sfs-sheet">
           <div className="sfs-side">
             <div className="sfs-rating">

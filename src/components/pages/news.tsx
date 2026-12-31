@@ -1,10 +1,11 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { PageArt } from "@/components/page-art";
 import { NewsSignup } from "@/components/news-signup";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { FOUNDER } from "@/lib/founder";
 import { formatDate, href, translator, type Lang } from "@/lib/i18n";
+import { later } from "@/lib/later";
 import type { NewsView } from "@/lib/news";
 import { siteUrl } from "@/lib/site-url";
 import "@/app/marketing.css";
@@ -45,8 +46,8 @@ export function NewsListPage({ lang, posts }: { lang: Lang; posts: NewsView[] })
           <div className="news-layout">
           <aside className="news-side"><NewsSignup lang={lang} /></aside>
           <ol className="news-list">
-            {posts.map((post) => (
-              <li key={post.slug} className="news-item">
+            {posts.map((post, i) => (
+              <li key={post.slug} className="news-item" {...(i > 4 ? later(160, 130) : {})}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- a small static icon */}
                 <img
                   className={post.image ? "news-icon news-photo" : "news-icon"}

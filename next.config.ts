@@ -73,6 +73,22 @@ const nextConfig: NextConfig = {
       })),
       // Fonts have a fingerprint in their name (brand/scripts/trim_fonts.py), so a changed font is a new file: kept for a year.
       { source: "/fonts/:file(.+\\.[0-9a-f]{8}\\.woff2)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // The farmer app: every release has its own folder, v/<fingerprint of its files>, and its fonts have a fingerprint in
+      // their name (futels-agriculture/app/tool/web_release.py). So both are kept for a year. Its index.html is asked for again
+      // on every visit, and says which folder is the newest.
+      ...["/futels-agriculture/app/v/:path+", "/futels-agriculture/app/fonts/:path+"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      })),
+      // The app itself is packed before it gets here, tighter than Vercel would (760 instead of 960 KB). no-transform: leave it so.
+      {
+        source: "/futels-agriculture/app/v/:version/main.dart.wasm.br",
+        headers: [
+          { key: "Content-Type", value: "application/wasm" },
+          { key: "Content-Encoding", value: "br" },
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable, no-transform" },
+        ],
+      },
       // The farmer app and Futels Climate may ask for the phone's location (to find the local weather) on their
       // own pages only; everywhere else it stays off. Later rules override earlier ones.
       ...["/futels-agriculture/app", "/futels-agriculture/app/:path*", "/futels-climate", "/en/futels-climate"].map((source) => ({

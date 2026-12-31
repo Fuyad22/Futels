@@ -1,88 +1,619 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-files="v/46c0e391d5/">
 <head>
-  <!-- Google Tag Manager (GTM-NLXBRWM7), the same container as futels.com: Google Analytics runs through it. -->
-  <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});</script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLXBRWM7"></script>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/futels-agriculture/app/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ফসলবন্ধু (Futels Agriculture): কৃষকের জন্য বিনামূল্যের অ্যাপ। ধানের পাতার ছবি দিয়ে রোগ চেনা, রোগের লক্ষণ ও করণীয়, জেলা-উপজেলার আবহাওয়া আর বাজারদরের খাতা। Free app for rice farmers in Bangladesh.">
-  <link rel="canonical" href="https://www.futels.com/futels-agriculture">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="keywords" content="ফসলবন্ধু, Futels Agriculture, ধানের রোগ, ধানের পাতার রোগ, কৃষি অ্যাপ, আবহাওয়া, বাজারদর, rice disease app, rice leaf disease, Bangladesh farmer app">
-
-  <!-- Link previews (Facebook, WhatsApp, X) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Futels Technology">
-  <meta property="og:locale" content="bn_BD">
-  <meta property="og:url" content="https://www.futels.com/futels-agriculture">
-  <meta property="og:title" content="ফসলবন্ধু: ধানের রোগ চেনা, আবহাওয়া আর বাজারদর | Futels Agriculture">
-  <meta property="og:description" content="ফসলবন্ধু (Futels Agriculture): কৃষকের জন্য বিনামূল্যের অ্যাপ। ধানের পাতার ছবি দিয়ে রোগ চেনা, রোগের লক্ষণ ও করণীয়, জেলা-উপজেলার আবহাওয়া আর বাজারদরের খাতা। Free app for rice farmers in Bangladesh.">
-  <meta property="og:image" content="https://www.futels.com/futels-agriculture/app/og.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ফসলবন্ধু, Futels Agriculture: ধানের রোগ চেনা, আবহাওয়া আর বাজারদর">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ফসলবন্ধু: ধানের রোগ চেনা, আবহাওয়া আর বাজারদর | Futels Agriculture">
-  <meta name="twitter:description" content="ফসলবন্ধু (Futels Agriculture): কৃষকের জন্য বিনামূল্যের অ্যাপ। ধানের পাতার ছবি দিয়ে রোগ চেনা, রোগের লক্ষণ ও করণীয়, জেলা-উপজেলার আবহাওয়া আর বাজারদরের খাতা। Free app for rice farmers in Bangladesh.">
-  <meta name="twitter:image" content="https://www.futels.com/futels-agriculture/app/og.png?v=2">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "@id": "https://www.futels.com/futels-agriculture/#app", "name": "ফসলবন্ধু", "alternateName": "Futels Agriculture", "url": "https://www.futels.com/futels-agriculture", "description": "ফসলবন্ধু (Futels Agriculture): কৃষকের জন্য বিনামূল্যের অ্যাপ। ধানের পাতার ছবি দিয়ে রোগ চেনা, রোগের লক্ষণ ও করণীয়, জেলা-উপজেলার আবহাওয়া আর বাজারদরের খাতা। Free app for rice farmers in Bangladesh.", "applicationCategory": "LifestyleApplication", "applicationSubCategory": "Agriculture", "operatingSystem": "Any (web browser)", "inLanguage": "bn", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BDT"}, "areaServed": {"@type": "Country", "name": "Bangladesh"}, "featureList": ["ধানের পাতার ছবি দেখে রোগ চেনা", "ধানের রোগের লক্ষণ ও করণীয়", "জেলা ও উপজেলার আবহাওয়া", "বাজারদরের খাতা"], "publisher": {"@id": "https://www.futels.com/#organization"}}</script>
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ফসলবন্ধু">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>ফসলবন্ধু: ধানের রোগ চেনা, আবহাওয়া আর বাজারদর | Futels Agriculture</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#5C7C6E">
-  <style>body { background: #F7F5EF; }</style>
+<base href="/futels-agriculture/app/">
+<meta charset="UTF-8">
+<meta content="IE=Edge" http-equiv="X-UA-Compatible">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ফসলবন্ধু (Futels Agriculture): কৃষকের জন্য বিনামূল্যের অ্যাপ। ধানের পাতার ছবি দিয়ে রোগ চেনা, রোগের লক্ষণ ও করণীয়, জেলা-উপজেলার আবহাওয়া আর বাজারদরের খাতা। Free app for rice farmers in Bangladesh.">
+<link rel="canonical" href="https://www.futels.com/futels-agriculture">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="ফসলবন্ধু, Futels Agriculture, ধানের রোগ, ধানের পাতার রোগ, কৃষি অ্যাপ, আবহাওয়া, বাজারদর, rice disease app, rice leaf disease, Bangladesh farmer app">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Futels Technology">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:url" content="https://www.futels.com/futels-agriculture">
+<meta property="og:title" content="ফসলবন্ধু: ধানের রোগ চেনা, আবহাওয়া আর বাজারদর | Futels Agriculture">
+<meta property="og:description" content="ফসলবন্ধু (Futels Agriculture): কৃষকের জন্য বিনামূল্যের অ্যাপ। ধানের পাতার ছবি দিয়ে রোগ চেনা, রোগের লক্ষণ ও করণীয়, জেলা-উপজেলার আবহাওয়া আর বাজারদরের খাতা। Free app for rice farmers in Bangladesh.">
+<meta property="og:image" content="https://www.futels.com/futels-agriculture/app/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ফসলবন্ধু, Futels Agriculture: ধানের রোগ চেনা, আবহাওয়া আর বাজারদর">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ফসলবন্ধু: ধানের রোগ চেনা, আবহাওয়া আর বাজারদর | Futels Agriculture">
+<meta name="twitter:description" content="ফসলবন্ধু (Futels Agriculture): কৃষকের জন্য বিনামূল্যের অ্যাপ। ধানের পাতার ছবি দিয়ে রোগ চেনা, রোগের লক্ষণ ও করণীয়, জেলা-উপজেলার আবহাওয়া আর বাজারদরের খাতা। Free app for rice farmers in Bangladesh.">
+<meta name="twitter:image" content="https://www.futels.com/futels-agriculture/app/og.png?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "@id": "https://www.futels.com/futels-agriculture/#app", "name": "ফসলবন্ধু", "alternateName": "Futels Agriculture", "url": "https://www.futels.com/futels-agriculture", "description": "ফসলবন্ধু (Futels Agriculture): কৃষকের জন্য বিনামূল্যের অ্যাপ। ধানের পাতার ছবি দিয়ে রোগ চেনা, রোগের লক্ষণ ও করণীয়, জেলা-উপজেলার আবহাওয়া আর বাজারদরের খাতা। Free app for rice farmers in Bangladesh.", "applicationCategory": "LifestyleApplication", "applicationSubCategory": "Agriculture", "operatingSystem": "Any (web browser)", "inLanguage": "bn", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BDT"}, "areaServed": {"@type": "Country", "name": "Bangladesh"}, "featureList": ["ধানের পাতার ছবি দেখে রোগ চেনা", "ধানের রোগের লক্ষণ ও করণীয়", "জেলা ও উপজেলার আবহাওয়া", "বাজারদরের খাতা"], "publisher": {"@id": "https://www.futels.com/#organization"}}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ফসলবন্ধু">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="icon" type="image/png" href="favicon.png"/>
+<title>ফসলবন্ধু: ধানের রোগ চেনা, আবহাওয়া আর বাজারদর | Futels Agriculture</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5C7C6E">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<style>#first {position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column;background: #F3F7F1; color: #181D17; color-scheme: light;font: 400 .96875rem/1.483871 TiroFirst, SansFirst, Tiro, Sans, sans-serif; letter-spacing: .35px; font-synthesis: none;-webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-font-smoothing: antialiased;-webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: opacity .16s;}#first.free { pointer-events: none; }#first.gone { opacity: 0; }.back #first main { visibility: hidden; }#first *, #first ::before, #first ::after { box-sizing: border-box; margin: 0; }#first [hidden] { display: none !important; }#first button { font: inherit; letter-spacing: inherit; color: inherit; text-align: left; border: 0; padding: 0; background: none; cursor: pointer; }#first button:focus-visible { outline: 3px solid #2F8A3C; outline-offset: 2px; }#first .ic { flex: none; font: 400 24px/1 IconsFirst, Icons; letter-spacing: 0; display: block; }#first small { display: block; font-size: .84375rem; line-height: 1.481481; letter-spacing: .56px; color: #424940; }#first .run { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 3px; overflow: hidden; pointer-events: none; }#first .run::before { content: ""; display: block; width: 45%; height: 100%; border-radius: 2px; background: #2F8A3C; animation: first-run 1.7s ease-in-out infinite; }#first.stopped .run { display: none; }@keyframes first-run { from { transform: translateX(-100%); } to { transform: translateX(230%); } }#first .turn { flex: none; display: block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid; border-right-color: transparent; animation: first-turn .8s linear infinite; }@keyframes first-turn { to { transform: rotate(1turn); } }#first header { flex: none; height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 12.5px; }#first .sapling { flex: none; width: 43.75px; height: 43.75px; }#first .names { flex: 1; min-width: 0; }#first .names > * { display: block; width: auto; max-width: 100%; }#first .names > :first-child { height: 21.5px; margin-bottom: 3.5px; }#first .names > :last-child { height: 11px; }#first .pill { flex: none; display: flex; align-items: center; gap: 6px; height: 35px; padding: 0 14px 0 10px; border-radius: 99px; background: #fff; box-shadow: inset 0 0 0 1px #DCE6D8; font-size: .90625rem; line-height: 1.43; letter-spacing: .1px; }#first .pill .ic, #first .pill .turn { width: 17px; height: 17px; font-size: 17px; color: #2F8A3C; }#first .pill .name { font-family: Tiro, Sans; }#first .pill span { max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#first main { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }#first main::-webkit-scrollbar { display: none; }#first .start > * { max-width: 880px; margin-left: auto; margin-right: auto; }#first .ask { padding: 5px 20px 3px; font-size: 1.0625rem; line-height: 1.470588; letter-spacing: .7px; }#first .here { padding: 8px 16px 4px; }#first .here > div { padding: 16px; border-radius: 24px; background: #fff; }#first .here h2 { margin-bottom: 4px; font-size: 1.09375rem; font-weight: 500; line-height: 1.371429; letter-spacing: .2px; }#first .here p { position: relative; top: 1px; line-height: 1.505376; }#first .find { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; margin-top: 12px; border-radius: 99px; background: #2F8A3C; color: #fff; font-size: 1.09375rem; font-weight: 500; line-height: 1.371429; letter-spacing: .03px; }#first .find .ic { font-size: 18px; }#first .find.wait { background: rgba(24, 29, 23, .12); color: rgba(24, 29, 23, .38); }#first .find .turn { color: #2F8A3C; }#first .why { padding-top: 10px; color: #E1512B; }#first .here .why { line-height: 1.52; }#first .or { padding: 14px 20px 0; font-size: .96875rem; font-weight: 500; line-height: 1.354839; letter-spacing: .15px; }#first .box { padding: 8px 16px; }#first .box button { display: flex; align-items: center; gap: 12px; width: 100%; height: 57px; padding: 0 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px #72796F; color: #424940; font-size: 1.0625rem; letter-spacing: .7px; }#first .box span { flex: 1; min-width: 0; margin-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }#first .list { padding-bottom: 36px; }#first .list h3 { padding: 14px 20px 4px; color: #2F8A3C; font-size: .90625rem; font-weight: 500; line-height: 1.448276; letter-spacing: .14px; }#first .row { display: flex; align-items: center; width: 100%; height: 72px; padding: 0 20px; color: #424940; }#first .row > span { flex: 1; min-width: 0; position: relative; top: 1.5px; letter-spacing: .25px; }#first .row b { display: block; margin-bottom: 1.5px; font-weight: 400; font-size: 1.0625rem; line-height: 1.5; letter-spacing: .65px; color: #181D17; }#first .row:active, #first .row.wait { background: rgba(24, 29, 23, .08); }#first .home { padding: 4px 16px 28px; }#first .home > button, #first .two > button, #first .pill, #first .find { transition: transform .12s ease-out; }#first .home > button:active, #first .two > button:active, #first .pill:active, #first .find:active { transform: scale(.975); }#first .day { padding: 1px 4px 11px; color: #424940; }#first .hero { position: relative; display: block; width: 100%; padding: 20px 20px 18px 22px; border-radius: 30px; overflow: hidden; color: #fff !important; background: linear-gradient(122.5deg, var(--a), var(--b)); }#first .hero::before { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; background: radial-gradient(closest-side, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0)); }#first .now { display: flex; align-items: flex-start; }#first .now > span { flex: 1; min-width: 0; position: relative; top: 1px; }#first .now > .ic { font-size: 72px; opacity: .95; }#first .now b { display: block; font-weight: 400; font-size: 4rem; line-height: 1.046875; letter-spacing: -1px; margin-bottom: 2px; }#first .now strong { display: block; font-weight: 500; font-size: 1.4375rem; line-height: 1.304348; letter-spacing: 0; }#first .now em { display: block; font-style: normal; opacity: .82; }#first .bring { display: flex; align-items: center; gap: 14px; font-size: 1.09375rem; font-weight: 500; line-height: 1.371429; letter-spacing: .2px; }#first .bring .ic { font-size: 36px; }#first .stats { display: flex; gap: 8px; margin-top: 18px; }#first .stats > span { flex: 1; min-width: 0; padding: 10px 10px 8px; border-radius: 16px; background: rgba(255, 255, 255, .16); font-size: 1.0625rem; font-weight: 500; line-height: 1.470588; white-space: nowrap; }#first .stats span span { display: flex; align-items: center; gap: 4px; margin-bottom: 2px; font-size: .78125rem; font-weight: 400; line-height: 1.52; opacity: .85; }#first .stats .ic { font-size: 14px; }#first .status { display: flex; align-items: center; gap: 6px; padding: 12.5px 6px 3.5px; margin-bottom: 6px; font-size: .84375rem; line-height: 1.481481; letter-spacing: .5px; color: #424940; }#first .status .ic { font-size: 15px; }#first .status.old { color: #B86E12; }#first .card { background: #fff; border-radius: 24px; box-shadow: 0 10px 33px rgba(30, 58, 38, .059), 0 1px 4.5px rgba(30, 58, 38, .039); }#first .hint { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; padding: 14px 18px 14px 16px; }#first .chip { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14.7px; background: var(--t); color: var(--c); }#first .chip .ic { position: relative; top: .5px; font-size: 23.9px; }#first .hint p { position: relative; top: 1px; }#first .home h2 { padding: 27px 4px 11px; font-size: 1.4375rem; font-weight: 500; line-height: 1.304348; letter-spacing: 0; }#first .leaf { position: relative; display: flex; align-items: center; width: 100%; padding: 20px 16px 20px 18px; border-radius: 28px; overflow: hidden; color: #fff !important; background: linear-gradient(104.5deg, #3FA24B, #1E6B2E); box-shadow: 0 12px 33px rgba(30, 107, 46, .32); }#first .leaf .eco { position: absolute; right: -18px; bottom: -26px; font-size: 150px; opacity: .1; }#first .leaf .cam { flex: none; width: 58px; height: 58px; margin-right: 16px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #1E6B2E; }#first .leaf .cam .ic { font-size: 28px; }#first .leaf > span { flex: 1; min-width: 0; margin-right: 8px; }#first .leaf > .cam + span { position: relative; top: 1px; }#first .leaf b { display: block; margin-bottom: 2px; font-weight: 500; font-size: 1.3125rem; line-height: 1.285714; letter-spacing: 0; }#first .leaf em { display: block; font-style: normal; opacity: .85; }#first .leaf > .end { opacity: .9; }#first .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }#first .tile { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; padding: 16px; }#first .tile > span { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }#first .tile .end { font-size: 18px; color: rgba(66, 73, 64, .6); }#first .tile b { display: block; margin-bottom: 2px; font-weight: 500; font-size: 1.09375rem; line-height: 1.371429; letter-spacing: .2px; }#first nav { flex: none; display: flex; height: 72px; background: #fff; }#first nav button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #424940; font-size: .8125rem; font-weight: 500; line-height: 1.33; letter-spacing: .5px; }#first nav button > span { display: grid; place-items: center; width: 64px; height: 32px; border-radius: 16px; }#first nav .ic { font-size: 25px; }#first nav .on { color: #181D17; }#first nav .on > span { background: #E4F1D9; color: #1E6B2E; }#first .wait > .end, #first .wait > span > .end, #first nav .wait .ic, #first .pill.wait .ic { display: none; }#first .leaf .turn, #first .row .turn, #first .box .turn { width: 22px; height: 22px; margin: 1px; }#first .hero > .turn { position: absolute; right: 20px; top: 20px; }#first .hero.wait .now > .ic { visibility: hidden; }#first .big { flex: 1; display: flex; align-items: center; justify-content: center; gap: 22px; }#first .big .sapling { width: 96px; height: 96px; margin: 0 -9px; }#first .big .names { flex: none; }#first .big .names > :first-child { height: 38px; margin-bottom: 6px; }#first .big .names > :last-child { height: 19.5px; }#first .note { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 92px; max-width: 420px; margin: 0 auto; padding: 12px 14px 12px 18px; display: flex; align-items: center; gap: 12px; border-radius: 18px; background: #1F2A22; color: #fff; box-shadow: 0 10px 34px rgba(20, 40, 26, .3); }#first .note span { flex: 1; }#first .note button { flex: none; padding: 8px 14px; border-radius: 99px; background: #9FD18A; color: #16301C; font-weight: 500; }@media (prefers-reduced-motion: reduce) {#first, #first .home > button, #first .two > button { transition: none; }#first .run::before { width: 100%; animation: first-soft 2s ease-in-out infinite; }@keyframes first-soft { 50% { opacity: .35; } }}@font-face{font-family:Tiro;src:url(fonts/TiroBanglaText-Regular.d29298bed2.woff2)}@font-face{font-family:Sans;src:url(fonts/GoogleSans-Regular.0c1ed6410a.woff2)}@font-face{font-family:Icons;src:url(fonts/MaterialIcons-Regular.1873f9f062.woff2)}</style>
+<script>try{for(const[n,d]of Object.entries({"TiroFirst":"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","SansFirst":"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","IconsFirst":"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"}))document.fonts.add(new FontFace(n,Uint8Array.from(atob(d),c=>c.charCodeAt(0)).buffer))}catch(e){}</script>
+<script>try { for (const k of ["district", "weather_area", "weather_use_gps"]) if (!/^(false|null)?$/.test(localStorage.getItem("flutter." + k) || "")) document.documentElement.className = "back"; } catch (e) {}</script>
 </head>
 <body>
-  <!-- What search engines and browsers without JavaScript see (the app itself is drawn by Flutter). -->
-  <noscript>
-    <main style="max-width:640px;margin:48px auto;padding:0 16px;font-family:sans-serif;color:#2E4A3E;line-height:1.7">
-      <h1>ফসলবন্ধু</h1>
-      <p>Futels Agriculture-এর বিনামূল্যের কৃষি অ্যাপ, বাংলাদেশের ধানচাষিদের জন্য।</p>
-      <ul>
-        <li>ধানের পাতার ছবি দিয়ে রোগ চেনা (ফোনেই, ছবি কোথাও পাঠানো হয় না)</li>
-        <li>ধানের রোগের লক্ষণ, কারণ আর করণীয়</li>
-        <li>আপনার জেলা ও উপজেলার আবহাওয়া আর চাষের পরামর্শ</li>
-        <li>বাজারদরের খাতা: নিজের দেখা দাম লিখে রাখুন</li>
-      </ul>
-      <p>অ্যাপটি চালাতে JavaScript চালু করুন। <a href="https://www.futels.com">www.futels.com</a></p>
-    </main>
-  </noscript>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <!-- Photo check: in-browser model, loads its engine only when used (see ricedet.js). -->
-  <script src="ricedet.js" defer></script>
-  <script src="flutter_bootstrap.js" async></script>
+<noscript>
+<style>#first { display: none !important; }</style>
+<main style="max-width:640px;margin:48px auto;padding:0 16px;font-family:Tiro,Sans,serif;color:#2E4A3E;line-height:1.7">
+<h1>ফসলবন্ধু</h1>
+<p>Futels Agriculture-এর বিনামূল্যের কৃষি অ্যাপ, বাংলাদেশের ধানচাষিদের জন্য।</p>
+<ul>
+<li>ধানের পাতার ছবি দিয়ে রোগ চেনা (ফোনেই, ছবি কোথাও পাঠানো হয় না)</li>
+<li>ধানের রোগের লক্ষণ, কারণ আর করণীয়</li>
+<li>আপনার জেলা ও উপজেলার আবহাওয়া আর চাষের পরামর্শ</li>
+<li>বাজারদরের খাতা: নিজের দেখা দাম লিখে রাখুন</li>
+</ul>
+<p>অ্যাপটি চালাতে JavaScript চালু করুন। <a href="https://www.futels.com">www.futels.com</a></p>
+</main>
+</noscript>
+<div id="first">
+<i class="run"></i>
+<header>
+<svg class="sapling" viewBox="-2.68 -2 105.3 105.3" aria-hidden="true">
+<defs>
+<linearGradient id="fl" x2="1" y2="1"><stop stop-color="#CEECB0"/><stop offset="1" stop-color="#BDE596"/></linearGradient>
+<linearGradient id="fm" x2="1" y2="1"><stop stop-color="#7CC269"/><stop offset="1" stop-color="#5FB548"/></linearGradient>
+<linearGradient id="fd" x2="1" y2="1"><stop stop-color="#509D5B"/><stop offset="1" stop-color="#2F8A3C"/></linearGradient>
+<filter id="fs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dy="1.6" dx="0" stdDeviation="1.8" flood-color="#2F8A3C" flood-opacity=".38"/></filter>
+<filter id="fa" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dy="2.5" dx="0" stdDeviation="3.9" flood-color="#14141C" flood-opacity=".28"/></filter>
+</defs>
+<g filter="url(#fa)">
+<rect x="44.5" y="50" width="11" height="36" rx="5.5" fill="url(#fd)"/>
+<path d="M15 27H29A17 17 0 0 1 46 44V56H32A17 17 0 0 1 15 39Z" fill="url(#fl)"/>
+<path d="M89 14H72A20 20 0 0 0 52 34V48H69A20 20 0 0 0 89 28Z" fill="url(#fm)" filter="url(#fs)"/>
+</g>
+</svg>
+<div class="names" role="img" aria-label="ফসলবন্ধু, powered by Futels Agriculture">
+<svg viewBox="-8 -66 376.2 108" aria-hidden="true"><path d="M83.4 -28.6Q83.4 -23.1 81.4 -19.6Q79.4 -16 76.3 -14.3Q73.2 -12.6 69.9 -12.6Q65.7 -12.6 63.5 -14.7Q61.2 -16.7 61.2 -20.3Q61.2 -21.9 61.5 -23.1Q61.8 -24.3 62.2 -25.1H63.2Q65.3 -25.1 66.5 -26.1Q67.6 -27 67.6 -28.9Q67.6 -31.2 65.7 -32.4Q63.7 -33.6 59.7 -33.6Q58.3 -33.6 57.1 -33.5Q55.9 -33.3 55.1 -33.1L41.1 -33.9V-38Q41.1 -40.5 41.5 -41.6Q42 -42.8 43.3 -43.6Q45.3 -44.9 49.2 -45.9Q53.1 -46.8 58.5 -46.8Q66.6 -46.8 72.2 -44.4Q77.7 -42 80.5 -37.9Q83.4 -33.8 83.4 -28.6ZM16.1 -51.1Q18.1 -50.3 20.3 -49.2Q22.5 -48.2 24.8 -47Q27 -45.8 29.2 -44.6Q31.4 -43.5 33.2 -42.4Q33.6 -41.4 33.8 -39.9Q34 -38.4 34 -36.9Q34 -35.1 33.7 -33.5Q33.4 -31.8 33 -30.8Q31.6 -30 30.1 -29.2Q28.7 -28.4 27.2 -27.6Q25.8 -26.9 24.4 -26.2Q23 -25.5 21.7 -24.8Q24.4 -23.8 27.8 -22.2Q31.2 -20.6 34.8 -18.8Q38.4 -17 41.5 -15.2Q41.4 -17 41.3 -18.9Q41.2 -20.8 41.1 -22.6Q41.1 -24.5 41.1 -25.9V-35.8H56.5V0.1Q55.4 1.3 53.2 2Q51.1 2.8 47.9 2.8Q47.2 2.8 46.6 2.7Q46 2.6 45.6 2.5Q38.4 -1.9 32.2 -5.1Q26.1 -8.3 20.1 -10.8Q14.2 -13.4 7.7 -15.7Q6.1 -18 5.3 -21.4Q4.5 -24.8 4.5 -28.1Q4.5 -28.9 4.5 -29.5Q4.6 -30.1 4.7 -30.6Q6.2 -31.4 8 -32.1Q9.8 -32.9 11.7 -33.6Q13.5 -34.4 15.3 -35.1Q17.1 -35.8 18.6 -36.4L5.9 -41Q4 -41.7 3 -42.8Q2.1 -43.8 2.1 -46Q2.1 -47.4 2.5 -48.6Q3 -49.8 3.7 -51.1H0Q-2.3 -51.1 -3.8 -52.5Q-5.2 -53.9 -5.2 -57.1Q-5.2 -58.9 -4.7 -60.4Q-4.2 -61.9 -3.7 -62.9H86.5Q88.8 -62.9 90.2 -61.5Q91.7 -60.1 91.7 -56.9Q91.7 -55.1 91.2 -53.6Q90.7 -52.1 90.2 -51.1ZM109.1 -32Q110.4 -33.1 111.7 -33.6Q112.9 -34.1 114.4 -35.3Q116 -36.4 118.6 -37.6Q121.2 -38.8 124.5 -38.8Q126.3 -38.8 127.5 -38.5Q128.7 -38.1 129.1 -37.9L128.5 -24Q127.8 -24.5 126.9 -24.7Q126 -24.9 124.5 -24.9Q120.9 -24.9 115.1 -20Q110.3 -15.9 106.7 -13.9Q103 -11.9 99.3 -11.9H98.9Q94.7 -11.9 92.3 -14Q89.9 -16.1 89.9 -19.6Q89.9 -21 90.2 -22.5Q90.5 -24 91.3 -25.6H94.8Q99.2 -25.6 102.3 -27.6Q105.4 -29.7 109.1 -32ZM94.8 -25.6Q98.8 -25.6 100.9 -27.6Q103 -29.7 103 -32.3Q103 -35.2 101.6 -37.1Q100.2 -39.1 97 -40.8L94.8 -42Q92.9 -43.1 92 -44.1Q91.1 -45.2 91.1 -47.1Q91.1 -48.2 91.5 -49.4Q92 -50.5 92.7 -51.5H107.3Q109.1 -50.8 110.8 -49.2Q112.6 -47.7 114 -45.5Q115.4 -43.4 116.2 -40.9Q117 -38.4 117 -35.7Q117 -35.3 117 -35Q117 -34.6 116.9 -34.2L111.9 -23.7ZM86.5 -51.1Q84.2 -51.1 82.8 -52.5Q81.3 -53.9 81.3 -57.1Q81.3 -58.9 81.8 -60.4Q82.3 -61.9 82.8 -62.9H151.6Q153.9 -62.9 155.3 -61.5Q156.8 -60.1 156.8 -56.9Q156.8 -55.1 156.3 -53.6Q155.8 -52.1 155.3 -51.1ZM143.2 -51.7V1Q142.6 1.1 140.8 1.4Q139 1.8 136.8 1.8Q132.8 1.8 130.3 0.3Q127.8 -1.1 127.8 -5.7V-51.7ZM180.4 -26.1Q179.9 -29.4 178.2 -30.9Q176.6 -32.4 174.3 -32.4Q171.8 -32.4 170.2 -30.8Q168.7 -29.1 168.7 -26.2Q168.7 -24.5 169.5 -23.1Q170.3 -21.8 171.7 -21.1Q173 -20.3 174.7 -20.3Q175.1 -20.3 175.5 -20.3Q175.9 -20.3 176.3 -20.4Q176.7 -19.6 177 -18.5Q177.3 -17.4 177.3 -16.2Q177.3 -12.5 174.9 -10.6Q172.6 -8.7 168.2 -8.7Q164.8 -8.7 161.2 -10.6Q157.7 -12.4 155.3 -16.4Q152.9 -20.3 152.9 -26.4Q152.9 -33.3 155.8 -37.5Q158.7 -41.7 163 -43.6Q167.3 -45.6 171.4 -45.6Q176.6 -45.6 180.4 -43.4Q184.3 -41.1 185.9 -38.1Q187.3 -41.4 190.9 -43.5Q194.5 -45.6 198.8 -45.6Q199.8 -45.6 200.4 -45.5Q201.1 -45.5 201.5 -45.3V-32Q201.2 -32.2 200.7 -32.3Q200.1 -32.4 199.3 -32.4Q197.4 -32.4 196.2 -31.1Q195 -29.7 194.5 -26.8L193.9 -22.8Q191.7 -21.7 187.3 -21.7Q185.5 -21.7 183.8 -22Q182.1 -22.3 181 -22.8ZM151.6 -51.1Q149.3 -51.1 147.8 -52.5Q146.4 -53.9 146.4 -57.1Q146.4 -58.9 146.9 -60.4Q147.4 -61.9 147.9 -62.9H224.7Q227 -62.9 228.4 -61.5Q229.9 -60.1 229.9 -56.9Q229.9 -55.1 229.4 -53.6Q228.9 -52.1 228.4 -51.1ZM216.3 -52.1V1Q215.7 1.1 213.9 1.4Q212.1 1.8 209.9 1.8Q205.9 1.8 203.4 0.3Q200.9 -1.1 200.9 -5.7V-52.1ZM275.9 -53.8V0Q274.8 1.2 272.6 1.9Q270.5 2.7 267.3 2.7Q266.6 2.7 266 2.6Q265.4 2.5 265 2.4Q258.7 -2.2 253.2 -5.8Q247.7 -9.3 241.9 -12.3Q236.2 -15.4 229.1 -18.3Q227.5 -20.6 226.7 -24Q225.9 -27.4 225.9 -30.7Q225.9 -31.5 225.9 -32.1Q226 -32.8 226.1 -33.2Q231 -36.6 236.8 -39.5Q242.7 -42.4 248.8 -44.8Q254.9 -47.1 260.7 -48.6V-53.8ZM260.5 -34.6Q255.4 -33.4 250.8 -31.4Q246.3 -29.3 242.8 -27.1Q245.5 -25.9 248.6 -24.2Q251.6 -22.6 254.8 -20.8Q258 -18.9 260.9 -16.9Q260.8 -18.7 260.7 -20.6Q260.6 -22.5 260.6 -24.4Q260.5 -26.2 260.5 -27.6ZM224.7 -51.1Q222.4 -51.1 220.9 -52.5Q219.5 -53.9 219.5 -57.1Q219.5 -58.9 220 -60.4Q220.5 -61.9 221 -62.9H284.3Q286.6 -62.9 288.1 -61.5Q289.5 -60.1 289.5 -56.9Q289.5 -55.1 289 -53.6Q288.5 -52.1 288 -51.1ZM336.3 -52.8V-16Q335.7 -15.9 333.9 -15.6Q332.1 -15.2 329.9 -15.2Q325.9 -15.2 323.4 -16.6Q320.9 -18.1 320.9 -22.7V-52.8ZM284.3 -51.1Q282 -51.1 280.6 -52.5Q279.1 -53.9 279.1 -57.1Q279.1 -58.9 279.6 -60.4Q280.1 -61.9 280.6 -62.9H362.9Q365.2 -62.9 366.6 -61.5Q368.1 -60.1 368.1 -56.9Q368.1 -55.1 367.6 -53.6Q367.1 -52.1 366.6 -51.1ZM300.2 -24.2Q299.6 -22.9 297.9 -21.8Q296.3 -20.6 293.8 -20.6Q290.2 -20.6 287.7 -22.9Q285.2 -25.3 285.2 -29.9Q285.2 -35.1 287.9 -38.7Q290.5 -42.3 295 -44.1Q299.5 -46 305.1 -46Q309.1 -46 312.6 -45.1Q316 -44.2 318.8 -42.7Q321.5 -41.2 323.3 -39.2L321.2 -26.7Q320.4 -28.2 318.4 -29.9Q316.3 -31.5 313.5 -32.7Q310.7 -33.9 307.5 -33.9Q303.5 -33.9 301.6 -31.9Q299.6 -30 299.6 -27.1Q299.6 -26.4 299.8 -25.7Q299.9 -25 300.2 -24.2ZM358.2 8.8Q357.5 9.3 356.1 9.7Q354.6 10 352.6 10Q347.8 10 345.9 7.4Q343.9 4.8 343.9 1.3V-18.5L358.2 -17.5ZM330.7 -26.4Q330.7 -26.4 332.4 -26.9Q334.2 -27.3 336.7 -28Q339.2 -28.7 341.7 -29.4Q344.2 -30.1 345.9 -30.6Q347.6 -31 347.6 -31Q349.6 -30.8 351.8 -29.5Q353.9 -28.2 355.7 -26.4Q357.5 -24.7 358.2 -22.9Q358.2 -22.8 358.2 -21.6Q358.2 -20.3 358.2 -18.6Q358.2 -16.9 358.2 -15.2Q358.2 -13.5 358.2 -12.3Q358.2 -11.2 358.2 -11.2Q358.2 -11.2 356.4 -11.4Q354.7 -11.7 352.4 -12.1Q350 -12.5 348.2 -12.8Q346.5 -13 346.5 -13Q346.5 -13 346.3 -13.7Q346.1 -14.3 345.9 -15.2Q345.7 -16.1 345.5 -16.8Q345.3 -17.4 345.3 -17.4Q345.3 -17.4 344 -17.1Q342.7 -16.7 340.8 -16.1Q338.8 -15.6 336.8 -15.1Q334.8 -14.5 333.5 -14.2Q332.2 -13.8 332.2 -13.8ZM322 -11.1Q319.9 -10.5 317.4 -9.4Q314.9 -8.4 312.4 -7.3Q310 -6.2 308 -5.2Q310.2 -4.3 312.8 -3Q315.3 -1.8 317.8 -0.6Q320.2 0.7 322.2 1.9Q322.1 -0.6 322.1 -2.5Q322 -4.3 322 -5.9ZM322.4 -32.3H336.3V13.8Q335 15 332.4 15.8Q329.9 16.5 326.4 16.5Q325.7 16.5 325.1 16.4Q324.5 16.3 324.1 16.2Q318.6 13.1 313.9 10.5Q309.1 7.9 304.5 5.6Q299.9 3.3 294.6 1.1Q293.9 0.2 293.3 -2.5Q292.7 -5.1 292.7 -6.9Q292.7 -8 292.8 -9.4Q292.9 -10.8 293.1 -11.6Q295.5 -12.7 299.5 -14.4Q303.5 -16.2 308 -18.1Q312.5 -20 316.4 -21.6Q320.3 -23.2 322.4 -24.1ZM354.5 -6.1V6Q354.5 10.6 353.9 13.4Q353.2 16.2 352.4 18L350.1 14.3L358.5 20.7Q361.9 23.2 364 25.4Q366.1 27.6 367.1 29.6Q368.2 31.7 368.2 34Q368.2 36.5 365.9 39Q363.5 41.5 358.2 41.6Q355.6 38.3 353.4 35.5Q351.3 32.7 349.5 30.4Q347.7 28.1 346.2 26.5L343.8 23.8Q343.2 23.2 342.7 22.4Q342.2 21.6 341.7 21.1Q340.4 19.5 338.6 18.4Q336.9 17.2 334.6 17.2Q333.7 17.2 332.9 17.4Q332.1 17.7 331.6 18.3Q331.2 18.9 331.2 19.8Q331.2 20.9 332.1 21.6Q333 22.3 334.6 22.3Q337.2 22.3 338.8 20.6Q340.4 19 341.1 16.8L348.9 25.2Q347 28.3 342.4 30.7Q337.8 33.1 331.4 33.1Q324.8 33.1 320.4 29.6Q315.9 26.2 315.9 20.2Q315.9 13.7 320.4 10.3Q325 6.9 331.7 6.9Q334.2 6.9 336 7.2Q337.8 7.5 339.1 8V-6.1Z" fill="#2E4A3E"/></svg>
+<svg viewBox="6.52 -94.62 1490.64 117.87" aria-hidden="true"><path d="M6.5 21.6Q6.5 21.6 6.5 21.6Q6.5 21.6 6.5 21.6V-51.3Q6.5 -51.3 6.5 -51.3Q6.5 -51.3 6.5 -51.3H14.8Q14.8 -51.3 14.8 -51.3Q14.8 -51.3 14.8 -51.3V-41L12.8 -43.5H15.1Q17.6 -47.7 22.4 -50.3Q27.2 -52.9 32.8 -52.9Q43.2 -52.9 50.3 -45.3Q57.4 -37.8 57.4 -25.7Q57.4 -13.8 50.3 -6.1Q43.3 1.6 32.9 1.6Q27.1 1.6 22.4 -0.7Q17.6 -3.1 15.5 -7H15.2V21.6Q15.2 21.6 15.2 21.6Q15.2 21.6 15.2 21.6ZM31.8 -6.2Q39 -6.2 43.8 -11.7Q48.6 -17.2 48.6 -25.7Q48.6 -34.4 43.7 -39.8Q38.8 -45.1 31.8 -45.1Q24.7 -45.1 19.7 -39.7Q14.8 -34.3 14.8 -25.7Q14.8 -17.2 19.7 -11.7Q24.6 -6.2 31.8 -6.2ZM89.2 1.6Q77.8 1.6 70.3 -6.2Q62.8 -14 62.8 -25.7Q62.8 -37.6 70.3 -45.2Q77.8 -52.9 89.2 -52.9Q100.6 -52.9 108.2 -45.1Q115.7 -37.4 115.7 -25.7Q115.7 -14 108.2 -6.2Q100.8 1.6 89.2 1.6ZM89.2 -6.2Q96.8 -6.2 101.9 -11.7Q107 -17.1 107 -25.7Q107 -34.4 101.9 -39.7Q96.7 -45 89.2 -45Q81.7 -45 76.5 -39.7Q71.4 -34.3 71.4 -25.7Q71.4 -17.1 76.5 -11.7Q81.6 -6.2 89.2 -6.2ZM132.9 0Q132.9 0 132.9 0Q132.9 0 132.9 0L116.6 -51.3Q116.6 -51.3 116.6 -51.3Q116.6 -51.3 116.6 -51.3H125.5Q125.5 -51.3 125.5 -51.3Q125.5 -51.3 125.5 -51.3L136.1 -15.6L137.5 -10.8H137.8L139.2 -15.3L150.6 -51.3Q150.6 -51.3 150.6 -51.3Q150.6 -51.3 150.6 -51.3H159.3Q159.3 -51.3 159.3 -51.3Q159.3 -51.3 159.3 -51.3L170.7 -15.6L172.2 -10.9H172.5L173.8 -15.5L184.5 -51.3Q184.5 -51.3 184.5 -51.3Q184.5 -51.3 184.5 -51.3H193.2Q193.2 -51.3 193.2 -51.3Q193.2 -51.3 193.2 -51.3L176.7 0Q176.7 0 176.7 0Q176.7 0 176.7 0H167.9Q167.9 0 167.9 0Q167.9 0 167.9 0L156 -36.7L154.9 -40.7H154.6L153.4 -36.7L141.8 0Q141.8 0 141.8 0Q141.8 0 141.8 0ZM219.7 1.6Q208.5 1.6 201.3 -6.1Q194.1 -13.7 194.1 -25.7Q194.1 -37.4 201.1 -45.1Q208.2 -52.9 219.1 -52.9Q230.1 -52.9 236.8 -45.7Q243.5 -38.4 243.5 -27Q243.5 -26.1 243.4 -25.5Q243.4 -24.9 243.3 -23.9Q243.3 -23.9 243.3 -23.9Q243.3 -23.9 243.3 -23.9H199.1V-31H234.5V-31Q234 -36.9 230 -41Q225.9 -45.1 219.1 -45.1Q211.8 -45.1 207.3 -39.8Q202.7 -34.6 202.7 -25.7Q202.7 -16.7 207.7 -11.5Q212.7 -6.2 220.2 -6.2Q225.1 -6.2 228.7 -8.3Q232.2 -10.3 235.3 -15.3Q235.3 -15.3 235.3 -15.3Q235.3 -15.3 235.3 -15.3L242.4 -11.6Q242.4 -11.6 242.4 -11.6Q242.4 -11.6 242.4 -11.6Q239.1 -4.9 233.4 -1.6Q227.8 1.6 219.7 1.6ZM251.9 0Q251.9 0 251.9 0Q251.9 0 251.9 0V-51.3Q251.9 -51.3 251.9 -51.3Q251.9 -51.3 251.9 -51.3H260.1Q260.1 -51.3 260.1 -51.3Q260.1 -51.3 260.1 -51.3V-42.1L258.8 -43.1H260.4Q261.9 -47.2 266.1 -50Q270.4 -52.9 275 -52.9Q276.4 -52.9 277.9 -52.7Q279.3 -52.5 281.6 -51.7Q281.6 -51.7 281.6 -51.7Q281.6 -51.7 281.6 -51.7L281.3 -42.7Q281.3 -42.7 281.3 -42.7Q281.3 -42.7 281.3 -42.7Q278.3 -43.6 276.7 -43.9Q275.2 -44.1 274.2 -44.1Q268.5 -44.1 264.5 -39.7Q260.5 -35.2 260.5 -28.7V0Q260.5 0 260.5 0Q260.5 0 260.5 0ZM308.3 1.6Q297 1.6 289.8 -6.1Q282.6 -13.7 282.6 -25.7Q282.6 -37.4 289.7 -45.1Q296.7 -52.9 307.6 -52.9Q318.7 -52.9 325.4 -45.7Q332.1 -38.4 332.1 -27Q332.1 -26.1 332 -25.5Q331.9 -24.9 331.8 -23.9Q331.8 -23.9 331.8 -23.9Q331.8 -23.9 331.8 -23.9H287.7V-31H323.1V-31Q322.6 -36.9 318.5 -41Q314.5 -45.1 307.6 -45.1Q300.4 -45.1 295.8 -39.8Q291.3 -34.6 291.3 -25.7Q291.3 -16.7 296.3 -11.5Q301.3 -6.2 308.8 -6.2Q313.6 -6.2 317.2 -8.3Q320.8 -10.3 323.9 -15.3Q323.9 -15.3 323.9 -15.3Q323.9 -15.3 323.9 -15.3L331 -11.6Q331 -11.6 331 -11.6Q331 -11.6 331 -11.6Q327.7 -4.9 322 -1.6Q316.3 1.6 308.3 1.6ZM362.2 1.6Q351.6 1.6 344.6 -6.1Q337.6 -13.7 337.6 -25.6Q337.6 -37.6 344.6 -45.2Q351.7 -52.8 362.1 -52.8Q367.8 -52.8 372.4 -50.2Q377.1 -47.6 379.5 -43.5H379.8V-71.9Q379.8 -71.9 379.8 -71.9Q379.8 -71.9 379.8 -71.9H388.4Q388.4 -71.9 388.4 -71.9Q388.4 -71.9 388.4 -71.9V0Q388.4 0 388.4 0Q388.4 0 388.4 0H380.1Q380.1 0 380.1 0Q380.1 0 380.1 0V-9.4L381.2 -7.4H379.9Q377.3 -3.3 372.6 -0.9Q367.8 1.6 362.2 1.6ZM363.2 -6.1Q370.4 -6.1 375.3 -11.6Q380.2 -17 380.2 -25.6Q380.2 -34.3 375.2 -39.6Q370.2 -45 363.2 -45Q356.1 -45 351.2 -39.6Q346.2 -34.3 346.2 -25.6Q346.2 -17.1 351.1 -11.6Q356 -6.1 363.2 -6.1ZM446.7 1.6Q441.1 1.6 436.3 -0.9Q431.5 -3.5 429.1 -7.5H426.8L428.8 -10V0Q428.8 0 428.8 0Q428.8 0 428.8 0H420.5Q420.5 0 420.5 0Q420.5 0 420.5 0V-71.9Q420.5 -71.9 420.5 -71.9Q420.5 -71.9 420.5 -71.9H429.1Q429.1 -71.9 429.1 -71.9Q429.1 -71.9 429.1 -71.9V-43.6H429.4Q431.9 -47.7 436.5 -50.3Q441.1 -52.9 446.8 -52.9Q457.2 -52.9 464.3 -45.3Q471.3 -37.8 471.3 -25.8Q471.3 -13.8 464.3 -6.1Q457.3 1.6 446.7 1.6ZM445.7 -6.2Q452.9 -6.2 457.7 -11.7Q462.6 -17.1 462.6 -25.8Q462.6 -34.4 457.7 -39.7Q452.8 -45.1 445.7 -45.1Q438.7 -45.1 433.7 -39.8Q428.7 -34.4 428.7 -25.8Q428.7 -17.1 433.6 -11.7Q438.6 -6.2 445.7 -6.2ZM481.9 21.6Q481.9 21.6 481.9 21.6Q481.9 21.6 481.9 21.6L494.9 -6.4L495.1 0L472.3 -51.3Q472.3 -51.3 472.3 -51.3Q472.3 -51.3 472.3 -51.3H481.6Q481.6 -51.3 481.6 -51.3Q481.6 -51.3 481.6 -51.3L496.3 -16.8L497.6 -13.2H497.9L499.3 -16.9L513.2 -51.3Q513.2 -51.3 513.2 -51.3Q513.2 -51.3 513.2 -51.3H522.5Q522.5 -51.3 522.5 -51.3Q522.5 -51.3 522.5 -51.3L490.9 21.6Q490.9 21.6 490.9 21.6Q490.9 21.6 490.9 21.6Z" fill="#66656B"/><rect x="558.1" y="-94.62" width="35.71" height="117.65" rx="13.66" fill="#C97A22"/><rect x="602.22" y="-94.62" width="65.13" height="35.71" rx="13.66" fill="#E1512B"/><rect x="602.22" y="-50.51" width="44.12" height="35.71" rx="13.66" fill="#5C7C6E"/><path d="M722.2 0Q722.2 0 722.2 0Q722.2 0 722.2 0V-71.6Q722.2 -71.6 722.2 -71.6Q722.2 -71.6 722.2 -71.6H765Q765 -71.6 765 -71.6Q765 -71.6 765 -71.6V-59.1Q765 -59.1 765 -59.1Q765 -59.1 765 -59.1H735.8V0Q735.8 0 735.8 0Q735.8 0 735.8 0ZM729.9 -28.6V-40.5H763.3Q763.3 -40.5 763.3 -40.5Q763.3 -40.5 763.3 -40.5V-28.6Q763.3 -28.6 763.3 -28.6Q763.3 -28.6 763.3 -28.6ZM790.3 1.7Q781.2 1.7 776.2 -3.5Q771.2 -8.7 771.2 -18.1V-51.5Q771.2 -51.5 771.2 -51.5Q771.2 -51.5 771.2 -51.5H784.5Q784.5 -51.5 784.5 -51.5Q784.5 -51.5 784.5 -51.5V-20.3Q784.5 -14.6 787.1 -11.7Q789.8 -8.7 794.6 -8.7Q799.7 -8.7 803.2 -12.6Q806.6 -16.4 806.6 -21.9V-51.5Q806.6 -51.5 806.6 -51.5Q806.6 -51.5 806.6 -51.5H820Q820 -51.5 820 -51.5Q820 -51.5 820 -51.5V0Q820 0 820 0Q820 0 820 0H807.4Q807.4 0 807.4 0Q807.4 0 807.4 0V-13.1L813.4 -7H807Q804.9 -3.2 800.4 -0.8Q795.9 1.7 790.3 1.7ZM851.3 1.7Q843.6 1.7 839.2 -2.5Q834.8 -6.7 834.8 -14.8V-65.6Q834.8 -65.6 834.8 -65.6Q834.8 -65.6 834.8 -65.6H848.1Q848.1 -65.6 848.1 -65.6Q848.1 -65.6 848.1 -65.6V-16.8Q848.1 -12.9 849.7 -11.1Q851.3 -9.2 854.4 -9.2Q855.7 -9.2 857.2 -9.5Q858.7 -9.9 860.6 -10.7Q860.6 -10.7 860.6 -10.7Q860.6 -10.7 860.6 -10.7L861 -0.1Q861 -0.1 861 -0.1Q861 -0.1 861 -0.1Q858.3 0.9 856 1.3Q853.8 1.7 851.3 1.7ZM826.6 -41Q826.6 -41 826.6 -41Q826.6 -41 826.6 -41V-51.5Q826.6 -51.5 826.6 -51.5Q826.6 -51.5 826.6 -51.5H860.6Q860.6 -51.5 860.6 -51.5Q860.6 -51.5 860.6 -51.5V-41Q860.6 -41 860.6 -41Q860.6 -41 860.6 -41ZM892.4 1.7Q880.3 1.7 872.9 -5.9Q865.5 -13.6 865.5 -25.6Q865.5 -37.5 873 -45.3Q880.4 -53.1 892.4 -53.1Q903.4 -53.1 910.6 -45.9Q917.7 -38.6 917.7 -26.7Q917.7 -25.4 917.6 -24.4Q917.5 -23.4 917.3 -21.8Q917.3 -21.8 917.3 -21.8Q917.3 -21.8 917.3 -21.8L872.1 -21.8V-31.9H904.8V-31.9Q904.2 -36.5 901 -39.5Q897.8 -42.6 892.4 -42.6Q886.3 -42.6 882.5 -38.2Q878.7 -33.8 878.7 -26.1Q878.7 -17.9 882.9 -13.2Q887.1 -8.5 894 -8.5Q898.5 -8.5 902 -10.4Q905.5 -12.3 908.5 -16.3Q908.5 -16.3 908.5 -16.3Q908.5 -16.3 908.5 -16.3L916.3 -9.8Q916.3 -9.8 916.3 -9.8Q916.3 -9.8 916.3 -9.8Q912.1 -4.1 906.4 -1.2Q900.8 1.7 892.4 1.7ZM925.4 0Q925.4 0 925.4 0Q925.4 0 925.4 0V-71.9Q925.4 -71.9 925.4 -71.9Q925.4 -71.9 925.4 -71.9H938.7Q938.7 -71.9 938.7 -71.9Q938.7 -71.9 938.7 -71.9V0Q938.7 0 938.7 0Q938.7 0 938.7 0ZM968.6 1.7Q960.6 1.7 954.9 -1.2Q949.1 -4.2 945 -10.5Q945 -10.5 945 -10.5Q945 -10.5 945 -10.5L953.8 -16.8Q953.8 -16.8 953.8 -16.8Q953.8 -16.8 953.8 -16.8Q956.6 -12.5 960.3 -10.5Q964.1 -8.5 969.2 -8.5Q973.3 -8.5 975.6 -10Q978 -11.5 978 -14.3Q978 -16.7 975.8 -18.2Q973.6 -19.7 966 -21.5Q956 -23.9 951.6 -27.7Q947.2 -31.5 947.2 -37.5Q947.2 -44.8 953.2 -49Q959.2 -53.2 968.2 -53.2Q975.1 -53.2 980.4 -50.8Q985.6 -48.4 989.4 -43.5Q989.4 -43.5 989.4 -43.5Q989.4 -43.5 989.4 -43.5L981 -37.2Q981 -37.2 981 -37.2Q981 -37.2 981 -37.2Q978.6 -40.2 975.4 -41.6Q972.2 -43.1 968.1 -43.1Q964.5 -43.1 962.1 -41.7Q959.7 -40.3 959.7 -37.9Q959.7 -35.8 961.8 -34.4Q963.8 -33 972 -31Q982 -28.6 986.3 -24.7Q990.6 -20.8 990.6 -14.9Q990.6 -7.4 984.5 -2.9Q978.5 1.7 968.6 1.7Z" fill="#121212"/><path d="M1016 0Q1016 0 1016 0Q1016 0 1016 0L1043.4 -71.6Q1043.4 -71.6 1043.4 -71.6Q1043.4 -71.6 1043.4 -71.6H1053.2Q1053.2 -71.6 1053.2 -71.6Q1053.2 -71.6 1053.2 -71.6L1080.4 0Q1080.4 0 1080.4 0Q1080.4 0 1080.4 0H1070.9Q1070.9 0 1070.9 0Q1070.9 0 1070.9 0L1051.3 -53.2L1048.4 -61.9H1048.1L1045.2 -53.2L1025.4 0Q1025.4 0 1025.4 0Q1025.4 0 1025.4 0ZM1027.7 -19.4 1030.6 -27.6H1064L1066.9 -19.4ZM1106.7 23.2Q1098.6 23.2 1092.7 19.6Q1086.8 15.9 1083.9 9.6Q1083.9 9.6 1083.9 9.6Q1083.9 9.6 1083.9 9.6L1090.8 5.8Q1090.8 5.8 1090.8 5.8Q1090.8 5.8 1090.8 5.8Q1093.5 10.6 1097.3 13Q1101.1 15.4 1106.6 15.4Q1114.4 15.4 1118.8 11Q1123.3 6.5 1123.3 -2.8V-8.1H1123Q1120.4 -4 1115.8 -1.6Q1111.1 0.8 1105.4 0.8Q1095.1 0.8 1088.3 -6.8Q1081.4 -14.4 1081.4 -26.2Q1081.4 -37.7 1088.4 -45.3Q1095.3 -52.9 1105.5 -52.9Q1111.1 -52.9 1115.8 -50.4Q1120.5 -48 1123 -43.9H1125.3L1123.3 -41.4V-51.3Q1123.3 -51.3 1123.3 -51.3Q1123.3 -51.3 1123.3 -51.3H1131.6Q1131.6 -51.3 1131.6 -51.3Q1131.6 -51.3 1131.6 -51.3V-3.3Q1131.6 9.8 1125.2 16.5Q1118.7 23.2 1106.7 23.2ZM1106.7 -7Q1113.9 -7 1118.6 -12.3Q1123.3 -17.6 1123.3 -26.3Q1123.3 -34.9 1118.7 -40Q1113.9 -45.1 1106.7 -45.1Q1099.5 -45.1 1094.8 -39.9Q1090 -34.6 1090 -26.2Q1090 -17.4 1094.7 -12.2Q1099.4 -7 1106.7 -7ZM1142.6 0Q1142.6 0 1142.6 0Q1142.6 0 1142.6 0V-51.3Q1142.6 -51.3 1142.6 -51.3Q1142.6 -51.3 1142.6 -51.3H1150.9Q1150.9 -51.3 1150.9 -51.3Q1150.9 -51.3 1150.9 -51.3V-42.1L1149.6 -43.1H1151.2Q1152.6 -47.2 1156.9 -50Q1161.2 -52.9 1165.8 -52.9Q1167.1 -52.9 1168.6 -52.7Q1170.1 -52.5 1172.3 -51.7Q1172.3 -51.7 1172.3 -51.7Q1172.3 -51.7 1172.3 -51.7L1172.1 -42.7Q1172.1 -42.7 1172.1 -42.7Q1172.1 -42.7 1172.1 -42.7Q1169 -43.6 1167.5 -43.9Q1165.9 -44.1 1164.9 -44.1Q1159.3 -44.1 1155.3 -39.7Q1151.3 -35.2 1151.3 -28.7V0Q1151.3 0 1151.3 0Q1151.3 0 1151.3 0ZM1179.4 0Q1179.4 0 1179.4 0Q1179.4 0 1179.4 0V-51.3Q1179.4 -51.3 1179.4 -51.3Q1179.4 -51.3 1179.4 -51.3H1188.1Q1188.1 -51.3 1188.1 -51.3Q1188.1 -51.3 1188.1 -51.3V0Q1188.1 0 1188.1 0Q1188.1 0 1188.1 0ZM1183.8 -61.9Q1181.4 -61.9 1179.6 -63.6Q1177.9 -65.3 1177.9 -67.7Q1177.9 -70.2 1179.6 -71.8Q1181.4 -73.5 1183.8 -73.5Q1186.2 -73.5 1187.9 -71.8Q1189.5 -70.2 1189.5 -67.7Q1189.5 -65.3 1187.9 -63.6Q1186.2 -61.9 1183.8 -61.9ZM1223.1 1.6Q1211.7 1.6 1204.3 -6.1Q1197 -13.9 1197 -25.9Q1197 -37.8 1204.4 -45.3Q1211.8 -52.9 1223.1 -52.9Q1230.6 -52.9 1236 -49.5Q1241.5 -46.1 1244.8 -39.4Q1244.8 -39.4 1244.8 -39.4Q1244.8 -39.4 1244.8 -39.4L1237.4 -35.8Q1237.4 -35.8 1237.4 -35.8Q1237.4 -35.8 1237.4 -35.8Q1235 -40.6 1231.4 -42.8Q1227.8 -45 1222.7 -45Q1215.6 -45 1210.6 -39.8Q1205.6 -34.5 1205.6 -25.9Q1205.6 -17.2 1210.6 -11.7Q1215.5 -6.2 1222.7 -6.2Q1227.9 -6.2 1231.7 -8.6Q1235.5 -10.9 1238 -15.7Q1238 -15.7 1238 -15.7Q1238 -15.7 1238 -15.7L1245.2 -11.9Q1245.2 -11.9 1245.2 -11.9Q1245.2 -11.9 1245.2 -11.9Q1241.5 -4.8 1236 -1.6Q1230.4 1.6 1223.1 1.6ZM1271 1.6Q1261.8 1.6 1256.9 -3.7Q1252 -9 1252 -18.8V-51.3Q1252 -51.3 1252 -51.3Q1252 -51.3 1252 -51.3H1260.7Q1260.7 -51.3 1260.7 -51.3Q1260.7 -51.3 1260.7 -51.3V-20.2Q1260.7 -13.3 1263.8 -9.7Q1266.9 -6.2 1272.9 -6.2Q1279.1 -6.2 1283.4 -10.9Q1287.6 -15.6 1287.6 -22.2V-51.3Q1287.6 -51.3 1287.6 -51.3Q1287.6 -51.3 1287.6 -51.3H1296.3Q1296.3 -51.3 1296.3 -51.3Q1296.3 -51.3 1296.3 -51.3V0Q1296.3 0 1296.3 0Q1296.3 0 1296.3 0H1288Q1288 0 1288 0Q1288 0 1288 0V-11.3L1292 -7.4H1287.7Q1285.5 -3.5 1280.8 -0.9Q1276.2 1.6 1271 1.6ZM1307.3 0Q1307.3 0 1307.3 0Q1307.3 0 1307.3 0V-71.9Q1307.3 -71.9 1307.3 -71.9Q1307.3 -71.9 1307.3 -71.9H1316Q1316 -71.9 1316 -71.9Q1316 -71.9 1316 -71.9V0Q1316 0 1316 0Q1316 0 1316 0ZM1346.1 1.6Q1339.9 1.6 1336 -2.2Q1332.2 -6.1 1332.2 -12.6V-65.6Q1332.2 -65.6 1332.2 -65.6Q1332.2 -65.6 1332.2 -65.6H1340.9Q1340.9 -65.6 1340.9 -65.6Q1340.9 -65.6 1340.9 -65.6V-14.6Q1340.9 -10.4 1342.5 -8.4Q1344.2 -6.4 1347.6 -6.4Q1348.8 -6.4 1350.3 -6.7Q1351.8 -7.1 1353.7 -7.8Q1353.7 -7.8 1353.7 -7.8Q1353.7 -7.8 1353.7 -7.8L1354 0.1Q1354 0.1 1354 0.1Q1354 0.1 1354 0.1Q1351.8 0.9 1350 1.2Q1348.2 1.6 1346.1 1.6ZM1323.2 -43.4Q1323.2 -43.4 1323.2 -43.4Q1323.2 -43.4 1323.2 -43.4V-51.3Q1323.2 -51.3 1323.2 -51.3Q1323.2 -51.3 1323.2 -51.3H1353.6Q1353.6 -51.3 1353.6 -51.3Q1353.6 -51.3 1353.6 -51.3V-43.4Q1353.6 -43.4 1353.6 -43.4Q1353.6 -43.4 1353.6 -43.4ZM1380.6 1.6Q1371.5 1.6 1366.6 -3.7Q1361.6 -9 1361.6 -18.8V-51.3Q1361.6 -51.3 1361.6 -51.3Q1361.6 -51.3 1361.6 -51.3H1370.3Q1370.3 -51.3 1370.3 -51.3Q1370.3 -51.3 1370.3 -51.3V-20.2Q1370.3 -13.3 1373.5 -9.7Q1376.6 -6.2 1382.6 -6.2Q1388.8 -6.2 1393 -10.9Q1397.3 -15.6 1397.3 -22.2V-51.3Q1397.3 -51.3 1397.3 -51.3Q1397.3 -51.3 1397.3 -51.3H1405.9Q1405.9 -51.3 1405.9 -51.3Q1405.9 -51.3 1405.9 -51.3V0Q1405.9 0 1405.9 0Q1405.9 0 1405.9 0H1397.7Q1397.7 0 1397.7 0Q1397.7 0 1397.7 0V-11.3L1401.6 -7.4H1397.4Q1395.1 -3.5 1390.5 -0.9Q1385.8 1.6 1380.6 1.6ZM1417 0Q1417 0 1417 0Q1417 0 1417 0V-51.3Q1417 -51.3 1417 -51.3Q1417 -51.3 1417 -51.3H1425.2Q1425.2 -51.3 1425.2 -51.3Q1425.2 -51.3 1425.2 -51.3V-42.1L1423.9 -43.1H1425.5Q1427 -47.2 1431.2 -50Q1435.5 -52.9 1440.1 -52.9Q1441.5 -52.9 1443 -52.7Q1444.4 -52.5 1446.7 -51.7Q1446.7 -51.7 1446.7 -51.7Q1446.7 -51.7 1446.7 -51.7L1446.4 -42.7Q1446.4 -42.7 1446.4 -42.7Q1446.4 -42.7 1446.4 -42.7Q1443.4 -43.6 1441.8 -43.9Q1440.3 -44.1 1439.3 -44.1Q1433.6 -44.1 1429.6 -39.7Q1425.6 -35.2 1425.6 -28.7V0Q1425.6 0 1425.6 0Q1425.6 0 1425.6 0ZM1473.4 1.6Q1462.1 1.6 1454.9 -6.1Q1447.7 -13.7 1447.7 -25.7Q1447.7 -37.4 1454.8 -45.1Q1461.8 -52.9 1472.7 -52.9Q1483.8 -52.9 1490.5 -45.7Q1497.2 -38.4 1497.2 -27Q1497.2 -26.1 1497.1 -25.5Q1497.1 -24.9 1496.9 -23.9Q1496.9 -23.9 1496.9 -23.9Q1496.9 -23.9 1496.9 -23.9H1452.8V-31H1488.2V-31Q1487.7 -36.9 1483.6 -41Q1479.6 -45.1 1472.7 -45.1Q1465.5 -45.1 1460.9 -39.8Q1456.4 -34.6 1456.4 -25.7Q1456.4 -16.7 1461.4 -11.5Q1466.4 -6.2 1473.8 -6.2Q1478.8 -6.2 1482.3 -8.3Q1485.8 -10.3 1489 -15.3Q1489 -15.3 1489 -15.3Q1489 -15.3 1489 -15.3L1496.1 -11.6Q1496.1 -11.6 1496.1 -11.6Q1496.1 -11.6 1496.1 -11.6Q1492.8 -4.9 1487.1 -1.6Q1481.4 1.6 1473.4 1.6Z" fill="#66656B"/></svg>
+</div>
+<button class="pill" data-go="place" hidden></button>
+</header>
+<main class="start">
+<p class="ask">কোন এলাকার আবহাওয়া আর খেতের পরামর্শ দেখাব?</p>
+<div class="here"><div>
+<h2>আমার অবস্থান</h2>
+<p>অনুমতি দিলে আপনি যে ইউনিয়ন বা ওয়ার্ডে আছেন, সেখানকার আবহাওয়া নিজে থেকেই দেখাবে। অন্য এলাকায় গেলে সেটাও বদলে যাবে। এলাকার নাম জানতে আপনার অবস্থান প্রায় ১০০ মিটারে গোল করে Futels-এর সার্ভারে যায়, আবহাওয়ার জন্য প্রায় ১ কিলোমিটারে গোল করে। সার্ভারে সেটা জমা রাখা হয় না।</p>
+<button class="find"><i class="ic" aria-hidden="true">&#xe3ad;</i><span>আমার অবস্থান ব্যবহার করুন</span></button>
+<p class="why" role="status" hidden></p>
+</div></div>
+<div class="rest">
+<p class="or">অথবা তালিকা থেকে বেছে নিন</p>
+<div class="box"><button data-go="search"><i class="ic" aria-hidden="true">&#xe567;</i><span>ইউনিয়ন, উপজেলা বা জেলার নাম লিখুন</span><i class="end"></i></button></div>
+<div class="list"></div>
+</div>
+</main>
+</div>
+<script type="text/plain" id="loader">
+(()=>{var _={blink:!0,gecko:!1,webkit:!1,unknown:!1},K=()=>navigator.vendor==="Google Inc."||navigator.userAgent.includes("Edg/")?"blink":navigator.vendor==="Apple Computer, Inc."?"webkit":navigator.vendor===""&&navigator.userAgent.includes("Firefox")?"gecko":"unknown",C=K(),R=()=>typeof ImageDecoder>"u"?!1:C==="blink",B=()=>typeof Intl.v8BreakIterator<"u"&&typeof Intl.Segmenter<"u",z=()=>{let i=[0,97,115,109,1,0,0,0,1,5,1,95,1,120,0];return WebAssembly.validate(new Uint8Array(i))},M=()=>{let i=document.createElement("canvas");return i.width=1,i.height=1,i.getContext("webgl2")!=null?2:i.getContext("webgl")!=null?1:-1},D=()=>window.chrome&&chrome.runtime&&chrome.runtime.id,w={browserEngine:C,hasImageCodecs:R(),hasChromiumBreakIterators:B(),supportsWasmGC:z(),crossOriginIsolated:window.crossOriginIsolated,webGLVersion:M(),isChromeExtension:D()};function c(...i){return new URL(I(...i),document.baseURI).toString()}function I(...i){return i.filter(e=>!!e).map((e,n)=>n===0?S(e):F(S(e))).filter(e=>e.length).join("/")}function F(i){let e=0;for(;e<i.length&&i.charAt(e)==="/";)e++;return i.substring(e)}function S(i){let e=i.length;for(;e>0&&i.charAt(e-1)==="/";)e--;return i.substring(0,e)}function E(i,e){return i.canvasKitBaseUrl?i.canvasKitBaseUrl:e.engineRevision&&!e.useLocalCanvasKit?I("https://www.gstatic.com/flutter-canvaskit",e.engineRevision):"canvaskit"}var v=class{constructor(){this._scriptLoaded=!1}setTrustedTypesPolicy(e){this._ttPolicy=e}async loadEntrypoint(e){let{entrypointUrl:n=c("main.dart.js"),onEntrypointLoaded:t,nonce:r}=e||{};return this._loadJSEntrypoint(n,t,r)}async load(e,n,t,r,a){a??=l=>{l.initializeEngine(t).then(u=>u.runApp())};let{entrypointBaseUrl:s}=t,{entryPointBaseUrl:o}=t;if(!s&&o&&(console.warn("[deprecated] `entryPointBaseUrl` is deprecated and will be removed in a future release. Use `entrypointBaseUrl` instead."),s=o),e.compileTarget==="dart2wasm")return this._loadWasmEntrypoint(e,n,s,a);{let l=e.mainJsPath??"main.dart.js",u=c(s,l);return this._loadJSEntrypoint(u,a,r)}}didCreateEngineInitializer(e){typeof this._didCreateEngineInitializerResolve=="function"&&(this._didCreateEngineInitializerResolve(e),this._didCreateEngineInitializerResolve=null,delete _flutter.loader.didCreateEngineInitializer),typeof this._onEntrypointLoaded=="function"&&this._onEntrypointLoaded(e)}_loadJSEntrypoint(e,n,t){let r=typeof n=="function";if(!this._scriptLoaded){this._scriptLoaded=!0;let a=this._createScriptTag(e,t);if(r)console.debug("Injecting <script> tag. Using callback."),this._onEntrypointLoaded=n,document.head.append(a);else return new Promise((s,o)=>{console.debug("Injecting <script> tag. Using Promises. Use the callback approach instead!"),this._didCreateEngineInitializerResolve=s,a.addEventListener("error",o),document.head.append(a)})}}async _loadWasmEntrypoint(e,n,t,r){if(!this._scriptLoaded){this._scriptLoaded=!0,this._onEntrypointLoaded=r;let{mainWasmPath:a,jsSupportRuntimePath:s}=e,o=c(t,a),l=c(t,s);this._ttPolicy!=null&&(l=this._ttPolicy.createScriptURL(l));let d=(await import(l)).compileStreaming(fetch(o)),p;e.renderer==="skwasm"?p=(async()=>{let h=await n.skwasm;return window._flutter_skwasmInstance=h,{skwasm:h.wasmExports,skwasmWrapper:h,ffi:{memory:h.wasmMemory}}})():p=Promise.resolve({}),await(await(await d).instantiate(await p,{loadDynamicModule:async(h,j)=>{let A=fetch(c(t,h)),L=c(t,j);this._ttPolicy!=null&&(L=this._ttPolicy.createScriptURL(L));let x=import(L);return[await A,await x]}})).invokeMain()}}_createScriptTag(e,n){let t=document.createElement("script");t.type="application/javascript",n&&(t.nonce=n);let r=e;return this._ttPolicy!=null&&(r=this._ttPolicy.createScriptURL(e)),t.src=r,t}};async function T(i,e,n){if(e<0)return i;let t,r=new Promise((a,s)=>{t=setTimeout(()=>{s(new Error(`${n} took more than ${e}ms to resolve. Moving on.`,{cause:T}))},e)});return Promise.race([i,r]).finally(()=>{clearTimeout(t)})}var g=class{setTrustedTypesPolicy(e){this._ttPolicy=e}loadServiceWorker(e){if(!e||!("serviceWorker"in navigator))return Promise.resolve();let n=()=>{console.warn(`Loading the service worker using Flutter bootstrap is deprecated and will stop working in a future release.
+For more details, see: https://github.com/flutter/flutter/issues/156910`)},t=()=>{let{serviceWorkerVersion:r,serviceWorkerUrl:a=c(`flutter_service_worker.js?v=${r}`),timeoutMillis:s=4e3}=e,o=a;this._ttPolicy!=null&&(o=this._ttPolicy.createScriptURL(o));let l=navigator.serviceWorker.register(o).then(u=>this._getNewServiceWorker(u,r)).then(this._waitForServiceWorkerActivation);return T(l,s,"prepareServiceWorker")};return e.serviceWorkerUrl!=null?(n(),t()):navigator.serviceWorker.getRegistration().then(r=>r?t():Promise.resolve())}async _getNewServiceWorker(e,n){if(!e.active&&(e.installing||e.waiting))return console.debug("Installing/Activating first service worker."),e.installing||e.waiting;if(e.active.scriptURL.endsWith(n))return console.debug("Loading from existing service worker."),e.active;{let t=await e.update();return console.debug("Updating service worker."),t.installing||t.waiting||t.active}}async _waitForServiceWorkerActivation(e){if(!e||e.state==="activated")if(e){console.debug("Service worker already active.");return}else throw new Error("Cannot activate a null service worker!");return new Promise((n,t)=>{e.addEventListener("statechange",()=>{e.state==="activated"&&(console.debug("Activated new service worker."),n())})})}};var y=class{constructor(e,n="flutter-js"){let t=e||[/\.js$/,/\.mjs$/];window.trustedTypes&&(this.policy=trustedTypes.createPolicy(n,{createScriptURL:function(r){if(r.startsWith("blob:"))return r;let a=new URL(r,window.location),s=a.pathname.split("/").pop();if(t.some(l=>l.test(s)))return a.toString();console.error("URL rejected by TrustedTypes policy",n,":",r,"(download prevented)")}}))}};var k=i=>{let e=WebAssembly.compileStreaming(fetch(i));return(n,t)=>((async()=>{let r=await e,a=await WebAssembly.instantiate(r,n);t(a,r)})(),{})};var U=(i,e,n,t)=>(window.flutterCanvasKitLoaded=(async()=>{if(window.flutterCanvasKit)return window.flutterCanvasKit;let r=n.hasChromiumBreakIterators&&n.hasImageCodecs;if(!r&&e.canvasKitVariant=="chromium")throw"Chromium CanvasKit variant specifically requested, but unsupported in this browser";let a=r&&e.canvasKitVariant!=="full",s=t;e.canvasKitVariant=="experimentalWebParagraph"?s=c(s,"experimental_webparagraph"):a&&(s=c(s,"chromium"));let o=c(s,"canvaskit.js");i.flutterTT.policy&&(o=i.flutterTT.policy.createScriptURL(o));let l=k(c(s,"canvaskit.wasm")),u=await import(o);return window.flutterCanvasKit=await u.default({instantiateWasm:l}),window.flutterCanvasKit})(),window.flutterCanvasKitLoaded);var W=async(i,e,n,t)=>{let a=!n.hasImageCodecs||!n.hasChromiumBreakIterators?"skwasm_heavy":e.enableWimp?"wimp":"skwasm",s=c(t,`${a}.js`),o=s;i.flutterTT.policy&&(o=i.flutterTT.policy.createScriptURL(o));let l=k(c(t,`${a}.wasm`));return await(await import(o)).default({skwasmSingleThreaded:e.enableWimp||!n.crossOriginIsolated||n.isChromeExtension||e.forceSingleThreadedSkwasm,instantiateWasm:l,locateFile:(d,p)=>d.endsWith(".ww.js")?URL.createObjectURL(new Blob([`
+"use strict";
+let eventListener;
+eventListener = (message) => {
+const pendingMessages = [];
+const data = message.data;
+data["instantiateWasm"] = (info,receiveInstance) => {
+const instance = new WebAssembly.Instance(data["wasm"], info);
+return receiveInstance(instance, data["wasm"])
+};
+import(data.js).then(async (skwasm) => {
+await skwasm.default(data);
+removeEventListener("message", eventListener);
+for (const message of pendingMessages) {
+dispatchEvent(message);
+}
+});
+removeEventListener("message", eventListener);
+eventListener = (message) => {
+pendingMessages.push(message);
+};
+addEventListener("message", eventListener);
+};
+addEventListener("message", eventListener);
+`],{type:"application/javascript"})):c(t,d),mainScriptUrlOrBlob:s})};var P=w.supportsWasmGC,G=P&&w.webGLVersion>0,b=class{async loadEntrypoint(e){let{serviceWorker:n,...t}=e||{},r=new y,a=new g;a.setTrustedTypesPolicy(r.policy),await a.loadServiceWorker(n).catch(o=>{console.warn("Exception while loading service worker:",o)});let s=new v;return s.setTrustedTypesPolicy(r.policy),this.didCreateEngineInitializer=s.didCreateEngineInitializer.bind(s),s.loadEntrypoint(t)}async load({serviceWorkerSettings:e,onEntrypointLoaded:n,nonce:t,config:r}={}){r??={};let a=_flutter.buildConfig;if(!a)throw"FlutterLoader.load requires _flutter.buildConfig to be set";let s=r.wasmAllowList?.[w.browserEngine]??_[w.browserEngine],o=m=>{switch(m){case"skwasm":return G&&s;default:return!0}},l=m=>m.compileTarget==="dart2wasm"&&!P||r.renderer&&r.renderer!=m.renderer?!1:o(m.renderer),u=a.builds.find(l);if(!u)throw"FlutterLoader could not find a build compatible with configuration and environment.";let d={};d.flutterTT=new y,e&&(d.serviceWorkerLoader=new g,d.serviceWorkerLoader.setTrustedTypesPolicy(d.flutterTT.policy),await d.serviceWorkerLoader.loadServiceWorker(e).catch(m=>{console.warn("Exception while loading service worker:",m)}));let p=E(r,a);u.renderer==="canvaskit"?d.canvasKit=U(d,r,w,p):u.renderer==="skwasm"&&(d.skwasm=W(d,r,w,p));let f=new v;return f.setTrustedTypesPolicy(d.flutterTT.policy),this.didCreateEngineInitializer=f.didCreateEngineInitializer.bind(f),f.load(u,d,r,t,n)}};window._flutter||(window._flutter={});window._flutter.loader||(window._flutter.loader=new b);})();
+//# sourceMappingURL=flutter.js.map
+if (!window._flutter) {
+window._flutter = {};
+}
+_flutter.buildConfig = {"engineRevision":"c416acfeb8126e097f758c664aaa3da929e27da0","builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.wasm.br","jsSupportRuntimePath":"main.dart.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
+</script>
+<script>
+(() => {
+"use strict";
+const DISTRICTS = `
+@ঢাকা
+ঢাকা|Dhaka|23.81|90.41
+গাজীপুর|Gazipur|24|90.42
+নারায়ণগঞ্জ|Narayanganj|23.62|90.5
+নরসিংদী|Narsingdi|23.92|90.72
+মুন্সিগঞ্জ|Munshiganj|23.54|90.53
+মানিকগঞ্জ|Manikganj|23.86|90
+টাঙ্গাইল|Tangail|24.25|89.92
+কিশোরগঞ্জ|Kishoreganj|24.44|90.78
+ফরিদপুর|Faridpur|23.61|89.84
+গোপালগঞ্জ|Gopalganj|23.01|89.83
+মাদারীপুর|Madaripur|23.17|90.2
+রাজবাড়ী|Rajbari|23.76|89.64
+শরীয়তপুর|Shariatpur|23.21|90.35
+@ময়মনসিংহ
+ময়মনসিংহ|Mymensingh|24.75|90.41
+জামালপুর|Jamalpur|24.92|89.95
+নেত্রকোনা|Netrokona|24.88|90.73
+শেরপুর|Sherpur|25.02|90.02
+@চট্টগ্রাম
+চট্টগ্রাম|Chattogram|22.36|91.78
+কক্সবাজার|Cox's Bazar|21.43|92.01
+কুমিল্লা|Cumilla|23.46|91.18
+ফেনী|Feni|23.01|91.4
+নোয়াখালী|Noakhali|22.87|91.1
+লক্ষ্মীপুর|Lakshmipur|22.94|90.83
+চাঁদপুর|Chandpur|23.23|90.67
+ব্রাহ্মণবাড়িয়া|Brahmanbaria|23.96|91.11
+রাঙ্গামাটি|Rangamati|22.65|92.18
+খাগড়াছড়ি|Khagrachhari|23.12|91.98
+বান্দরবান|Bandarban|22.2|92.22
+@রাজশাহী
+রাজশাহী|Rajshahi|24.37|88.6
+বগুড়া|Bogura|24.85|89.37
+পাবনা|Pabna|24.01|89.24
+সিরাজগঞ্জ|Sirajganj|24.46|89.7
+নাটোর|Natore|24.42|88.98
+নওগাঁ|Naogaon|24.81|88.93
+চাঁপাইনবাবগঞ্জ|Chapainawabganj|24.6|88.27
+জয়পুরহাট|Joypurhat|25.1|89.02
+@রংপুর
+রংপুর|Rangpur|25.75|89.25
+দিনাজপুর|Dinajpur|25.63|88.64
+ঠাকুরগাঁও|Thakurgaon|26.03|88.46
+পঞ্চগড়|Panchagarh|26.34|88.55
+নীলফামারী|Nilphamari|25.93|88.86
+লালমনিরহাট|Lalmonirhat|25.92|89.45
+কুড়িগ্রাম|Kurigram|25.81|89.64
+গাইবান্ধা|Gaibandha|25.33|89.53
+@খুলনা
+খুলনা|Khulna|22.82|89.55
+যশোর|Jashore|23.17|89.21
+সাতক্ষীরা|Satkhira|22.72|89.07
+বাগেরহাট|Bagerhat|22.65|89.79
+নড়াইল|Narail|23.17|89.51
+মাগুরা|Magura|23.49|89.42
+ঝিনাইদহ|Jhenaidah|23.54|89.17
+কুষ্টিয়া|Kushtia|23.9|89.12
+চুয়াডাঙ্গা|Chuadanga|23.64|88.84
+মেহেরপুর|Meherpur|23.76|88.63
+@বরিশাল
+বরিশাল|Barishal|22.7|90.37
+ভোলা|Bhola|22.69|90.65
+পটুয়াখালী|Patuakhali|22.36|90.33
+পিরোজপুর|Pirojpur|22.58|89.97
+ঝালকাঠি|Jhalokathi|22.64|90.2
+বরগুনা|Barguna|22.15|90.13
+@সিলেট
+সিলেট|Sylhet|24.89|91.87
+মৌলভীবাজার|Moulvibazar|24.48|91.77
+হবিগঞ্জ|Habiganj|24.37|91.42
+সুনামগঞ্জ|Sunamganj|25.07|91.4
+`.trim().split("\n");
+const divisions = [], districts = {};
+for (const line of DISTRICTS) {
+if (line[0] === "@") {
+divisions.push({ name: line.slice(1), districts: [] });
+} else {
+const [bangla, english, lat, lon] = line.split("|");
+const d = { key: english.toLowerCase().replace(/[^a-z]/g, ""), bn: bangla, en: english, lat: +lat, lon: +lon };
+divisions[divisions.length - 1].districts.push(d);
+districts[d.key] = d;
+}
+}
+const bn = (v) => String(v).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+const round = (v) => (v < 0 ? -Math.round(-v) : Math.round(v)) || 0;
+const MONTHS = "জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর".split(" ");
+const DAYS = "রবিবার সোমবার মঙ্গলবার বুধবার বৃহস্পতিবার শুক্রবার শনিবার".split(" ");
+const BANGLA_MONTHS = "বৈশাখ জ্যৈষ্ঠ আষাঢ় শ্রাবণ ভাদ্র আশ্বিন কার্তিক অগ্রহায়ণ পৌষ মাঘ ফাল্গুন চৈত্র".split(" ");
+const dayOf = (d) => `${bn(d.getDate())} ${MONTHS[d.getMonth()]}`;
+const timeOf = (d) => {
+const h = d.getHours();
+const part = h >= 4 && h < 12 ? "সকাল" : h >= 12 && h < 15 ? "দুপুর" : h >= 15 && h < 18 ? "বিকেল" : h >= 18 && h < 20 ? "সন্ধ্যা" : "রাত";
+return `${part} ${bn(h % 12 || 12)}:${bn(String(d.getMinutes()).padStart(2, "0"))}`;
+};
+const dateTime = (d) => `${dayOf(d)} ${bn(d.getFullYear())}, ${timeOf(d)}`;
+const dayNumber = (d) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const dayLabel = (d, now) => {
+const ahead = dayNumber(d) - dayNumber(now);
+return ahead === 0 ? "আজ" : ahead === 1 ? "আগামীকাল" : DAYS[d.getDay()];
+};
+const banglaDate = (d) => {
+const year = d.getFullYear() - (dayNumber(d) < dayNumber(new Date(d.getFullYear(), 3, 14)) ? 1 : 0);
+const leap = new Date(year + 1, 1, 29).getMonth() === 1;
+let day = dayNumber(d) - dayNumber(new Date(year, 3, 14));
+for (let m = 0; ; m++) {
+const length = m < 6 ? 31 : m === 10 && !leap ? 29 : 30;
+if (day < length) return `${bn(day + 1)} ${BANGLA_MONTHS[m]} ${bn(year - 593)}`;
+day -= length;
+}
+};
+const today = (now) => `${DAYS[now.getDay()]}, ${banglaDate(now)} · ${dayOf(now)}`;
+const ICON = {
+sunny: 0xf4bc, night: 0xf214, nightCloud: 0xf216, dayCloud: 0xf4b8, cloud: 0xef62, fog: 0xf0505, drizzle: 0xe2e2, umbrella: 0xf46d, thunder: 0xf071b,
+drop: 0xf0695, humidity: 0xe459, wind: 0xe064, clock: 0xe556, offline: 0xef61, place: 0xf2ac, here: 0xe418, water: 0xe6d0, heat: 0xe656, fine: 0xe15a,
+camera: 0xf29b, arrow: 0xe09b, out: 0xf0852, leaf: 0xe217, leafLine: 0xf005, book: 0xf1c2, home: 0xe318, chevron: 0xe15f, locate: 0xe3ad, search: 0xe567, sync: 0xe62f,
+};
+const describe = (code, night) =>
+code === 0 ? (night ? ["পরিষ্কার আকাশ", ICON.night] : ["রোদ ঝলমলে", ICON.sunny])
+: code === 1 || code === 2 ? ["আংশিক মেঘলা", night ? ICON.nightCloud : ICON.dayCloud]
+: code === 45 || code === 48 ? ["কুয়াশা", ICON.fog]
+: code >= 51 && code <= 57 ? ["গুঁড়ি গুঁড়ি বৃষ্টি", ICON.drizzle]
+: code >= 61 && code <= 67 ? ["বৃষ্টি", ICON.umbrella]
+: code >= 80 && code <= 82 ? ["থেমে থেমে বৃষ্টি", ICON.umbrella]
+: code >= 95 ? ["বজ্রসহ বৃষ্টি", ICON.thunder]
+: ["মেঘলা", ICON.cloud];
+const sky = (code, night) =>
+(code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95 ? ["#5B7390", "#34465F"]
+: night ? ["#34407A", "#161C3D"]
+: code === 3 || code === 45 || code === 48 ? ["#7C97B4", "#51708F"]
+: ["#4FA6EE", "#2468C9"];
+const readForecast = (json) => {
+const c = json.current, d = json.daily, n = (v) => (typeof v === "number" ? v : 0);
+return {
+temp: n(c.temperature_2m), humidity: round(n(c.relative_humidity_2m)), code: round(n(c.weather_code)), wind: n(c.wind_speed_10m), night: c.is_day === 0,
+days: d.time.map((t, i) => ({
+date: new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)),
+high: n(d.temperature_2m_max[i]), low: n(d.temperature_2m_min[i]), rain: n(d.precipitation_sum[i]),
+chance: round(n(d.precipitation_probability_max[i])), wind: n(d.wind_speed_10m_max[i]),
+})),
+};
+};
+const farmHints = (f, now) => {
+const soon = f.days.slice(0, 2), hints = [];
+const wet = soon.filter((d) => d.chance >= 60 || d.rain >= 5);
+if (wet.length) hints.push([ICON.umbrella, "#2F7FD6", `${wet.map((d) => dayLabel(d.date, now)).join(" ও ")} বৃষ্টির সম্ভাবনা বেশি। কীটনাশক বা সার ছিটানো পিছিয়ে দিন, বৃষ্টিতে ধুয়ে যাবে।`]);
+if (soon.some((d) => d.rain >= 44)) hints.push([ICON.water, "#2F7FD6", "ভারী বৃষ্টি হতে পারে। খেতের পানি বের হওয়ার নালা খোলা রাখুন। ঝড়-বৃষ্টির পরে পাতা পোড়া রোগ আছে কি না দেখুন।"]);
+if (soon.length && soon[0].wind >= 20) hints.push([ICON.wind, "#B86E12", "আজ বাতাস বেশি। ছিটানো ওষুধ উড়ে যাবে, বাতাস কমলে ছিটান।"]);
+if (f.days.slice(0, 3).some((d) => d.high >= 35)) hints.push([ICON.heat, "#E1512B", "সামনে খুব গরম। ধানে ফুল আসার সময় হলে খেতে কয়েক সেন্টিমিটার পানি ধরে রাখুন।"]);
+if (!hints.length) hints.push([ICON.fine, "#2F8A3C", "আজ আবহাওয়ায় বিশেষ সতর্কতা নেই। খেতের কাজ স্বাভাবিকভাবে করতে পারেন।"]);
+return hints;
+};
+const placeName = (n) =>
+n.kind === "ward" ? `${bn(n.name)} নং ওয়ার্ড` : n.kind === "paurashava" ? `${n.bn || n.name} পৌরসভা` : n.kind === "city" ? n.bn || n.name : `${n.bn || n.name} ইউনিয়ন`;
+const readName = (json) => {
+const p = json && json.place, a = json && json.area;
+if (!p || typeof p.kind !== "string" || typeof p.name !== "string") return null;
+const known = a && typeof a.kind === "string" && typeof a.bn === "string" && a.upazila;
+return {
+kind: known && p.kind !== "ward" ? a.kind : p.kind, name: p.name, upazila: p.upazila || null, district: p.district || null,
+bn: known ? a.bn : p.bn || null, upazilaBn: known ? a.upazila.bn || null : p.upazilaBn || null,
+};
+};
+const MINE = "আমার এলাকা";
+const readPlace = (read) => {
+const lat = read("weather_gps_lat"), lon = read("weather_gps_lon");
+if (read("weather_use_gps") === true && typeof lat === "number" && typeof lon === "number") {
+let name = null;
+try { name = JSON.parse(read("weather_gps_name")); } catch (e) { /* not named yet */ }
+return { gps: true, lat, lon, key: gpsKey(lat, lon), label: name && name.kind && name.name ? placeName(name) : MINE };
+}
+const a = String(read("weather_area") || "").split("|");
+if (a.length === 8 && a[0] && districts[a[5]] && a[6] && a[7] && !isNaN(a[6]) && !isNaN(a[7])) {
+return { lat: +a[6], lon: +a[7], key: a[0], label: a[0][0] === "c" ? a[1] : a[0][0] === "p" ? `${a[1]} পৌরসভা` : `${a[1]} ইউনিয়ন` };
+}
+const d = districts[read("district")];
+return d ? { lat: d.lat, lon: d.lon, key: d.key, label: d.bn } : null;
+};
+const gpsKey = (lat, lon) => `gps:${lat},${lon}`;
+const plain = (key) => String(key).replace(/\.0(?=,|$)/g, "");
+const readSaved = (read, place) => {
+try {
+const saved = JSON.parse(read("weather_cache"));
+return plain(saved.place || saved.district) === plain(place.key) ? { at: new Date(saved.fetchedAt.slice(0, 23)), forecast: readForecast(saved.data) } : null;
+} catch (e) {
+return null;
+}
+};
+if (typeof document === "undefined") {
+module.exports = { divisions, districts, ICON, today, dateTime, dayLabel, describe, sky, readForecast, farmHints, placeName, readName, readPlace, readSaved, round, bn };
+return;
+}
+const first = document.getElementById("first");
+const files = document.documentElement.dataset.files || ""; // the folder with this version of the app
+const $ = (s) => first.querySelector(s);
+const read = (key) => {
+try { return JSON.parse(localStorage.getItem("flutter." + key)); } catch (e) { return null; }
+};
+const save = (key, value) => {
+try { value === null ? localStorage.removeItem("flutter." + key) : localStorage.setItem("flutter." + key, JSON.stringify(value)); } catch (e) { /* a private window: nothing is kept */ }
+};
+const safe = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const icon = (code, more = "") => `<i class="ic ${more}" aria-hidden="true">&#${code};</i>`;
+const TURN = '<i class="turn" aria-hidden="true"></i>';
+let started = false; // the app has read what is saved: from then on it does the asking and the saving
+let wish = "", tapped = null, problem = 0, stopped = false;
+const SLOW = "অ্যাপটা খুলছে। ইন্টারনেট ধীর হলে একটু সময় লাগে।";
+function go(what, el) {
+if (tapped) {
+tapped.classList.remove("wait");
+tapped.querySelector(".turn").remove();
+}
+tapped = null;
+wish = what;
+if (!what) return;
+tapped = el;
+el.classList.add("wait");
+(el.querySelector(".end") || el.querySelector(".ic")).insertAdjacentHTML("beforebegin", TURN);
+setTimeout(() => { if (tapped === el) note(SLOW); }, 6000);
+}
+first.addEventListener("click", (e) => {
+const b = e.target.closest("button");
+if (!b) return;
+if (b.classList.contains("find")) find();
+else if (b.dataset.go !== undefined) go(b.dataset.go, b);
+else if (b.dataset.again) location.reload();
+});
+function note(text, again) {
+const old = $(".note");
+if (!window.futelsFirst || (stopped && text === SLOW)) return;
+if (old) old.remove();
+first.insertAdjacentHTML("beforeend", `<p class="note" role="status"><span>${text}</span>${again ? '<button data-again="1">আবার</button>' : ""}</p>`);
+}
+const list = () => divisions.map((v) => `<h3>${v.name} বিভাগ</h3>` + v.districts.map((d) =>
+`<button class="row" data-go="district:${d.key}"><span><b>${d.bn}</b>${d.en}</span>${icon(ICON.chevron, "end")}</button>`).join("")).join("");
+const look = (exact) => new Promise((done) => {
+try {
+navigator.geolocation.getCurrentPosition(
+(p) => done({ lat: p.coords.latitude, lon: p.coords.longitude, off: p.coords.accuracy }),
+(e) => done({ code: e.code, off: Infinity }),
+{ enableHighAccuracy: exact, timeout: exact ? 20000 : 10000, maximumAge: 60000 });
+} catch (e) {
+done({ code: 2, off: Infinity });
+}
+});
+const WHY = {
+1: "ব্রাউজারে এই সাইটের লোকেশনের অনুমতি বন্ধ। ঠিকানার ঘরের বাঁ পাশের চিহ্নে চাপ দিয়ে Location “Allow” করুন, তারপর আবার চেষ্টা করুন। অথবা নিচের তালিকা থেকে বেছে নিন।",
+2: "ব্রাউজার আপনার অবস্থান পায়নি। ফোন বা কম্পিউটারের সেটিংসে লোকেশন (Location) চালু আছে কি না দেখে আবার চেষ্টা করুন, অথবা নিচের তালিকা থেকে বেছে নিন।",
+3: "অবস্থান পেতে অনেক সময় লাগছে। একটু পরে আবার চেষ্টা করুন, অথবা নিচের তালিকা থেকে বেছে নিন।",
+};
+function why(code) {
+const p = $(".why"), rest = $(".rest");
+p.hidden = !code;
+p.textContent = WHY[code] || "";
+const h = p.offsetHeight;
+rest.style.marginTop = h ? `-${h}px` : "";
+rest.style.transform = h ? `translateY(${h}px)` : "";
+}
+let finding = false;
+async function find() {
+if (finding) return;
+finding = true;
+const b = $(".find"), was = b.innerHTML;
+b.classList.add("wait");
+b.disabled = true;
+b.innerHTML = `${TURN}<span>অবস্থান খোঁজা হচ্ছে…</span>`;
+problem = 0;
+why(0);
+let fix = await look(false);
+if (fix.code !== 1 && !(fix.off <= 1500)) {
+const exact = await look(true);
+if (exact.off < fix.off) fix = exact;
+}
+finding = false;
+if (started) return;
+if (!fix.code) return found(fix);
+b.classList.remove("wait");
+b.disabled = false;
+b.innerHTML = was;
+if (fix.code === 1) {
+save("location_asked", true);
+save("location_refused", true);
+}
+problem = fix.code;
+why(fix.code);
+}
+async function found(fix) {
+const near = (v, by) => Math.round(v * by) / by;
+const lat = near(fix.lat, 100), lon = near(fix.lon, 100);
+save("weather_use_gps", true);
+save("weather_gps_lat", lat);
+save("weather_gps_lon", lon);
+save("weather_gps_name", null);
+save("location_asked", true);
+save("location_refused", false);
+save("location_seen", Date.now());
+if (wish) return; // they are already on their way to the list of places: the app does the rest
+const place = { gps: true, lat, lon, key: gpsKey(lat, lon), label: MINE };
+show(place);
+$(".home, .big").scrollTop = 0; // the list may have been scrolled down
+if (fix.off > 5000) return; // too rough to tell the union
+try {
+const res = await fetch("/api/places", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lat: near(fix.lat, 1000), lon: near(fix.lon, 1000) }) });
+const name = res.ok ? readName(await res.json()) : null;
+if (!name) return;
+if (!started) save("weather_gps_name", JSON.stringify(name));
+const label = $(".pill span");
+if (label) {
+label.className = "name";
+label.textContent = placeName(name);
+}
+} catch (e) { /* the weather works without a name */ }
+}
+function show(place) {
+if (matchMedia("(min-width: 900px)").matches) return big();
+const pill = $(".pill");
+pill.innerHTML = `${icon(place.gps ? ICON.here : ICON.place)}<span${districts[place.key] || place.label === MINE ? "" : ' class="name"'}>${safe(place.label)}</span>`;
+pill.hidden = false;
+first.insertAdjacentHTML("beforeend", "<nav>" + [["হোম", ICON.home, ""], ["রোগ", ICON.leafLine, "tab:1"], ["আবহাওয়া", ICON.cloud, "tab:2"], ["বাজারদর", ICON.book, "tab:3"]]
+.map(([name, i, to]) => `<button data-go="${to}"${to ? "" : ' class="on"'}><span>${icon(i)}</span>${name}</button>`).join("") + "</nav>");
+const main = $("main");
+main.className = "home";
+main.innerHTML = `<p class="day">${today(new Date())}</p><div class="sky"></div>
+<h2>রোগ চেনা</h2>
+<button class="leaf" data-go="photo">${icon(ICON.leaf, "eco")}<span class="cam">${icon(ICON.camera)}</span><span><b>পাতার ছবি দিয়ে রোগ চিনুন</b><em>ছবি তুলুন, সম্ভাব্য রোগের নাম দেখুন</em></span>${icon(ICON.arrow, "end")}</button>
+<div class="two">
+<button class="tile card" data-go="tab:1"><span>${chip(ICON.leafLine, "#2F8A3C")}${icon(ICON.out, "end")}</span><b>রোগের লক্ষণ</b><small>চেনার উপায় ও করণীয়</small></button>
+<button class="tile card" data-go="tab:3"><span>${chip(ICON.book, "#C97A22")}${icon(ICON.out, "end")}</span><b>বাজারদর</b><small>আজকের দাম ও আপনার খাতা</small></button>
+</div>`;
+const saved = readSaved(read, place);
+drawSky(saved);
+if (!saved || Math.abs(Date.now() - saved.at) > 12e4) weather(place, saved);
+}
+const tint = (hex, alpha) => `rgba(${[1, 3, 5].map((i) => parseInt(hex.substr(i, 2), 16)).join()},${alpha})`;
+const chip = (i, colour) => `<i class="chip" style="--c:${colour};--t:${tint(colour, 0.12)}">${icon(i)}</i>`;
+function drawSky(saved, offline) {
+const f = saved && saved.forecast, now = new Date();
+const [a, b] = f ? sky(f.code, f.night) : ["#7C97B4", "#51708F"];
+let inside = `<span class="bring">${icon(ICON.cloud)}আবহাওয়া আনা হচ্ছে…</span>`;
+if (f) {
+const [words, i] = describe(f.code, f.night), d = f.days[0];
+const stat = (i2, name, value) => `<span><span>${icon(i2)}${name}</span>${value}</span>`;
+inside = `<span class="now"><span><b>${bn(round(f.temp))}°</b><strong>${words}</strong>${d ? `<em>সর্বোচ্চ ${bn(round(d.high))}° · সর্বনিম্ন ${bn(round(d.low))}°</em>` : ""}</span>${icon(i)}</span>
+<span class="stats">${d ? stat(ICON.drop, "বৃষ্টি", bn(d.chance) + "%") : ""}${stat(ICON.humidity, "আর্দ্রতা", bn(f.humidity) + "%")}${stat(ICON.wind, "বাতাস", bn(round(f.wind)) + " কিমি")}</span>`;
+}
+const status = f
+? offline ? `<p class="status old">${icon(ICON.offline)}ইন্টারনেট নেই। ${dateTime(saved.at)}-এর পুরোনো পূর্বাভাস দেখাচ্ছি।</p>` : `<p class="status">${icon(ICON.clock)}হালনাগাদ: ${dateTime(saved.at)}</p>`
+: offline ? `<p class="status old">${icon(ICON.offline)}ইন্টারনেট পাওয়া যাচ্ছে না। সংযোগ পেলে আবহাওয়া নিজে থেকেই চলে আসবে।</p>` : `<p class="status">${icon(ICON.sync)}হালনাগাদ হচ্ছে…</p>`;
+$(".sky").innerHTML = `<button class="hero" data-go="tab:2" style="--a:${a};--b:${b};box-shadow:0 14px 36px ${tint(b, 0.35)}">${inside}<i class="end"></i></button>${status}` +
+(f ? farmHints(f, now).map(([i, colour, words]) => `<div class="hint card">${chip(i, colour)}<p>${words}</p></div>`).join("") : "");
+if (tapped && !first.contains(tapped)) go(wish, $(".hero")); // the card was tapped just before it was drawn again
+}
+async function weather(place, saved) {
+try {
+const q = new URLSearchParams({
+latitude: place.lat, longitude: place.lon, current: "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day",
+daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max", timezone: "Asia/Dhaka", forecast_days: 7,
+});
+const res = await fetch("https://api.open-meteo.com/v1/forecast?" + q, { priority: "high" });
+if (!res.ok) throw res.status;
+const data = await res.json(), at = new Date(), forecast = readForecast(data);
+const local = new Date(at - at.getTimezoneOffset() * 6e4).toISOString().slice(0, 23);
+if (!started) save("weather_cache", JSON.stringify({ place: place.key, fetchedAt: local, data }));
+if ($(".sky")) drawSky({ at, forecast });
+} catch (e) {
+if ($(".sky")) drawSky(saved, true);
+}
+}
+function big() {
+$("main").outerHTML = `<div class="big">${$(".sapling").outerHTML}${$(".names").outerHTML}</div>`;
+$("header").remove();
+}
+let fingers = 0, scrolled = 0;
+for (const name of ["touchstart", "touchend", "touchcancel"]) first.addEventListener(name, (e) => { fingers = e.touches.length; }, { passive: true });
+$("main").addEventListener("scroll", () => { scrolled = Date.now(); }, { passive: true });
+window.futelsFirst = {
+get problem() { return problem; },
+appStarts() { started = true; },
+whenFree: () => new Promise((done) => {
+const since = Date.now();
+const check = () => {
+const now = Date.now(), main = $("main");
+if ((fingers || now - scrolled < 150) && now - since < 1e4) return setTimeout(check, 50);
+first.classList.add("free");
+done({ wish, scroll: main ? main.scrollTop : 0 });
+};
+check();
+}),
+leave() {
+delete window.futelsFirst;
+count(0);
+first.classList.add("free", "gone");
+setTimeout(() => first.remove(), 200);
+setTimeout(() => (window.requestIdleCallback || setTimeout)(tagManager), 2500);
+},
+};
+function tagManager() {
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+const s = document.createElement("script");
+s.async = true;
+s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-NLXBRWM7";
+document.head.append(s);
+}
+const count = (n) => {
+try {
+if (n === undefined) return +sessionStorage.getItem("futels-tries") || 0;
+n ? sessionStorage.setItem("futels-tries", n) : sessionStorage.removeItem("futels-tries");
+return true;
+} catch (e) {
+return false;
+}
+};
+const tries = count();
+const forget = (file) => fetch(files + file, { cache: "only-if-cached", mode: "same-origin" }).then((r) => r.ok || fetch(files + file, { cache: "reload" })).catch(() => {});
+function stuck(broken) {
+if (!window.futelsFirst || stopped) return;
+stopped = true;
+first.classList.add("stopped");
+const again = () => fetch("manifest.json", { cache: "no-store" }).then(
+async () => {
+await Promise.all(_flutter.buildConfig.builds.flatMap((b) => [b.mainWasmPath, b.jsSupportRuntimePath, b.mainJsPath]).filter(Boolean).map(forget));
+if (tries < 4 && count(broken ? Math.max(tries + 1, 3) : tries + 1)) return setTimeout(() => location.reload(), 1000 * tries);
+note("অ্যাপটা খুলতে পারছে না। একটু পরে আবার চেষ্টা করুন।", true);
+},
+() => {
+note("ইন্টারনেট পাওয়া যাচ্ছে না। সংযোগ পেলে অ্যাপটা নিজে থেকেই খুলবে।", true);
+setTimeout(again, 5000);
+});
+again();
+}
+const place = readPlace(read);
+document.documentElement.classList.remove("back");
+if (place) show(place);
+else {
+$(".list").innerHTML = list();
+if (read("location_asked") !== true && read("weather_gps_lat") === null) requestAnimationFrame(() => setTimeout(() => { if (!started) find(); }, 400));
+}
+if (window.PerformanceObserver && (PerformanceObserver.supportedEntryTypes || []).includes("paint")) {
+new PerformanceObserver(() => setTimeout(begin)).observe({ type: "paint", buffered: true });
+} else {
+requestAnimationFrame(() => setTimeout(begin));
+}
+setTimeout(begin, document.hidden ? 0 : 1500);
+let begun = false;
+function begin() {
+if (begun) return;
+begun = true;
+const loader = document.createElement("script");
+loader.textContent = document.getElementById("loader").textContent;
+document.head.append(loader); // runs at once
+if (!window._flutter || !_flutter.loader) {
+first.classList.add("stopped");
+note("এই ব্রাউজারে অ্যাপটা চলে না। Chrome হালনাগাদ করে আবার খুলুন।");
+stopped = true;
+return;
+}
+if (tries > 2) _flutter.buildConfig.builds = _flutter.buildConfig.builds.filter((b) => b.compileTarget !== "dart2wasm");
+_flutter.loader.load({ config: files ? { entrypointBaseUrl: files, assetBase: files } : {} }).catch((e) => stuck(!(e instanceof TypeError)));
+}
+let drawn = false;
+addEventListener("flutter-first-frame", () => {
+drawn = true;
+setTimeout(() => { const f = window.futelsFirst; if (f) f.whenFree().then(() => window.futelsFirst && f.leave()); }, 1e4);
+});
+const doubt = () => { if (!drawn) setTimeout(() => { if (!drawn) stuck(true); }, 6000); };
+addEventListener("unhandledrejection", doubt);
+addEventListener("error", (e) => {
+const from = (e.target && e.target.src) || "";
+if (!from) doubt();
+else if (from.indexOf("main.dart") > 0) stuck(); // the version for older browsers comes as a script of its own
+}, true);
+setTimeout(() => note(SLOW), 25000);
+setTimeout(() => note(SLOW, true), 12e4);
+addEventListener("pageshow", (e) => { if (e.persisted && window.futelsFirst) location.reload(); });
+})();
+</script>
+<link rel="preload" as="fetch" crossorigin href="fonts/MaterialIcons-Regular.1873f9f062.woff2">
+<link rel="preload" as="fetch" crossorigin href="fonts/TiroBanglaText-Regular.d29298bed2.woff2">
+<link rel="preload" as="fetch" crossorigin href="fonts/GoogleSans-Regular.0c1ed6410a.woff2">
+<link rel="preload" as="fetch" crossorigin href="fonts/GoogleSans-SemiBold.33064d4219.woff2">
+<link rel="preload" as="fetch" crossorigin href="fonts/GoogleSans-Bold.5018ee4c56.woff2">
+<link rel="preload" as="fetch" crossorigin href="v/46c0e391d5/assets/FontManifest.json">
+<link rel="preload" as="fetch" crossorigin href="v/46c0e391d5/assets/AssetManifest.bin.json">
+<link rel="preload" as="fetch" crossorigin href="v/46c0e391d5/assets/assets/brand/app_icon.png">
+<link rel="preload" as="fetch" crossorigin href="v/46c0e391d5/assets/assets/brand/fosholbondhu-text.vec">
+<link rel="preload" as="fetch" crossorigin href="v/46c0e391d5/assets/assets/brand/powered-by-futels-agriculture.vec">
+<script src="ricedet.js" defer></script>
 </body>
 </html>

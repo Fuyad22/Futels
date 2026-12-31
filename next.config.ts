@@ -80,15 +80,16 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       })),
-      // The app itself is packed before it gets here, tighter than Vercel would (760 instead of 960 KB). no-transform: leave it so.
-      {
-        source: "/futels-agriculture/app/v/:version/main.dart.wasm.br",
+      // The app itself, for new browsers and for older ones, is packed before it gets here, tighter than Vercel would (720 instead
+      // of 910 KB, and 670 instead of 850). no-transform: leave it so.
+      ...[["main.dart.wasm.br", "application/wasm"], ["main.dart.js", "application/javascript; charset=utf-8"]].map(([file, type]) => ({
+        source: `/futels-agriculture/app/v/:version/${file}`,
         headers: [
-          { key: "Content-Type", value: "application/wasm" },
+          { key: "Content-Type", value: type },
           { key: "Content-Encoding", value: "br" },
           { key: "Cache-Control", value: "public, max-age=31536000, immutable, no-transform" },
         ],
-      },
+      })),
       // The farmer app and Futels Climate may ask for the phone's location (to find the local weather) on their
       // own pages only; everywhere else it stays off. Later rules override earlier ones.
       ...["/futels-agriculture/app", "/futels-agriculture/app/:path*", "/futels-climate", "/en/futels-climate"].map((source) => ({
